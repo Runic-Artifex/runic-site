@@ -1,0 +1,5933 @@
+{
+ "packages": [
+  {
+   "old": "dotnet-runic",
+   "new": "RunicArtifex.Tool",
+   "product": "SDK"
+  },
+  {
+   "old": "dotnet-runic-translations",
+   "new": "RunicArtifex.Translations.Tool",
+   "product": "Translations"
+  },
+  {
+   "old": "Runic.Application.Templates",
+   "new": "RunicArtifex.Application.Templates",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Application.Testing",
+   "new": "RunicArtifex.Application.Testing",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Application.Views",
+   "new": "RunicArtifex.Application.Views",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Application.Views.CsWebUi",
+   "new": "RunicArtifex.Application.Views.CsWebUi",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Application.Views.Desktop",
+   "new": "RunicArtifex.Application.Views.Desktop",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Application.Views.ReactiveUI",
+   "new": "RunicArtifex.Application.Views.ReactiveUI",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Application.Views.ReactiveUI.Reactive",
+   "new": "RunicArtifex.Application.Views.ReactiveUI.Reactive",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Application.Views.Translations",
+   "new": "RunicArtifex.Application.Views.Translations",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Application.Views.Wpf",
+   "new": "RunicArtifex.Application.Views.Wpf",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Assets",
+   "new": "RunicArtifex.Assets",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Assets.AspNetCore",
+   "new": "RunicArtifex.Assets.AspNetCore",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Assets.Desktop",
+   "new": "RunicArtifex.Assets.Desktop",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.CommandLine",
+   "new": "RunicArtifex.CommandLine",
+   "product": "Command Line"
+  },
+  {
+   "old": "Runic.CommandLine.Processes",
+   "new": "RunicArtifex.CommandLine.Processes",
+   "product": "Command Line"
+  },
+  {
+   "old": "Runic.CommandLine.Spectre",
+   "new": "RunicArtifex.CommandLine.Spectre",
+   "product": "Command Line"
+  },
+  {
+   "old": "Runic.CommandLine.Testing",
+   "new": "RunicArtifex.CommandLine.Testing",
+   "product": "Command Line"
+  },
+  {
+   "old": "Runic.Create",
+   "new": "RunicArtifex.Create",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Desktop",
+   "new": "RunicArtifex.Desktop",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Desktop.Gtk4",
+   "new": "RunicArtifex.Desktop.Gtk4",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Desktop.Kestrel",
+   "new": "RunicArtifex.Desktop.Kestrel",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Desktop.NativeServer",
+   "new": "RunicArtifex.Desktop.NativeServer",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Desktop.NativeServer.Static.linux-arm64",
+   "new": "RunicArtifex.Desktop.NativeServer.Static.linux-arm64",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Desktop.NativeServer.Static.linux-musl-arm64",
+   "new": "RunicArtifex.Desktop.NativeServer.Static.linux-musl-arm64",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Desktop.NativeServer.Static.linux-musl-x64",
+   "new": "RunicArtifex.Desktop.NativeServer.Static.linux-musl-x64",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Desktop.NativeServer.Static.linux-x64",
+   "new": "RunicArtifex.Desktop.NativeServer.Static.linux-x64",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Desktop.NativeServer.Static.osx-arm64",
+   "new": "RunicArtifex.Desktop.NativeServer.Static.osx-arm64",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Desktop.NativeServer.Static.win-arm64",
+   "new": "RunicArtifex.Desktop.NativeServer.Static.win-arm64",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Desktop.NativeServer.Static.win-x64",
+   "new": "RunicArtifex.Desktop.NativeServer.Static.win-x64",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Navigation",
+   "new": "RunicArtifex.Navigation",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Navigation.ReactiveUI",
+   "new": "RunicArtifex.Navigation.ReactiveUI",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Navigation.ReactiveUI.Reactive",
+   "new": "RunicArtifex.Navigation.ReactiveUI.Reactive",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Navigation.Wpf",
+   "new": "RunicArtifex.Navigation.Wpf",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Platform",
+   "new": "RunicArtifex.Platform",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Platform.Administration.Windows",
+   "new": "RunicArtifex.Platform.Administration.Windows",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Platform.Linux",
+   "new": "RunicArtifex.Platform.Linux",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Platform.Linux.DBus",
+   "new": "RunicArtifex.Platform.Linux.DBus",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Platform.Linux.Gtk4",
+   "new": "RunicArtifex.Platform.Linux.Gtk4",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Platform.Linux.Polkit",
+   "new": "RunicArtifex.Platform.Linux.Polkit",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Platform.Linux.Portal",
+   "new": "RunicArtifex.Platform.Linux.Portal",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Platform.MacOS",
+   "new": "RunicArtifex.Platform.MacOS",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Platform.Runtime",
+   "new": "RunicArtifex.Platform.Runtime",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Platform.Windows",
+   "new": "RunicArtifex.Platform.Windows",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Platform.Windows.Elevation",
+   "new": "RunicArtifex.Platform.Windows.Elevation",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Spelling",
+   "new": "RunicArtifex.Spelling",
+   "product": "SDK"
+  },
+  {
+   "old": "Runic.Translations",
+   "new": "RunicArtifex.Translations",
+   "product": "Translations"
+  },
+  {
+   "old": "Runic.Translations.Build",
+   "new": "RunicArtifex.Translations.Build",
+   "product": "Translations"
+  },
+  {
+   "old": "Runic.Translations.CommandLine",
+   "new": "RunicArtifex.Translations.CommandLine",
+   "product": "Translations"
+  },
+  {
+   "old": "Runic.Translations.Hosting",
+   "new": "RunicArtifex.Translations.Hosting",
+   "product": "Translations"
+  },
+  {
+   "old": "Runic.Translations.Templates",
+   "new": "RunicArtifex.Translations.Templates",
+   "product": "Translations"
+  },
+  {
+   "old": "Runic.Translations.Tooling",
+   "new": "RunicArtifex.Translations.Tooling",
+   "product": "Translations"
+  },
+  {
+   "old": "Runic.Translations.Wpf",
+   "new": "RunicArtifex.Translations.Wpf",
+   "product": "Translations"
+  }
+ ],
+ "npm": [
+  {
+   "old": "@runic-artifex/vite-plugin-runic",
+   "new": "@runic-artifex/vite-plugin-rax"
+  },
+  {
+   "old": "@runic-artifex/vite-plugin-runic-translations",
+   "new": "@runic-artifex/vite-plugin-rax-translations"
+  }
+ ],
+ "tools": [
+  {
+   "old": "dotnet-runic",
+   "new": "RunicArtifex.Tool",
+   "note": "tool package"
+  },
+  {
+   "old": "dotnet-runic",
+   "new": "\"RunicArtifex.Tool\"",
+   "note": "tool package"
+  },
+  {
+   "old": "dotnet-runic-translations",
+   "new": "RunicArtifex.Translations.Tool",
+   "note": "tool package"
+  },
+  {
+   "old": "dotnet-runic-translations",
+   "new": "\"RunicArtifex.Translations.Tool\"",
+   "note": "tool package"
+  },
+  {
+   "old": "dotnet runic",
+   "new": "dotnet rax",
+   "note": "the core tool from a tool manifest"
+  },
+  {
+   "old": "dotnet-runic",
+   "new": "rax",
+   "note": "the core tool installed globally (its command)"
+  },
+  {
+   "old": "dotnet runic-translations",
+   "new": "dotnet rax-translations",
+   "note": "or rax translations through the core tool"
+  },
+  {
+   "old": "dnx Runic.Create",
+   "new": "dnx RunicArtifex.Create",
+   "note": "the project creator"
+  }
+ ],
+ "templates": [
+  {
+   "old": "runic-app",
+   "new": "rax-app",
+   "note": "dotnet new short name"
+  },
+  {
+   "old": "runic-view",
+   "new": "rax-view",
+   "note": "dotnet new short name"
+  }
+ ],
+ "files": [
+  {
+   "old": "runic.json",
+   "new": "rax.json"
+  },
+  {
+   "old": "RMF2",
+   "new": "RAMF2"
+  },
+  {
+   "old": "runic-translations",
+   "new": "rax-translations"
+  },
+  {
+   "old": ".rmf2",
+   "new": ".ramf2",
+   "note": "catalog files"
+  },
+  {
+   "old": "runic:",
+   "new": "rax:",
+   "note": "the MessageFormat 2 markup and function namespace"
+  },
+  {
+   "old": ".runic/",
+   "new": ".rax/",
+   "note": "project folders"
+  },
+  {
+   "old": ".runic-artifex",
+   "new": ".rax",
+   "note": "the per-user folder"
+  }
+ ],
+ "repositories": [
+  {
+   "old": "runic-brand",
+   "new": "brand"
+  },
+  {
+   "old": "runic-cli-sdk",
+   "new": "command-line"
+  },
+  {
+   "old": "runic-editors",
+   "new": "editors"
+  },
+  {
+   "old": "runic-sdk",
+   "new": "sdk"
+  },
+  {
+   "old": "runic-site",
+   "new": "site"
+  },
+  {
+   "old": "runic-translations-sdk",
+   "new": "translations"
+  }
+ ],
+ "msbuild": [
+  {
+   "old": "RunicApplicationDBusActivatable",
+   "new": "RaxApplicationDBusActivatable",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFileTypes",
+   "new": "RaxApplicationFileTypes",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendAllowUnlockedInstall",
+   "new": "RaxApplicationFrontendAllowUnlockedInstall",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendBootstrap",
+   "new": "RaxApplicationFrontendBootstrap",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendBuildCommand",
+   "new": "RaxApplicationFrontendBuildCommand",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendBuildEnabled",
+   "new": "RaxApplicationFrontendBuildEnabled",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendBuildEnvironment",
+   "new": "RaxApplicationFrontendBuildEnvironment",
+   "kind": "item"
+  },
+  {
+   "old": "RunicApplicationFrontendBundleDirectory",
+   "new": "RaxApplicationFrontendBundleDirectory",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendClientLibrary",
+   "new": "RaxApplicationFrontendClientLibrary",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendClientModule",
+   "new": "RaxApplicationFrontendClientModule",
+   "kind": "item"
+  },
+  {
+   "old": "RunicApplicationFrontendCodegenRuntime",
+   "new": "RaxApplicationFrontendCodegenRuntime",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendCompositionType",
+   "new": "RaxApplicationFrontendCompositionType",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendCopyEnabled",
+   "new": "RaxApplicationFrontendCopyEnabled",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendDelivery",
+   "new": "RaxApplicationFrontendDelivery",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendDevServerDocument",
+   "new": "RaxApplicationFrontendDevServerDocument",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendDevServerKind",
+   "new": "RaxApplicationFrontendDevServerKind",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendDevSessionEnabled",
+   "new": "RaxApplicationFrontendDevSessionEnabled",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendDevSessionProject",
+   "new": "RaxApplicationFrontendDevSessionProject",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendDevWatchTarget",
+   "new": "RaxApplicationFrontendDevWatchTarget",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendDirectory",
+   "new": "RaxApplicationFrontendDirectory",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendDocumentationEnabled",
+   "new": "RaxApplicationFrontendDocumentationEnabled",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendGeneratedDirectory",
+   "new": "RaxApplicationFrontendGeneratedDirectory",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendGenerationEnabled",
+   "new": "RaxApplicationFrontendGenerationEnabled",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendInput",
+   "new": "RaxApplicationFrontendInput",
+   "kind": "item"
+  },
+  {
+   "old": "RunicApplicationFrontendInstallCommand",
+   "new": "RaxApplicationFrontendInstallCommand",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendInstallEnabled",
+   "new": "RaxApplicationFrontendInstallEnabled",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendInstallMode",
+   "new": "RaxApplicationFrontendInstallMode",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendModelAssembly",
+   "new": "RaxApplicationFrontendModelAssembly",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendNodeModulesDirectory",
+   "new": "RaxApplicationFrontendNodeModulesDirectory",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendOutputDirectory",
+   "new": "RaxApplicationFrontendOutputDirectory",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendPackageManager",
+   "new": "RaxApplicationFrontendPackageManager",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendPrebuiltCheck",
+   "new": "RaxApplicationFrontendPrebuiltCheck",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendPrebuiltDirectory",
+   "new": "RaxApplicationFrontendPrebuiltDirectory",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendTranslations",
+   "new": "RaxApplicationFrontendTranslations",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendTranslationsDirectory",
+   "new": "RaxApplicationFrontendTranslationsDirectory",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendViteConfiguration",
+   "new": "RaxApplicationFrontendViteConfiguration",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendViteDevServerEntry",
+   "new": "RaxApplicationFrontendViteDevServerEntry",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendViteRoot",
+   "new": "RaxApplicationFrontendViteRoot",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendWebRoot",
+   "new": "RaxApplicationFrontendWebRoot",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendWindowProject",
+   "new": "RaxApplicationFrontendWindowProject",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationFrontendWorkspaceRoot",
+   "new": "RaxApplicationFrontendWorkspaceRoot",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationHost",
+   "new": "RaxApplicationHost",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationIconGenerationEnabled",
+   "new": "RaxApplicationIconGenerationEnabled",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationInstallPrefix",
+   "new": "RaxApplicationInstallPrefix",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationLocale",
+   "new": "RaxApplicationLocale",
+   "kind": "item"
+  },
+  {
+   "old": "RunicApplicationLocales",
+   "new": "RaxApplicationLocales",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationPublisher",
+   "new": "RaxApplicationPublisher",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationToolRestoreEnabled",
+   "new": "RaxApplicationToolRestoreEnabled",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationUrlSchemes",
+   "new": "RaxApplicationUrlSchemes",
+   "kind": "property"
+  },
+  {
+   "old": "RunicApplicationWebLinkHosts",
+   "new": "RaxApplicationWebLinkHosts",
+   "kind": "property"
+  },
+  {
+   "old": "RunicAssetsDefaultExcludes",
+   "new": "RaxAssetsDefaultExcludes",
+   "kind": "property"
+  },
+  {
+   "old": "RunicAssetsDist",
+   "new": "RaxAssetsDist",
+   "kind": "property"
+  },
+  {
+   "old": "RunicAssetsDistExclude",
+   "new": "RaxAssetsDistExclude",
+   "kind": "property"
+  },
+  {
+   "old": "RunicAssetsEmbeddedArchive",
+   "new": "RaxAssetsEmbeddedArchive",
+   "kind": "property"
+  },
+  {
+   "old": "RunicAssetsEmbeddedResourceName",
+   "new": "RaxAssetsEmbeddedResourceName",
+   "kind": "property"
+  },
+  {
+   "old": "RunicAssetsEmbedFileSystem",
+   "new": "RaxAssetsEmbedFileSystem",
+   "kind": "target"
+  },
+  {
+   "old": "RunicAssetsEmbedStagedFileSystem",
+   "new": "RaxAssetsEmbedStagedFileSystem",
+   "kind": "target"
+  },
+  {
+   "old": "RunicAssetsEntryPoint",
+   "new": "RaxAssetsEntryPoint",
+   "kind": "property"
+  },
+  {
+   "old": "RunicAssetsPackerPath",
+   "new": "RaxAssetsPackerPath",
+   "kind": "property"
+  },
+  {
+   "old": "RunicAssetsPackFileSystem",
+   "new": "RaxAssetsPackFileSystem",
+   "kind": "target"
+  },
+  {
+   "old": "RunicBridgeBlobs",
+   "new": "RaxBridgeBlobs",
+   "kind": "property"
+  },
+  {
+   "old": "RunicCheckElevatedHelper",
+   "new": "RaxCheckElevatedHelper",
+   "kind": "target"
+  },
+  {
+   "old": "RunicCheckElevatedHelperNative",
+   "new": "RaxCheckElevatedHelperNative",
+   "kind": "target"
+  },
+  {
+   "old": "RunicCheckElevatedHelperPublish",
+   "new": "RaxCheckElevatedHelperPublish",
+   "kind": "target"
+  },
+  {
+   "old": "RunicCheckMacPrivilegedClient",
+   "new": "RaxCheckMacPrivilegedClient",
+   "kind": "target"
+  },
+  {
+   "old": "RunicCheckMacPrivilegedDaemon",
+   "new": "RaxCheckMacPrivilegedDaemon",
+   "kind": "target"
+  },
+  {
+   "old": "RunicCheckMacPrivilegedPublish",
+   "new": "RaxCheckMacPrivilegedPublish",
+   "kind": "target"
+  },
+  {
+   "old": "RunicCommandLineCheckCompilerVersion",
+   "new": "RaxCommandLineCheckCompilerVersion",
+   "kind": "target"
+  },
+  {
+   "old": "RunicCommandLineSkipCompilerCheck",
+   "new": "RaxCommandLineSkipCompilerCheck",
+   "kind": "property"
+  },
+  {
+   "old": "RunicDBusClassName",
+   "new": "RaxDBusClassName",
+   "kind": "property"
+  },
+  {
+   "old": "RunicDBusMode",
+   "new": "RaxDBusMode",
+   "kind": "property"
+  },
+  {
+   "old": "RunicDBusNamespace",
+   "new": "RaxDBusNamespace",
+   "kind": "property"
+  },
+  {
+   "old": "RunicDBusVisibility",
+   "new": "RaxDBusVisibility",
+   "kind": "property"
+  },
+  {
+   "old": "RunicDesktopKestrelReferenced",
+   "new": "RaxDesktopKestrelReferenced",
+   "kind": "property"
+  },
+  {
+   "old": "RunicDesktopLinkWebView2Loader",
+   "new": "RaxDesktopLinkWebView2Loader",
+   "kind": "target"
+  },
+  {
+   "old": "RunicDesktopMinimalHost",
+   "new": "RaxDesktopMinimalHost",
+   "kind": "property"
+  },
+  {
+   "old": "RunicDesktopNativeServerLibraryDirectory",
+   "new": "RaxDesktopNativeServerLibraryDirectory",
+   "kind": "property"
+  },
+  {
+   "old": "RunicDesktopNativeServerLinkage",
+   "new": "RaxDesktopNativeServerLinkage",
+   "kind": "property"
+  },
+  {
+   "old": "RunicDesktopNativeServerReferenced",
+   "new": "RaxDesktopNativeServerReferenced",
+   "kind": "property"
+  },
+  {
+   "old": "RunicDesktopRegionHost",
+   "new": "RaxDesktopRegionHost",
+   "kind": "property"
+  },
+  {
+   "old": "RunicDesktopRemoveLinkedWebView2Loader",
+   "new": "RaxDesktopRemoveLinkedWebView2Loader",
+   "kind": "target"
+  },
+  {
+   "old": "RunicDesktopServer",
+   "new": "RaxDesktopServer",
+   "kind": "property"
+  },
+  {
+   "old": "RunicDesktopValidateHostProfile",
+   "new": "RaxDesktopValidateHostProfile",
+   "kind": "target"
+  },
+  {
+   "old": "RunicDevelopmentOnlyViews",
+   "new": "RaxDevelopmentOnlyViews",
+   "kind": "property"
+  },
+  {
+   "old": "RunicGenerateApplicationIcon",
+   "new": "RaxGenerateApplicationIcon",
+   "kind": "target"
+  },
+  {
+   "old": "RunicGenerateMacPrivilegedDaemon",
+   "new": "RaxGenerateMacPrivilegedDaemon",
+   "kind": "target"
+  },
+  {
+   "old": "RunicGeneratePolkitPolicy",
+   "new": "RaxGeneratePolkitPolicy",
+   "kind": "target"
+  },
+  {
+   "old": "RunicGeneratePrivilegedActions",
+   "new": "RaxGeneratePrivilegedActions",
+   "kind": "target"
+  },
+  {
+   "old": "RunicGenerateWindowsElevation",
+   "new": "RaxGenerateWindowsElevation",
+   "kind": "target"
+  },
+  {
+   "old": "RunicMacApplicationCategory",
+   "new": "RaxMacApplicationCategory",
+   "kind": "property"
+  },
+  {
+   "old": "RunicMacBundleIdentifier",
+   "new": "RaxMacBundleIdentifier",
+   "kind": "property"
+  },
+  {
+   "old": "RunicMacCameraUsageDescription",
+   "new": "RaxMacCameraUsageDescription",
+   "kind": "property"
+  },
+  {
+   "old": "RunicMacDevelopmentBundle",
+   "new": "RaxMacDevelopmentBundle",
+   "kind": "property"
+  },
+  {
+   "old": "RunicMacFileTypeHandlerRank",
+   "new": "RaxMacFileTypeHandlerRank",
+   "kind": "property"
+  },
+  {
+   "old": "RunicMacFileTypeIdentifiers",
+   "new": "RaxMacFileTypeIdentifiers",
+   "kind": "property"
+  },
+  {
+   "old": "RunicMacLaunchDaemonOutputPath",
+   "new": "RaxMacLaunchDaemonOutputPath",
+   "kind": "property"
+  },
+  {
+   "old": "RunicMacLaunchDaemonPlistCopyEnabled",
+   "new": "RaxMacLaunchDaemonPlistCopyEnabled",
+   "kind": "property"
+  },
+  {
+   "old": "RunicMacMicrophoneUsageDescription",
+   "new": "RaxMacMicrophoneUsageDescription",
+   "kind": "property"
+  },
+  {
+   "old": "RunicMacPrivilegedDaemon",
+   "new": "RaxMacPrivilegedDaemon",
+   "kind": "property"
+  },
+  {
+   "old": "RunicMacPrivilegedDaemonIdentifier",
+   "new": "RaxMacPrivilegedDaemonIdentifier",
+   "kind": "property"
+  },
+  {
+   "old": "RunicMacPrivilegedDaemonLabel",
+   "new": "RaxMacPrivilegedDaemonLabel",
+   "kind": "property"
+  },
+  {
+   "old": "RunicMacPrivilegedDaemonProgram",
+   "new": "RaxMacPrivilegedDaemonProgram",
+   "kind": "property"
+  },
+  {
+   "old": "RunicMacPrivilegedDevelopmentSigning",
+   "new": "RaxMacPrivilegedDevelopmentSigning",
+   "kind": "property"
+  },
+  {
+   "old": "RunicMacSandbox",
+   "new": "RaxMacSandbox",
+   "kind": "property"
+  },
+  {
+   "old": "RunicMacTeamIdentifier",
+   "new": "RaxMacTeamIdentifier",
+   "kind": "property"
+  },
+  {
+   "old": "RunicNavigationWarnMixedReactiveUiFlavors",
+   "new": "RaxNavigationWarnMixedReactiveUiFlavors",
+   "kind": "target"
+  },
+  {
+   "old": "RunicPackageIcon",
+   "new": "RaxPackageIcon",
+   "kind": "property"
+  },
+  {
+   "old": "RunicPackageName",
+   "new": "RaxPackageName",
+   "kind": "property"
+  },
+  {
+   "old": "RunicPackagingDirectory",
+   "new": "RaxPackagingDirectory",
+   "kind": "property"
+  },
+  {
+   "old": "RunicPolkitPolicyCopyEnabled",
+   "new": "RaxPolkitPolicyCopyEnabled",
+   "kind": "property"
+  },
+  {
+   "old": "RunicPolkitPolicyName",
+   "new": "RaxPolkitPolicyName",
+   "kind": "property"
+  },
+  {
+   "old": "RunicPolkitPolicyOutputPath",
+   "new": "RaxPolkitPolicyOutputPath",
+   "kind": "property"
+  },
+  {
+   "old": "RunicPrivilegedAction",
+   "new": "RaxPrivilegedAction",
+   "kind": "item"
+  },
+  {
+   "old": "RunicPrivilegedActionsClassName",
+   "new": "RaxPrivilegedActionsClassName",
+   "kind": "property"
+  },
+  {
+   "old": "RunicPrivilegedActionsDependsOn",
+   "new": "RaxPrivilegedActionsDependsOn",
+   "kind": "property"
+  },
+  {
+   "old": "RunicPrivilegedActionsNamespace",
+   "new": "RaxPrivilegedActionsNamespace",
+   "kind": "property"
+  },
+  {
+   "old": "RunicPrivilegedActionsReservedNames",
+   "new": "RaxPrivilegedActionsReservedNames",
+   "kind": "property"
+  },
+  {
+   "old": "RunicPrivilegedCommand",
+   "new": "RaxPrivilegedCommand",
+   "kind": "item"
+  },
+  {
+   "old": "RunicPublishAllPlatformAssemblies",
+   "new": "RaxPublishAllPlatformAssemblies",
+   "kind": "property"
+  },
+  {
+   "old": "RunicSdkReportRenamedNames",
+   "new": "RaxSdkReportRenamedNames",
+   "kind": "target"
+  },
+  {
+   "old": "RunicSpellingBundledDictionaries",
+   "new": "RaxSpellingBundledDictionaries",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationCatalog",
+   "new": "RaxTranslationCatalog",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationDefaultCatalog",
+   "new": "RaxTranslationDefaultCatalog",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationKind",
+   "new": "RaxTranslationKind",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationMf2",
+   "new": "RaxTranslationMf2",
+   "kind": "item"
+  },
+  {
+   "old": "RunicTranslationOverride",
+   "new": "RaxTranslationOverride",
+   "kind": "item"
+  },
+  {
+   "old": "RunicTranslationOverrideCatalog",
+   "new": "RaxTranslationOverrideCatalog",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationPackage",
+   "new": "RaxTranslationPackage",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationPackedCatalog",
+   "new": "RaxTranslationPackedCatalog",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationProject",
+   "new": "RaxTranslationProject",
+   "kind": "item"
+  },
+  {
+   "old": "RunicTranslationsCldrLocale",
+   "new": "RaxTranslationsCldrLocale",
+   "kind": "item"
+  },
+  {
+   "old": "RunicTranslationsCldrSubset",
+   "new": "RaxTranslationsCldrSubset",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationsCleanTranslationArtifacts",
+   "new": "RaxTranslationsCleanTranslationArtifacts",
+   "kind": "target"
+  },
+  {
+   "old": "RunicTranslationsCollectTranslationArtifacts",
+   "new": "RaxTranslationsCollectTranslationArtifacts",
+   "kind": "target"
+  },
+  {
+   "old": "RunicTranslationsEmitEsm",
+   "new": "RaxTranslationsEmitEsm",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationsEmitJson",
+   "new": "RaxTranslationsEmitJson",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationsFillApplicationLocales",
+   "new": "RaxTranslationsFillApplicationLocales",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationsGeneratedFile",
+   "new": "RaxTranslationsGeneratedFile",
+   "kind": "item"
+  },
+  {
+   "old": "RunicTranslationsGenerateOnBuild",
+   "new": "RaxTranslationsGenerateOnBuild",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationsGenerateTranslationArtifacts",
+   "new": "RaxTranslationsGenerateTranslationArtifacts",
+   "kind": "target"
+  },
+  {
+   "old": "RunicTranslationsGetXamlCatalogSources",
+   "new": "RaxTranslationsGetXamlCatalogSources",
+   "kind": "target"
+  },
+  {
+   "old": "RunicTranslationsOutputPath",
+   "new": "RaxTranslationsOutputPath",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationsOutputStamp",
+   "new": "RaxTranslationsOutputStamp",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationsPackCatalog",
+   "new": "RaxTranslationsPackCatalog",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationsPackCatalogProps",
+   "new": "RaxTranslationsPackCatalogProps",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationsPackedCatalog",
+   "new": "RaxTranslationsPackedCatalog",
+   "kind": "item"
+  },
+  {
+   "old": "RunicTranslationsPseudoLocales",
+   "new": "RaxTranslationsPseudoLocales",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationsReportUnusedMessages",
+   "new": "RaxTranslationsReportUnusedMessages",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationsSkipCompilerCheck",
+   "new": "RaxTranslationsSkipCompilerCheck",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationsStampRuntimeRange",
+   "new": "RaxTranslationsStampRuntimeRange",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationsToolAdditionalArguments",
+   "new": "RaxTranslationsToolAdditionalArguments",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationsToolCommand",
+   "new": "RaxTranslationsToolCommand",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationsToolInput",
+   "new": "RaxTranslationsToolInput",
+   "kind": "item"
+  },
+  {
+   "old": "RunicTranslationsValidateXaml",
+   "new": "RaxTranslationsValidateXaml",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationsWebOutputPath",
+   "new": "RaxTranslationsWebOutputPath",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationsXamlCatalog",
+   "new": "RaxTranslationsXamlCatalog",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationsXamlReferencedCatalogs",
+   "new": "RaxTranslationsXamlReferencedCatalogs",
+   "kind": "property"
+  },
+  {
+   "old": "RunicTranslationXaml",
+   "new": "RaxTranslationXaml",
+   "kind": "item"
+  },
+  {
+   "old": "RunicValidatePrivilegedActions",
+   "new": "RaxValidatePrivilegedActions",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsAddAnalyzers",
+   "new": "RaxViewsAddAnalyzers",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsBootstrapComposition",
+   "new": "RaxViewsBootstrapComposition",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsBootstrapDocumentation",
+   "new": "RaxViewsBootstrapDocumentation",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsBridgePathMap",
+   "new": "RaxViewsBridgePathMap",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsBuildFrontend",
+   "new": "RaxViewsBuildFrontend",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsBuildFrontendDependencies",
+   "new": "RaxViewsBuildFrontendDependencies",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsCheckAutoProperties",
+   "new": "RaxViewsCheckAutoProperties",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsCheckClientModules",
+   "new": "RaxViewsCheckClientModules",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsCheckDisabledGeneration",
+   "new": "RaxViewsCheckDisabledGeneration",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsCheckDotNetSdkVersion",
+   "new": "RaxViewsCheckDotNetSdkVersion",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsCheckFrontendPackageManager",
+   "new": "RaxViewsCheckFrontendPackageManager",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsCheckPrebuiltFrontend",
+   "new": "RaxViewsCheckPrebuiltFrontend",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsCollectFrontendInputs",
+   "new": "RaxViewsCollectFrontendInputs",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsCollectFrontendInstallInputs",
+   "new": "RaxViewsCollectFrontendInstallInputs",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsCollectReferencedFrontends",
+   "new": "RaxViewsCollectReferencedFrontends",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsCopyCsWebUiClient",
+   "new": "RaxViewsCopyCsWebUiClient",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsCopyCsWebUiClientForPublish",
+   "new": "RaxViewsCopyCsWebUiClientForPublish",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsCopyDesktopClient",
+   "new": "RaxViewsCopyDesktopClient",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsCopyDesktopClientForPublish",
+   "new": "RaxViewsCopyDesktopClientForPublish",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsCopyFrontend",
+   "new": "RaxViewsCopyFrontend",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsCopyFrontendForPublish",
+   "new": "RaxViewsCopyFrontendForPublish",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsCopyReferencedFrontends",
+   "new": "RaxViewsCopyReferencedFrontends",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsCopyReferencedFrontendsForPublish",
+   "new": "RaxViewsCopyReferencedFrontendsForPublish",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsDesignTimeComposition",
+   "new": "RaxViewsDesignTimeComposition",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsDetectBridgeUse",
+   "new": "RaxViewsDetectBridgeUse",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsDetectDevSession",
+   "new": "RaxViewsDetectDevSession",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsFinishFrontendPackage",
+   "new": "RaxViewsFinishFrontendPackage",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsFrontendCurrent",
+   "new": "RaxViewsFrontendCurrent",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsGenerateBridge",
+   "new": "RaxViewsGenerateBridge",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsGenerateClients",
+   "new": "RaxViewsGenerateClients",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsGetFrontendDependencies",
+   "new": "RaxViewsGetFrontendDependencies",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsGetFrontendFiles",
+   "new": "RaxViewsGetFrontendFiles",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsGetFrontendPackage",
+   "new": "RaxViewsGetFrontendPackage",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsInstallFrontend",
+   "new": "RaxViewsInstallFrontend",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsLinkFrontendNodeModules",
+   "new": "RaxViewsLinkFrontendNodeModules",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsMarkupTemporaryCompile",
+   "new": "RaxViewsMarkupTemporaryCompile",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsMirrorFrontend",
+   "new": "RaxViewsMirrorFrontend",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsMirrorFrontendForPublish",
+   "new": "RaxViewsMirrorFrontendForPublish",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsMirrorFrontendTranslations",
+   "new": "RaxViewsMirrorFrontendTranslations",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsRejectMixedReactiveUiFlavors",
+   "new": "RaxViewsRejectMixedReactiveUiFlavors",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsReportRenamedProperties",
+   "new": "RaxViewsReportRenamedProperties",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsResolveFrontendDelivery",
+   "new": "RaxViewsResolveFrontendDelivery",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsResolveFrontendWorkspace",
+   "new": "RaxViewsResolveFrontendWorkspace",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsResolveHost",
+   "new": "RaxViewsResolveHost",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsRestoreDevSessionPages",
+   "new": "RaxViewsRestoreDevSessionPages",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsRestoreTranslationsTool",
+   "new": "RaxViewsRestoreTranslationsTool",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsStageCsWebUiClient",
+   "new": "RaxViewsStageCsWebUiClient",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsStageDesktopClient",
+   "new": "RaxViewsStageDesktopClient",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsStageEmbeddedFrontend",
+   "new": "RaxViewsStageEmbeddedFrontend",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsWriteWebBundle",
+   "new": "RaxViewsWriteWebBundle",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsWwwManifestDirectory",
+   "new": "RaxViewsWwwManifestDirectory",
+   "kind": "target"
+  },
+  {
+   "old": "RunicViewsWwwRestored",
+   "new": "RaxViewsWwwRestored",
+   "kind": "target"
+  },
+  {
+   "old": "RunicWindowsElevatedHelper",
+   "new": "RaxWindowsElevatedHelper",
+   "kind": "property"
+  }
+ ],
+ "environment": [
+  {
+   "old": "",
+   "new": "RAX_ENVIRONMENT",
+   "note": "new"
+  },
+  {
+   "old": "RUNIC_APPIMAGE_RUNTIME",
+   "new": "RAX_APPIMAGE_RUNTIME",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_APPLICATION_",
+   "new": "RAX_APPLICATION_",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_APPLICATION_CLOSE_AFTER_OPEN",
+   "new": "RAX_APPLICATION_CLOSE_AFTER_OPEN",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_APPLICATION_DEBUG_ENDPOINT",
+   "new": "RAX_APPLICATION_DEBUG_ENDPOINT",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_APPLICATION_DEBUG_ENDPOINT_CLOSED",
+   "new": "RAX_APPLICATION_DEBUG_ENDPOINT_CLOSED",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_APPLICATION_DEV_PROJECT",
+   "new": "RAX_APPLICATION_DEV_PROJECT",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_APPLICATION_DEV_SESSION",
+   "new": "RAX_APPLICATION_DEV_SESSION",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_APPLICATION_DEV_SOURCE_MAP",
+   "new": "RAX_APPLICATION_DEV_SOURCE_MAP",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_APPLICATION_DEVELOPMENT_ASSETS",
+   "new": "RAX_APPLICATION_DEVELOPMENT_ASSETS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_APPLICATION_EXECUTABLE",
+   "new": "RAX_APPLICATION_EXECUTABLE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_APPLICATION_FRONTEND_",
+   "new": "RAX_APPLICATION_FRONTEND_",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_APPLICATION_FRONTEND_COMPILER_DIAGNOSTICS",
+   "new": "",
+   "note": "removed"
+  },
+  {
+   "old": "RUNIC_APPLICATION_FRONTEND_COMPILER_HOT_RELOAD",
+   "new": "",
+   "note": "removed"
+  },
+  {
+   "old": "RUNIC_APPLICATION_FRONTEND_DEV_SERVER",
+   "new": "RAX_APPLICATION_FRONTEND_DEV_SERVER",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_APPLICATION_FRONTEND_DEV_SERVER_KIND",
+   "new": "",
+   "note": "removed"
+  },
+  {
+   "old": "RUNIC_APPLICATION_HOST",
+   "new": "RAX_APPLICATION_HOST",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_APPLICATION_ICON_CODEC",
+   "new": "RAX_APPLICATION_ICON_CODEC",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_APPLICATION_OPENED",
+   "new": "RAX_APPLICATION_OPENED",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_APPLICATION_SERVE_ONLY",
+   "new": "RAX_APPLICATION_SERVE_ONLY",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_APPLICATION_SERVE_ORIGIN",
+   "new": "RAX_APPLICATION_SERVE_ORIGIN",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_APPLICATION_URL",
+   "new": "RAX_APPLICATION_URL",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_APPLICATION_VITE_",
+   "new": "RAX_APPLICATION_VITE_",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_APPLICATION_VITE_DEBUG",
+   "new": "RAX_APPLICATION_VITE_DEBUG",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_APPLICATION_VITE_DEV_SERVER",
+   "new": "RAX_APPLICATION_VITE_DEV_SERVER",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_APPLICATION_VITE_ENTRY",
+   "new": "",
+   "note": "removed"
+  },
+  {
+   "old": "RUNIC_APPLICATION_VITE_PACKAGE_DIRECTORY",
+   "new": "",
+   "note": "removed"
+  },
+  {
+   "old": "RUNIC_APPLICATION_VITE_SERVER",
+   "new": "RAX_APPLICATION_VITE_SERVER",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_APPLICATION_WINDOW",
+   "new": "RAX_APPLICATION_WINDOW",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_ASSETS_PACK_SUBCOMMAND",
+   "new": "RAX_ASSETS_PACK_SUBCOMMAND",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_BATCH_COMMAND_LINE",
+   "new": "RAX_BATCH_COMMAND_LINE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_BENCHMARK_SERVERS",
+   "new": "RAX_BENCHMARK_SERVERS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_BENCHMARK_SIZES",
+   "new": "RAX_BENCHMARK_SIZES",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_BRIDGE_CODEGEN_CACHE",
+   "new": "RAX_BRIDGE_CODEGEN_CACHE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_BRIDGE_CODEGEN_FORCE",
+   "new": "RAX_BRIDGE_CODEGEN_FORCE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_BRIDGE_CODEGEN_TEST_INTERNAL_ERROR",
+   "new": "RAX_BRIDGE_CODEGEN_TEST_INTERNAL_ERROR",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_CALLER_SECRET",
+   "new": "RAX_CALLER_SECRET",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_CALLER_UID",
+   "new": "RAX_CALLER_UID",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_CARGO_BUILD",
+   "new": "RAX_CARGO_BUILD",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_CI_ACT",
+   "new": "RAX_CI_ACT",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_COMMANDLINE_DEBUG",
+   "new": "RAX_COMMANDLINE_DEBUG",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_COMMANDLINE_NO_INPUT",
+   "new": "RAX_COMMANDLINE_NO_INPUT",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_COMMANDLINE_OUTPUT",
+   "new": "RAX_COMMANDLINE_OUTPUT",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_CONSUMER_NATIVE",
+   "new": "RAX_CONSUMER_NATIVE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_CONTAINER_ENGINE",
+   "new": "RAX_CONTAINER_ENGINE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_CSWEBUI_ENDPOINT_IPV4_ONLY",
+   "new": "RAX_CSWEBUI_ENDPOINT_IPV4_ONLY",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_DEBUG_ENDPOINT_PROBE",
+   "new": "RAX_DEBUG_ENDPOINT_PROBE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_DEFAULT_HANDLER_RECORD",
+   "new": "RAX_DEFAULT_HANDLER_RECORD",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_DESKTOP_DEVTOOLS_EXTENSIONS",
+   "new": "RAX_DESKTOP_DEVTOOLS_EXTENSIONS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_DESKTOP_REGION_TRACE",
+   "new": "RAX_DESKTOP_REGION_TRACE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_DESKTOP_VIEWS_DLL",
+   "new": "RAX_DESKTOP_VIEWS_DLL",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_DESKTOP_VIEWS_EXECUTABLE",
+   "new": "RAX_DESKTOP_VIEWS_EXECUTABLE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_DEV_ALLOW",
+   "new": "RAX_DEV_ALLOW",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_DEV_BUILD_FAILED",
+   "new": "RAX_DEV_BUILD_FAILED",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_DEV_CDP_TRACE",
+   "new": "RAX_DEV_CDP_TRACE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_DEV_CDP_TRACE_SOURCES",
+   "new": "RAX_DEV_CDP_TRACE_SOURCES",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_DEV_FRONTEND",
+   "new": "RAX_DEV_FRONTEND",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_DEV_ORIGIN",
+   "new": "RAX_DEV_ORIGIN",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_DEV_READY",
+   "new": "RAX_DEV_READY",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_DEV_RESTARTED",
+   "new": "RAX_DEV_RESTARTED",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_DEV_STOP_ON_INPUT",
+   "new": "RAX_DEV_STOP_ON_INPUT",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_DEV_TOOL_DLL",
+   "new": "RAX_DEV_TOOL_DLL",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_DEVTOOLS_SMOKE_ROOT",
+   "new": "RAX_DEVTOOLS_SMOKE_ROOT",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_DOTNET",
+   "new": "RAX_DOTNET",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_E2E",
+   "new": "RAX_E2E",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_EDITOR_HOSTED_E2E_REPORT_DIR",
+   "new": "RAX_EDITOR_HOSTED_E2E_REPORT_DIR",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_EDITOR_SMOKE_TEST",
+   "new": "RAX_EDITOR_SMOKE_TEST",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_ELEVATION_CANARY",
+   "new": "RAX_ELEVATION_CANARY",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_EXPECT_STRICT_DATES",
+   "new": "RAX_EXPECT_STRICT_DATES",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_FAKE_F5_DEV_PID",
+   "new": "RAX_FAKE_F5_DEV_PID",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_FIRST_WINDOW_DLL",
+   "new": "RAX_FIRST_WINDOW_DLL",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_FIRST_WINDOW_EXECUTABLE",
+   "new": "RAX_FIRST_WINDOW_EXECUTABLE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_FRESH_CLONE_KEEP",
+   "new": "RAX_FRESH_CLONE_KEEP",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_FRESH_CLONE_MANAGERS",
+   "new": "RAX_FRESH_CLONE_MANAGERS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_GLIBC",
+   "new": "RAX_GLIBC",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_GLOBAL_MENU_SMOKE",
+   "new": "RAX_GLOBAL_MENU_SMOKE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_GTK4_SMOKE",
+   "new": "RAX_GTK4_SMOKE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_HMR_FRONTEND",
+   "new": "RAX_HMR_FRONTEND",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_HMR_KEEP",
+   "new": "RAX_HMR_KEEP",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_HMR_VIA_IDE",
+   "new": "RAX_HMR_VIA_IDE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_HMR_VIA_RUNIC_DEV",
+   "new": "RAX_HMR_VIA_RAX_DEV",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_HOST_CHANNEL",
+   "new": "RAX_HOST_CHANNEL",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_HOST_KEEP",
+   "new": "RAX_HOST_KEEP",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_HOST_OFFER",
+   "new": "RAX_HOST_OFFER",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_HOST_REFUSED",
+   "new": "RAX_HOST_REFUSED",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_HOSTED_SMOKE",
+   "new": "RAX_HOSTED_SMOKE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_HOT_RELOAD_SCENARIO",
+   "new": "RAX_HOT_RELOAD_SCENARIO",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_IDE_ANGULAR_MAP_PROXY",
+   "new": "RAX_IDE_ANGULAR_MAP_PROXY",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_IDE_APP_ARGUMENT",
+   "new": "RAX_IDE_APP_ARGUMENT",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_IDE_BROWSER_CLEANUP_FAILED",
+   "new": "RAX_IDE_BROWSER_CLEANUP_FAILED",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_IDE_CONTRACT_RESTART_REQUIRED",
+   "new": "RAX_IDE_CONTRACT_RESTART_REQUIRED",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_IDE_FRONTEND_EXIT",
+   "new": "RAX_IDE_FRONTEND_EXIT",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_IDE_INSTALLING_FRONTEND",
+   "new": "RAX_IDE_INSTALLING_FRONTEND",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_IDE_PORT_RETRY",
+   "new": "RAX_IDE_PORT_RETRY",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_IDE_PROFILE_CLEANUP_FAILED",
+   "new": "RAX_IDE_PROFILE_CLEANUP_FAILED",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_IDE_PROFILE_PATH",
+   "new": "RAX_IDE_PROFILE_PATH",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_IDE_READY",
+   "new": "RAX_IDE_READY",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_INSTANCE",
+   "new": "RAX_INSTANCE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_LIBEI",
+   "new": "RAX_LIBEI",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_LIBX11",
+   "new": "RAX_LIBX11",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_LIBXTST",
+   "new": "RAX_LIBXTST",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_LIFETIME_SMOKE",
+   "new": "RAX_LIFETIME_SMOKE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_LOCALE",
+   "new": "RAX_LOCALE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_LOCKED_PACKAGES",
+   "new": "RAX_LOCKED_PACKAGES",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_LOWEST_PEER_PACKAGES",
+   "new": "RAX_LOWEST_PEER_PACKAGES",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_LSP_BUDGET_OUTPUT",
+   "new": "RAX_LSP_BUDGET_OUTPUT",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_LSP_BUDGET_TOOL",
+   "new": "RAX_LSP_BUDGET_TOOL",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_MEASURE_APPEND",
+   "new": "RAX_MEASURE_APPEND",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_MEASURE_MODES",
+   "new": "RAX_MEASURE_MODES",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_MEASURE_RUNS",
+   "new": "RAX_MEASURE_RUNS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_MENU_BAR_HOST",
+   "new": "RAX_MENU_BAR_HOST",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_NATIVE_AOT_SKIP_SMOKE",
+   "new": "RAX_NATIVE_AOT_SKIP_SMOKE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_NATIVE_SERVER_REQUIRE_ALL_RUNTIMES",
+   "new": "RAX_NATIVE_SERVER_REQUIRE_ALL_RUNTIMES",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_NIX_TEMPLATE_WINDOW",
+   "new": "RAX_NIX_TEMPLATE_WINDOW",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_NODE_EXECUTABLE",
+   "new": "RAX_NODE_EXECUTABLE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_NPM_VERSION",
+   "new": "RAX_NPM_VERSION",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_OPEN_PROBE",
+   "new": "RAX_OPEN_PROBE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_OPERATIONS_CONSUMER_CACHE",
+   "new": "RAX_OPERATIONS_CONSUMER_CACHE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_PACKAGE_VERSION",
+   "new": "RAX_PACKAGE_VERSION",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_PORTABLE_PLATFORMS",
+   "new": "RAX_PORTABLE_PLATFORMS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_PRIVILEGED_SMOKE",
+   "new": "RAX_PRIVILEGED_SMOKE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_PROBE_EXECUTABLE",
+   "new": "RAX_PROBE_EXECUTABLE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_QUARANTINE",
+   "new": "RAX_QUARANTINE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_RELEASE_NOTES",
+   "new": "RAX_RELEASE_NOTES",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_RETRIED_TESTS",
+   "new": "RAX_RETRIED_TESTS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_RETRIED_TESTS_LEG",
+   "new": "RAX_RETRIED_TESTS_LEG",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_ROBUSTNESS_SEED",
+   "new": "RAX_ROBUSTNESS_SEED",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_RUNTIME",
+   "new": "RAX_RUNTIME",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_SCALING_BUDGETS",
+   "new": "RAX_SCALING_BUDGETS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_SCALING_RESULTS",
+   "new": "RAX_SCALING_RESULTS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_SCALING_UPDATE",
+   "new": "RAX_SCALING_UPDATE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_SECRET",
+   "new": "RAX_SECRET",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_SERVER_BUILT",
+   "new": "RAX_SERVER_BUILT",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_SIGNING_PASSWORD",
+   "new": "RAX_SIGNING_PASSWORD",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_SITE_ORIGIN",
+   "new": "RAX_SITE_ORIGIN",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_SMOKE_BLOBS_OFF",
+   "new": "RAX_SMOKE_BLOBS_OFF",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_SMOKE_MODE",
+   "new": "RAX_SMOKE_MODE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_SMOKE_TIMEOUT_SCALE",
+   "new": "RAX_SMOKE_TIMEOUT_SCALE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_SMOKE_TRACE",
+   "new": "RAX_SMOKE_TRACE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_SOAK_CYCLE",
+   "new": "RAX_SOAK_CYCLE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_SOAK_READY",
+   "new": "RAX_SOAK_READY",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_SPELLING_DICTIONARIES",
+   "new": "RAX_SPELLING_DICTIONARIES",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_STANDIN_LOG",
+   "new": "RAX_STANDIN_LOG",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_STANDIN_MODES",
+   "new": "RAX_STANDIN_MODES",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_STATUS_ICON_SMOKE",
+   "new": "RAX_STATUS_ICON_SMOKE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_STRESS_IMPLEMENTATION_REVISION",
+   "new": "RAX_STRESS_IMPLEMENTATION_REVISION",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_STRESS_PAYLOAD_BYTES",
+   "new": "RAX_STRESS_PAYLOAD_BYTES",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEMPLATE_BROWSER_CHECK",
+   "new": "RAX_TEMPLATE_BROWSER_CHECK",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEMPLATE_CREATOR",
+   "new": "RAX_TEMPLATE_CREATOR",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEMPLATE_DESKTOP_SMOKE",
+   "new": "RAX_TEMPLATE_DESKTOP_SMOKE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEMPLATE_DOTNET_SDK_MAJOR",
+   "new": "RAX_TEMPLATE_DOTNET_SDK_MAJOR",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEMPLATE_FRAMEWORKS",
+   "new": "RAX_TEMPLATE_FRAMEWORKS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEMPLATE_LIBRARY_VARIANTS",
+   "new": "RAX_TEMPLATE_LIBRARY_VARIANTS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEMPLATE_MANAGERS",
+   "new": "RAX_TEMPLATE_MANAGERS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEMPLATE_NPM_REGISTRY",
+   "new": "RAX_TEMPLATE_NPM_REGISTRY",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEMPLATE_VARIANTS",
+   "new": "RAX_TEMPLATE_VARIANTS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEMPLATE_WEBKIT_CDP",
+   "new": "RAX_TEMPLATE_WEBKIT_CDP",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_ACTIVATION_RECEIPT",
+   "new": "RAX_TEST_ACTIVATION_RECEIPT",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_ADDED",
+   "new": "RAX_TEST_ADDED",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_APP_ID",
+   "new": "RAX_TEST_APP_ID",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_APPEARANCE",
+   "new": "RAX_TEST_APPEARANCE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_CHILD_PROCESS",
+   "new": "RAX_TEST_CHILD_PROCESS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_COMMANDS",
+   "new": "RAX_TEST_COMMANDS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_CONFIRM_FILE",
+   "new": "RAX_TEST_CONFIRM_FILE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_CONTROL_PORT",
+   "new": "RAX_TEST_CONTROL_PORT",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_DENIED_FILE",
+   "new": "RAX_TEST_DENIED_FILE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_DISPLAY_SCALING",
+   "new": "RAX_TEST_DISPLAY_SCALING",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_EDITOR_RECORD",
+   "new": "RAX_TEST_EDITOR_RECORD",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_ELEVATED_PAIR",
+   "new": "RAX_TEST_ELEVATED_PAIR",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_EXPECT_ACTION",
+   "new": "RAX_TEST_EXPECT_ACTION",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_GUEST_STARTED",
+   "new": "RAX_TEST_GUEST_STARTED",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_HOSTED",
+   "new": "RAX_TEST_HOSTED",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_HTTPSYS",
+   "new": "RAX_TEST_HTTPSYS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_HTTPSYS_AGENTS",
+   "new": "RAX_TEST_HTTPSYS_AGENTS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_HTTPSYS_RESERVED_PORTS",
+   "new": "RAX_TEST_HTTPSYS_RESERVED_PORTS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_INSTALL_DELAY",
+   "new": "RAX_TEST_INSTALL_DELAY",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_MONITORS",
+   "new": "RAX_TEST_MONITORS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_NODE_LOG",
+   "new": "RAX_TEST_NODE_LOG",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_OPEN_REGISTRATION",
+   "new": "RAX_TEST_OPEN_REGISTRATION",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_PLATFORM_DIRECTORY",
+   "new": "RAX_TEST_PLATFORM_DIRECTORY",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_PUPPET_PORT",
+   "new": "RAX_TEST_PUPPET_PORT",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_REAL_PORTAL",
+   "new": "RAX_TEST_REAL_PORTAL",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_SECOND_WINDOW",
+   "new": "RAX_TEST_SECOND_WINDOW",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_SECRET",
+   "new": "RAX_TEST_SECRET",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_SECRET_SERVICE",
+   "new": "RAX_TEST_SECRET_SERVICE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_SERVICE",
+   "new": "RAX_TEST_SERVICE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_STRAY_LAUNCH_LOG",
+   "new": "RAX_TEST_STRAY_LAUNCH_LOG",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_TIMEOUT_SCALE",
+   "new": "RAX_TEST_TIMEOUT_SCALE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_UNELEVATED",
+   "new": "RAX_TEST_UNELEVATED",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_UNELEVATED_PASSWORD",
+   "new": "RAX_TEST_UNELEVATED_PASSWORD",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_UNELEVATED_USER",
+   "new": "RAX_TEST_UNELEVATED_USER",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_VERSION",
+   "new": "RAX_TEST_VERSION",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_VERSION_LOG",
+   "new": "RAX_TEST_VERSION_LOG",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TEST_VOLUMES_IMAGES",
+   "new": "RAX_TEST_VOLUMES_IMAGES",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TRAIN_FEED",
+   "new": "RAX_TRAIN_FEED",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TRAIN_NUGET_PACKAGES",
+   "new": "RAX_TRAIN_NUGET_PACKAGES",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TRAIN_TOKEN",
+   "new": "RAX_TRAIN_TOKEN",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TRAIN_TOKEN_SOURCE",
+   "new": "RAX_TRAIN_TOKEN_SOURCE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TRANSLATIONS_BUILD",
+   "new": "RAX_TRANSLATIONS_BUILD",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TRANSLATIONS_COMPILER",
+   "new": "RAX_TRANSLATIONS_COMPILER",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TRANSLATIONS_EDIT_ALLOW",
+   "new": "RAX_TRANSLATIONS_EDIT_ALLOW",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TRANSLATIONS_LSP_SETTLE_DIAGNOSTICS",
+   "new": "RAX_TRANSLATIONS_LSP_SETTLE_DIAGNOSTICS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TRANSLATIONS_MANIFEST",
+   "new": "RAX_TRANSLATIONS_MANIFEST",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TRANSLATIONS_OMIT_SOURCE_DIAGNOSTICS",
+   "new": "RAX_TRANSLATIONS_OMIT_SOURCE_DIAGNOSTICS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TRANSLATIONS_PLUGIN",
+   "new": "RAX_TRANSLATIONS_PLUGIN",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TRANSLATIONS_PROTOCOL",
+   "new": "RAX_TRANSLATIONS_PROTOCOL",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TRANSLATIONS_SERVER",
+   "new": "RAX_TRANSLATIONS_SERVER",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TRANSLATIONS_SERVER_ASSEMBLY",
+   "new": "RAX_TRANSLATIONS_SERVER_ASSEMBLY",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_TRANSLATIONS_TOOL",
+   "new": "RAX_TRANSLATIONS_TOOL",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_UNOWNED_DIALOG_PROBE",
+   "new": "RAX_UNOWNED_DIALOG_PROBE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_UPDATE_BADGE_IMAGES",
+   "new": "RAX_UPDATE_BADGE_IMAGES",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_UPDATE_CONFORMANCE_VIEWS_IR",
+   "new": "RAX_UPDATE_CONFORMANCE_VIEWS_IR",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_UPDATE_CONTRACT_IR_CORPUS",
+   "new": "RAX_UPDATE_CONTRACT_IR_CORPUS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_UPDATE_EXAMPLE_LOCKS",
+   "new": "RAX_UPDATE_EXAMPLE_LOCKS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_UPDATE_GOLDEN",
+   "new": "RAX_UPDATE_GOLDEN",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_UPDATE_LSP_SNAPSHOT",
+   "new": "RAX_UPDATE_LSP_SNAPSHOT",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_UPDATE_SNAPSHOTS",
+   "new": "RAX_UPDATE_SNAPSHOTS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_VERIFICATION_FEED",
+   "new": "RAX_VERIFICATION_FEED",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_VERIFY_CALL_BURST",
+   "new": "RAX_VERIFY_CALL_BURST",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_VERIFY_CLIENT_DISCONNECT",
+   "new": "RAX_VERIFY_CLIENT_DISCONNECT",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_VERIFY_PENDING_MOUNT",
+   "new": "RAX_VERIFY_PENDING_MOUNT",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_VITE_INPUTS",
+   "new": "RAX_VITE_INPUTS",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_VITE_PLUGIN_ARCHIVE",
+   "new": "RAX_VITE_PLUGIN_ARCHIVE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_VOLUMES_SMOKE",
+   "new": "RAX_VOLUMES_SMOKE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_VSCODE_RESULT_FILE",
+   "new": "RAX_VSCODE_RESULT_FILE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_WEB_ROOT",
+   "new": "RAX_WEB_ROOT",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_WEBUI_ORIGIN",
+   "new": "RAX_WEBUI_ORIGIN",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_WEBUI_REMOTE_DEBUGGING_PORT",
+   "new": "RAX_WEBUI_REMOTE_DEBUGGING_PORT",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_WEBVIEW_PROBE",
+   "new": "RAX_WEBVIEW_PROBE",
+   "note": ""
+  },
+  {
+   "old": "RUNIC_WORKSPACE_ROOT",
+   "new": "RAX_WORKSPACE_ROOT",
+   "note": ""
+  }
+ ],
+ "diagnosticPrefixes": [
+  {
+   "old": "RAPPBUNDLE",
+   "new": "RAXBUNDLE",
+   "count": 4
+  },
+  {
+   "old": "RAPPCLI",
+   "new": "RAXTOOL",
+   "count": 10
+  },
+  {
+   "old": "RAPPDEV",
+   "new": "RAXDEV",
+   "count": 19
+  },
+  {
+   "old": "RAPPPKG",
+   "new": "RAXPKG",
+   "count": 14
+  },
+  {
+   "old": "RAPPSIZE",
+   "new": "RAXSIZE",
+   "count": 6
+  },
+  {
+   "old": "RAS",
+   "new": "RAXAS",
+   "count": 13
+  },
+  {
+   "old": "RAV",
+   "new": "RAXVIEWS",
+   "count": 11
+  },
+  {
+   "old": "RCLI",
+   "new": "RAXCLI",
+   "count": 152
+  },
+  {
+   "old": "RCREATE",
+   "new": "RAXCREATE",
+   "count": 6
+  },
+  {
+   "old": "REDIT",
+   "new": "RAXEDIT",
+   "count": 10
+  },
+  {
+   "old": "RTKSIZE",
+   "new": "RAXTKSIZE",
+   "count": 2
+  },
+  {
+   "old": "RTR",
+   "new": "RAXTR",
+   "count": 82
+  },
+  {
+   "old": "RTRSUP",
+   "new": "RAXTRSUP",
+   "count": 25
+  },
+  {
+   "old": "RUNICASSETS",
+   "new": "RAXASSETS",
+   "count": 1
+  },
+  {
+   "old": "RUNICBRIDGE",
+   "new": "RAXBRIDGE",
+   "count": 76
+  },
+  {
+   "old": "RUNICDBUS",
+   "new": "RAXDBUS",
+   "count": 14
+  },
+  {
+   "old": "RUNICDESK",
+   "new": "RAXDESK",
+   "count": 14
+  },
+  {
+   "old": "RUNICEL",
+   "new": "RAXEL",
+   "count": 5
+  },
+  {
+   "old": "RUNICICON",
+   "new": "RAXICON",
+   "count": 3
+  },
+  {
+   "old": "RUNICNAV",
+   "new": "RAXNAV",
+   "count": 3
+  },
+  {
+   "old": "RUNICP",
+   "new": "RAXVITE",
+   "count": 2
+  },
+  {
+   "old": "RUNICPA",
+   "new": "RAXPA",
+   "count": 23
+  },
+  {
+   "old": "RUNICPLAT",
+   "new": "RAXPLAT",
+   "count": 1
+  },
+  {
+   "old": "RUNICWPF",
+   "new": "RAXWPF",
+   "count": 1
+  }
+ ],
+ "diagnostics": [
+  {
+   "old": "RAPPBUNDLE1001",
+   "new": "RAXBUNDLE1001"
+  },
+  {
+   "old": "RAPPBUNDLE1002",
+   "new": "RAXBUNDLE1002"
+  },
+  {
+   "old": "RAPPBUNDLE1003",
+   "new": "RAXBUNDLE1003"
+  },
+  {
+   "old": "RAPPBUNDLE1004",
+   "new": "RAXBUNDLE1004"
+  },
+  {
+   "old": "RAPPCLI1000",
+   "new": "RAXTOOL1000"
+  },
+  {
+   "old": "RAPPCLI1001",
+   "new": "RAXTOOL1001"
+  },
+  {
+   "old": "RAPPCLI1003",
+   "new": "RAXTOOL1003"
+  },
+  {
+   "old": "RAPPCLI1008",
+   "new": "RAXTOOL1008"
+  },
+  {
+   "old": "RAPPCLI1009",
+   "new": "RAXTOOL1009"
+  },
+  {
+   "old": "RAPPCLI1010",
+   "new": "RAXTOOL1010"
+  },
+  {
+   "old": "RAPPCLI1011",
+   "new": "RAXTOOL1011"
+  },
+  {
+   "old": "RAPPCLI1012",
+   "new": "RAXTOOL1012"
+  },
+  {
+   "old": "RAPPCLI1013",
+   "new": "RAXTOOL1013"
+  },
+  {
+   "old": "RAPPCLI1014",
+   "new": "RAXTOOL1014"
+  },
+  {
+   "old": "RAPPDEV1002",
+   "new": "RAXDEV1002"
+  },
+  {
+   "old": "RAPPDEV1003",
+   "new": "RAXDEV1003"
+  },
+  {
+   "old": "RAPPDEV1004",
+   "new": "RAXDEV1004"
+  },
+  {
+   "old": "RAPPDEV1005",
+   "new": "RAXDEV1005"
+  },
+  {
+   "old": "RAPPDEV1006",
+   "new": "RAXDEV1006"
+  },
+  {
+   "old": "RAPPDEV1007",
+   "new": "RAXDEV1007"
+  },
+  {
+   "old": "RAPPDEV1008",
+   "new": "RAXDEV1008"
+  },
+  {
+   "old": "RAPPDEV1009",
+   "new": "RAXDEV1009"
+  },
+  {
+   "old": "RAPPDEV1010",
+   "new": "RAXDEV1010"
+  },
+  {
+   "old": "RAPPDEV1011",
+   "new": "RAXDEV1011"
+  },
+  {
+   "old": "RAPPDEV1012",
+   "new": "RAXDEV1012"
+  },
+  {
+   "old": "RAPPDEV1013",
+   "new": "RAXDEV1013"
+  },
+  {
+   "old": "RAPPDEV1014",
+   "new": "RAXDEV1014"
+  },
+  {
+   "old": "RAPPDEV1015",
+   "new": "RAXDEV1015"
+  },
+  {
+   "old": "RAPPDEV1016",
+   "new": "RAXDEV1016"
+  },
+  {
+   "old": "RAPPDEV1017",
+   "new": "RAXDEV1017"
+  },
+  {
+   "old": "RAPPDEV1018",
+   "new": "RAXDEV1018"
+  },
+  {
+   "old": "RAPPDEV1019",
+   "new": "RAXDEV1019"
+  },
+  {
+   "old": "RAPPDEV1020",
+   "new": "RAXDEV1020"
+  },
+  {
+   "old": "RAPPPKG1001",
+   "new": "RAXPKG1001"
+  },
+  {
+   "old": "RAPPPKG1002",
+   "new": "RAXPKG1002"
+  },
+  {
+   "old": "RAPPPKG1003",
+   "new": "RAXPKG1003"
+  },
+  {
+   "old": "RAPPPKG1004",
+   "new": "RAXPKG1004"
+  },
+  {
+   "old": "RAPPPKG1005",
+   "new": "RAXPKG1005"
+  },
+  {
+   "old": "RAPPPKG1006",
+   "new": "RAXPKG1006"
+  },
+  {
+   "old": "RAPPPKG1007",
+   "new": "RAXPKG1007"
+  },
+  {
+   "old": "RAPPPKG1008",
+   "new": "RAXPKG1008"
+  },
+  {
+   "old": "RAPPPKG2001",
+   "new": "RAXPKG2001"
+  },
+  {
+   "old": "RAPPPKG2002",
+   "new": "RAXPKG2002"
+  },
+  {
+   "old": "RAPPPKG2003",
+   "new": "RAXPKG2003"
+  },
+  {
+   "old": "RAPPPKG2004",
+   "new": "RAXPKG2004"
+  },
+  {
+   "old": "RAPPPKG2005",
+   "new": "RAXPKG2005"
+  },
+  {
+   "old": "RAPPPKG2006",
+   "new": "RAXPKG2006"
+  },
+  {
+   "old": "RAPPSIZE1001",
+   "new": "RAXSIZE1001"
+  },
+  {
+   "old": "RAPPSIZE1002",
+   "new": "RAXSIZE1002"
+  },
+  {
+   "old": "RAPPSIZE1003",
+   "new": "RAXSIZE1003"
+  },
+  {
+   "old": "RAPPSIZE1004",
+   "new": "RAXSIZE1004"
+  },
+  {
+   "old": "RAPPSIZE1005",
+   "new": "RAXSIZE1005"
+  },
+  {
+   "old": "RAPPSIZE1006",
+   "new": "RAXSIZE1006"
+  },
+  {
+   "old": "RAS1001",
+   "new": "RAXAS1001"
+  },
+  {
+   "old": "RAS1002",
+   "new": "RAXAS1002"
+  },
+  {
+   "old": "RAS1003",
+   "new": "RAXAS1003"
+  },
+  {
+   "old": "RAS1004",
+   "new": "RAXAS1004"
+  },
+  {
+   "old": "RAS1005",
+   "new": "RAXAS1005"
+  },
+  {
+   "old": "RAS1006",
+   "new": "RAXAS1006"
+  },
+  {
+   "old": "RAS1007",
+   "new": "RAXAS1007"
+  },
+  {
+   "old": "RAS2001",
+   "new": "RAXAS2001"
+  },
+  {
+   "old": "RAS2002",
+   "new": "RAXAS2002"
+  },
+  {
+   "old": "RAS2003",
+   "new": "RAXAS2003"
+  },
+  {
+   "old": "RAS2004",
+   "new": "RAXAS2004"
+  },
+  {
+   "old": "RAS2005",
+   "new": "RAXAS2005"
+  },
+  {
+   "old": "RAS2006",
+   "new": "RAXAS2006"
+  },
+  {
+   "old": "RAV1001",
+   "new": "RAXVIEWS1001"
+  },
+  {
+   "old": "RAV1002",
+   "new": "RAXVIEWS1002"
+  },
+  {
+   "old": "RAV1003",
+   "new": "RAXVIEWS1003"
+  },
+  {
+   "old": "RAV1004",
+   "new": "RAXVIEWS1004"
+  },
+  {
+   "old": "RAV1005",
+   "new": "RAXVIEWS1005"
+  },
+  {
+   "old": "RAV1006",
+   "new": "RAXVIEWS1006"
+  },
+  {
+   "old": "RAV1007",
+   "new": "RAXVIEWS1007"
+  },
+  {
+   "old": "RAV1008",
+   "new": "RAXVIEWS1008"
+  },
+  {
+   "old": "RAV1009",
+   "new": "RAXVIEWS1009"
+  },
+  {
+   "old": "RAV2001",
+   "new": "RAXVIEWS2001"
+  },
+  {
+   "old": "RAV2002",
+   "new": "RAXVIEWS2002"
+  },
+  {
+   "old": "RCLI0000",
+   "new": "RAXCLI0000"
+  },
+  {
+   "old": "RCLI0001",
+   "new": "RAXCLI0001"
+  },
+  {
+   "old": "RCLI0002",
+   "new": "RAXCLI0002"
+  },
+  {
+   "old": "RCLI0003",
+   "new": "RAXCLI0003"
+  },
+  {
+   "old": "RCLI0004",
+   "new": "RAXCLI0004"
+  },
+  {
+   "old": "RCLI0005",
+   "new": "RAXCLI0005"
+  },
+  {
+   "old": "RCLI0006",
+   "new": "RAXCLI0006"
+  },
+  {
+   "old": "RCLI0007",
+   "new": "RAXCLI0007"
+  },
+  {
+   "old": "RCLI0008",
+   "new": "RAXCLI0008"
+  },
+  {
+   "old": "RCLI0009",
+   "new": "RAXCLI0009"
+  },
+  {
+   "old": "RCLI0010",
+   "new": "RAXCLI0010"
+  },
+  {
+   "old": "RCLI0011",
+   "new": "RAXCLI0011"
+  },
+  {
+   "old": "RCLI0012",
+   "new": "RAXCLI0012"
+  },
+  {
+   "old": "RCLI0013",
+   "new": "RAXCLI0013"
+  },
+  {
+   "old": "RCLI0014",
+   "new": "RAXCLI0014"
+  },
+  {
+   "old": "RCLI0015",
+   "new": "RAXCLI0015"
+  },
+  {
+   "old": "RCLI0016",
+   "new": "RAXCLI0016"
+  },
+  {
+   "old": "RCLI0017",
+   "new": "RAXCLI0017"
+  },
+  {
+   "old": "RCLI0018",
+   "new": "RAXCLI0018"
+  },
+  {
+   "old": "RCLI0019",
+   "new": "RAXCLI0019"
+  },
+  {
+   "old": "RCLI0020",
+   "new": "RAXCLI0020"
+  },
+  {
+   "old": "RCLI0021",
+   "new": "RAXCLI0021"
+  },
+  {
+   "old": "RCLI0022",
+   "new": "RAXCLI0022"
+  },
+  {
+   "old": "RCLI0023",
+   "new": "RAXCLI0023"
+  },
+  {
+   "old": "RCLI0024",
+   "new": "RAXCLI0024"
+  },
+  {
+   "old": "RCLI0025",
+   "new": "RAXCLI0025"
+  },
+  {
+   "old": "RCLI0026",
+   "new": "RAXCLI0026"
+  },
+  {
+   "old": "RCLI0027",
+   "new": "RAXCLI0027"
+  },
+  {
+   "old": "RCLI0028",
+   "new": "RAXCLI0028"
+  },
+  {
+   "old": "RCLI0029",
+   "new": "RAXCLI0029"
+  },
+  {
+   "old": "RCLI0030",
+   "new": "RAXCLI0030"
+  },
+  {
+   "old": "RCLI1001",
+   "new": "RAXCLI1001"
+  },
+  {
+   "old": "RCLI1002",
+   "new": "RAXCLI1002"
+  },
+  {
+   "old": "RCLI1003",
+   "new": "RAXCLI1003"
+  },
+  {
+   "old": "RCLI1004",
+   "new": "RAXCLI1004"
+  },
+  {
+   "old": "RCLI1005",
+   "new": "RAXCLI1005"
+  },
+  {
+   "old": "RCLI1006",
+   "new": "RAXCLI1006"
+  },
+  {
+   "old": "RCLI1007",
+   "new": "RAXCLI1007"
+  },
+  {
+   "old": "RCLI1008",
+   "new": "RAXCLI1008"
+  },
+  {
+   "old": "RCLI1010",
+   "new": "RAXCLI1010"
+  },
+  {
+   "old": "RCLI1011",
+   "new": "RAXCLI1011"
+  },
+  {
+   "old": "RCLI1012",
+   "new": "RAXCLI1012"
+  },
+  {
+   "old": "RCLI1013",
+   "new": "RAXCLI1013"
+  },
+  {
+   "old": "RCLI1014",
+   "new": "RAXCLI1014"
+  },
+  {
+   "old": "RCLI1015",
+   "new": "RAXCLI1015"
+  },
+  {
+   "old": "RCLI1016",
+   "new": "RAXCLI1016"
+  },
+  {
+   "old": "RCLI1017",
+   "new": "RAXCLI1017"
+  },
+  {
+   "old": "RCLI1018",
+   "new": "RAXCLI1018"
+  },
+  {
+   "old": "RCLI1019",
+   "new": "RAXCLI1019"
+  },
+  {
+   "old": "RCLI1020",
+   "new": "RAXCLI1020"
+  },
+  {
+   "old": "RCLI1021",
+   "new": "RAXCLI1021"
+  },
+  {
+   "old": "RCLI2001",
+   "new": "RAXCLI2001"
+  },
+  {
+   "old": "RCLI2002",
+   "new": "RAXCLI2002"
+  },
+  {
+   "old": "RCLI2005",
+   "new": "RAXCLI2005"
+  },
+  {
+   "old": "RCLI2006",
+   "new": "RAXCLI2006"
+  },
+  {
+   "old": "RCLI2100",
+   "new": "RAXCLI2100"
+  },
+  {
+   "old": "RCLI3000",
+   "new": "RAXCLI3000"
+  },
+  {
+   "old": "RCLI3001",
+   "new": "RAXCLI3001"
+  },
+  {
+   "old": "RCLI3002",
+   "new": "RAXCLI3002"
+  },
+  {
+   "old": "RCLI3997",
+   "new": "RAXCLI3997"
+  },
+  {
+   "old": "RCLI3998",
+   "new": "RAXCLI3998"
+  },
+  {
+   "old": "RCLI3999",
+   "new": "RAXCLI3999"
+  },
+  {
+   "old": "RCLI4000",
+   "new": "RAXCLI4000"
+  },
+  {
+   "old": "RCLI4001",
+   "new": "RAXCLI4001"
+  },
+  {
+   "old": "RCLI5000",
+   "new": "RAXCLI5000"
+  },
+  {
+   "old": "RCLI6001",
+   "new": "RAXCLI6001"
+  },
+  {
+   "old": "RCLI6002",
+   "new": "RAXCLI6002"
+  },
+  {
+   "old": "RCLI6003",
+   "new": "RAXCLI6003"
+  },
+  {
+   "old": "RCLI6004",
+   "new": "RAXCLI6004"
+  },
+  {
+   "old": "RCLI6005",
+   "new": "RAXCLI6005"
+  },
+  {
+   "old": "RCLI6006",
+   "new": "RAXCLI6006"
+  },
+  {
+   "old": "RCLI6007",
+   "new": "RAXCLI6007"
+  },
+  {
+   "old": "RCLI6008",
+   "new": "RAXCLI6008"
+  },
+  {
+   "old": "RCLI6009",
+   "new": "RAXCLI6009"
+  },
+  {
+   "old": "RCLI6010",
+   "new": "RAXCLI6010"
+  },
+  {
+   "old": "RCLI6011",
+   "new": "RAXCLI6011"
+  },
+  {
+   "old": "RCLI7001",
+   "new": "RAXCLI7001"
+  },
+  {
+   "old": "RCLI7002",
+   "new": "RAXCLI7002"
+  },
+  {
+   "old": "RCLI7003",
+   "new": "RAXCLI7003"
+  },
+  {
+   "old": "RCLI7004",
+   "new": "RAXCLI7004"
+  },
+  {
+   "old": "RCLI8000",
+   "new": "RAXCLI8000"
+  },
+  {
+   "old": "RCLI8001",
+   "new": "RAXCLI8001"
+  },
+  {
+   "old": "RCLI8002",
+   "new": "RAXCLI8002"
+  },
+  {
+   "old": "RCLI8003",
+   "new": "RAXCLI8003"
+  },
+  {
+   "old": "RCLI8004",
+   "new": "RAXCLI8004"
+  },
+  {
+   "old": "RCLI8005",
+   "new": "RAXCLI8005"
+  },
+  {
+   "old": "RCLI8006",
+   "new": "RAXCLI8006"
+  },
+  {
+   "old": "RCLI8007",
+   "new": "RAXCLI8007"
+  },
+  {
+   "old": "RCLI8042",
+   "new": "RAXCLI8042"
+  },
+  {
+   "old": "RCLI8050",
+   "new": "RAXCLI8050"
+  },
+  {
+   "old": "RCLI8099",
+   "new": "RAXCLI8099"
+  },
+  {
+   "old": "RCLI8100",
+   "new": "RAXCLI8100"
+  },
+  {
+   "old": "RCLI8101",
+   "new": "RAXCLI8101"
+  },
+  {
+   "old": "RCLI8102",
+   "new": "RAXCLI8102"
+  },
+  {
+   "old": "RCLI8199",
+   "new": "RAXCLI8199"
+  },
+  {
+   "old": "RCLI8200",
+   "new": "RAXCLI8200"
+  },
+  {
+   "old": "RCLI8201",
+   "new": "RAXCLI8201"
+  },
+  {
+   "old": "RCLI8202",
+   "new": "RAXCLI8202"
+  },
+  {
+   "old": "RCLI8203",
+   "new": "RAXCLI8203"
+  },
+  {
+   "old": "RCLI8204",
+   "new": "RAXCLI8204"
+  },
+  {
+   "old": "RCLI8205",
+   "new": "RAXCLI8205"
+  },
+  {
+   "old": "RCLI8206",
+   "new": "RAXCLI8206"
+  },
+  {
+   "old": "RCLI8211",
+   "new": "RAXCLI8211"
+  },
+  {
+   "old": "RCLI8213",
+   "new": "RAXCLI8213"
+  },
+  {
+   "old": "RCLI8214",
+   "new": "RAXCLI8214"
+  },
+  {
+   "old": "RCLI8215",
+   "new": "RAXCLI8215"
+  },
+  {
+   "old": "RCLI8216",
+   "new": "RAXCLI8216"
+  },
+  {
+   "old": "RCLI8299",
+   "new": "RAXCLI8299"
+  },
+  {
+   "old": "RCLI8300",
+   "new": "RAXCLI8300"
+  },
+  {
+   "old": "RCLI8399",
+   "new": "RAXCLI8399"
+  },
+  {
+   "old": "RCLI8400",
+   "new": "RAXCLI8400"
+  },
+  {
+   "old": "RCLI8999",
+   "new": "RAXCLI8999"
+  },
+  {
+   "old": "RCLI9000",
+   "new": "RAXCLI9000"
+  },
+  {
+   "old": "RCLI9001",
+   "new": "RAXCLI9001"
+  },
+  {
+   "old": "RCLI9002",
+   "new": "RAXCLI9002"
+  },
+  {
+   "old": "RCLI9003",
+   "new": "RAXCLI9003"
+  },
+  {
+   "old": "RCLI9004",
+   "new": "RAXCLI9004"
+  },
+  {
+   "old": "RCLI9005",
+   "new": "RAXCLI9005"
+  },
+  {
+   "old": "RCLI9006",
+   "new": "RAXCLI9006"
+  },
+  {
+   "old": "RCLI9011",
+   "new": "RAXCLI9011"
+  },
+  {
+   "old": "RCLI9012",
+   "new": "RAXCLI9012"
+  },
+  {
+   "old": "RCLI9013",
+   "new": "RAXCLI9013"
+  },
+  {
+   "old": "RCLI9014",
+   "new": "RAXCLI9014"
+  },
+  {
+   "old": "RCLI9020",
+   "new": "RAXCLI9020"
+  },
+  {
+   "old": "RCLI9021",
+   "new": "RAXCLI9021"
+  },
+  {
+   "old": "RCLI9022",
+   "new": "RAXCLI9022"
+  },
+  {
+   "old": "RCLI9023",
+   "new": "RAXCLI9023"
+  },
+  {
+   "old": "RCLI9024",
+   "new": "RAXCLI9024"
+  },
+  {
+   "old": "RCLI9025",
+   "new": "RAXCLI9025"
+  },
+  {
+   "old": "RCLI9026",
+   "new": "RAXCLI9026"
+  },
+  {
+   "old": "RCLI9027",
+   "new": "RAXCLI9027"
+  },
+  {
+   "old": "RCLI9028",
+   "new": "RAXCLI9028"
+  },
+  {
+   "old": "RCLI9029",
+   "new": "RAXCLI9029"
+  },
+  {
+   "old": "RCLI9030",
+   "new": "RAXCLI9030"
+  },
+  {
+   "old": "RCLI9031",
+   "new": "RAXCLI9031"
+  },
+  {
+   "old": "RCLI9032",
+   "new": "RAXCLI9032"
+  },
+  {
+   "old": "RCLI9033",
+   "new": "RAXCLI9033"
+  },
+  {
+   "old": "RCLI9034",
+   "new": "RAXCLI9034"
+  },
+  {
+   "old": "RCLI9035",
+   "new": "RAXCLI9035"
+  },
+  {
+   "old": "RCLI9036",
+   "new": "RAXCLI9036"
+  },
+  {
+   "old": "RCLI9037",
+   "new": "RAXCLI9037"
+  },
+  {
+   "old": "RCLI9038",
+   "new": "RAXCLI9038"
+  },
+  {
+   "old": "RCLI9039",
+   "new": "RAXCLI9039"
+  },
+  {
+   "old": "RCLI9040",
+   "new": "RAXCLI9040"
+  },
+  {
+   "old": "RCLI9041",
+   "new": "RAXCLI9041"
+  },
+  {
+   "old": "RCLI9042",
+   "new": "RAXCLI9042"
+  },
+  {
+   "old": "RCLI9043",
+   "new": "RAXCLI9043"
+  },
+  {
+   "old": "RCLI9044",
+   "new": "RAXCLI9044"
+  },
+  {
+   "old": "RCLI9045",
+   "new": "RAXCLI9045"
+  },
+  {
+   "old": "RCLI9046",
+   "new": "RAXCLI9046"
+  },
+  {
+   "old": "RCLI9047",
+   "new": "RAXCLI9047"
+  },
+  {
+   "old": "RCLI9999",
+   "new": "RAXCLI9999"
+  },
+  {
+   "old": "RCREATE001",
+   "new": "RAXCREATE001"
+  },
+  {
+   "old": "RCREATE002",
+   "new": "RAXCREATE002"
+  },
+  {
+   "old": "RCREATE003",
+   "new": "RAXCREATE003"
+  },
+  {
+   "old": "RCREATE004",
+   "new": "RAXCREATE004"
+  },
+  {
+   "old": "RCREATE005",
+   "new": "RAXCREATE005"
+  },
+  {
+   "old": "RCREATE006",
+   "new": "RAXCREATE006"
+  },
+  {
+   "old": "REDIT0001",
+   "new": "RAXEDIT0001"
+  },
+  {
+   "old": "REDIT0002",
+   "new": "RAXEDIT0002"
+  },
+  {
+   "old": "REDIT0003",
+   "new": "RAXEDIT0003"
+  },
+  {
+   "old": "REDIT0004",
+   "new": "RAXEDIT0004"
+  },
+  {
+   "old": "REDIT0005",
+   "new": "RAXEDIT0005"
+  },
+  {
+   "old": "REDIT0006",
+   "new": "RAXEDIT0006"
+  },
+  {
+   "old": "REDIT0007",
+   "new": "RAXEDIT0007"
+  },
+  {
+   "old": "REDIT0008",
+   "new": "RAXEDIT0008"
+  },
+  {
+   "old": "REDIT0009",
+   "new": "RAXEDIT0009"
+  },
+  {
+   "old": "REDIT0010",
+   "new": "RAXEDIT0010"
+  },
+  {
+   "old": "RTKSIZE1001",
+   "new": "RAXTKSIZE1001"
+  },
+  {
+   "old": "RTKSIZE1002",
+   "new": "RAXTKSIZE1002"
+  },
+  {
+   "old": "RTR0001",
+   "new": "RAXTR0001"
+  },
+  {
+   "old": "RTR0002",
+   "new": "RAXTR0002"
+  },
+  {
+   "old": "RTR0003",
+   "new": "RAXTR0003"
+  },
+  {
+   "old": "RTR0004",
+   "new": "RAXTR0004"
+  },
+  {
+   "old": "RTR0005",
+   "new": "RAXTR0005"
+  },
+  {
+   "old": "RTR0006",
+   "new": "RAXTR0006"
+  },
+  {
+   "old": "RTR0007",
+   "new": "RAXTR0007"
+  },
+  {
+   "old": "RTR0008",
+   "new": "RAXTR0008"
+  },
+  {
+   "old": "RTR0009",
+   "new": "RAXTR0009"
+  },
+  {
+   "old": "RTR0010",
+   "new": "RAXTR0010"
+  },
+  {
+   "old": "RTR0011",
+   "new": "RAXTR0011"
+  },
+  {
+   "old": "RTR0012",
+   "new": "RAXTR0012"
+  },
+  {
+   "old": "RTR0013",
+   "new": "RAXTR0013"
+  },
+  {
+   "old": "RTR0014",
+   "new": "RAXTR0014"
+  },
+  {
+   "old": "RTR0015",
+   "new": "RAXTR0015"
+  },
+  {
+   "old": "RTR0016",
+   "new": "RAXTR0016"
+  },
+  {
+   "old": "RTR0017",
+   "new": "RAXTR0017"
+  },
+  {
+   "old": "RTR0018",
+   "new": "RAXTR0018"
+  },
+  {
+   "old": "RTR0019",
+   "new": "RAXTR0019"
+  },
+  {
+   "old": "RTR0020",
+   "new": "RAXTR0020"
+  },
+  {
+   "old": "RTR0021",
+   "new": "RAXTR0021"
+  },
+  {
+   "old": "RTR0022",
+   "new": "RAXTR0022"
+  },
+  {
+   "old": "RTR0023",
+   "new": "RAXTR0023"
+  },
+  {
+   "old": "RTR0024",
+   "new": "RAXTR0024"
+  },
+  {
+   "old": "RTR0031",
+   "new": "RAXTR0031"
+  },
+  {
+   "old": "RTR0041",
+   "new": "RAXTR0041"
+  },
+  {
+   "old": "RTR0050",
+   "new": "RAXTR0050"
+  },
+  {
+   "old": "RTR0051",
+   "new": "RAXTR0051"
+  },
+  {
+   "old": "RTR0052",
+   "new": "RAXTR0052"
+  },
+  {
+   "old": "RTR0054",
+   "new": "RAXTR0054"
+  },
+  {
+   "old": "RTR0060",
+   "new": "RAXTR0060"
+  },
+  {
+   "old": "RTR0061",
+   "new": "RAXTR0061"
+  },
+  {
+   "old": "RTR0062",
+   "new": "RAXTR0062"
+  },
+  {
+   "old": "RTR0065",
+   "new": "RAXTR0065"
+  },
+  {
+   "old": "RTR0066",
+   "new": "RAXTR0066"
+  },
+  {
+   "old": "RTR0067",
+   "new": "RAXTR0067"
+  },
+  {
+   "old": "RTR0068",
+   "new": "RAXTR0068"
+  },
+  {
+   "old": "RTR0069",
+   "new": "RAXTR0069"
+  },
+  {
+   "old": "RTR0070",
+   "new": "RAXTR0070"
+  },
+  {
+   "old": "RTR0071",
+   "new": "RAXTR0071"
+  },
+  {
+   "old": "RTR0072",
+   "new": "RAXTR0072"
+  },
+  {
+   "old": "RTR0073",
+   "new": "RAXTR0073"
+  },
+  {
+   "old": "RTR0074",
+   "new": "RAXTR0074"
+  },
+  {
+   "old": "RTR0075",
+   "new": "RAXTR0075"
+  },
+  {
+   "old": "RTR0076",
+   "new": "RAXTR0076"
+  },
+  {
+   "old": "RTR0077",
+   "new": "RAXTR0077"
+  },
+  {
+   "old": "RTR0078",
+   "new": "RAXTR0078"
+  },
+  {
+   "old": "RTR008",
+   "new": "RAXTR008"
+  },
+  {
+   "old": "RTR0080",
+   "new": "RAXTR0080"
+  },
+  {
+   "old": "RTR0081",
+   "new": "RAXTR0081"
+  },
+  {
+   "old": "RTR0082",
+   "new": "RAXTR0082"
+  },
+  {
+   "old": "RTR0083",
+   "new": "RAXTR0083"
+  },
+  {
+   "old": "RTR0084",
+   "new": "RAXTR0084"
+  },
+  {
+   "old": "RTR0085",
+   "new": "RAXTR0085"
+  },
+  {
+   "old": "RTR0086",
+   "new": "RAXTR0086"
+  },
+  {
+   "old": "RTR0087",
+   "new": "RAXTR0087"
+  },
+  {
+   "old": "RTR0088",
+   "new": "RAXTR0088"
+  },
+  {
+   "old": "RTR0089",
+   "new": "RAXTR0089"
+  },
+  {
+   "old": "RTR0090",
+   "new": "RAXTR0090"
+  },
+  {
+   "old": "RTR0091",
+   "new": "RAXTR0091"
+  },
+  {
+   "old": "RTR0092",
+   "new": "RAXTR0092"
+  },
+  {
+   "old": "RTR0093",
+   "new": "RAXTR0093"
+  },
+  {
+   "old": "RTR0094",
+   "new": "RAXTR0094"
+  },
+  {
+   "old": "RTR0095",
+   "new": "RAXTR0095"
+  },
+  {
+   "old": "RTR0096",
+   "new": "RAXTR0096"
+  },
+  {
+   "old": "RTR0097",
+   "new": "RAXTR0097"
+  },
+  {
+   "old": "RTR0098",
+   "new": "RAXTR0098"
+  },
+  {
+   "old": "RTR0099",
+   "new": "RAXTR0099"
+  },
+  {
+   "old": "RTR0100",
+   "new": "RAXTR0100"
+  },
+  {
+   "old": "RTR0101",
+   "new": "RAXTR0101"
+  },
+  {
+   "old": "RTR0102",
+   "new": "RAXTR0102"
+  },
+  {
+   "old": "RTR0103",
+   "new": "RAXTR0103"
+  },
+  {
+   "old": "RTR0104",
+   "new": "RAXTR0104"
+  },
+  {
+   "old": "RTR0105",
+   "new": "RAXTR0105"
+  },
+  {
+   "old": "RTR0106",
+   "new": "RAXTR0106"
+  },
+  {
+   "old": "RTR0107",
+   "new": "RAXTR0107"
+  },
+  {
+   "old": "RTR0108",
+   "new": "RAXTR0108"
+  },
+  {
+   "old": "RTR0109",
+   "new": "RAXTR0109"
+  },
+  {
+   "old": "RTR0110",
+   "new": "RAXTR0110"
+  },
+  {
+   "old": "RTR0111",
+   "new": "RAXTR0111"
+  },
+  {
+   "old": "RTR0112",
+   "new": "RAXTR0112"
+  },
+  {
+   "old": "RTR0201",
+   "new": "RAXTR0201"
+  },
+  {
+   "old": "RTRSUP001",
+   "new": "RAXTRSUP001"
+  },
+  {
+   "old": "RTRSUP002",
+   "new": "RAXTRSUP002"
+  },
+  {
+   "old": "RTRSUP003",
+   "new": "RAXTRSUP003"
+  },
+  {
+   "old": "RTRSUP004",
+   "new": "RAXTRSUP004"
+  },
+  {
+   "old": "RTRSUP005",
+   "new": "RAXTRSUP005"
+  },
+  {
+   "old": "RTRSUP006",
+   "new": "RAXTRSUP006"
+  },
+  {
+   "old": "RTRSUP007",
+   "new": "RAXTRSUP007"
+  },
+  {
+   "old": "RTRSUP008",
+   "new": "RAXTRSUP008"
+  },
+  {
+   "old": "RTRSUP009",
+   "new": "RAXTRSUP009"
+  },
+  {
+   "old": "RTRSUP010",
+   "new": "RAXTRSUP010"
+  },
+  {
+   "old": "RTRSUP011",
+   "new": "RAXTRSUP011"
+  },
+  {
+   "old": "RTRSUP012",
+   "new": "RAXTRSUP012"
+  },
+  {
+   "old": "RTRSUP013",
+   "new": "RAXTRSUP013"
+  },
+  {
+   "old": "RTRSUP014",
+   "new": "RAXTRSUP014"
+  },
+  {
+   "old": "RTRSUP015",
+   "new": "RAXTRSUP015"
+  },
+  {
+   "old": "RTRSUP016",
+   "new": "RAXTRSUP016"
+  },
+  {
+   "old": "RTRSUP017",
+   "new": "RAXTRSUP017"
+  },
+  {
+   "old": "RTRSUP018",
+   "new": "RAXTRSUP018"
+  },
+  {
+   "old": "RTRSUP019",
+   "new": "RAXTRSUP019"
+  },
+  {
+   "old": "RTRSUP020",
+   "new": "RAXTRSUP020"
+  },
+  {
+   "old": "RTRSUP021",
+   "new": "RAXTRSUP021"
+  },
+  {
+   "old": "RTRSUP022",
+   "new": "RAXTRSUP022"
+  },
+  {
+   "old": "RTRSUP023",
+   "new": "RAXTRSUP023"
+  },
+  {
+   "old": "RTRSUP024",
+   "new": "RAXTRSUP024"
+  },
+  {
+   "old": "RTRSUP025",
+   "new": "RAXTRSUP025"
+  },
+  {
+   "old": "RUNICASSETS001",
+   "new": "RAXASSETS001"
+  },
+  {
+   "old": "RUNICBRIDGE001",
+   "new": "RAXBRIDGE001"
+  },
+  {
+   "old": "RUNICBRIDGE002",
+   "new": "RAXBRIDGE002"
+  },
+  {
+   "old": "RUNICBRIDGE003",
+   "new": "RAXBRIDGE003"
+  },
+  {
+   "old": "RUNICBRIDGE004",
+   "new": "RAXBRIDGE004"
+  },
+  {
+   "old": "RUNICBRIDGE005",
+   "new": "RAXBRIDGE005"
+  },
+  {
+   "old": "RUNICBRIDGE006",
+   "new": "RAXBRIDGE006"
+  },
+  {
+   "old": "RUNICBRIDGE007",
+   "new": "RAXBRIDGE007"
+  },
+  {
+   "old": "RUNICBRIDGE008",
+   "new": "RAXBRIDGE008"
+  },
+  {
+   "old": "RUNICBRIDGE009",
+   "new": "RAXBRIDGE009"
+  },
+  {
+   "old": "RUNICBRIDGE010",
+   "new": "RAXBRIDGE010"
+  },
+  {
+   "old": "RUNICBRIDGE011",
+   "new": "RAXBRIDGE011"
+  },
+  {
+   "old": "RUNICBRIDGE012",
+   "new": "RAXBRIDGE012"
+  },
+  {
+   "old": "RUNICBRIDGE013",
+   "new": "RAXBRIDGE013"
+  },
+  {
+   "old": "RUNICBRIDGE014",
+   "new": "RAXBRIDGE014"
+  },
+  {
+   "old": "RUNICBRIDGE015",
+   "new": "RAXBRIDGE015"
+  },
+  {
+   "old": "RUNICBRIDGE016",
+   "new": "RAXBRIDGE016"
+  },
+  {
+   "old": "RUNICBRIDGE017",
+   "new": "RAXBRIDGE017"
+  },
+  {
+   "old": "RUNICBRIDGE018",
+   "new": "RAXBRIDGE018"
+  },
+  {
+   "old": "RUNICBRIDGE019",
+   "new": "RAXBRIDGE019"
+  },
+  {
+   "old": "RUNICBRIDGE020",
+   "new": "RAXBRIDGE020"
+  },
+  {
+   "old": "RUNICBRIDGE021",
+   "new": "RAXBRIDGE021"
+  },
+  {
+   "old": "RUNICBRIDGE022",
+   "new": "RAXBRIDGE022"
+  },
+  {
+   "old": "RUNICBRIDGE023",
+   "new": "RAXBRIDGE023"
+  },
+  {
+   "old": "RUNICBRIDGE024",
+   "new": "RAXBRIDGE024"
+  },
+  {
+   "old": "RUNICBRIDGE025",
+   "new": "RAXBRIDGE025"
+  },
+  {
+   "old": "RUNICBRIDGE026",
+   "new": "RAXBRIDGE026"
+  },
+  {
+   "old": "RUNICBRIDGE027",
+   "new": "RAXBRIDGE027"
+  },
+  {
+   "old": "RUNICBRIDGE028",
+   "new": "RAXBRIDGE028"
+  },
+  {
+   "old": "RUNICBRIDGE029",
+   "new": "RAXBRIDGE029"
+  },
+  {
+   "old": "RUNICBRIDGE030",
+   "new": "RAXBRIDGE030"
+  },
+  {
+   "old": "RUNICBRIDGE031",
+   "new": "RAXBRIDGE031"
+  },
+  {
+   "old": "RUNICBRIDGE032",
+   "new": "RAXBRIDGE032"
+  },
+  {
+   "old": "RUNICBRIDGE033",
+   "new": "RAXBRIDGE033"
+  },
+  {
+   "old": "RUNICBRIDGE034",
+   "new": "RAXBRIDGE034"
+  },
+  {
+   "old": "RUNICBRIDGE035",
+   "new": "RAXBRIDGE035"
+  },
+  {
+   "old": "RUNICBRIDGE036",
+   "new": "RAXBRIDGE036"
+  },
+  {
+   "old": "RUNICBRIDGE037",
+   "new": "RAXBRIDGE037"
+  },
+  {
+   "old": "RUNICBRIDGE038",
+   "new": "RAXBRIDGE038"
+  },
+  {
+   "old": "RUNICBRIDGE039",
+   "new": "RAXBRIDGE039"
+  },
+  {
+   "old": "RUNICBRIDGE050",
+   "new": "RAXBRIDGE050"
+  },
+  {
+   "old": "RUNICBRIDGE051",
+   "new": "RAXBRIDGE051"
+  },
+  {
+   "old": "RUNICBRIDGE052",
+   "new": "RAXBRIDGE052"
+  },
+  {
+   "old": "RUNICBRIDGE053",
+   "new": "RAXBRIDGE053"
+  },
+  {
+   "old": "RUNICBRIDGE060",
+   "new": "RAXBRIDGE060"
+  },
+  {
+   "old": "RUNICBRIDGE061",
+   "new": "RAXBRIDGE061"
+  },
+  {
+   "old": "RUNICBRIDGE064",
+   "new": "RAXBRIDGE064"
+  },
+  {
+   "old": "RUNICBRIDGE065",
+   "new": "RAXBRIDGE065"
+  },
+  {
+   "old": "RUNICBRIDGE070",
+   "new": "RAXBRIDGE070"
+  },
+  {
+   "old": "RUNICBRIDGE071",
+   "new": "RAXBRIDGE071"
+  },
+  {
+   "old": "RUNICBRIDGE072",
+   "new": "RAXBRIDGE072"
+  },
+  {
+   "old": "RUNICBRIDGE073",
+   "new": "RAXBRIDGE073"
+  },
+  {
+   "old": "RUNICBRIDGE074",
+   "new": "RAXBRIDGE074"
+  },
+  {
+   "old": "RUNICBRIDGE075",
+   "new": "RAXBRIDGE075"
+  },
+  {
+   "old": "RUNICBRIDGE076",
+   "new": "RAXBRIDGE076"
+  },
+  {
+   "old": "RUNICBRIDGE077",
+   "new": "RAXBRIDGE077"
+  },
+  {
+   "old": "RUNICBRIDGE078",
+   "new": "RAXBRIDGE078"
+  },
+  {
+   "old": "RUNICBRIDGE079",
+   "new": "RAXBRIDGE079"
+  },
+  {
+   "old": "RUNICBRIDGE080",
+   "new": "RAXBRIDGE080"
+  },
+  {
+   "old": "RUNICBRIDGE081",
+   "new": "RAXBRIDGE081"
+  },
+  {
+   "old": "RUNICBRIDGE082",
+   "new": "RAXBRIDGE082"
+  },
+  {
+   "old": "RUNICBRIDGE083",
+   "new": "RAXBRIDGE083"
+  },
+  {
+   "old": "RUNICBRIDGE084",
+   "new": "RAXBRIDGE084"
+  },
+  {
+   "old": "RUNICBRIDGE085",
+   "new": "RAXBRIDGE085"
+  },
+  {
+   "old": "RUNICBRIDGE086",
+   "new": "RAXBRIDGE086"
+  },
+  {
+   "old": "RUNICBRIDGE087",
+   "new": "RAXBRIDGE087"
+  },
+  {
+   "old": "RUNICBRIDGE088",
+   "new": "RAXBRIDGE088"
+  },
+  {
+   "old": "RUNICBRIDGE089",
+   "new": "RAXBRIDGE089"
+  },
+  {
+   "old": "RUNICBRIDGE090",
+   "new": "RAXBRIDGE090"
+  },
+  {
+   "old": "RUNICBRIDGE091",
+   "new": "RAXBRIDGE091"
+  },
+  {
+   "old": "RUNICBRIDGE092",
+   "new": "RAXBRIDGE092"
+  },
+  {
+   "old": "RUNICBRIDGE093",
+   "new": "RAXBRIDGE093"
+  },
+  {
+   "old": "RUNICBRIDGE094",
+   "new": "RAXBRIDGE094"
+  },
+  {
+   "old": "RUNICBRIDGE095",
+   "new": "RAXBRIDGE095"
+  },
+  {
+   "old": "RUNICBRIDGE096",
+   "new": "RAXBRIDGE096"
+  },
+  {
+   "old": "RUNICBRIDGE097",
+   "new": "RAXBRIDGE097"
+  },
+  {
+   "old": "RUNICBRIDGE1003",
+   "new": "RAXBRIDGE1003"
+  },
+  {
+   "old": "RUNICDBUS001",
+   "new": "RAXDBUS001"
+  },
+  {
+   "old": "RUNICDBUS002",
+   "new": "RAXDBUS002"
+  },
+  {
+   "old": "RUNICDBUS003",
+   "new": "RAXDBUS003"
+  },
+  {
+   "old": "RUNICDBUS004",
+   "new": "RAXDBUS004"
+  },
+  {
+   "old": "RUNICDBUS005",
+   "new": "RAXDBUS005"
+  },
+  {
+   "old": "RUNICDBUS006",
+   "new": "RAXDBUS006"
+  },
+  {
+   "old": "RUNICDBUS007",
+   "new": "RAXDBUS007"
+  },
+  {
+   "old": "RUNICDBUS008",
+   "new": "RAXDBUS008"
+  },
+  {
+   "old": "RUNICDBUS009",
+   "new": "RAXDBUS009"
+  },
+  {
+   "old": "RUNICDBUS010",
+   "new": "RAXDBUS010"
+  },
+  {
+   "old": "RUNICDBUS011",
+   "new": "RAXDBUS011"
+  },
+  {
+   "old": "RUNICDBUS012",
+   "new": "RAXDBUS012"
+  },
+  {
+   "old": "RUNICDBUS013",
+   "new": "RAXDBUS013"
+  },
+  {
+   "old": "RUNICDBUS100",
+   "new": "RAXDBUS100"
+  },
+  {
+   "old": "RUNICDESK001",
+   "new": "RAXDESK001"
+  },
+  {
+   "old": "RUNICDESK002",
+   "new": "RAXDESK002"
+  },
+  {
+   "old": "RUNICDESK003",
+   "new": "RAXDESK003"
+  },
+  {
+   "old": "RUNICDESK004",
+   "new": "RAXDESK004"
+  },
+  {
+   "old": "RUNICDESK005",
+   "new": "RAXDESK005"
+  },
+  {
+   "old": "RUNICDESK006",
+   "new": "RAXDESK006"
+  },
+  {
+   "old": "RUNICDESK007",
+   "new": "RAXDESK007"
+  },
+  {
+   "old": "RUNICDESK100",
+   "new": "RAXDESK100"
+  },
+  {
+   "old": "RUNICDESK101",
+   "new": "RAXDESK101"
+  },
+  {
+   "old": "RUNICDESK102",
+   "new": "RAXDESK102"
+  },
+  {
+   "old": "RUNICDESK103",
+   "new": "RAXDESK103"
+  },
+  {
+   "old": "RUNICDESK104",
+   "new": "RAXDESK104"
+  },
+  {
+   "old": "RUNICDESK105",
+   "new": "RAXDESK105"
+  },
+  {
+   "old": "RUNICDESK106",
+   "new": "RAXDESK106"
+  },
+  {
+   "old": "RUNICEL001",
+   "new": "RAXEL001"
+  },
+  {
+   "old": "RUNICEL002",
+   "new": "RAXEL002"
+  },
+  {
+   "old": "RUNICEL003",
+   "new": "RAXEL003"
+  },
+  {
+   "old": "RUNICEL004",
+   "new": "RAXEL004"
+  },
+  {
+   "old": "RUNICEL005",
+   "new": "RAXEL005"
+  },
+  {
+   "old": "RUNICICON001",
+   "new": "RAXICON001"
+  },
+  {
+   "old": "RUNICICON002",
+   "new": "RAXICON002"
+  },
+  {
+   "old": "RUNICICON003",
+   "new": "RAXICON003"
+  },
+  {
+   "old": "RUNICNAV001",
+   "new": "RAXNAV001"
+  },
+  {
+   "old": "RUNICNAV002",
+   "new": "RAXNAV002"
+  },
+  {
+   "old": "RUNICNAV100",
+   "new": "RAXNAV100"
+  },
+  {
+   "old": "RUNICP007",
+   "new": "RAXVITE007"
+  },
+  {
+   "old": "RUNICP008",
+   "new": "RAXVITE008"
+  },
+  {
+   "old": "RUNICPA001",
+   "new": "RAXPA001"
+  },
+  {
+   "old": "RUNICPA002",
+   "new": "RAXPA002"
+  },
+  {
+   "old": "RUNICPA003",
+   "new": "RAXPA003"
+  },
+  {
+   "old": "RUNICPA004",
+   "new": "RAXPA004"
+  },
+  {
+   "old": "RUNICPA005",
+   "new": "RAXPA005"
+  },
+  {
+   "old": "RUNICPA006",
+   "new": "RAXPA006"
+  },
+  {
+   "old": "RUNICPA007",
+   "new": "RAXPA007"
+  },
+  {
+   "old": "RUNICPA008",
+   "new": "RAXPA008"
+  },
+  {
+   "old": "RUNICPA009",
+   "new": "RAXPA009"
+  },
+  {
+   "old": "RUNICPA010",
+   "new": "RAXPA010"
+  },
+  {
+   "old": "RUNICPA011",
+   "new": "RAXPA011"
+  },
+  {
+   "old": "RUNICPA012",
+   "new": "RAXPA012"
+  },
+  {
+   "old": "RUNICPA013",
+   "new": "RAXPA013"
+  },
+  {
+   "old": "RUNICPA014",
+   "new": "RAXPA014"
+  },
+  {
+   "old": "RUNICPA015",
+   "new": "RAXPA015"
+  },
+  {
+   "old": "RUNICPA101",
+   "new": "RAXPA101"
+  },
+  {
+   "old": "RUNICPA102",
+   "new": "RAXPA102"
+  },
+  {
+   "old": "RUNICPA103",
+   "new": "RAXPA103"
+  },
+  {
+   "old": "RUNICPA104",
+   "new": "RAXPA104"
+  },
+  {
+   "old": "RUNICPA105",
+   "new": "RAXPA105"
+  },
+  {
+   "old": "RUNICPA106",
+   "new": "RAXPA106"
+  },
+  {
+   "old": "RUNICPA107",
+   "new": "RAXPA107"
+  },
+  {
+   "old": "RUNICPA108",
+   "new": "RAXPA108"
+  },
+  {
+   "old": "RUNICPLAT001",
+   "new": "RAXPLAT001"
+  },
+  {
+   "old": "RUNICWPF001",
+   "new": "RAXWPF001"
+  }
+ ],
+ "types": [
+  {
+   "old": "AddRunicCommandLineTranslations",
+   "new": "AddRaxCommandLineTranslations"
+  },
+  {
+   "old": "AddRunicDBus",
+   "new": "AddRaxDBus"
+  },
+  {
+   "old": "AddRunicHostedApplications",
+   "new": "AddRaxHostedApplications"
+  },
+  {
+   "old": "AddRunicNavigation",
+   "new": "AddRaxNavigation"
+  },
+  {
+   "old": "AddRunicNavigationRoutes",
+   "new": "AddRaxNavigationRoutes"
+  },
+  {
+   "old": "AddRunicPlatformServices",
+   "new": "AddRaxPlatformServices"
+  },
+  {
+   "old": "AddRunicReactiveModelContext",
+   "new": "AddRaxReactiveModelContext"
+  },
+  {
+   "old": "AddRunicServeOnlyTestPlatform",
+   "new": "AddRaxServeOnlyTestPlatform"
+  },
+  {
+   "old": "AddRunicTestPlatform",
+   "new": "AddRaxTestPlatform"
+  },
+  {
+   "old": "AddRunicTestWindowPresentation",
+   "new": "AddRaxTestWindowPresentation"
+  },
+  {
+   "old": "AddRunicTranslations",
+   "new": "AddRaxTranslations"
+  },
+  {
+   "old": "AddRunicViewsTranslations",
+   "new": "AddRaxViewsTranslations"
+  },
+  {
+   "old": "AddRunicWindowService",
+   "new": "AddRaxWindowService"
+  },
+  {
+   "old": "AddRunicWpfNavigation",
+   "new": "AddRaxWpfNavigation"
+  },
+  {
+   "old": "InitializeRunicTranslationsAsync",
+   "new": "InitializeRaxTranslationsAsync"
+  },
+  {
+   "old": "IRunicApplicationLocale",
+   "new": "IRaxApplicationLocale"
+  },
+  {
+   "old": "IRunicCodec",
+   "new": "IRaxCodec"
+  },
+  {
+   "old": "IRunicConnections",
+   "new": "IRaxConnections"
+  },
+  {
+   "old": "IRunicFileDropTarget",
+   "new": "IRaxFileDropTarget"
+  },
+  {
+   "old": "IRunicHostedApplications",
+   "new": "IRaxHostedApplications"
+  },
+  {
+   "old": "IRunicHostedWindowPolicy",
+   "new": "IRaxHostedWindowPolicy"
+  },
+  {
+   "old": "IRunicMenuCheckedSource",
+   "new": "IRaxMenuCheckedSource"
+  },
+  {
+   "old": "IRunicMenuCommandSource",
+   "new": "IRaxMenuCommandSource"
+  },
+  {
+   "old": "IRunicModelContext",
+   "new": "IRaxModelContext"
+  },
+  {
+   "old": "IRunicModelContextLease",
+   "new": "IRaxModelContextLease"
+  },
+  {
+   "old": "IRunicModelContextLifetime",
+   "new": "IRaxModelContextLifetime"
+  },
+  {
+   "old": "IRunicModelHookScheduler",
+   "new": "IRaxModelHookScheduler"
+  },
+  {
+   "old": "IRunicModelPresentationYield",
+   "new": "IRaxModelPresentationYield"
+  },
+  {
+   "old": "IRunicPendingValidation",
+   "new": "IRaxPendingValidation"
+  },
+  {
+   "old": "IRunicRowSource",
+   "new": "IRaxRowSource"
+  },
+  {
+   "old": "IRunicSidePanel",
+   "new": "IRaxSidePanel"
+  },
+  {
+   "old": "IRunicTextReferenceSource",
+   "new": "IRaxTextReferenceSource"
+  },
+  {
+   "old": "IRunicTranslationsBuilder",
+   "new": "IRaxTranslationsBuilder"
+  },
+  {
+   "old": "IRunicView",
+   "new": "IRaxView"
+  },
+  {
+   "old": "IRunicViewLifetime",
+   "new": "IRaxViewLifetime"
+  },
+  {
+   "old": "IRunicViewLocator",
+   "new": "IRaxViewLocator"
+  },
+  {
+   "old": "IRunicWebMountLifetime",
+   "new": "IRaxWebMountLifetime"
+  },
+  {
+   "old": "IRunicWindow",
+   "new": "IRaxWindow"
+  },
+  {
+   "old": "IRunicWindowContext",
+   "new": "IRaxWindowContext"
+  },
+  {
+   "old": "IRunicWindowHost",
+   "new": "IRaxWindowHost"
+  },
+  {
+   "old": "IRunicWindowLocale",
+   "new": "IRaxWindowLocale"
+  },
+  {
+   "old": "IRunicWindowOpeningObserver",
+   "new": "IRaxWindowOpeningObserver"
+  },
+  {
+   "old": "IRunicWindowParameter",
+   "new": "IRaxWindowParameter"
+  },
+  {
+   "old": "IRunicWindowPresentation",
+   "new": "IRaxWindowPresentation"
+  },
+  {
+   "old": "IRunicWindowResult",
+   "new": "IRaxWindowResult"
+  },
+  {
+   "old": "IRunicWindowService",
+   "new": "IRaxWindowService"
+  },
+  {
+   "old": "MapRunicAssetSource",
+   "new": "MapRaxAssetSource"
+  },
+  {
+   "old": "ReactiveRunicView",
+   "new": "ReactiveRaxView"
+  },
+  {
+   "old": "ReactiveRunicViewLocator",
+   "new": "ReactiveRaxViewLocator"
+  },
+  {
+   "old": "RunicAliasAttribute",
+   "new": "RaxAliasAttribute"
+  },
+  {
+   "old": "RunicAnnouncementCall",
+   "new": "RaxAnnouncementCall"
+  },
+  {
+   "old": "RunicAppendOnlyTextAttribute",
+   "new": "RaxAppendOnlyTextAttribute"
+  },
+  {
+   "old": "RunicApplicationLocaleChangedEventArgs",
+   "new": "RaxApplicationLocaleChangedEventArgs"
+  },
+  {
+   "old": "RunicAssetEndpointExtensions",
+   "new": "RaxAssetEndpointExtensions"
+  },
+  {
+   "old": "RunicAssetFileProvider",
+   "new": "RaxAssetFileProvider"
+  },
+  {
+   "old": "RunicAssetResults",
+   "new": "RaxAssetResults"
+  },
+  {
+   "old": "RunicBlob",
+   "new": "RaxBlob"
+  },
+  {
+   "old": "RunicBlobDisposition",
+   "new": "RaxBlobDisposition"
+  },
+  {
+   "old": "RunicBridgeContractException",
+   "new": "RaxBridgeContractException"
+  },
+  {
+   "old": "RunicBridgeMessage",
+   "new": "RaxBridgeMessage"
+  },
+  {
+   "old": "RunicCallReply",
+   "new": "RaxCallReply"
+  },
+  {
+   "old": "RunicCloseDrain",
+   "new": "RaxCloseDrain"
+  },
+  {
+   "old": "RunicCodecAttribute",
+   "new": "RaxCodecAttribute"
+  },
+  {
+   "old": "RunicCodecShapeAttribute",
+   "new": "RaxCodecShapeAttribute"
+  },
+  {
+   "old": "RunicCollectionAttribute",
+   "new": "RaxCollectionAttribute"
+  },
+  {
+   "old": "RunicCollectionChange",
+   "new": "RaxCollectionChange"
+  },
+  {
+   "old": "RunicCollectionChangeKind",
+   "new": "RaxCollectionChangeKind"
+  },
+  {
+   "old": "RunicCommandInputAttribute",
+   "new": "RaxCommandInputAttribute"
+  },
+  {
+   "old": "RunicCommandKeyAttribute",
+   "new": "RaxCommandKeyAttribute"
+  },
+  {
+   "old": "RunicCommandLineTranslationsServiceCollectionExtensions",
+   "new": "RaxCommandLineTranslationsServiceCollectionExtensions"
+  },
+  {
+   "old": "RunicCommandResultAttribute",
+   "new": "RaxCommandResultAttribute"
+  },
+  {
+   "old": "RunicCommandResultCardinality",
+   "new": "RaxCommandResultCardinality"
+  },
+  {
+   "old": "RunicConnection",
+   "new": "RaxConnection"
+  },
+  {
+   "old": "RunicConnectionEventArgs",
+   "new": "RaxConnectionEventArgs"
+  },
+  {
+   "old": "RunicConnectionsExtensions",
+   "new": "RaxConnectionsExtensions"
+  },
+  {
+   "old": "RunicConnectionState",
+   "new": "RaxConnectionState"
+  },
+  {
+   "old": "RunicContextMenuCall",
+   "new": "RaxContextMenuCall"
+  },
+  {
+   "old": "RunicCsWebUiHost",
+   "new": "RaxCsWebUiHost"
+  },
+  {
+   "old": "RunicCsWebUiHostOptions",
+   "new": "RaxCsWebUiHostOptions"
+  },
+  {
+   "old": "RunicDescendantProcess",
+   "new": "RaxDescendantProcess"
+  },
+  {
+   "old": "RunicDesktopHost",
+   "new": "RaxDesktopHost"
+  },
+  {
+   "old": "RunicDesktopHostOptions",
+   "new": "RaxDesktopHostOptions"
+  },
+  {
+   "old": "RunicDevelopmentOnly",
+   "new": "RaxDevelopmentOnly"
+  },
+  {
+   "old": "RunicDevelopmentOnlyAttribute",
+   "new": "RaxDevelopmentOnlyAttribute"
+  },
+  {
+   "old": "RunicDraftFlush",
+   "new": "RaxDraftFlush"
+  },
+  {
+   "old": "RunicDropEffect",
+   "new": "RaxDropEffect"
+  },
+  {
+   "old": "RunicDroppedFile",
+   "new": "RaxDroppedFile"
+  },
+  {
+   "old": "RunicEditSession",
+   "new": "RaxEditSession"
+  },
+  {
+   "old": "RunicFailureAttribute",
+   "new": "RaxFailureAttribute"
+  },
+  {
+   "old": "RunicFailureException",
+   "new": "RaxFailureException"
+  },
+  {
+   "old": "RunicFieldWriteReceipt",
+   "new": "RaxFieldWriteReceipt"
+  },
+  {
+   "old": "RunicFieldWriteReceiptKind",
+   "new": "RaxFieldWriteReceiptKind"
+  },
+  {
+   "old": "RunicFileDialogCall",
+   "new": "RaxFileDialogCall"
+  },
+  {
+   "old": "RunicFileDialogKind",
+   "new": "RaxFileDialogKind"
+  },
+  {
+   "old": "RunicFileDrop",
+   "new": "RaxFileDrop"
+  },
+  {
+   "old": "RunicFilter",
+   "new": "RaxFilter"
+  },
+  {
+   "old": "RunicFilterOperator",
+   "new": "RaxFilterOperator"
+  },
+  {
+   "old": "RunicGuestInfo",
+   "new": "RaxGuestInfo"
+  },
+  {
+   "old": "RunicGuestOptions",
+   "new": "RaxGuestOptions"
+  },
+  {
+   "old": "RunicGuestSession",
+   "new": "RaxGuestSession"
+  },
+  {
+   "old": "RunicGuestStartInfo",
+   "new": "RaxGuestStartInfo"
+  },
+  {
+   "old": "RunicHostedAppearance",
+   "new": "RaxHostedAppearance"
+  },
+  {
+   "old": "RunicHostedApplication",
+   "new": "RaxHostedApplication"
+  },
+  {
+   "old": "RunicHostedApplicationException",
+   "new": "RaxHostedApplicationException"
+  },
+  {
+   "old": "RunicHostedApplicationOptions",
+   "new": "RaxHostedApplicationOptions"
+  },
+  {
+   "old": "RunicHostedApplicationServiceCollectionExtensions",
+   "new": "RaxHostedApplicationServiceCollectionExtensions"
+  },
+  {
+   "old": "RunicHostedDialogDecision",
+   "new": "RaxHostedDialogDecision"
+  },
+  {
+   "old": "RunicHostedDialogKind",
+   "new": "RaxHostedDialogKind"
+  },
+  {
+   "old": "RunicHostedDialogRequest",
+   "new": "RaxHostedDialogRequest"
+  },
+  {
+   "old": "RunicHostedLimits",
+   "new": "RaxHostedLimits"
+  },
+  {
+   "old": "RunicHostedMenuDecision",
+   "new": "RaxHostedMenuDecision"
+  },
+  {
+   "old": "RunicHostedMenuKind",
+   "new": "RaxHostedMenuKind"
+  },
+  {
+   "old": "RunicHostedMenuRequest",
+   "new": "RaxHostedMenuRequest"
+  },
+  {
+   "old": "RunicHostedPresentationDecision",
+   "new": "RaxHostedPresentationDecision"
+  },
+  {
+   "old": "RunicHostedPresentationKind",
+   "new": "RaxHostedPresentationKind"
+  },
+  {
+   "old": "RunicHostedPresentationRequest",
+   "new": "RaxHostedPresentationRequest"
+  },
+  {
+   "old": "RunicHostedRegion",
+   "new": "RaxHostedRegion"
+  },
+  {
+   "old": "RunicHostedRegionDetachReason",
+   "new": "RaxHostedRegionDetachReason"
+  },
+  {
+   "old": "RunicHostedRegionEventArgs",
+   "new": "RaxHostedRegionEventArgs"
+  },
+  {
+   "old": "RunicHostedRegionOptions",
+   "new": "RaxHostedRegionOptions"
+  },
+  {
+   "old": "RunicHostedRegionSize",
+   "new": "RaxHostedRegionSize"
+  },
+  {
+   "old": "RunicHostedRegionState",
+   "new": "RaxHostedRegionState"
+  },
+  {
+   "old": "RunicHostedServiceDecision",
+   "new": "RaxHostedServiceDecision"
+  },
+  {
+   "old": "RunicHostedServiceKind",
+   "new": "RaxHostedServiceKind"
+  },
+  {
+   "old": "RunicHostedServiceRequest",
+   "new": "RaxHostedServiceRequest"
+  },
+  {
+   "old": "RunicHostedWindow",
+   "new": "RaxHostedWindow"
+  },
+  {
+   "old": "RunicHostedWindowDecision",
+   "new": "RaxHostedWindowDecision"
+  },
+  {
+   "old": "RunicHostedWindowEventArgs",
+   "new": "RaxHostedWindowEventArgs"
+  },
+  {
+   "old": "RunicHostedWindowPresentationKind",
+   "new": "RaxHostedWindowPresentationKind"
+  },
+  {
+   "old": "RunicHostedWindowRequest",
+   "new": "RaxHostedWindowRequest"
+  },
+  {
+   "old": "RunicHostInfo",
+   "new": "RaxHostInfo"
+  },
+  {
+   "old": "RunicHotReloadRestartEventArgs",
+   "new": "RaxHotReloadRestartEventArgs"
+  },
+  {
+   "old": "RunicIgnoreAttribute",
+   "new": "RaxIgnoreAttribute"
+  },
+  {
+   "old": "RunicIncludeAttribute",
+   "new": "RaxIncludeAttribute"
+  },
+  {
+   "old": "RunicIncludeJsonIgnoredAttribute",
+   "new": "RaxIncludeJsonIgnoredAttribute"
+  },
+  {
+   "old": "RunicInteractionCancelledException",
+   "new": "RaxInteractionCancelledException"
+  },
+  {
+   "old": "RunicInteractionInvocation",
+   "new": "RaxInteractionInvocation"
+  },
+  {
+   "old": "RunicInteractionOutputException",
+   "new": "RaxInteractionOutputException"
+  },
+  {
+   "old": "RunicInteractionTimeoutAttribute",
+   "new": "RaxInteractionTimeoutAttribute"
+  },
+  {
+   "old": "RunicInteractionTimeoutException",
+   "new": "RaxInteractionTimeoutException"
+  },
+  {
+   "old": "RunicInteractionUnhandledException",
+   "new": "RaxInteractionUnhandledException"
+  },
+  {
+   "old": "RunicLaunchCall",
+   "new": "RaxLaunchCall"
+  },
+  {
+   "old": "RunicMemberSet",
+   "new": "RaxMemberSet"
+  },
+  {
+   "old": "RunicMenu",
+   "new": "RaxMenu"
+  },
+  {
+   "old": "RunicMessageBoxCall",
+   "new": "RaxMessageBoxCall"
+  },
+  {
+   "old": "RunicModelContext",
+   "new": "RaxModelContext"
+  },
+  {
+   "old": "RunicModelContextRegistry",
+   "new": "RaxModelContextRegistry"
+  },
+  {
+   "old": "RunicModelTurnExceptionEventArgs",
+   "new": "RaxModelTurnExceptionEventArgs"
+  },
+  {
+   "old": "RunicNavigationPathPush",
+   "new": "RaxNavigationPathPush"
+  },
+  {
+   "old": "RunicNavigationPathTesting",
+   "new": "RaxNavigationPathTesting"
+  },
+  {
+   "old": "RunicNavigationReply",
+   "new": "RaxNavigationReply"
+  },
+  {
+   "old": "RunicNavigationRestore",
+   "new": "RaxNavigationRestore"
+  },
+  {
+   "old": "RunicNavigationServiceCollectionExtensions",
+   "new": "RaxNavigationServiceCollectionExtensions"
+  },
+  {
+   "old": "RunicNavigationTestExtensions",
+   "new": "RaxNavigationTestExtensions"
+  },
+  {
+   "old": "RunicNavigator",
+   "new": "RaxNavigator"
+  },
+  {
+   "old": "RunicNavigatorOptions",
+   "new": "RaxNavigatorOptions"
+  },
+  {
+   "old": "RunicNoFieldAttribute",
+   "new": "RaxNoFieldAttribute"
+  },
+  {
+   "old": "RunicOperationAdmissionKind",
+   "new": "RaxOperationAdmissionKind"
+  },
+  {
+   "old": "RunicOperationCancelKind",
+   "new": "RaxOperationCancelKind"
+  },
+  {
+   "old": "RunicOperationClose",
+   "new": "RaxOperationClose"
+  },
+  {
+   "old": "RunicOperationCloseAttribute",
+   "new": "RaxOperationCloseAttribute"
+  },
+  {
+   "old": "RunicOperationProgress",
+   "new": "RaxOperationProgress"
+  },
+  {
+   "old": "RunicOperationRetirement",
+   "new": "RaxOperationRetirement"
+  },
+  {
+   "old": "RunicOperationRetirementAttribute",
+   "new": "RaxOperationRetirementAttribute"
+  },
+  {
+   "old": "RunicOperationStatus",
+   "new": "RaxOperationStatus"
+  },
+  {
+   "old": "RunicOperationStatusKind",
+   "new": "RaxOperationStatusKind"
+  },
+  {
+   "old": "RunicOperationStreamPage",
+   "new": "RaxOperationStreamPage"
+  },
+  {
+   "old": "RunicPathChange",
+   "new": "RaxPathChange"
+  },
+  {
+   "old": "RunicPathChangeEntry",
+   "new": "RaxPathChangeEntry"
+  },
+  {
+   "old": "RunicPathChangeKind",
+   "new": "RaxPathChangeKind"
+  },
+  {
+   "old": "RunicPathWatcher",
+   "new": "RaxPathWatcher"
+  },
+  {
+   "old": "RunicPathWatcherOptions",
+   "new": "RaxPathWatcherOptions"
+  },
+  {
+   "old": "RunicPathWatchError",
+   "new": "RaxPathWatchError"
+  },
+  {
+   "old": "RunicPathWatchErrorKind",
+   "new": "RaxPathWatchErrorKind"
+  },
+  {
+   "old": "RunicPathWatchTester",
+   "new": "RaxPathWatchTester"
+  },
+  {
+   "old": "RunicPendingValidation",
+   "new": "RaxPendingValidation"
+  },
+  {
+   "old": "RunicPendingValidationExtensions",
+   "new": "RaxPendingValidationExtensions"
+  },
+  {
+   "old": "RunicPresentation",
+   "new": "RaxPresentation"
+  },
+  {
+   "old": "RunicPresentationScopedAttribute",
+   "new": "RaxPresentationScopedAttribute"
+  },
+  {
+   "old": "RunicPromisedFile",
+   "new": "RaxPromisedFile"
+  },
+  {
+   "old": "RunicPublicationAttribute",
+   "new": "RaxPublicationAttribute"
+  },
+  {
+   "old": "RunicPublicationKind",
+   "new": "RaxPublicationKind"
+  },
+  {
+   "old": "RunicPublicationMode",
+   "new": "RaxPublicationMode"
+  },
+  {
+   "old": "RunicQuery",
+   "new": "RaxQuery"
+  },
+  {
+   "old": "RunicQueryableRowSource",
+   "new": "RaxQueryableRowSource"
+  },
+  {
+   "old": "RunicQueryCollection",
+   "new": "RaxQueryCollection"
+  },
+  {
+   "old": "RunicQueryCollectionOptions",
+   "new": "RaxQueryCollectionOptions"
+  },
+  {
+   "old": "RunicQueryCollectionStatistics",
+   "new": "RaxQueryCollectionStatistics"
+  },
+  {
+   "old": "RunicQueryCollectionView",
+   "new": "RaxQueryCollectionView"
+  },
+  {
+   "old": "RunicQueryFields",
+   "new": "RaxQueryFields"
+  },
+  {
+   "old": "RunicQueryRows",
+   "new": "RaxQueryRows"
+  },
+  {
+   "old": "RunicRegionCollectionAttribute",
+   "new": "RaxRegionCollectionAttribute"
+  },
+  {
+   "old": "RunicRegionCollectionState",
+   "new": "RaxRegionCollectionState"
+  },
+  {
+   "old": "RunicRegionSlot",
+   "new": "RaxRegionSlot"
+  },
+  {
+   "old": "RunicRowConflicts",
+   "new": "RaxRowConflicts"
+  },
+  {
+   "old": "RunicRowEdit",
+   "new": "RaxRowEdit"
+  },
+  {
+   "old": "RunicRowEditorAttribute",
+   "new": "RaxRowEditorAttribute"
+  },
+  {
+   "old": "RunicRowLoad",
+   "new": "RaxRowLoad"
+  },
+  {
+   "old": "RunicRowPage",
+   "new": "RaxRowPage"
+  },
+  {
+   "old": "RunicRowRange",
+   "new": "RaxRowRange"
+  },
+  {
+   "old": "RunicServedBlob",
+   "new": "RaxServedBlob"
+  },
+  {
+   "old": "RunicServeOnlyApplication",
+   "new": "RaxServeOnlyApplication"
+  },
+  {
+   "old": "RunicServeOnlyClipboard",
+   "new": "RaxServeOnlyClipboard"
+  },
+  {
+   "old": "RunicServeOnlyContextMenus",
+   "new": "RaxServeOnlyContextMenus"
+  },
+  {
+   "old": "RunicServeOnlyFileDialogs",
+   "new": "RaxServeOnlyFileDialogs"
+  },
+  {
+   "old": "RunicServeOnlyMessageBoxes",
+   "new": "RaxServeOnlyMessageBoxes"
+  },
+  {
+   "old": "RunicServeOnlyTestPlatform",
+   "new": "RaxServeOnlyTestPlatform"
+  },
+  {
+   "old": "RunicServeOnlyTestPlatformAttribute",
+   "new": "RaxServeOnlyTestPlatformAttribute"
+  },
+  {
+   "old": "RunicSharedClientAttribute",
+   "new": "RaxSharedClientAttribute"
+  },
+  {
+   "old": "RunicSidePanelClosedEventArgs",
+   "new": "RaxSidePanelClosedEventArgs"
+  },
+  {
+   "old": "RunicSidePanelCloseReason",
+   "new": "RaxSidePanelCloseReason"
+  },
+  {
+   "old": "RunicSidePanelEdge",
+   "new": "RaxSidePanelEdge"
+  },
+  {
+   "old": "RunicSidePanelOptions",
+   "new": "RaxSidePanelOptions"
+  },
+  {
+   "old": "RunicSidePanelRefusal",
+   "new": "RaxSidePanelRefusal"
+  },
+  {
+   "old": "RunicSidePanelResult",
+   "new": "RaxSidePanelResult"
+  },
+  {
+   "old": "RunicSortKey",
+   "new": "RaxSortKey"
+  },
+  {
+   "old": "RunicStateTracker",
+   "new": "RaxStateTracker"
+  },
+  {
+   "old": "RunicTestClipboard",
+   "new": "RaxTestClipboard"
+  },
+  {
+   "old": "RunicTestComponent",
+   "new": "RaxTestComponent"
+  },
+  {
+   "old": "RunicTestContextMenus",
+   "new": "RaxTestContextMenus"
+  },
+  {
+   "old": "RunicTestDialogAnswer",
+   "new": "RaxTestDialogAnswer"
+  },
+  {
+   "old": "RunicTestDialogKind",
+   "new": "RaxTestDialogKind"
+  },
+  {
+   "old": "RunicTestDialogRequest",
+   "new": "RaxTestDialogRequest"
+  },
+  {
+   "old": "RunicTestFile",
+   "new": "RaxTestFile"
+  },
+  {
+   "old": "RunicTestFileDialogs",
+   "new": "RaxTestFileDialogs"
+  },
+  {
+   "old": "RunicTestGuest",
+   "new": "RaxTestGuest"
+  },
+  {
+   "old": "RunicTestHost",
+   "new": "RaxTestHost"
+  },
+  {
+   "old": "RunicTestHostedWindow",
+   "new": "RaxTestHostedWindow"
+  },
+  {
+   "old": "RunicTestHostOptions",
+   "new": "RaxTestHostOptions"
+  },
+  {
+   "old": "RunicTestLaunchRequest",
+   "new": "RaxTestLaunchRequest"
+  },
+  {
+   "old": "RunicTestMessageBoxes",
+   "new": "RaxTestMessageBoxes"
+  },
+  {
+   "old": "RunicTestNavigationEntry",
+   "new": "RaxTestNavigationEntry"
+  },
+  {
+   "old": "RunicTestNotifications",
+   "new": "RaxTestNotifications"
+  },
+  {
+   "old": "RunicTestOperation",
+   "new": "RaxTestOperation"
+  },
+  {
+   "old": "RunicTestOutcome",
+   "new": "RaxTestOutcome"
+  },
+  {
+   "old": "RunicTestPlatform",
+   "new": "RaxTestPlatform"
+  },
+  {
+   "old": "RunicTestPlatformEvent",
+   "new": "RaxTestPlatformEvent"
+  },
+  {
+   "old": "RunicTestPlatformServiceCollectionExtensions",
+   "new": "RaxTestPlatformServiceCollectionExtensions"
+  },
+  {
+   "old": "RunicTestPresentation",
+   "new": "RaxTestPresentation"
+  },
+  {
+   "old": "RunicTestPresentationKind",
+   "new": "RaxTestPresentationKind"
+  },
+  {
+   "old": "RunicTestPresentationRequest",
+   "new": "RaxTestPresentationRequest"
+  },
+  {
+   "old": "RunicTestRowSource",
+   "new": "RaxTestRowSource"
+  },
+  {
+   "old": "RunicTestWindow",
+   "new": "RaxTestWindow"
+  },
+  {
+   "old": "RunicTestWindowPresentation",
+   "new": "RaxTestWindowPresentation"
+  },
+  {
+   "old": "RunicTestWindowPresentationServiceCollectionExtensions",
+   "new": "RaxTestWindowPresentationServiceCollectionExtensions"
+  },
+  {
+   "old": "RunicTextChange",
+   "new": "RaxTextChange"
+  },
+  {
+   "old": "RunicTextReference",
+   "new": "RaxTextReference"
+  },
+  {
+   "old": "RunicTextSplice",
+   "new": "RaxTextSplice"
+  },
+  {
+   "old": "RunicTranslationsBuilderExtensions",
+   "new": "RaxTranslationsBuilderExtensions"
+  },
+  {
+   "old": "RunicTranslationsOptions",
+   "new": "RaxTranslationsOptions"
+  },
+  {
+   "old": "RunicTranslationsServiceCollectionExtensions",
+   "new": "RaxTranslationsServiceCollectionExtensions"
+  },
+  {
+   "old": "RunicTranslationsServiceProviderExtensions",
+   "new": "RaxTranslationsServiceProviderExtensions"
+  },
+  {
+   "old": "RunicUnionAttribute",
+   "new": "RaxUnionAttribute"
+  },
+  {
+   "old": "RunicUnionCaseAttribute",
+   "new": "RaxUnionCaseAttribute"
+  },
+  {
+   "old": "RunicUpload",
+   "new": "RaxUpload"
+  },
+  {
+   "old": "RunicValidationMember",
+   "new": "RaxValidationMember"
+  },
+  {
+   "old": "RunicValidationMessage",
+   "new": "RaxValidationMessage"
+  },
+  {
+   "old": "RunicValidationOptions",
+   "new": "RaxValidationOptions"
+  },
+  {
+   "old": "RunicValidationResult",
+   "new": "RaxValidationResult"
+  },
+  {
+   "old": "RunicView",
+   "new": "RaxView"
+  },
+  {
+   "old": "RunicViewContractAttribute",
+   "new": "RaxViewContractAttribute"
+  },
+  {
+   "old": "RunicViewDriver",
+   "new": "RaxViewDriver"
+  },
+  {
+   "old": "RunicViewHost",
+   "new": "RaxViewHost"
+  },
+  {
+   "old": "RunicViewHostState",
+   "new": "RaxViewHostState"
+  },
+  {
+   "old": "RunicViewPublication",
+   "new": "RaxViewPublication"
+  },
+  {
+   "old": "RunicViewRequest",
+   "new": "RaxViewRequest"
+  },
+  {
+   "old": "RunicViewsHotReload",
+   "new": "RaxViewsHotReload"
+  },
+  {
+   "old": "RunicViewsMenuTitles",
+   "new": "RaxViewsMenuTitles"
+  },
+  {
+   "old": "RunicViewState",
+   "new": "RaxViewState"
+  },
+  {
+   "old": "RunicViewsTelemetry",
+   "new": "RaxViewsTelemetry"
+  },
+  {
+   "old": "RunicViewsTranslations",
+   "new": "RaxViewsTranslations"
+  },
+  {
+   "old": "RunicViewsTranslationsServiceCollectionExtensions",
+   "new": "RaxViewsTranslationsServiceCollectionExtensions"
+  },
+  {
+   "old": "RunicWatchTarget",
+   "new": "RaxWatchTarget"
+  },
+  {
+   "old": "RunicWebView",
+   "new": "RaxWebView"
+  },
+  {
+   "old": "RunicWindow",
+   "new": "RaxWindow"
+  },
+  {
+   "old": "RunicWindowActivity",
+   "new": "RaxWindowActivity"
+  },
+  {
+   "old": "RunicWindowActivityChangedEventArgs",
+   "new": "RaxWindowActivityChangedEventArgs"
+  },
+  {
+   "old": "RunicWindowCloseResult",
+   "new": "RaxWindowCloseResult"
+  },
+  {
+   "old": "RunicWindowConfigurationException",
+   "new": "RaxWindowConfigurationException"
+  },
+  {
+   "old": "RunicWindowDiagnostic",
+   "new": "RaxWindowDiagnostic"
+  },
+  {
+   "old": "RunicWindowDiagnosticSeverity",
+   "new": "RaxWindowDiagnosticSeverity"
+  },
+  {
+   "old": "RunicWindowHostExtensions",
+   "new": "RaxWindowHostExtensions"
+  },
+  {
+   "old": "RunicWindowModality",
+   "new": "RaxWindowModality"
+  },
+  {
+   "old": "RunicWindowOpening",
+   "new": "RaxWindowOpening"
+  },
+  {
+   "old": "RunicWindowOptions",
+   "new": "RaxWindowOptions"
+  },
+  {
+   "old": "RunicWindowParameter",
+   "new": "RaxWindowParameter"
+  },
+  {
+   "old": "RunicWindowPlacement",
+   "new": "RaxWindowPlacement"
+  },
+  {
+   "old": "RunicWindowPresentationExtensions",
+   "new": "RaxWindowPresentationExtensions"
+  },
+  {
+   "old": "RunicWindowPresentationFeatures",
+   "new": "RaxWindowPresentationFeatures"
+  },
+  {
+   "old": "RunicWindowPresentationRequest",
+   "new": "RaxWindowPresentationRequest"
+  },
+  {
+   "old": "RunicWindowPresentationRequestKind",
+   "new": "RaxWindowPresentationRequestKind"
+  },
+  {
+   "old": "RunicWindowResult",
+   "new": "RaxWindowResult"
+  },
+  {
+   "old": "RunicWindowsChange",
+   "new": "RaxWindowsChange"
+  },
+  {
+   "old": "RunicWindowsChangedEventArgs",
+   "new": "RaxWindowsChangedEventArgs"
+  },
+  {
+   "old": "RunicWindowServiceCollectionExtensions",
+   "new": "RaxWindowServiceCollectionExtensions"
+  },
+  {
+   "old": "RunicWindowServiceExtensions",
+   "new": "RaxWindowServiceExtensions"
+  },
+  {
+   "old": "RunicWindowTestHost",
+   "new": "RaxWindowTestHost"
+  },
+  {
+   "old": "RunicWindowTestHostOptions",
+   "new": "RaxWindowTestHostOptions"
+  },
+  {
+   "old": "RunicWindowValidationResult",
+   "new": "RaxWindowValidationResult"
+  },
+  {
+   "old": "RunicWpfNavigationOptions",
+   "new": "RaxWpfNavigationOptions"
+  },
+  {
+   "old": "RunicWpfNavigationServiceCollectionExtensions",
+   "new": "RaxWpfNavigationServiceCollectionExtensions"
+  },
+  {
+   "old": "ToRunicPlacement",
+   "new": "ToRaxPlacement"
+  },
+  {
+   "old": "WithRunicModelContext",
+   "new": "WithRaxModelContext"
+  }
+ ]
+}
