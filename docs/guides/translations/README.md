@@ -352,7 +352,7 @@ through standard LSP (protocol revision 2), without client code of its own.
   group's name, and one "Inline into ../en.ramf2" per ancestor resource of the
   same locale. A client without the `delete` resource operation, such as Visual
   Studio 2026, gets Inline Resource as an edit that empties the inlined file.
-- The `runic.*` refactoring commands apply their edits through
+- The `rax.*` refactoring commands apply their edits through
   `workspace/applyEdit`, and the server registers its file watchers with
   clients that support it (and watches itself for those that cannot).
 
@@ -382,28 +382,28 @@ and earlier cannot use the `0.15` language server:
   LSP, so **Inline into ../en.ramf2 (leaves en.ramf2 empty)** empties the child
   file; once that file and the ancestor are saved, DevKit deletes it through its
   project item, so Solution Explorer and source control follow, and says so in
-  the **Runic Translations** Output pane. Only the emptied file is deleted, and
+  the **Runic Artifex Translations** Output pane. Only the emptied file is deleted, and
   only while it is saved and empty: undo the Inline or write into it and it
   stays. When the server refuses a rename (an invalid name, a catalog that does
   not compile), Visual Studio closes the rename box without a message; DevKit
   shows the server's reason in an InfoBar, the status bar and the Output pane.
-- **Visual Studio's Tools → Runic** also has **Export XLIFF…**, **Import XLIFF
+- **Visual Studio's Tools → Runic Artifex** also has **Export XLIFF…**, **Import XLIFF
   (Dry Run)…**, **Import .resx or i18next Catalog…**, **Override Library
-  Message…** and translation status, and **Tools → Options → Runic DevKit**
+  Message…** and translation status, and **Tools → Options → Runic Artifex DevKit**
   sets the .NET executable, the language server assembly and its trace.
 - **Visual Studio asks before it starts the language server outside the
   solution** (0.23). A tool manifest in the open solution's folder starts it as
   before. For a manifest anywhere else, DevKit first asks whether you trust
   that folder, because `dotnet` uses its `global.json`, NuGet configuration
   and tool manifest. A Yes is remembered for the folder; after a No,
-  **Tools → Runic → Restart Language Server** asks again. VS Code runs the
+  **Tools → Runic Artifex → Restart Language Server** asks again. VS Code runs the
   extension only in trusted workspaces.
 
 Install them from their Marketplaces: in VS Code
 [runic-artifex.runic-devkit](https://marketplace.visualstudio.com/items?itemName=runic-artifex.runic-devkit),
 and in Visual Studio 2026
 [runic-artifex.runic-devkit-vs](https://marketplace.visualstudio.com/items?itemName=runic-artifex.runic-devkit-vs)
-(Extensions → Manage Extensions, search for "Runic DevKit"). Both VSIX files
+(Extensions → Manage Extensions, search for "Runic Artifex DevKit"). Both VSIX files
 are also on the
 [editors 0.24.0 release](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.24.0).
 The [VS Code](https://github.com/Runic-Artifex/runic-editors/blob/v0.24.0/vscode/README.md)
