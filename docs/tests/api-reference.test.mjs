@@ -421,9 +421,12 @@ test('signatures carry nullable reference annotations', () => {
   // Since 0.19.0 the Bridge descriptors are no longer generic over the
   // ViewModel (sdk#901), so the constraint is checked on a query
   // collection instead.
-  const descriptor = models['dotnet/RunicArtifex.Application.Views.json'].types.find(
+  const descriptor = models[
+    'dotnet/RunicArtifex.Application.Views.json'
+  ].types.find(
     (type) =>
-      type.id === 'T:RunicArtifex.Application.Views.Generated.CommandDescriptor',
+      type.id ===
+      'T:RunicArtifex.Application.Views.Generated.CommandDescriptor',
   );
   const text = (parts) =>
     parts.map((part) => (typeof part === 'string' ? part : part[0])).join('');
@@ -432,8 +435,11 @@ test('signatures carry nullable reference annotations', () => {
     text(execute.signature),
     'public Func<object, CancellationToken, object?, Task>? ExecuteAsync { get; init; }',
   );
-  const collection = models['dotnet/RunicArtifex.Application.Views.json'].types.find(
-    (type) => type.id === 'T:RunicArtifex.Application.Views.RaxQueryCollection`2',
+  const collection = models[
+    'dotnet/RunicArtifex.Application.Views.json'
+  ].types.find(
+    (type) =>
+      type.id === 'T:RunicArtifex.Application.Views.RaxQueryCollection`2',
   );
   assert.equal(
     text(collection.signature),

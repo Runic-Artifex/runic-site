@@ -78,14 +78,14 @@ length, or whose ZIP entry is damaged, fails when it is opened;
 `ReadAsync`, for an archive file loaded at run time, still check every asset
 before they return.
 
-| Property                          | Use                                                                                                                                                              |
-| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `RaxAssetsDist`                 | Folder to pack and embed.                                                                                                                                        |
-| `RaxAssetsEntryPoint`           | Entry document inside the folder. Defaults to `index.html`.                                                                                                      |
+| Property                        | Use                                                                                                                                                            |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `RaxAssetsDist`                 | Folder to pack and embed.                                                                                                                                      |
+| `RaxAssetsEntryPoint`           | Entry document inside the folder. Defaults to `index.html`.                                                                                                    |
 | `RaxAssetsDistExclude`          | Paths to leave out, separated by semicolons. Defaults to `rax-assets.zip`; setting it replaces the default, so list that file again if the folder contains it. |
-| `RaxAssetsDefaultExcludes`      | Since 0.11.0, `true` by default: `.git` directories and files whose names start with `.env` are never packed. Set `false` to pack them.                          |
+| `RaxAssetsDefaultExcludes`      | Since 0.11.0, `true` by default: `.git` directories and files whose names start with `.env` are never packed. Set `false` to pack them.                        |
 | `RaxAssetsEmbeddedArchive`      | Embed an archive that was packed in a separate step (see below) instead of `RaxAssetsDist`.                                                                    |
-| `RaxAssetsEmbeddedResourceName` | Resource name, if not `RunicArtifex.Assets.StaticFiles`. Pass the same name to `ReadEmbedded`.                                                                          |
+| `RaxAssetsEmbeddedResourceName` | Resource name, if not `RunicArtifex.Assets.StaticFiles`. Pass the same name to `ReadEmbedded`.                                                                 |
 
 Hashed file names, such as Vite's `index-Cf3tzbYH.js`, are cached as immutable.
 Every other file, including `index.html`, is revalidated with its entity tag.

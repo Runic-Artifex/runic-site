@@ -26,8 +26,8 @@ parser. Presentation with Spectre.Console is an optional package.
 All packages release together. Keep the optional packages on exactly the same
 version as the core package.
 
-| Package                       | Purpose                                                                        |
-| ----------------------------- | ------------------------------------------------------------------------------ |
+| Package                              | Purpose                                                                        |
+| ------------------------------------ | ------------------------------------------------------------------------------ |
 | `RunicArtifex.CommandLine`           | Commands, parsing, execution, hosting and output. Includes the generator.      |
 | `RunicArtifex.CommandLine.Spectre`   | Optional Spectre.Console presentation: styled help, tables, progress, prompts. |
 | `RunicArtifex.CommandLine.Processes` | Optional bounded execution of local child processes.                           |

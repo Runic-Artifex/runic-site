@@ -70,9 +70,9 @@
         <code>hello</code>. The release candidates <code>1.0.0-rc.N</code> start
         when Runic is ready and take only fixes, stabilization and
         documentation.
-        <code>RunicArtifex.Application.Views.CsWebUi</code> keeps a prerelease version
-        of its own while the CS-WebUI release it depends on is a prerelease, and
-        the new <code>RunicArtifex.Spelling</code> is a preview too.
+        <code>RunicArtifex.Application.Views.CsWebUi</code> keeps a prerelease
+        version of its own while the CS-WebUI release it depends on is a
+        prerelease, and the new <code>RunicArtifex.Spelling</code> is a preview too.
       </p>
     </Notice>
     <DocSection title="Version numbers" id="versions">
@@ -125,8 +125,8 @@
         <li>
           Command-line commands, options, exit codes and versioned JSON
           contracts such as <code>rax.create/2</code> or
-          <code>rax.application.tool.doctor/1</code>. A changed contract gets
-          a new identifier and the old one stays until the next major.
+          <code>rax.application.tool.doctor/1</code>. A changed contract gets a
+          new identifier and the old one stays until the next major.
           Human-readable output is not a contract.
         </li>
         <li>
@@ -206,12 +206,13 @@
         Intel Macs (<code>osx-x64</code>) are not a Runic target since 0.12.0:
         CI runs only the latest macOS on Apple silicon, and
         <code>dotnet rax package macos</code> builds no universal bundle.
-        <code>RunicArtifex.Platform.Administration.Windows</code> supports Windows x64
-        only, by policy; no arm64 or x86 support is planned. On Windows on Arm,
-        publish it for <code>win-x64</code>. Managed packages and Command Line
-        apps run wherever .NET 10 does; Command Line NativeAOT apps are
-        supported on the RIDs its CI publishes. On musl, Runic Desktop needs an
-        Alpine release that .NET 10 supports, with GTK 3 and WebKitGTK 4.1.
+        <code>RunicArtifex.Platform.Administration.Windows</code> supports
+        Windows x64 only, by policy; no arm64 or x86 support is planned. On
+        Windows on Arm, publish it for <code>win-x64</code>. Managed packages
+        and Command Line apps run wherever .NET 10 does; Command Line NativeAOT
+        apps are supported on the RIDs its CI publishes. On musl, Runic Desktop
+        needs an Alpine release that .NET 10 supports, with GTK 3 and WebKitGTK
+        4.1.
       </p>
     </DocSection>
     <DocSection title=".NET versions" id="dotnet">
@@ -262,11 +263,11 @@
         <li>
           <strong>Preview:</strong>
           <code>RunicArtifex.Application.Views.CsWebUi</code> and, since 0.23.0,
-          <code>RunicArtifex.Spelling</code> are the preview packages. They ship with
-          each release on a prerelease version of their own, outside the 1.0
-          promise, and may change in any release:
-          <code>RunicArtifex.Application.Views.CsWebUi</code> because it depends on the
-          prerelease <code>CsWebUi</code>.
+          <code>RunicArtifex.Spelling</code> are the preview packages. They ship
+          with each release on a prerelease version of their own, outside the
+          1.0 promise, and may change in any release:
+          <code>RunicArtifex.Application.Views.CsWebUi</code> because it depends
+          on the prerelease <code>CsWebUi</code>.
         </li>
       </ul>
     </DocSection>

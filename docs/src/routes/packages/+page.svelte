@@ -38,8 +38,7 @@
         Each goal lists the smallest set of packages that reaches it. Run .NET
         package commands from your project directory and npm commands from your
         frontend directory. Runic Translations and Runic Command Line have their
-        own <a
-          href={resolve('/products/[slug]', { slug: 'translations' })}
+        own <a href={resolve('/products/[slug]', { slug: 'translations' })}
           >Translations</a
         >
         and

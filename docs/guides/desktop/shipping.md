@@ -226,11 +226,11 @@ change with every release, with .NET and with your own code, so
 Template choices change the framework-dependent `linux-x64` size of the Desktop
 template as well:
 
-| Choice                     | Desktop | Cost                                                                                                                                                                                                          |
-| -------------------------- | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--desktop-server kestrel` |     9.2 | No native server, and ASP.NET Core comes from the shared ASP.NET Core runtime, which the machine must have in addition to the .NET runtime. Its NativeAOT executable is 15.5 MB.                              |
+| Choice                     | Desktop | Cost                                                                                                                                                                                                                 |
+| -------------------------- | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--desktop-server kestrel` |     9.2 | No native server, and ASP.NET Core comes from the shared ASP.NET Core runtime, which the machine must have in addition to the .NET runtime. Its NativeAOT executable is 15.5 MB.                                     |
 | `--linux-gtk 4`            |    17.7 | The GirCore GTK 4 bindings add 6.8 MB and `RunicArtifex.Desktop.Gtk4` 0.2 MB. Windows and macOS publishes leave the bindings out (`win-x64`: 11.3). NativeAOT keeps about 1.5 MB of them: the executable is 13.9 MB. |
-| `--view-models toolkit`    |     8.6 | CommunityToolkit.Mvvm instead of the default ReactiveUI saves 2.1 MB on either host (CS-WebUI: 4.0 MB), almost all of it ReactiveUI's and Splat's assemblies.                                                 |
+| `--view-models toolkit`    |     8.6 | CommunityToolkit.Mvvm instead of the default ReactiveUI saves 2.1 MB on either host (CS-WebUI: 4.0 MB), almost all of it ReactiveUI's and Splat's assemblies.                                                        |
 
 NativeAOT gives one native executable per runtime identifier (RID); it is what
 `dotnet rax package` publishes and what Runic CI publishes on every platform.
@@ -630,8 +630,8 @@ was exported as `<ApplicationId>.<extension>` with the `Owner` rank. Any other
 extension is still the application's own type, exported with `Owner`. Two
 properties adjust it:
 
-| Property                      | Default     | Purpose                                                                                                                                                                |
-| ----------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Property                    | Default     | Purpose                                                                                                                                                                |
+| --------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `RaxMacFileTypeHandlerRank` | `Alternate` | `Default` asks to be the default application for the types the application does not own.                                                                               |
 | `RaxMacFileTypeIdentifiers` | none        | `.extension=identifier` pairs, separated by `;`, for types another application or the system declares that the built-in list does not know, such as `.log=public.log`. |
 

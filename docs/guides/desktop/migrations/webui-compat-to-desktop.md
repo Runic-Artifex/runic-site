@@ -13,7 +13,7 @@ low-level presentation transport of `DesktopSurface` internal.
 | `WebUiApplication` process globals          | immutable `DesktopHostOptions` and `await using DesktopHost`                    | configuration and shutdown belong to one host                                |
 | `WebUiWindow` server/content state          | `DesktopSurface`                                                                | content, connections, requests, and sessions share one isolated namespace    |
 | `WebUiWindow` browser/WebView state         | `DesktopWindow`                                                                 | closing a presentation no longer implicitly closes its surface               |
-| `BindAsync`                                 | ViewModel commands and operations of a `RaxWindow<T>` over the Bridge         | the generated TypeScript client is typed, and Views report typed errors      |
+| `BindAsync`                                 | ViewModel commands and operations of a `RaxWindow<T>` over the Bridge           | the generated TypeScript client is typed, and Views report typed errors      |
 | `WebUiEvent`                                | the Bridge call of a generated client; `DesktopConnectionEvent` for connections | invocations and sessions are not exposed; count pages with `ConnectionCount` |
 | `WebUiResult`                               | the command's or operation's typed result                                       | the Bridge carries the ViewModel's own types                                 |
 | `WebUiContent` / `WebUiFileHandler`         | `ContentResponse` / `ContentHandler`                                            | handlers receive request-scoped services and cancellation                    |
@@ -83,11 +83,11 @@ maps the removed surface members:
 
 | SDK 0.9                                                                            | SDK 0.10.0                                                                                             |
 | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `surface.RegisterCapability(name, handler)` and `PresentationResult`               | ViewModel commands and operations over the Bridge (`RunicArtifex.Application.Views.Desktop`)                  |
+| `surface.RegisterCapability(name, handler)` and `PresentationResult`               | ViewModel commands and operations over the Bridge (`RunicArtifex.Application.Views.Desktop`)           |
 | `surface.RunJavaScriptAsync(script)`                                               | `await surface.ExecuteJavaScriptAsync(script + "; return '';")`                                        |
 | `surface.NavigateAsync(url)`, `surface.SendAsync(…)`, `PresentationSession`        | No public replacement; navigate with the window's content or through Views                             |
 | `surface.SubscribeConnectionEvents(invocation => …)` with `PresentationInvocation` | `surface.SubscribeConnectionEvents(connection => …)` with `DesktopConnectionEvent` (`Kind`, `Surface`) |
-| `#pragma warning disable RAXDESK101`                                             | Remove it; `ExecuteJavaScriptAsync`, `ConnectionCount` and `SubscribeConnectionEvents` are stable      |
+| `#pragma warning disable RAXDESK101`                                               | Remove it; `ExecuteJavaScriptAsync`, `ConnectionCount` and `SubscribeConnectionEvents` are stable      |
 
 `WaitForCloseAsync` completes when the window closes, while the platform
 window loop stays responsive, including AppKit's main-thread loop on macOS.

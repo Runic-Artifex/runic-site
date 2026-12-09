@@ -198,14 +198,14 @@ configuration's "Before launch" list as an external tool, and debug the
 configurations for the C# extension (`ms-dotnettools.csharp`; C# Dev Kit is
 not needed):
 
-| Configuration                             | What it does                                                                                                                                                                                               |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Window`                                  | Runs the `rax: dev --no-window` task until `[dev] Ready`, builds, and starts the Window under the debugger.                                                                                              |
-| `Attach to the Window (dotnet rax dev)` | Runs the `rax: dev` task and attaches to the Window process.                                                                                                                                             |
-| `Window + WebView2 (Windows)`             | Runic Desktop on Windows: the Window with WebView2's endpoint on port 9222, and VS Code's JavaScript debugger attached to the page, so breakpoints in `Frontend/src` stop too.                             |
-| `Window + WebKitGTK (Linux)`              | Runic Desktop on Linux (since 0.21): the same with WebKitGTK, through `dotnet rax dev`'s CDP adapter on port 9222.                                                                                       |
-| `Attach to the page (JavaScript)`         | VS Code's JavaScript debugger on port 9222 alone: the Window that `dotnet rax dev` started on Linux, or a WebView2 Window started with the port on Windows.                                              |
-| `Window in Chrome`                        | Every OS (since 0.21): runs `dotnet rax dev --browser` and opens the Window's page in Chrome under VS Code's JavaScript debugger ([the page in Chrome](#the-page-in-chrome-dotnet-rax-dev---browser)). |
+| Configuration                           | What it does                                                                                                                                                                                           |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Window`                                | Runs the `rax: dev --no-window` task until `[dev] Ready`, builds, and starts the Window under the debugger.                                                                                            |
+| `Attach to the Window (dotnet rax dev)` | Runs the `rax: dev` task and attaches to the Window process.                                                                                                                                           |
+| `Window + WebView2 (Windows)`           | Runic Desktop on Windows: the Window with WebView2's endpoint on port 9222, and VS Code's JavaScript debugger attached to the page, so breakpoints in `Frontend/src` stop too.                         |
+| `Window + WebKitGTK (Linux)`            | Runic Desktop on Linux (since 0.21): the same with WebKitGTK, through `dotnet rax dev`'s CDP adapter on port 9222.                                                                                     |
+| `Attach to the page (JavaScript)`       | VS Code's JavaScript debugger on port 9222 alone: the Window that `dotnet rax dev` started on Linux, or a WebView2 Window started with the port on Windows.                                            |
+| `Window in Chrome`                      | Every OS (since 0.21): runs `dotnet rax dev --browser` and opens the Window's page in Chrome under VS Code's JavaScript debugger ([the page in Chrome](#the-page-in-chrome-dotnet-rax-dev---browser)). |
 
 The tasks put `dev`'s failures (`RAXDEV` codes), build errors and, since
 0.23, the frontend's compile errors (`RAXVITE008`) in the Problems panel. Since
@@ -362,7 +362,7 @@ are not changed. To debug a release build's page that way, run it with
 | ----------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | WebView2          | Windows                                                            | F12, Ctrl+Shift+I, Inspect from the page's context menu, Open DevTools in the window's system menu (Alt+Space), the template's View ▸ Developer Tools, or `DesktopWindow.OpenDevToolsAsync()` | A DevTools Protocol endpoint on request (below); DevTools extensions in Development (below)                                            |
 | WKWebView         | macOS 13.3 and later                                               | Safari ▸ Develop ▸ your Mac ▸ the window's page (turn on "Show features for web developers" in Safari's Advanced settings)                                                                    | Safari's Web Inspector only; no DevTools Protocol endpoint                                                                             |
-| WebKitGTK         | Linux (GTK 3 and GTK 4)                                            | Inspect Element from the page's context menu (WebKit's Web Inspector, docked or detached), the template's View ▸ Developer Tools, or `DesktopWindow.OpenDevToolsAsync()`                      | A DevTools Protocol endpoint for JavaScript debuggers under `dotnet rax dev` (below), and WebKit's remote inspector                  |
+| WebKitGTK         | Linux (GTK 3 and GTK 4)                                            | Inspect Element from the page's context menu (WebKit's Web Inspector, docked or detached), the template's View ▸ Developer Tools, or `DesktopWindow.OpenDevToolsAsync()`                      | A DevTools Protocol endpoint for JavaScript debuggers under `dotnet rax dev` (below), and WebKit's remote inspector                    |
 | Installed browser | CS-WebUI's default, and Runic Desktop's fallback without a WebView | The browser's own F12                                                                                                                                                                         | The browser's own rules: Runic's policy does not apply; a Chromium browser's DevTools Protocol endpoint on request (since 0.22, below) |
 
 - **WebView2 endpoint.** WebView2 opens a Chrome DevTools Protocol endpoint
@@ -460,11 +460,11 @@ the page runs in a Chromium browser on every OS.
 Breakpoints in `Frontend/src` stop in your IDE through the development server's
 source maps when its JavaScript debugger reaches the page:
 
-| OS      | Route                                                                                                           | VS Code configuration                                                                                                                 |
-| ------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Windows | WebView2's DevTools Protocol endpoint on port 9222 ([above](#the-browsers-developer-tools-per-engine))          | `Window + WebView2 (Windows)`, `Attach to the page (JavaScript)`; in Visual Studio, Runic DevKit's [Debug the Window](#visual-studio) |
+| OS      | Route                                                                                                         | VS Code configuration                                                                                                                 |
+| ------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Windows | WebView2's DevTools Protocol endpoint on port 9222 ([above](#the-browsers-developer-tools-per-engine))        | `Window + WebView2 (Windows)`, `Attach to the page (JavaScript)`; in Visual Studio, Runic DevKit's [Debug the Window](#visual-studio) |
 | Linux   | `dotnet rax dev`'s CDP adapter for WebKitGTK on port 9222 (since 0.21, out of preview since 0.23)             | `Window + WebKitGTK (Linux)`, `Attach to the page (JavaScript)`                                                                       |
-| Any     | A CS-WebUI Window's Chrome or Edge on its DevTools Protocol endpoint (since 0.23)                               | An `attach` configuration of your own ([below](#cs-webui-pages-in-a-javascript-debugger))                                             |
+| Any     | A CS-WebUI Window's Chrome or Edge on its DevTools Protocol endpoint (since 0.23)                             | An `attach` configuration of your own ([below](#cs-webui-pages-in-a-javascript-debugger))                                             |
 | Any     | The Window's page in Chrome or Edge with `dotnet rax dev --browser` (since 0.21); the only IDE route on macOS | `Window in Chrome`                                                                                                                    |
 
 ### On Linux: the CDP adapter
@@ -705,13 +705,13 @@ untrimmed builds: a trimmed or NativeAOT publish turns the
 the endpoint and its HTTP client, and such a build opens no endpoint even in
 Development.
 
-| Start                                                                                                       | Port             | Where to find it                                                                                                               |
-| ----------------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Start                                                                                                     | Port             | Where to find it                                                                                                               |
+| --------------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `dotnet rax dev` in a terminal                                                                            | None             | `[dev] Debugging:` says how to ask for one                                                                                     |
 | `dotnet rax dev --debug-endpoint` (for an IDE to pass when it starts `dev`)                               | A free one (`0`) | `[dev] Debugging:` and the session file's `debugEndpoints` (`"engine": "chromium"`), while the browser runs                    |
 | `dotnet rax dev --no-window`, then the IDE starts the Window with the session file's `window.environment` | 9225             | `debugEndpoints`, for the session; if something holds 9225, `dev` warns and lists it under `unavailableDebugEndpoints` instead |
-| The template's `<Project> (CS-WebUI script debugging)` profile                                              | 9225             | The profile, and the Window's warning if it had to use another port                                                            |
-| `dotnet rax dev -e RAX_WEBUI_REMOTE_DEBUGGING_PORT=<port>`                                              | Yours            | `[dev] Debugging:` and `debugEndpoints` once the Window confirms it                                                            |
+| The template's `<Project> (CS-WebUI script debugging)` profile                                            | 9225             | The profile, and the Window's warning if it had to use another port                                                            |
+| `dotnet rax dev -e RAX_WEBUI_REMOTE_DEBUGGING_PORT=<port>`                                                | Yours            | `[dev] Debugging:` and `debugEndpoints` once the Window confirms it                                                            |
 
 A fixed port is reported only once `/json/version` answers on 127.0.0.1 and,
 on Linux, no other user listens there; on CS-WebUI the browser process that

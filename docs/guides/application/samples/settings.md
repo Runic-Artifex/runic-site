@@ -6,12 +6,12 @@ preferences, such as dark mode.
 
 ## Two different things
 
-|                | App settings                        | `IDesktopSettings`                                           |
-| -------------- | ----------------------------------- | ------------------------------------------------------------ |
-| Owner          | Your application                    | The operating system and the user's desktop                  |
-| Examples       | Recent files, window size, a theme  | Light or dark scheme, accent color, reduced motion           |
-| Read or write  | Both                                | Read only                                                    |
-| Where it lives | A file in the app's data folder     | Windows settings, macOS AppKit, xdg-desktop-portal           |
+|                | App settings                        | `IDesktopSettings`                                                |
+| -------------- | ----------------------------------- | ----------------------------------------------------------------- |
+| Owner          | Your application                    | The operating system and the user's desktop                       |
+| Examples       | Recent files, window size, a theme  | Light or dark scheme, accent color, reduced motion                |
+| Read or write  | Both                                | Read only                                                         |
+| Where it lives | A file in the app's data folder     | Windows settings, macOS AppKit, xdg-desktop-portal                |
 | Runic API      | None needed: plain .NET file access | `RunicArtifex.Platform`, registered by `AddRaxPlatformServices()` |
 
 A setting such as "Theme: follow the system, light or dark" uses both: the app

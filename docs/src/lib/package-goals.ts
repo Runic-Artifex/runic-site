@@ -139,7 +139,10 @@ export const packageGoals: readonly PackageGoal[] = [
     summary:
       'Runic Desktop hosts embedded WebViews in native windows; the platform packages add file dialogs, notifications, appearance and inhibition.',
     packages: [
-      { name: 'RunicArtifex.Desktop', note: 'Native windows and embedded WebViews.' },
+      {
+        name: 'RunicArtifex.Desktop',
+        note: 'Native windows and embedded WebViews.',
+      },
       {
         name: 'RunicArtifex.Desktop.NativeServer',
         note: 'Serves the pages of its windows without ASP.NET Core; or RunicArtifex.Desktop.Kestrel.',
