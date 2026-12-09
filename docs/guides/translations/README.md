@@ -4,7 +4,7 @@ Runic Translations compiles your message files into typed C# and TypeScript
 APIs. This page explains the concepts and leads to the quick start for your
 platform.
 
-It covers release `0.16.0`. The Translations repository owns the
+It covers release `0.17.0`. The Translations repository owns the
 detailed guides; every link to it points at that release. Translations is
 versioned on its own, so its version does not need to match the Application
 SDK. Use one exact Translations version for every Translations package and tool
@@ -12,20 +12,22 @@ in a project. Since `0.8.0` versions are plain `0.y.z` until 1.0: a new minor
 may contain breaking changes, listed with upgrade steps in its release notes,
 and a patch only fixes or adds.
 
-`0.16.0` has eight NuGet packages (`RunicArtifex.Translations`, `.Build`,
+`0.17.0` has eight NuGet packages (`RunicArtifex.Translations`, `.Build`,
 `.CommandLine`, `.Hosting`, `.Tooling`, `.Wpf`, `.Templates` and the
 `RunicArtifex.Translations.Tool` tool) and three npm packages
 (`@runic-artifex/vite-plugin-rax-translations`,
 `@runic-artifex/translations-svelte` and
-`@runic-artifex/translations-sveltekit`). `0.16.0` is the Translations release
-of the 0.24 release train. `RunicArtifex.Translations.CommandLine` `0.16` needs Runic
-Command Line `0.15`, and SDK `0.24`'s `RunicArtifex.Application.Views.Translations`
-needs Translations `0.16`. Of the 0.15 line, `0.15.1` fixed how external and
+`@runic-artifex/translations-sveltekit`). `0.17.0` is the Runic Artifex rename
+of Translations, the first release under the new package IDs: it follows Runic
+Artifex Command Line `0.16.0`, and SDK `0.25.0` follows it.
+`RunicArtifex.Translations.CommandLine` `0.17` needs Command Line `0.16`, and
+SDK `0.25`'s `RunicArtifex.Application.Views.Translations` needs Translations
+`0.17`. Of the 0.15 line, `0.15.1` fixed how external and
 overlay packs are loaded
 ([advisory GHSA-24g5-pcc5-4fg7](https://github.com/Runic-Artifex/translations/security/advisories/GHSA-24g5-pcc5-4fg7)). The VS Code and Visual Studio extensions, both named Runic DevKit
 since 0.22, release from
 [rax-editors](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.24.0)
-(0.24.0 with this train), no longer with Translations. Of the 0.9 line, use `0.9.1`, not the deprecated `0.9.0`.
+(0.24.0; its next release follows SDK `0.25`), no longer with Translations. Of the 0.9 line, use `0.9.1`, not the deprecated `0.9.0`.
 
 ## How it works
 
@@ -452,7 +454,30 @@ Each quick start starts from an empty folder and ends with a running app:
   `rax-views`), how to register and override them, what stays English, and
   the German style guide.
 
-## Upgrading to 0.16.0
+## Upgrading to 0.17.0
+
+`0.17.0` is the Runic Artifex rename of Translations: the packages,
+namespaces, diagnostic codes, build names, catalog files (`rax.json` and
+`.ramf2`), the `rax:` MessageFormat 2 namespace, the tool
+(`RunicArtifex.Translations.Tool`) and the Vite plugin
+(`@runic-artifex/vite-plugin-rax-translations`) move from `Runic` to
+`RunicArtifex` and `RAX`. Apart from the names, the public API changes only by
+`TranslationCommandTextResolver.ReportCultureMismatch`. Data from `0.16` keeps
+working: contract fingerprints are unchanged, review files and XLIFF documents
+from `0.16` import, and the language server answers clients built before the
+rename. Libraries built with `0.16`, NuGet and npm, need a rebuild with `0.17`.
+
+Update every Translations package, the npm packages and the tool to `0.17.0`
+together under their new names, and Runic Artifex Command Line to `0.16`:
+`RunicArtifex.Translations.CommandLine` `0.17` needs `RunicArtifex.CommandLine`
+`0.16`. `rax migrate` of Runic Artifex SDK `0.25.0`
+(`dnx RunicArtifex.Tool migrate` without a tool manifest) moves a project to
+the new names, and [the rename guide](https://docs.runic-artifex.eu/rename/)
+lists every former name with its replacement. The
+[0.17.0 release notes](https://github.com/Runic-Artifex/translations/blob/v0.17.0/eng/release/notes/0.17.0.md#upgrading-from-016)
+list every change.
+
+### Upgrading to 0.16.0
 
 Update every Translations package, the npm packages and the
 `RunicArtifex.Translations.Tool` tool to `0.16.0` together, and Runic Command Line
