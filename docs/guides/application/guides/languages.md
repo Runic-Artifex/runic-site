@@ -221,7 +221,7 @@ npm install --save-exact @runic-artifex/views-translations@<VERSION>
 services.AddRaxWindowService();
 services.AddRaxTranslations(options => options.InitialLocale = settings.Language)
     .AddCatalog(AppTextCatalog.Registration, context => new AppText(context));
-services.AddRaxViewsTranslations();   // Runic's own text, in the same context
+services.AddRaxViewsTranslations();   // Runic Artifex's own text, in the same context
 ```
 
 `AddRaxViewsTranslations()` adds the catalog to the shared context, sets

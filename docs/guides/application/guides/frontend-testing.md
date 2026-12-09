@@ -30,7 +30,7 @@ the project once first. It renders the page in a simulated DOM with Vitest
 ...
 "happy-dom": "21.0.4",
 ...
-"vitest": "5.0.3"
+"vitest": "5.1.2"
 ```
 
 The test connects the page, opens the Counter, increments it and checks the
@@ -42,7 +42,7 @@ the Window. This is the React version:
 test("the page connects, increments the Counter and reports a reconnect and a close", async () => {
   // Each test installs a new Bridge; generated clients then start from a new page runtime.
   const bridge = installMockBridge(createMockBridge());
-  const welcome = mockWelcome(bridge, { id: "1", state: { greeting: "Your first Runic View is ready." } });
+  const welcome = mockWelcome(bridge, { id: "1", state: { greeting: "Your first Runic Artifex View is ready." } });
   const counter = mockCounter(bridge, {
     id: "2",
     state: { count: 0, step: 1, label: "Clicks" },
@@ -55,7 +55,7 @@ test("the page connects, increments the Counter and reports a reconnect and a cl
 
   root = createRoot(document.body.appendChild(document.createElement("div")));
   root.render(<App />);
-  await vi.waitFor(() => expect(text()).toContain("Your first Runic View is ready."));
+  await vi.waitFor(() => expect(text()).toContain("Your first Runic Artifex View is ready."));
   await vi.waitFor(() => expect(text()).toContain("Connected to the .NET Window."));
 
   button("Counter").click();

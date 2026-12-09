@@ -81,7 +81,7 @@ The template references the native server next to the Desktop adapter:
 
 ```xml docs-test=template:RaxWindowApp.csproj
 <PackageReference Include="RunicArtifex.Application.Views.Desktop" Version="<VERSION>" />
-<!-- The server Runic Desktop serves the page from: the native server, without ASP.NET Core. RunicArtifex.Desktop.Kestrel
+<!-- The server Runic Artifex Desktop serves the page from: the native server, without ASP.NET Core. RunicArtifex.Desktop.Kestrel
      replaces it for an application that uses ASP.NET Core itself. -->
 <PackageReference Include="RunicArtifex.Desktop.NativeServer" Version="<VERSION>" />
 ```
@@ -90,7 +90,7 @@ The template references the native server next to the Desktop adapter:
 instead:
 
 ```xml docs-test=template:RaxWindowApp.csproj desktop-server=kestrel
-<!-- The server Runic Desktop serves the page from: ASP.NET Core Kestrel. -->
+<!-- The server Desktop serves the page from: ASP.NET Core Kestrel. -->
 <PackageReference Include="RunicArtifex.Desktop.Kestrel" Version="<VERSION>" />
 ```
 

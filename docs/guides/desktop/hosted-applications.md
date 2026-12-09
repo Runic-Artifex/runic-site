@@ -116,11 +116,11 @@ public sealed class CounterPolicy : IRaxHostedWindowPolicy
     }
 
     // Narrower than the defaults, which open any web or mail link the user's active window asks for: the shell opens only
-    // the Runic documentation, and no files. The guest sees a refusal as PermissionDenied.
+    // the Runic Artifex documentation, and no files. The guest sees a refusal as PermissionDenied.
     public ValueTask<RaxHostedServiceDecision> ServiceAsync(RaxHostedServiceRequest request, CancellationToken cancellationToken) =>
         ValueTask.FromResult(request.IsAllowedByDefault && (request.Kind != RaxHostedServiceKind.Launch || MayOpen(request.Uri))
             ? RaxHostedServiceDecision.Allow()
-            : RaxHostedServiceDecision.Refuse("The shell opens only the Runic documentation."));
+            : RaxHostedServiceDecision.Refuse("The shell opens only the Runic Artifex documentation."));
     // ...
 }
 ```

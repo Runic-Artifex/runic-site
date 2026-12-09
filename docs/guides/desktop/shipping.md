@@ -52,7 +52,7 @@ in code. `--packaging` adds the properties that only the packages read:
 <ApplicationTitle>MyApp</ApplicationTitle>
 <Version>1.0.0</Version>
 <!-- dotnet rax package reads these too. The summary software centers and the Start menu show. -->
-<Description>A Runic desktop application</Description>
+<Description>A Runic Artifex desktop application</Description>
 <PackageProjectUrl>https://example.com</PackageProjectUrl>
 <!-- The MSIX package's publisher: the subject of the certificate that signs it. -->
 <RaxApplicationPublisher>CN=Example</RaxApplicationPublisher>
@@ -846,7 +846,7 @@ finish-args:
   - --socket=wayland
   - --socket=fallback-x11
   - --device=dri
-  # Runic serves the page to the WebView over loopback.
+  # Runic Artifex serves the page to the WebView over loopback.
   - --share=network
   # The Linux global menu: KDE Plasma's menu registrar (RunicArtifex.Desktop, global-menu-permission).
   - --talk-name=com.canonical.AppMenu.Registrar
