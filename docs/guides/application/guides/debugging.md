@@ -15,7 +15,7 @@ connect a click in the page to the C# that runs for it.
 | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | Stop on a breakpoint in a ViewModel                                              | [Your IDE's .NET debugger](#the-net-debugger-in-your-ide)                  |
 | Inspect the page's DOM, console, network and scripts                             | [The browser's developer tools](#the-browsers-developer-tools-per-engine)  |
-| Stop on C# and `Frontend/src` breakpoints in one Visual Studio session           | [Runic DevKit's Debug the Window](#visual-studio)                          |
+| Stop on C# and `Frontend/src` breakpoints in one Visual Studio session           | [Runic Artifex DevKit's Debug the Window](#visual-studio)                  |
 | Stop on a breakpoint in the frontend's sources from your IDE                     | [JavaScript debuggers](#javascript-debuggers-in-your-ide)                  |
 | See each Bridge call with the C# that ran, and open it in the editor             | [The dock](#the-dock)                                                      |
 | Click an element and see its commands, state and texts                           | [Runic Inspect](#runic-inspect)                                            |
@@ -73,18 +73,18 @@ Visual Studio lists its profiles next to the Start button:
   Window runs
   ([CS-WebUI pages in a JavaScript debugger](#cs-webui-pages-in-a-javascript-debugger)).
 
-**Runic DevKit for Visual Studio** (Visual Studio 2026 on Windows x64, without
+**DevKit for Visual Studio** (Visual Studio 2026 on Windows x64, without
 the Marketplace Preview label since editors 0.23.0; see its
 [README](https://github.com/Runic-Artifex/runic-editors/blob/v0.24.0/visualstudio/README.md))
 adds the `dotnet rax dev` loop to Visual Studio. Install it from the Visual
 Studio Marketplace: in **Extensions → Manage Extensions**, search for **Runic
-DevKit**, or open
+Artifex DevKit**, or open
 [runic-artifex.runic-devkit-vs](https://marketplace.visualstudio.com/items?itemName=runic-artifex.runic-devkit-vs),
 and restart Visual Studio. `runic-devkit-vs.vsix` is also on the
 [editors 0.24.0 release](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.24.0).
 Its commands
-are in **Tools → Runic** and in the Runic tool window (**View → Other Windows →
-Runic**):
+are in **Tools → Runic Artifex** and in the Runic Artifex tool window (**View →
+Other Windows → Runic Artifex**):
 
 - **Debug the Window** debugs the C# code and the page in one session, with
   breakpoints in `Frontend/src` and in your ViewModels. It starts
@@ -95,7 +95,7 @@ Runic**):
   When the page answers on that port, it attaches Visual Studio's JavaScript
   debugger over the "JavaScript and TypeScript (Chrome DevTools/V8 Inspector)"
   connection. If the page does not appear within three minutes of the Window
-  running, the .NET debugger stays attached and the **Runic SDK** Output pane
+  running, the .NET debugger stays attached and the **Runic Artifex SDK** Output pane
   says why.
 - **Attach to the Page (JavaScript)** attaches the JavaScript debugger alone to
   a page that already runs with an endpoint: one of the session file's
@@ -116,7 +116,7 @@ Runic**):
   Window for page breakpoints.
 - **The dev session.** Start dotnet rax dev, Start dotnet rax dev
   --no-window and Stop dotnet rax dev run `dev` with its output in the
-  **Runic SDK** Output pane and its diagnostics in the Error List. The tool
+  **Runic Artifex SDK** Output pane and its diagnostics in the Error List. The tool
   window's Dev Session section shows each project's `dev` state, server, pages,
   debug endpoints and generated clients; its ViewModels section opens the C#
   members, and Run dotnet rax doctor puts failing checks into the Error List.
@@ -214,7 +214,7 @@ label in front of a rebuild's errors, so VS Code opens the file; an existing
 project copies the `problemMatcher` from a new one. VS Code builds from other vendors, such as VSCodium, cannot run
 Microsoft's .NET debugger; use netcoredbg there.
 
-**Runic DevKit for VS Code** (`runic-artifex.runic-devkit`, from
+**DevKit for VS Code** (`runic-artifex.runic-devkit`, from
 [editors](https://github.com/Runic-Artifex/runic-editors/blob/v0.24.0/vscode/README.md))
 adds a Dev Session view that follows `dotnet rax dev`, F5 of the Window
 without a `launch.json`, doctor results, and a ViewModels tree that opens the
@@ -230,7 +230,7 @@ code --install-extension runic-artifex.runic-devkit
 `runic-devkit.vsix` is also on the
 [editors 0.24.0 release](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.24.0);
 VSCodium, Cursor and other editors that use Open VSX install it from there,
-since Runic DevKit is not on Open VSX. With `RunicArtifex.Tool` 0.22, its `dev` task passes
+since DevKit is not on Open VSX. With `RunicArtifex.Tool` 0.22, its `dev` task passes
 `--debug-endpoint` to a `dev` with its Window, and **Stop dotnet rax dev**
 asks `dev` to stop on its standard input. Since 0.23, a forced stop off
 Windows signals the whole process group of the `dotnet` launcher, so `dev`,
@@ -238,7 +238,7 @@ its frontend server and its Window end too, and with `RunicArtifex.Tool` 0.23 th
 frontend's compile errors are problems at their file and line.
 
 Until 0.21 the extension was **Runic** (`runic-artifex.runic`, `runic.vsix`).
-Runic DevKit installs next to it and to the older Runic MF2 Translations
+DevKit installs next to it and to the older Runic MF2 Translations
 extension, offers to uninstall both on activation, and then needs a window
 reload: while both are installed, both register the same commands and start a
 language server for the same files. See
