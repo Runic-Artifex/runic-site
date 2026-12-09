@@ -1,5 +1,5 @@
 {
-  "version": "0.24.0",
+  "version": "0.25.0",
   "url": "https://github.com/Runic-Artifex/sdk/releases/tag/v0.25.0",
   "packages": [
     {
@@ -82,7 +82,7 @@
     },
     {
       "identity": "RunicArtifex.Application.Views.CsWebUi",
-      "version": "0.24.0-preview.1",
+      "version": "0.25.0-preview.1",
       "ecosystem": "nuget",
       "product": "application",
       "installKind": "nuget-package"
@@ -107,7 +107,7 @@
     },
     {
       "identity": "RunicArtifex.Spelling",
-      "version": "0.24.0-preview.1",
+      "version": "0.25.0-preview.1",
       "ecosystem": "nuget",
       "product": "spelling",
       "installKind": "nuget-package"
