@@ -23,7 +23,7 @@ npm run test
 
 The test needs `Frontend/src/generated`, which the .NET build writes, so build
 the project once first. It renders the page in a simulated DOM with Vitest
-5.0.3 and happy-dom 21.0.4, which the template adds as devDependencies:
+5.1.2 and happy-dom 21.0.4, which the template adds as devDependencies:
 
 ```json docs-test=template:frontends/react/package.json
 "test": "vitest run",
