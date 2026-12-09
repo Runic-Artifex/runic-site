@@ -145,26 +145,26 @@
         <Notice title={statusTitle} tone={isArchived ? 'warning' : 'note'}>
           <p>
             {#if isArchived}
-              Runic Flow is no longer an active product. Start with
+              Runic Artifex Flow is no longer an active product. Start with
               <a
                 href={resolve('/products/[slug]', {
                   slug: 'application',
-                })}>Runic Application</a
+                })}>Runic Artifex Application</a
               >
               for the current Window and View application model.
             {:else if isIndependent}
               {#if hasPublishedVersion}
-                {product.name} is released independently from the Runic SDK. The current
-                preview is <code>{product.version}</code>; its getting started
-                guide shows how to install it.
+                {product.name} is released independently from the Runic Artifex SDK.
+                The current preview is <code>{product.version}</code>; its
+                getting started guide shows how to install it.
               {:else if product.transitioning}
                 {product.name} is moving to its own release lifecycle. Its first independent
                 preview is not yet published; the 0.6.0-preview.1 unified catalog
                 remains available as release history. Follow the product for its next
                 preview and installation guidance.
               {:else}
-                {product.name} is maintained separately. Runic Application provides
-                a separate adapter for application Windows and ViewModels.
+                {product.name} is maintained separately. Runic Artifex Application
+                provides a separate adapter for application Windows and ViewModels.
               {/if}
             {:else if product.slug === 'application'}
               The published SDK catalog includes the current Window and View
@@ -174,8 +174,8 @@
               Standalone Translations Editor distributions are outside this SDK
               preview. Build and run the application from this repository.
             {:else}
-              Install these packages from NuGet and npm. Keep Runic packages on
-              the same preview version.
+              Install these packages from NuGet and npm. Keep Runic Artifex
+              packages on the same preview version.
             {/if}
           </p>
           {#if !isIndependent}
@@ -216,7 +216,7 @@
         </section>
       {/if}
       <p class="product-next">
-        Next, read how Runic products <a href={resolve('/architecture')}
+        Next, read how Runic Artifex products <a href={resolve('/architecture')}
           >connect without coupling their cores</a
         >.
       </p>

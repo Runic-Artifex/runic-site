@@ -6,17 +6,17 @@
   <title>Architecture · Runic Artifex</title>
   <meta
     name="description"
-    content="How Runic products stay useful on their own while official integrations let you connect only the pieces your project needs."
+    content="How Runic Artifex products stay useful on their own while official integrations let you connect only the pieces your project needs."
   />
   <meta property="og:title" content="Architecture · Runic Artifex" />
   <meta
     property="og:description"
-    content="How Runic products stay useful on their own while official integrations let you connect only the pieces your project needs."
+    content="How Runic Artifex products stay useful on their own while official integrations let you connect only the pieces your project needs."
   />
   <meta name="twitter:title" content="Architecture · Runic Artifex" />
   <meta
     name="twitter:description"
-    content="How Runic products stay useful on their own while official integrations let you connect only the pieces your project needs."
+    content="How Runic Artifex products stay useful on their own while official integrations let you connect only the pieces your project needs."
   />
 </svelte:head>
 
@@ -24,9 +24,9 @@
   <div class="page-head">
     <h1>Use products independently. Connect them deliberately.</h1>
     <p class="lede">
-      Each Runic tool works on its own. Integrations connect products, external
-      frameworks, or tooling without making a core depend back on them. Those
-      integrations stay in separate packages. The SDK package set releases
+      Each Runic Artifex tool works on its own. Integrations connect products,
+      external frameworks, or tooling without making a core depend back on them.
+      Those integrations stay in separate packages. The SDK package set releases
       together; independently owned products release on their own schedules.
     </p>
   </div>
@@ -39,16 +39,16 @@
     </DocSection>
     <DocSection title="Windows and Views keep rendering in the frontend">
       <p>
-        Runic Application defines explicit .NET Window and View contracts and
-        generates ordinary TypeScript clients. Svelte, React, Vue and Angular
-        render those contracts with their own components; the application model
-        does not own a framework's visual tree.
+        Runic Artifex Application defines explicit .NET Window and View
+        contracts and generates ordinary TypeScript clients. Svelte, React, Vue
+        and Angular render those contracts with their own components; the
+        application model does not own a framework's visual tree.
       </p>
     </DocSection>
     <DocSection title="Cores stay portable">
       <p>
-        Runic Assets owns no host. Runic Translations begins with .NET but
-        defines language-neutral contracts.
+        Runic Artifex Assets owns no host. Runic Artifex Translations begins
+        with .NET but defines language-neutral contracts.
       </p>
     </DocSection>
     <DocSection title="One coordinated SDK package set">
@@ -69,11 +69,11 @@
     </DocSection>
     <DocSection title="The editor uses the translation system">
       <p>
-        Runic Translations owns schemas, compiler behavior, runtime contracts,
-        generators, and authoring APIs. Runic Translations Editor uses its
-        packages and APIs as a downstream desktop application and owns
-        translator UX. It is released with the Translations project, outside the
-        SDK package catalog.
+        Runic Artifex Translations owns schemas, compiler behavior, runtime
+        contracts, generators, and authoring APIs. Runic Artifex Translations
+        Editor uses its packages and APIs as a downstream desktop application
+        and owns translator UX. It is released with the Translations project,
+        outside the SDK package catalog.
       </p>
     </DocSection>
     <DocSection title="Pin the exact versions">

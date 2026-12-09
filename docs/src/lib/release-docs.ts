@@ -9,7 +9,7 @@ export {
 } from './release-docs-core';
 export type { ReleaseVersion } from './release-docs-core';
 // This is the SDK's active catalog. It deliberately excludes independently
-// released Runic products.
+// released Runic Artifex products.
 export const currentRelease = activeSdkRelease;
 // The former unified catalog remains factual release history. Do not rewrite it
 // when product ownership changes.

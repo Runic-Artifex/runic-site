@@ -1,6 +1,6 @@
 # Accessible Desktop views
 
-A Runic Desktop window shows the View in the platform's web engine, and the
+A Runic Artifex Desktop window shows the View in the platform's web engine, and the
 engine gives the page to the platform's accessibility API: WebKitGTK to AT-SPI
 (Orca) on Linux, WebView2 to UI Automation (Narrator, NVDA) on Windows and
 WKWebView to the macOS accessibility API (VoiceOver). Semantic HTML works on
@@ -39,7 +39,7 @@ await platform.AnnounceAsync("Saved 3 files");                        // polite
 await platform.AnnounceAsync("Disk full", DesktopAnnouncementPriority.Assertive);
 ```
 
-`platform` is the ViewModel's `DesktopWindowPlatformServices`; a Runic Window
+`platform` is the ViewModel's `DesktopWindowPlatformServices`; a Runic Artifex Window
 can also call `DesktopPlatformServices.AnnounceAsync(window, message)`. Send each
 message one way: on WebView2 and WKWebView a live region is also spoken, so a
 message sent both ways is heard twice. An installed browser, used as a
@@ -126,7 +126,7 @@ on macOS only `<select>` was checked.
 
 ## Focus after navigation
 
-Runic Views do not move focus when a navigation region shows another page.
+Runic Artifex Views do not move focus when a navigation region shows another page.
 Move it yourself, to the new page's heading or to the first thing to read:
 
 ```svelte docs-test=skip:illustrative-fragment
@@ -150,6 +150,6 @@ focus the same way. Do not move focus for routine updates; announce them.
 Every action needs a keyboard path in DOM order; avoid positive `tabindex`.
 Use `<button>` and `<a href>` rather than clickable `div`s, and `<dialog>` with
 `showModal()` for modal dialogs, which keeps focus inside and closes with
-Escape. Runic Desktop keeps Tab inside the page on WebKitGTK and provides the
+Escape. Runic Artifex Desktop keeps Tab inside the page on WebKitGTK and provides the
 browser's zoom keys on every host; see
 [Keyboard and zoom in embedded windows](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Desktop/README.md#keyboard-and-zoom-in-embedded-windows).

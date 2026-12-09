@@ -32,7 +32,7 @@
 
 <div class="shell">
   <div class="page-head">
-    <h1>Build your first Runic app.</h1>
+    <h1>Build your first Runic Artifex app.</h1>
     <p class="lede">
       Use C# for application logic and React, Vue, Svelte or Angular for the
       frontend. One command creates a project that connects them and opens your
@@ -49,11 +49,11 @@
         The creator asks which one to use.
       </p>
       <p>
-        The default Runic Desktop host opens your app in a native window with
-        the platform WebView: the Edge WebView2 Runtime on Windows, WKWebView on
-        macOS, or GTK 3 with WebKitGTK 4.1 on Linux. The CS-WebUI host opens a
-        browser window instead, in an installed browser in app mode, on a
-        best-effort basis. Run
+        The default Runic Artifex Desktop host opens your app in a native window
+        with the platform WebView: the Edge WebView2 Runtime on Windows,
+        WKWebView on macOS, or GTK 3 with WebKitGTK 4.1 on Linux. The CS-WebUI
+        host opens a browser window instead, in an installed browser in app
+        mode, on a best-effort basis. Run
         <code>dotnet rax doctor</code> in the generated project to check your setup.
       </p>
     </DocSection>
@@ -122,9 +122,11 @@
     </DocSection>
     <DocSection title="Choose a host and MVVM library">
       <p>
-        The creator asks for the host and the ViewModel library. Runic Desktop
-        is the default and first-class host: native windows, embedded WebViews,
-        file dialogs and other platform services (<code>--linux-gtk 4</code>
+        The creator asks for the host and the ViewModel library. Runic Artifex
+        Desktop is the default and first-class host: native windows, embedded
+        WebViews, file dialogs and other platform services (<code
+          >--linux-gtk 4</code
+        >
         uses GTK 4 on Linux). CS-WebUI opens a browser window and is supported on
         a best-effort basis. ReactiveUI is the default ViewModel library; CommunityToolkit.Mvvm
         is supported too.
@@ -152,11 +154,11 @@
         <a
           href={resolve('/guides/[...path]', {
             path: 'application/existing-app',
-          })}>Add Runic to an existing app</a
+          })}>Add Runic Artifex to an existing app</a
         >
         or
         <a href={resolve('/guides/[...path]', { path: 'assets' })}
-          >embed and serve a frontend with Runic Assets</a
+          >embed and serve a frontend with Runic Artifex Assets</a
         >.
       </p>
       <p>
@@ -168,7 +170,7 @@
     <DocSection title="Keep building">
       <p>
         Read the <a href={currentRelease.url} rel="external">release notes</a>
-        when upgrading preview versions. Keep Runic packages on the same version.
+        when upgrading preview versions. Keep Runic Artifex packages on the same version.
         For SDK contributions, use the
         <a href="https://github.com/Runic-Artifex/sdk/blob/main/CONTRIBUTING.md"
           >contributor guide</a

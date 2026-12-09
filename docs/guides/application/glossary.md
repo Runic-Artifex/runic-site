@@ -1,6 +1,6 @@
 # Glossary
 
-Each of these words names one concept across the Runic packages, the generated
+Each of these words names one concept across the Runic Artifex packages, the generated
 clients and these guides. The first seven follow the glossary of the
 [`RunicArtifex.Application.Views` package guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/README.md#glossary).
 
@@ -9,7 +9,7 @@ clients and these guides. The first seven follow the glossary of the
 - **Window**: a top-level application window and its root ViewModel, declared
   as a partial `RaxWindow<TViewModel>`. The same declaration opens on every
   host with `host.OpenWindowAsync<TWindow>()`, with ReactiveUI or
-  CommunityToolkit.Mvvm ViewModels. A Window is also a View. Runic Desktop's
+  CommunityToolkit.Mvvm ViewModels. A Window is also a View. Runic Artifex Desktop's
   `DesktopWindow` is the native window underneath one.
 - **View**: a logical .NET presentation object for one ViewModel, a partial
   `RaxView<TViewModel>` (`ReactiveRaxView<TViewModel>` with ReactiveUI)
@@ -73,23 +73,23 @@ clients and these guides. The first seven follow the glossary of the
   `RaxPresentation.Renew`; a `[RaxPresentationScoped]` command sent for an
   earlier epoch does not run. See
   [commands scoped to their page](guides/pages-and-navigation.md#commands-scoped-to-their-page).
-- **Presentation server**: the loopback server that serves a Runic Desktop
+- **Presentation server**: the loopback server that serves a Runic Artifex Desktop
   Window's page: the native server (`RunicArtifex.Desktop.NativeServer`) or ASP.NET
   Core Kestrel (`RunicArtifex.Desktop.Kestrel`), since SDK `0.15.0` a package of its
   own. See [the presentation server](../desktop/host-selection.md#presentation-server).
-- **Surface**: Runic Desktop's `DesktopSurface`, which serves a Window's web
+- **Surface**: Runic Artifex Desktop's `DesktopSurface`, which serves a Window's web
   content, capabilities and browser sessions, and opens presentations of it.
   `DesktopBridgeWindow.Surface` is the Window's surface.
 - **Owner**: the native window that platform services, such as file dialogs,
-  the clipboard and file launchers, attach to: `DesktopNativeOwner` for a Runic
+  the clipboard and file launchers, attach to: `DesktopNativeOwner` for a Runic Artifex
   Desktop window, or an `INativeWindowOwner` for another host. With
   `AddRaxPlatformServices()`, the services a ViewModel takes in its
   constructor bind to the Window's owner when it opens.
 - **Menu bar**: the menus a host declares, `DesktopHostOptions.MenuBar` on
-  Runic Desktop or `RaxCsWebUiHostOptions.MenuBar` on CS-WebUI. Since SDK
-  `0.11.0` Runic Desktop shows it natively by default, and a page can render it
+  Runic Artifex Desktop or `RaxCsWebUiHostOptions.MenuBar` on CS-WebUI. Since SDK
+  `0.11.0` Runic Artifex Desktop shows it natively by default, and a page can render it
   with its own components through `useMenuBar()` (React, Vue, Svelte) or
-  `injectMenuBar()` (Angular); Runic ships no menubar component.
+  `injectMenuBar()` (Angular); Runic Artifex ships no menubar component.
 
 ## State and threads
 
@@ -123,7 +123,7 @@ clients and these guides. The first seven follow the glossary of the
 - **Selection**: a `NavigationSelection`, since SDK `0.12.0`, that chooses
   which of a page's sibling regions is presented, such as tabs that each keep
   their own stack. Switching is a guarded transition that asks the tab left;
-  in Runic Views its `SelectedIndex` is state, not a content slot. See
+  in Runic Artifex Views its `SelectedIndex` is state, not a content slot. See
   [tabs that keep their own pages](guides/pages-and-navigation.md#tabs-that-keep-their-own-pages).
 - **Region collection**: since SDK `0.16.0`, a `NavigationSelection` marked
   `[RaxRegionCollection]` whose regions open and close at run time, such as

@@ -1,14 +1,14 @@
 # Migrating from the source-preview WebUI-shaped API
 
-Runic Desktop has no public `WebUi*` identity. It models the actual ownership
+Runic Artifex Desktop has no public `WebUi*` identity. It models the actual ownership
 graph instead of making one “window” own content, a listener, sessions, and a
 platform presentation at once. Calls between the page and .NET go through
-[Runic Windows and Views](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views.Desktop/README.md)
+[Runic Artifex Windows and Views](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views.Desktop/README.md)
 (`RunicArtifex.Application.Views.Desktop`): ViewModel commands and operations over
 the generated Bridge. This page follows SDK `0.11.0`; SDK `0.10.0` made the
 low-level presentation transport of `DesktopSurface` internal.
 
-| Source-preview API                          | Runic SDK 0.11.0                                                                | Reason                                                                       |
+| Source-preview API                          | Runic Artifex SDK 0.11.0                                                        | Reason                                                                       |
 | ------------------------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | `WebUiApplication` process globals          | immutable `DesktopHostOptions` and `await using DesktopHost`                    | configuration and shutdown belong to one host                                |
 | `WebUiWindow` server/content state          | `DesktopSurface`                                                                | content, connections, requests, and sessions share one isolated namespace    |
@@ -31,17 +31,17 @@ var surfaceOptions = new DesktopSurfaceOptions { Content = new DesktopContent.Di
 await using var surface = await desktop.CreateSurfaceAsync(surfaceOptions);
 ```
 
-A Runic Views application on `RaxDesktopHost` needs no such branch to serve
+A Runic Artifex Views application on `RaxDesktopHost` needs no such branch to serve
 without a window: since SDK `0.7.0-preview.8`, the host honours
 `RAX_APPLICATION_SERVE_ONLY=1` as the CS-WebUI host does. It opens no window,
 writes `RAX_APPLICATION_URL=<url>` and serves until a line is read from
 standard input, as in the
-[First Window on Runic Desktop](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/examples/first-window-desktop/README.md)
+[First Window on Runic Artifex Desktop](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/examples/first-window-desktop/README.md)
 browser test.
 
 `Content` takes one `DesktopContent` case: `Directory(root, entry?)` for local
 files, `Html(document)`, `ExternalUrl(url)` or `Handler(contentHandler)`. Only
-directory content serves local files. This form is new in Runic SDK
+directory content serves local files. This form is new in SDK
 0.7.0-preview.1; 0.6.0-preview.1 sets `RootFolder` and a `Content`
 string, or `ContentHandler`. The
 [0.7 upgrade notes](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/release/notes/0.7.0-preview.1.md#upgrading)
@@ -49,7 +49,7 @@ map each 0.6 form to its case.
 
 ## Calls between the page and .NET
 
-Move each bound function to the ViewModel of a Runic Window, and open the
+Move each bound function to the ViewModel of a Runic Artifex Window, and open the
 Window with `RaxDesktopHost.Run`, which creates the host and surface:
 
 ```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views.Desktop/README.md
@@ -67,7 +67,7 @@ public sealed partial class MainWindow : RaxWindow<MainViewModel>;
 
 The page calls the ViewModel through the TypeScript client that the build
 generates for `MainViewModel`; see
-[Runic Application](../../application/README.md). Code that only needs the
+[Runic Artifex Application](../../application/README.md). Code that only needs the
 surface, without Views, opens a window and runs scripts on the page:
 
 ```csharp docs-test=readme:packages/dotnet/RunicArtifex.Desktop/pack/README.md
@@ -132,7 +132,7 @@ Remove `'unsafe-eval'` from an existing application's policy, or add a policy.
 with the `Function` constructor and still needs `'unsafe-eval'` in the policy
 of the page it runs in.
 
-Runic Desktop keeps its internal `webui-compat/52f9e75` implementation only as
+Runic Artifex Desktop keeps its internal `webui-compat/52f9e75` implementation only as
 protocol and differential evidence; it is not a public application protocol.
 Pages can no longer call .NET functions registered on the surface, so move
 those calls to Views. CS-WebUI remains the separate upstream-compatible product

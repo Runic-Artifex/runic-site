@@ -137,7 +137,7 @@ requires the native checks to have passed, rechecks the WAV, and compares the
 recognized label and role. Expected phrases are never passed as recognition
 prompts. It retains the transcript and recognizer diagnostics, and returns
 nonzero for mismatches; inspect both audio and Orca output before attributing
-an ASR mismatch to Runic. Recognition can invent text in non-speech audio, so it
+an ASR mismatch to Runic Artifex. Recognition can invent text in non-speech audio, so it
 cannot replace the independent native and PCM assertions. See the
 [Whisper model card](https://github.com/openai/whisper/blob/main/model-card.md)
 and [whisper.cpp](https://github.com/ggml-org/whisper.cpp).
@@ -196,7 +196,7 @@ For the X11 client path, add `--backend x11` to the KDE command with
 `--keyboard --scaling --orca --flatpak`. Refresh the immutable fixture inputs
 with the current `flatpak/install.sh` before running. The runner reads DISPLAY
 and XAUTHORITY from the guest's session manager; no host X server is used.
-It requires an actual Runic window in the guest X server's client list and retains
+It requires an actual Runic Artifex window in the guest X server's client list and retains
 its properties in `x11-window.json`.
 
 This runs GTK's X11 backend under KDE's Xwayland server. It covers real Fcitx5

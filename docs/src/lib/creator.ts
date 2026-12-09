@@ -178,7 +178,7 @@ export function isEnabled(
   return value === undefined ? toggle.defaultValue : value === 'true';
 }
 
-/** Options that only Runic Desktop uses: its GTK version and its server. */
+/** Options that only Runic Artifex Desktop uses: its GTK version and its server. */
 const desktopOptions = new Set(['linuxGtk', 'desktopServer']);
 
 /** Options that only an Angular frontend uses: what builds it. */
@@ -187,7 +187,7 @@ const angularOptions = new Set(['angularBuild']);
 /**
  * Whether an option applies to the selection. Like RunicArtifex.Create, the creator
  * neither shows nor passes `--linux-gtk` or `--desktop-server` unless the host
- * is Runic Desktop, nor `--angular-build` unless the frontend is Angular.
+ * is Runic Artifex Desktop, nor `--angular-build` unless the frontend is Angular.
  */
 export function optionApplies(
   option: CreatorOption,

@@ -22,7 +22,7 @@ both built from `main`.
 
 This repository covers the two static sites, their build scripts and the
 published Translations schema mirror under `runic-artifex.eu/schemas/`. Report
-vulnerabilities in the Runic packages and tools to their own repositories:
+vulnerabilities in the Runic Artifex packages and tools to their own repositories:
 [sdk](https://github.com/Runic-Artifex/sdk/security),
 [command-line](https://github.com/Runic-Artifex/command-line/security) and
 [translations](https://github.com/Runic-Artifex/translations/security).

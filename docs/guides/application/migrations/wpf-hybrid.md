@@ -1,10 +1,10 @@
-# Host Runic Views in a WPF app
+# Host Runic Artifex Views in a WPF app
 
-Keep your WPF shell and present one page as a Runic web View with
+Keep your WPF shell and present one page as a Runic Artifex web View with
 `RaxViewHost`. This guide covers the project layout, the page's scripts, the
 frontend build, close guards and startup.
 
-It builds on step 3 of [Adopt Runic incrementally in WPF](wpf-incremental.md).
+It builds on step 3 of [Adopt Runic Artifex incrementally in WPF](wpf-incremental.md).
 `RaxViewHost`, `GuardWindowClose` and the package-only project layouts below
 are new in SDK `0.7.0-preview.7`. With `0.7.0-preview.6`, compose `RaxWebView`,
 `DesktopHost` and `CreateWpfViewAsync` yourself. The WPF web adapter is stable
@@ -54,7 +54,7 @@ The WPF application references `RunicArtifex.Application.Views.Wpf`, the model
 project and, since SDK `0.15.0`, the server that serves the WebView's page:
 `RunicArtifex.Desktop.NativeServer`, which needs no ASP.NET Core, or
 `RunicArtifex.Desktop.Kestrel`, as this fixture does. Without either the build fails
-with `RAXDESK004`. It needs no Runic properties: the package's build targets
+with `RAXDESK004`. It needs no Runic Artifex properties: the package's build targets
 copy the model project's built frontend, `Frontend/dist`, to the application's
 `www/` folder:
 
@@ -80,7 +80,7 @@ optional. The hybrid example turns it off with
 model project's generated `AddRaxViews()`.
 
 Use the split layout when the ViewModels should also run in tests, in another
-host or in a later Runic Window: a WPF-free project can't depend on WPF types
+host or in a later Runic Artifex Window: a WPF-free project can't depend on WPF types
 by accident.
 
 ### Single: one WPF project
@@ -113,7 +113,7 @@ Views but has no `Frontend` folder fails with `RAXBRIDGE014`.
 
 ### Where the Translations catalog goes
 
-With [Runic Translations](../../translations/README.md), the WPF project's
+With [Runic Artifex Translations](../../translations/README.md), the WPF project's
 build-time XAML checks (`RaxTranslationsXamlCatalog`, `TranslationsXamlCatalog`
 before Translations `0.8.0`) need to see the catalog,
 and ViewModels that use the typed `AppText` class need to reference it. In the
@@ -139,7 +139,7 @@ hybrid example declares it next to its CommunityToolkit.Mvvm editor model:
 public sealed partial class EditorWebView : RaxView<EditorViewModel>;
 ```
 
-That is enough to generate the client and the Bridge. There is no Runic
+That is enough to generate the client and the Bridge. There is no Runic Artifex
 Window: the WPF window stays the window. Register the generated
 `AddRaxViews()` with the application's services, next to your own.
 
@@ -153,7 +153,7 @@ The frontend's `index.html` loads two classic scripts before its module:
 <script type="module" src="app.js"></script>
 ```
 
-- `webui.js` is served by the Runic Desktop surface that hosts the page. It
+- `webui.js` is served by the Runic Artifex Desktop surface that hosts the page. It
   connects the page to .NET; there is no file to copy.
 - `rax-views.js` is the Views client of the host. The
   `RunicArtifex.Application.Views.Desktop` package, which the WPF adapter depends on,
@@ -385,10 +385,10 @@ shows. Never block the dispatcher on `DisposeAsync` while it runs.
 
 ## Next steps
 
-- [Adopt Runic incrementally in WPF](wpf-incremental.md) is the migration path
+- [Adopt Runic Artifex incrementally in WPF](wpf-incremental.md) is the migration path
   this guide belongs to.
 - [Port a WPF view to a web page](wpf-views.md) maps each habit of a WPF
-  view to the Runic feature that replaces it on the page.
+  view to the Runic Artifex feature that replaces it on the page.
 - [Pages and navigation](../guides/pages-and-navigation.md) explains regions,
   guards and dialog results.
 - The

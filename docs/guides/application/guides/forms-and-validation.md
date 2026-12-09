@@ -6,7 +6,7 @@ the member's type, keeps what the user typed while writes are on their way,
 reads checked-write receipts and shows the validation messages that .NET
 reports for the member.
 
-> This guide follows Runic SDK 0.16.0. Code blocks are excerpts of the
+> This guide follows Runic Artifex SDK 0.16.0. Code blocks are excerpts of the
 > [Notes examples](https://github.com/Runic-Artifex/sdk/tree/v0.25.0/examples/notes-view-first),
 > which the SDK's CI builds and tests, or of the package READMEs. The
 > [Views README](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/views/README.md#fields)
@@ -432,7 +432,7 @@ property reports at the object's path. Since SDK `0.14.0`:
   `validation` when the write left it invalid.
 
 A type that implements another interface named `IValidatableViewModel` gets
-warning `RAXBRIDGE031`. Since SDK `0.14.0`, Runic is built and tested
+warning `RAXBRIDGE031`. Since SDK `0.14.0`, Runic Artifex is built and tested
 against the first stable releases of the ReactiveUI.Validation fork:
 `RunicArtifex.ReactiveUI.Validation` 9.0.0 for ReactiveUI.Primitives and
 `RunicArtifex.ReactiveUI.Validation.Reactive` 9.0.0 for System.Reactive

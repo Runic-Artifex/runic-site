@@ -1,6 +1,6 @@
 # Testing frontends
 
-A Runic frontend can be tested without .NET, a native window or a browser. The
+A Runic Artifex frontend can be tested without .NET, a native window or a browser. The
 generator writes a typed mock next to each generated client, and
 `@runic-artifex/views/mock` provides an in-memory Bridge that answers the
 generated clients as a .NET Window does. A test installs the mock Bridge,
@@ -284,7 +284,7 @@ write their drafts before a departure or close guard (`field-flush/1`), so a
 guard can run up to 1 second later. In .NET tests set
 `InMemoryBridgeTransport.FieldFlush` to write what a page would.
 
-**Serve-only output.** Runic Desktop and CS-WebUI follow each
+**Serve-only output.** Runic Artifex Desktop and CS-WebUI follow each
 `RAX_APPLICATION_URL=<url>` line with
 `RAX_APPLICATION_WINDOW=<url> <Window type>`. A harness that reads standard
 output strictly accepts it and reads its first two space-separated fields; see
@@ -433,7 +433,7 @@ guard let the Window close. `OpenedWindows` lists the Windows opened after this
 one, with their parameter, key, owner and root driver, and
 `WaitForOpenedWindowAsync<TWindow>()` waits for one, such as a dialog whose
 command still waits for its result. Owned and window-modal Windows behave as on
-Runic Desktop; see
+Runic Artifex Desktop; see
 [windows and their close decision](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Testing/README.md#windows-and-their-close-decision).
 
 A ViewModel that takes `IRaxWindowPresentation` (see

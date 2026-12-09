@@ -8,7 +8,7 @@
   const title =
     'Runic Artifex: desktop applications in C# with your web frontend';
   const description =
-    'Runic generates typed TypeScript clients for .NET ViewModels and opens React, Vue, Svelte or Angular frontends in native windows on Windows, macOS and Linux.';
+    'Runic Artifex generates typed TypeScript clients for .NET ViewModels and opens React, Vue, Svelte or Angular frontends in native windows on Windows, macOS and Linux.';
 
   const platforms = [
     {
@@ -77,8 +77,8 @@
   </h1>
   <div class="hero__body">
     <p class="hero__lede">
-      Runic generates a typed TypeScript client for each .NET View and opens
-      your frontend in a native window on Windows, macOS and Linux.
+      Runic Artifex generates a typed TypeScript client for each .NET View and
+      opens your frontend in a native window on Windows, macOS and Linux.
     </p>
     <div class="hero__start">
       <CreateCommand />
@@ -149,8 +149,8 @@
   <div class="section-head">
     <h2 id="platforms-title">A native window on each platform.</h2>
     <p>
-      Runic Desktop uses the WebView the system already provides, so your
-      application does not ship a browser engine of its own.
+      Runic Artifex Desktop uses the WebView the system already provides, so
+      your application does not ship a browser engine of its own.
     </p>
   </div>
   <dl class="platforms__list">

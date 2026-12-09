@@ -1,4 +1,4 @@
-# Add Runic to an existing app
+# Add Runic Artifex to an existing app
 
 Use this path when you already have a .NET console or desktop project and a
 frontend, and want them to talk through typed Windows and Views. To start from
@@ -8,7 +8,7 @@ release from the [package catalog](https://docs.runic-artifex.eu/packages/) and
 keep Application SDK packages on that version;
 `RunicArtifex.Application.Views.CsWebUi` is still a prerelease, `0.17.0-preview.1`,
 and needs CsWebUi 2.5.0-beta.4.9 or later.
-Runic Translations and Runic Command Line have independent release versions.
+Runic Artifex Translations and Runic Artifex Command Line have independent release versions.
 
 For a package-only GTK 4 consumer and its scoped/native shutdown ownership, see
 [Build a desktop app from published packages](package-consumer.md).
@@ -18,7 +18,7 @@ to add native navigation or embed an individual web View.
 
 ## 1. Add the packages
 
-Choose one host adapter. Runic Desktop, the default, opens native windows with
+Choose one host adapter. Runic Artifex Desktop, the default, opens native windows with
 the embedded WebView and adds platform services. CS-WebUI opens a browser
 window and is supported on a best-effort basis
 (see [choosing a host and MVVM library](choosing.md)):
@@ -30,7 +30,7 @@ dotnet add package RunicArtifex.Desktop.NativeServer --version <VERSION>
 dotnet add package RunicArtifex.Application.Views.CsWebUi --version <VERSION>
 ```
 
-Since SDK `0.15.0`, a Runic Desktop application also references the server
+Since SDK `0.15.0`, a Runic Artifex Desktop application also references the server
 that serves its pages: `RunicArtifex.Desktop.NativeServer`, which needs no ASP.NET
 Core and which the template uses, or `RunicArtifex.Desktop.Kestrel` for an
 application that uses ASP.NET Core itself. Without either the build fails with
@@ -88,7 +88,7 @@ with a single ViewModel needs no Views.
 
 Since SDK `0.11.0`, the `rax-view` item template from
 `RunicArtifex.Application.Templates` writes a View and its ViewModel into a project
-that references a Runic host or `RunicArtifex.Application.Views`:
+that references a Runic Artifex host or `RunicArtifex.Application.Views`:
 `dotnet new rax-view --name Settings` adds `SettingsView.cs` and
 `SettingsViewModel.cs`. `--window` declares a Window instead,
 `--view-models toolkit` uses CommunityToolkit.Mvvm, and `--namespace` sets the
@@ -164,7 +164,7 @@ Use `@runic-artifex/vue`, `@runic-artifex/svelte` or `@runic-artifex/angular`
 for those frameworks, or only `@runic-artifex/views` for plain TypeScript. A
 SvelteKit app adds `@runic-artifex/sveltekit`, whose `raxAdapter()`
 prerenders the pages, next to `@runic-artifex/svelte`. Add
-`@runic-artifex/vite-plugin-rax` as a development dependency for Runic
+`@runic-artifex/vite-plugin-rax` as a development dependency for Runic Artifex
 diagnostics and for `dotnet rax dev`'s session check, which confirms that the
 development server on its port is the one it started. Since SDK `0.11.0`,
 `runic()` in a Vite configuration needs the plugin from the same release, and
@@ -194,11 +194,11 @@ host-neutral Views client:
 ```
 
 Since SDK `0.7.0-preview.9`, both host packages copy their Views client to
-`rax-views.js`, so one frontend build runs on Runic Desktop and CS-WebUI,
+`rax-views.js`, so one frontend build runs on Runic Artifex Desktop and CS-WebUI,
 and the Vite configuration is `runic()` with `base: "./"` on every host. A
 project that references both host packages sets `RaxApplicationHost` to
 `desktop` or `cswebui`. Before `0.7.0-preview.9`, pages loaded
-`rax-desktop-views.js` with Runic Desktop and used `runic({ desktop: true })`,
+`rax-desktop-views.js` with Runic Artifex Desktop and used `runic({ desktop: true })`,
 which also loads the Desktop bootstrap, or loaded `rax-cswebui.js` with
 CS-WebUI. SDK `0.22.0` deprecated those host-named copies, and `0.23.0`
 removed them: a page that still loads one gets a 404 for it and no Bridge, so
@@ -216,7 +216,7 @@ frontend with relative asset URLs (Vite's `base: "./"`) so the `www` folder can
 move. The [tutorial](tutorial/README.md#5-render-the-views) shows how the
 generated clients are used from components. Since SDK `0.11.0`,
 `<RaxApplicationFrontendDelivery>Embedded</RaxApplicationFrontendDelivery>`
-packs the frontend into the application assembly instead of `www`, for Runic
+packs the frontend into the application assembly instead of `www`, for Runic Artifex
 Desktop and WPF hosts, and since SDK `0.15.0` for CS-WebUI, which serves it
 from the assembly without extracting it; before, CS-WebUI kept `www` and
 warned with `RAXBRIDGE030`.

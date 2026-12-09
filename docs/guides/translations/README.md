@@ -1,6 +1,6 @@
-# Get started with Runic Translations
+# Get started with Runic Artifex Translations
 
-Runic Translations compiles your message files into typed C# and TypeScript
+Runic Artifex Translations compiles your message files into typed C# and TypeScript
 APIs. This page explains the concepts and leads to the quick start for your
 platform.
 
@@ -24,8 +24,8 @@ Artifex Command Line `0.16.0`, and SDK `0.25.0` follows it.
 SDK `0.25`'s `RunicArtifex.Application.Views.Translations` needs Translations
 `0.17`. Of the 0.15 line, `0.15.1` fixed how external and
 overlay packs are loaded
-([advisory GHSA-24g5-pcc5-4fg7](https://github.com/Runic-Artifex/translations/security/advisories/GHSA-24g5-pcc5-4fg7)). The VS Code and Visual Studio extensions, both named Runic DevKit
-since 0.22, release from
+([advisory GHSA-24g5-pcc5-4fg7](https://github.com/Runic-Artifex/translations/security/advisories/GHSA-24g5-pcc5-4fg7)). The VS Code and Visual Studio extensions, Runic Artifex DevKit
+(Runic DevKit from 0.22 to 0.24), release from
 [editors](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.24.0)
 (0.24.0; its next release follows SDK `0.25`), no longer with Translations. Of the 0.9 line, use `0.9.1`, not the deprecated `0.9.0`.
 
@@ -104,7 +104,7 @@ checkout {
 The base locale decides which inputs a message has. A translation may use
 fewer of them or select on them differently, but it cannot add new ones.
 Messages may also contain markup for links, actions and icons, which the
-application binds to typed slots. Runic implements a bounded profile of
+application binds to typed slots. Runic Artifex implements a bounded profile of
 MessageFormat 2, not every Unicode MF2 feature; the
 [RAMF2 guide](https://github.com/Runic-Artifex/translations/blob/v0.17.0/docs/guides/translations/ramf2.md)
 lists what is supported.
@@ -154,14 +154,14 @@ Share one manager and one `AppText` across the application, for example as
 singletons in your service container, so every window uses the same locale.
 When libraries bring catalogs of their own, use one `TranslationContext`
 instead; see [Libraries and composition](#libraries-and-composition). In
-a Runic application, ViewModels that show translated text refresh it when the
+a Runic Artifex application, ViewModels that show translated text refresh it when the
 locale changes; see
 [translations in ViewModels](../application/guides/model-context.md#translations-in-viewmodels).
 
 C# code outside the Views, such as a tray menu, can use the frontend's catalog
 through a `RaxTranslationProject` item, also outside the project's directory.
 The generated catalog loads each locale on first use. See the
-[Runic Desktop note](https://github.com/Runic-Artifex/translations/blob/v0.17.0/docs/guides/translations/rax-desktop.md#strings-outside-the-views).
+[Runic Artifex Desktop note](https://github.com/Runic-Artifex/translations/blob/v0.17.0/docs/guides/translations/rax-desktop.md#strings-outside-the-views).
 
 On the web, import `m` and call a message function:
 
@@ -269,7 +269,7 @@ dotnet tool run rax-translations -- validate --project translations
 ```
 
 The tool also runs `generate` to write output and `verify` to check that
-committed output is current. Since `0.8.0` it uses the exit codes of every Runic
+committed output is current. Since `0.8.0` it uses the exit codes of every Runic Artifex
 tool: `0` success, `1` a command failure such as a `verify` difference or an
 I/O error, `2` an invalid invocation or translation diagnostics, `3` an
 internal failure and `130` cancelled. Keep `RunicArtifex.Translations.Build` on the
@@ -281,7 +281,7 @@ the editor extensions for
 [VS Code](https://github.com/Runic-Artifex/runic-editors/blob/v0.24.0/vscode/README.md)
 and
 [Visual Studio](https://github.com/Runic-Artifex/runic-editors/blob/v0.24.0/visualstudio/README.md)
-(both Runic DevKit since editors 0.22), and the Editor; the
+(both DevKit since editors 0.22), and the Editor; the
 [diagnostics reference](https://github.com/Runic-Artifex/translations/blob/v0.17.0/docs/guides/translations/diagnostics.md)
 explains each one.
 
@@ -346,7 +346,7 @@ through standard LSP (protocol revision 2), without client code of its own.
 - **F2** renames MF2 inputs and slot references in every locale's resource, as
   well as resources and locals, with `prepareRename` showing the current name.
   In a workspace with application sources, a resource rename asks whether to
-  rename in resource sources only; Runic still does not update call sites.
+  rename in resource sources only; Runic Artifex still does not update call sites.
 - **Extract Group** and **Inline Resource** are `refactor.extract` and
   `refactor.inline` code actions: "Extract group 'shop' to shop/en.ramf2" on a
   group's name, and one "Inline into ../en.ramf2" per ancestor resource of the
@@ -366,7 +366,7 @@ changed, which CI holds to budgets. See
 and
 [client compatibility](https://github.com/Runic-Artifex/translations/blob/v0.17.0/docs/guides/translations/language-server.md#client-compatibility).
 
-**Runic DevKit** (editors 0.23.0, the first release without the
+**DevKit** (editors 0.23.0, the first release without the
 Marketplace Preview label) requests protocol 2 in both editors, and works with
 Translations `0.14.0` workspaces too. The extensions from editors 0.21
 and earlier cannot use the `0.15` language server:
@@ -433,16 +433,16 @@ Each quick start starts from an empty folder and ends with a running app:
   [SvelteKit quick start](https://github.com/Runic-Artifex/translations/blob/v0.17.0/docs/guides/translations/quickstart-sveltekit.md)
   adds localized routes, a language switcher and server rendering per request.
 - **Command line**: [translate a CLI](../command-line/README.md#translate-a-cli)
-  with the `RunicArtifex.Translations.CommandLine` adapter, which translates Runic
+  with the `RunicArtifex.Translations.CommandLine` adapter, which translates Runic Artifex
   Command Line help, errors and faults.
-- **Runic Desktop**: there is no separate adapter. Use the .NET runtime and the
+- **Runic Artifex Desktop**: there is no separate adapter. Use the .NET runtime and the
   Vite plugin as above; the
-  [Runic Desktop note](https://github.com/Runic-Artifex/translations/blob/v0.17.0/docs/guides/translations/rax-desktop.md)
+  [Runic Artifex Desktop note](https://github.com/Runic-Artifex/translations/blob/v0.17.0/docs/guides/translations/rax-desktop.md)
   explains how locale files are delivered.
-- **Runic Views**:
-  [Translate a Runic Views app](https://github.com/Runic-Artifex/translations/blob/v0.17.0/docs/guides/translations/rax-views.md)
+- **Runic Artifex Views**:
+  [Translate a Runic Artifex Views app](https://github.com/Runic-Artifex/translations/blob/v0.17.0/docs/guides/translations/rax-views.md)
   connects the page, ViewModels and native text to one catalog. It needs
-  Runic SDK `0.17` or later; SDK `0.24` needs Translations `0.16`, SDK `0.23`
+  Runic Artifex SDK `0.17` or later; SDK `0.24` needs Translations `0.16`, SDK `0.23`
   Translations `0.15.1`, SDK
   `0.22` Translations `0.14`, SDK `0.21`
   Translations `0.13`, SDK `0.20`
@@ -450,7 +450,7 @@ Each quick start starts from an empty folder and ends with a running app:
   Translations `0.10`.
 - **Framework text**:
   [Framework text](https://github.com/Runic-Artifex/translations/blob/v0.17.0/docs/guides/translations/framework-text.md)
-  covers both framework catalogs (`rax-command-line` and Runic SDK's
+  covers both framework catalogs (`rax-command-line` and SDK's
   `rax-views`), how to register and override them, what stays English, and
   the German style guide.
 
@@ -480,11 +480,11 @@ list every change.
 ### Upgrading to 0.16.0
 
 Update every Translations package, the npm packages and the
-`RunicArtifex.Translations.Tool` tool to `0.16.0` together, and Runic Command Line
+`RunicArtifex.Translations.Tool` tool to `0.16.0` together, and Runic Artifex Command Line
 to `0.15`, then rebuild. `0.16.0` changes no API and no generated code; the
 one required change is the Command Line pairing.
 
-- **Runic Command Line 0.15.** `RunicArtifex.Translations.CommandLine` `0.16`
+- **Command Line 0.15.** `RunicArtifex.Translations.CommandLine` `0.16`
   depends on `RunicArtifex.CommandLine` `[0.15.0, 0.16.0-0.0)`, so update both
   together; the adapter's `0.15.x` stays on Command Line `0.14`. Command Line
   `0.15` adds and changes no text keys, so the `rax-command-line` catalog,
@@ -496,7 +496,7 @@ one required change is the Command Line pairing.
   command's name is no longer suggested for a mistyped command. Update tests
   that compare such text. See
   [Command Line](../command-line/README.md#upgrading-from-014).
-- **Runic SDK.** `RunicArtifex.Application.Views.Translations` `0.24.0` needs
+- **SDK.** `RunicArtifex.Application.Views.Translations` `0.24.0` needs
   Translations `[0.16.0, 0.17.0)`. SDK `0.23` uses `0.15.1`.
 
 New in `0.16.0`, without a change of yours:
@@ -511,7 +511,7 @@ New in `0.16.0`, without a change of yours:
 - **Old-name guards.** `RunicArtifex.Translations.Build` ships the rename's guards
   (`RAXTR0110`, `RAXTR0086`, `RAXTR0111`). They list no name yet, so nothing reports
   them in this release.
-- **`dotnet rax translations`.** From Runic SDK `0.24`, `dotnet rax
+- **`dotnet rax translations`.** From SDK `0.24`, `dotnet rax
 translations …` runs `rax-translations …` with the same arguments and
   exit code, and `rax-translations --extension-info` answers the core
   tool's `doctor`. The package and the command keep their names. See
@@ -533,7 +533,7 @@ list every change.
 ### Upgrading to 0.15.1
 
 Update every Translations package, the npm packages and the
-`RunicArtifex.Translations.Tool` tool to `0.15.1` together, and Runic Command Line
+`RunicArtifex.Translations.Tool` tool to `0.15.1` together, and Command Line
 to `0.14`, then rebuild. `0.15.1` is a patch of `0.15.0` that changes no API;
 the steps below are those of `0.15.0`.
 
@@ -554,7 +554,7 @@ the steps below are those of `0.15.0`.
   libraries packed with them keep working, and `.Build` `0.15` still generates
   ABI 4 for a project that references a `0.14` runtime. ESM output and packs
   stay JSON.
-- **Runic Command Line 0.14.** `RunicArtifex.Translations.CommandLine` `0.15` depends
+- **Command Line 0.14.** `RunicArtifex.Translations.CommandLine` `0.15` depends
   on `RunicArtifex.CommandLine` `[0.14.0, 0.15.0-0.0)`, so update both together.
   Command Line `0.14` retires the `faults.RAXCLI4001` key; to change the text of
   a prompt that cannot be asked, override `diagnostics.promptRequiresTerminal`,
@@ -570,7 +570,7 @@ the steps below are those of `0.15.0`.
   only shares the name. See
   [Framework text](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.15.1/docs/guides/translations/framework-text.md#messages-named-after-command-line-framework-keys).
 - **Breaking: the language server speaks only protocol revision 2.** Use
-  Runic DevKit 0.22 or later; the extensions of editors 0.21 and
+  DevKit 0.22 or later; the extensions of editors 0.21 and
   earlier report a refactoring as failed although the server made the edit.
   Other LSP clients need no change and can drop `raxProtocol`.
 - **Packs for releases before 0.15 need `--contract`.** Packs that the `0.15`
@@ -583,7 +583,7 @@ the steps below are those of `0.15.0`.
   of its canonical key (`common_cancel`). IDs, locations and the structured
   key are unchanged; a check that matches the text of a diagnostic needs
   updating.
-- **Runic SDK.** `RunicArtifex.Application.Views.Translations` `0.23.0` needs
+- **SDK.** `RunicArtifex.Application.Views.Translations` `0.23.0` needs
   Translations `[0.15.1, 0.16.0)`; the template pins `0.15.1` for the tool,
   `RunicArtifex.Translations` and `.Build`, and the Vite plugin, and
   `dotnet rax doctor` checks for it. SDK `0.22` uses `0.14`.
@@ -598,7 +598,7 @@ New in `0.15.0`, without a change of yours:
 - **Fast in large catalogs.** At 20,000 messages in 10 locales,
   `rax-translations validate` takes about 3.5 s instead of 50 s, and the
   language server answers hover and completion while you type.
-- **Packages declare the catalog's languages.** A Runic Desktop application
+- **Packages declare the catalog's languages.** A Runic Artifex Desktop application
   without `RaxApplicationLocales` gets the languages of its `rax.json`, so
   `dotnet rax package` declares them
   ([shipping](../desktop/shipping.md#infoplist)).
@@ -612,7 +612,7 @@ list every change.
 ### Upgrading to 0.14.0
 
 Update every Translations package, the npm packages and the
-`RunicArtifex.Translations.Tool` tool to `0.14.0` together, then rebuild. Runic
+`RunicArtifex.Translations.Tool` tool to `0.14.0` together, then rebuild. Runic Artifex
 Command Line stays at `0.13`.
 
 - **Generated catalogs need the 0.14 runtime.** C# that
@@ -650,7 +650,7 @@ Command Line stays at `0.13`.
 - **Pseudo-locales** are chosen only by their own tag
   ([switching locales](#switching-locales)), so a Debug build with
   `pseudoLocales` resolves every other tag as a Release build does.
-- **Runic SDK.** `RunicArtifex.Application.Views.Translations` `0.22.0` needs
+- **SDK.** `RunicArtifex.Application.Views.Translations` `0.22.0` needs
   Translations `[0.14.0, 0.15.0)`; the template pins `0.14.0` for the tool,
   `RunicArtifex.Translations` and `.Build`, and the Vite plugin, and
   `dotnet rax doctor` checks for it. SDK `0.21` uses `0.13`.
@@ -665,7 +665,7 @@ New in `0.14.0`, without a change of yours:
   message adds about 200 bytes instead of 550. The markup contract is
   compressed too, and overlays are linked only when the application creates
   one. A locale is inflated once, on its first use. In SDK 0.22, a NativeAOT
-  CS-WebUI application with Runic's own text is about 350 KB smaller on
+  CS-WebUI application with Runic Artifex's own text is about 350 KB smaller on
   linux-x64.
 - **CLDR data as data.** The runtime's CLDR locale tables and plural rules are
   compact data instead of code, about 80 KB less in a NativeAOT executable, with
@@ -691,7 +691,7 @@ list every change.
 ### Upgrading to 0.13.0
 
 Update every Translations package, the npm packages and the
-`RunicArtifex.Translations.Tool` tool to `0.13.0` together, then rebuild. Runic
+`RunicArtifex.Translations.Tool` tool to `0.13.0` together, then rebuild. Runic Artifex
 Command Line stays at `0.13`. Three names changed, from the API review before
 1.0:
 
@@ -702,8 +702,8 @@ Command Line stays at `0.13`. Three names changed, from the API review before
   arguments and the behaviour are unchanged. Code compiled against 0.12 fails
   with `MissingMethodException` until it is rebuilt.
 - **`RAX_TRANSLATIONS_EDIT_ALLOW` is no longer read.** Set
-  `RAX_DEV_ALLOW`, which takes the same entries and which Runic SDK's Vite
-  plugin also reads for Runic Inspect. When the old variable is set, the dev
+  `RAX_DEV_ALLOW`, which takes the same entries and which SDK's Vite
+  plugin also reads for Runic Artifex Inspect. When the old variable is set, the dev
   server logs a warning and ignores it.
 - **`xliff import` takes the document with `--input <path>`** instead of
   `--source <path>`. `--source` still works as a hidden alias until 2.0;
@@ -725,7 +725,7 @@ list every change.
 ### Upgrading to 0.12.0
 
 Update every Translations package, the npm packages and the
-`RunicArtifex.Translations.Tool` tool to `0.12.0` together, then rebuild. Runic
+`RunicArtifex.Translations.Tool` tool to `0.12.0` together, then rebuild. Runic Artifex
 Command Line stays at `0.13`: `RunicArtifex.Translations.CommandLine` `0.12.0`
 depends on Command Line `[0.13.0, 0.14.0-0.0)`, as `0.11.0` did. No API was
 removed; the changes are in the Vite plugin's development server.
@@ -743,8 +743,8 @@ removed; the changes are in the Vite plugin's development server.
   message in every locale and writes one locale's text back to the project's
   `.ramf2` files, source-preserving. It accepts same-origin requests from the
   same machine only; `inPageEditing: { allow: [...] }` or `RAX_DEV_ALLOW`
-  admit other hosts, and `inPageEditing: false` turns it off. Runic SDK 0.20's
-  Runic Inspect edits translations on the page through it. See
+  admit other hosts, and `inPageEditing: false` turns it off. SDK 0.20's
+  Runic Artifex Inspect edits translations on the page through it. See
   [in-page translation editing](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.15.1/docs/guides/translations/esm.md#in-page-translation-editing).
 - **The editor extensions** install from the
   [editors releases](https://github.com/Runic-Artifex/editors/releases)
@@ -756,7 +756,7 @@ removed; the changes are in the Vite plugin's development server.
 - **Libraries packed with `RunicArtifex.Translations.Build` 0.11** depend on
   `RunicArtifex.Translations` `[0.11.0, 0.12.0-0.0)`, so an application on the 0.12.0
   runtime gets `NU1608`. Pack a library update with 0.12.0.
-- **Runic SDK.** `RunicArtifex.Application.Views.Translations` `0.20.0` needs
+- **SDK.** `RunicArtifex.Application.Views.Translations` `0.20.0` needs
   Translations `0.12`; SDK `0.19` uses `0.11`.
 
 New: Go to Definition on `m.key()` opens the message in the base locale's
@@ -793,7 +793,7 @@ Update every Translations package, the npm packages and the
   placeholder.
 - **Overrides of `rax-command-line`** need no change: Command Line `0.13`
   adds and removes no framework text key, and no message changed its inputs.
-- **Runic SDK.** `RunicArtifex.Application.Views.Translations` `0.19.0` needs
+- **SDK.** `RunicArtifex.Application.Views.Translations` `0.19.0` needs
   Translations `0.11`; SDK `0.18` uses `0.10`.
 - **Tool.** `RunicArtifex.Translations.Tool` runs on Command Line `0.13`: its help
   lists arguments by their placeholder, such as `<tag>` for
@@ -826,7 +826,7 @@ Update every Translations package, the npm packages and the
 - **`RunicArtifex.Translations.Hosting` and `RunicArtifex.Translations.Wpf`** now depend on
   `RunicArtifex.Translations` `[0.10.0, 0.11.0-0.0)`: update `RunicArtifex.Translations` to
   the same minor, or restore reports `NU1608`.
-- **Runic SDK.** `RunicArtifex.Application.Views.Translations` `0.18.0` needs
+- **SDK.** `RunicArtifex.Application.Views.Translations` `0.18.0` needs
   Translations `0.10`; SDK `0.17` uses `0.9.1`.
 - **Tool.** `RunicArtifex.Translations.Tool --version`, the `serve` handshake and
   SARIF reports carry the package version, such as `0.10.0`, instead of `0.2`.
@@ -862,7 +862,7 @@ application code usually touches:
   `/2`. The new QA warnings `RAXTR0094` to `RAXTR0098` and `RAXTR0090` can fail
   builds that treat warnings as errors; fix the messages or set their policy
   in `rax.json`.
-- **Command Line.** `RunicArtifex.Translations.CommandLine` depends on Runic Command
+- **Command Line.** `RunicArtifex.Translations.CommandLine` depends on Runic Artifex Command
   Line `[0.9.1, 0.10)` and resolves locale-first; see
   [translate a CLI](../command-line/README.md#translate-a-cli).
 
@@ -876,7 +876,7 @@ list every change.
   moves an existing app from the SDK's Svelte packages to the independent
   Translations packages.
 - [Translations in ViewModels](../application/guides/model-context.md#translations-in-viewmodels)
-  shows how a Runic ViewModel follows locale changes.
+  shows how a Runic Artifex ViewModel follows locale changes.
 - The
   [RAMF2 guide](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.15.1/docs/guides/translations/rmf2.md)
   covers the full message syntax, markup, documents and mounted source folders.

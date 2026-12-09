@@ -1,6 +1,6 @@
 # Reactive application contracts
 
-This document records the implemented architecture behind Runic's ReactiveUI
+This document records the implemented architecture behind Runic Artifex's ReactiveUI
 26 bridge. It is an internal contract design, not a second public wire
 specification. Application authors normally work with generated C# attachments
 and TypeScript clients; the permanent routes described here are transport
@@ -49,7 +49,7 @@ strings.
 
 ## Command operations
 
-Runic separates an ordinary bridge command call from a retained operation.
+Runic Artifex separates an ordinary bridge command call from a retained operation.
 The former keeps the existing fire-and-snapshot behavior. The latter is the
 generated recovery API for ReactiveUI commands and has a request ID:
 
@@ -195,7 +195,7 @@ When a command or operation calls `Interaction.Handle`, the bridge enters a
 trusted `RaxInteractionInvocation` scope. The adapter uses the scope's
 session, route, client, and authenticated connection identity to choose an
 eligible browser endpoint. It never chooses the most recently mounted view.
-Without a current scope or active matching endpoint, the Runic handler returns
+Without a current scope or active matching endpoint, the Runic Artifex handler returns
 without output, so ReactiveUI continues with application-installed .NET
 handlers or its usual unhandled behavior.
 
@@ -209,7 +209,7 @@ receipt; stale or conflicting replies cannot complete another request.
 Capability registration is separate from the request pull. An active handler
 therefore stays eligible between polls, and each selected presentation has a
 bounded pending queue. A request that is no longer eligible for that
-presentation is cancelled on delivery; Runic does not reassign it to another
+presentation is cancelled on delivery; Runic Artifex does not reassign it to another
 window.
 
 Unmounting, connection loss, scope cancellation, timeout, and session close
@@ -237,7 +237,7 @@ property presents its `Current` as generated content. Since SDK `0.12.0`, a
 get-only `NavigationSelection` property is state: the frontend receives its
 `SelectedIndex` (`number | null`) and selects through a command, such as one
 from `CreateSelectCommand()`, while each tab's region stays a content slot.
-This gives Runic the
+This gives Runic Artifex the
 same useful activation and routing boundary as a native integration while the
 frontend retains responsibility for visual layout and DOM binding.
 

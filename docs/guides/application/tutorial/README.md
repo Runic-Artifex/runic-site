@@ -6,8 +6,8 @@ rendering Views in the frontend, writing state from the frontend, and testing.
 Every command comes from the template, and every code block is an excerpt of
 the template or of an SDK example that the SDK's CI builds and runs.
 
-> The tutorial follows the Runic SDK snapshot these guides are built from,
-> with Runic Desktop and ReactiveUI, the template defaults. Words such as
+> The tutorial follows the Runic Artifex SDK snapshot these guides are built from,
+> with Runic Artifex Desktop and ReactiveUI, the template defaults. Words such as
 > Window, View and model context are defined in the [glossary](../glossary.md).
 
 ## 1. Create the project
@@ -22,7 +22,7 @@ dotnet rax dev
 
 Replace `<VERSION>` with the current release from the
 [package catalog](https://docs.runic-artifex.eu/packages/). These are the
-template defaults: React, npm, the Runic Desktop host and ReactiveUI. The
+template defaults: React, npm, the Runic Artifex Desktop host and ReactiveUI. The
 other frontends are `vue`, `svelte`, `angular` and, since SDK `0.11.0`,
 `sveltekit`. [Choosing a host and MVVM library](../choosing.md) explains the
 alternatives.
@@ -32,7 +32,7 @@ rebuild and restart the app.
 
 ## 2. ViewModels own the state
 
-`WorkspaceViewModel.cs` contains ordinary ReactiveUI ViewModels. Runic reads
+`WorkspaceViewModel.cs` contains ordinary ReactiveUI ViewModels. Runic Artifex reads
 their public properties as state and their commands as calls the frontend may
 make. The Counter page is a read-only count, a step and a label the frontend
 may set, and a command:
@@ -83,7 +83,7 @@ public ReactiveCommand<RxVoid, RxVoid> ShowWelcomeCommand { get; }
 public ReactiveCommand<RxVoid, RxVoid> ShowCounterCommand { get; }
 ```
 
-Nothing here refers to Runic. The ViewModels stay testable and reusable. With
+Nothing here refers to Runic Artifex. The ViewModels stay testable and reusable. With
 `--view-models toolkit` the same pages are CommunityToolkit.Mvvm ViewModels
 with `[ObservableProperty]` and `[RelayCommand]`. To move between more pages,
 with Back history, see [pages and navigation](../guides/pages-and-navigation.md).
@@ -128,7 +128,7 @@ services.AddRaxViews();
 `AddRaxReactiveModelContext()` makes the commands deliver their results on
 the Window's model context; [ViewModel state and threads](../guides/model-context.md)
 explains it. `Program.cs` builds the services and runs the application on
-Runic Desktop. The application body opens the Window, which serves the built
+Runic Artifex Desktop. The application body opens the Window, which serves the built
 frontend from the `www` folder next to the executable, and waits until the user
 closes it:
 
@@ -373,5 +373,5 @@ starts the built application in serve-only mode for any browser driver.
   settable members and shows .NET validation messages.
 - [Typed domain failures](../guides/typed-failures.md) returns expected
   command failures, such as a missing title, as typed values.
-- [Add Runic to an existing app](../existing-app.md) applies the same pieces to
+- [Add Runic Artifex to an existing app](../existing-app.md) applies the same pieces to
   a project you already have.

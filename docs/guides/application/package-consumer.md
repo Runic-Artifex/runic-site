@@ -29,7 +29,7 @@ that is not empty, and `--no-install` uses the installed template. New
 projects write `packages.lock.json` on their first restore; commit it with the
 frontend's lock file. The
 [creator](https://docs.runic-artifex.eu/create/) previews other choices; see
-[existing-app setup](existing-app.md) to add Runic to an app.
+[existing-app setup](existing-app.md) to add Runic Artifex to an app.
 
 `--linux-gtk 4` references `RunicArtifex.Application.Views.Desktop` and
 `RunicArtifex.Desktop.Gtk4`, which brings the GTK 4 and portal platform providers.

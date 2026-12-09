@@ -1,6 +1,6 @@
-# Get started with Runic Command Line
+# Get started with Runic Artifex Command Line
 
-Runic Command Line turns typed C# methods into commands with help, validation
+Runic Artifex Command Line turns typed C# methods into commands with help, validation
 and human or JSON output. This page takes you from an empty folder to a
 working command.
 
@@ -10,7 +10,7 @@ points at that release, so the code matches the packages you install.
 
 ## What it is
 
-Runic Command Line is a command framework for .NET 10 that works with
+Command Line is a command framework for .NET 10 that works with
 NativeAOT. You write a `static` method and mark it with `[Command]`. A source
 generator, which ships inside the core package, reads those methods at build
 time and creates a command catalog, `GeneratedCommandCatalog`. `CommandApp`
@@ -252,7 +252,7 @@ business rule refused the operation, a check found problems) is
 command line" (2) from "the operation failed" (1). The codes themselves did not
 change.
 
-These are the exit codes of every Runic tool. Categories that share a code are
+These are the exit codes of every Runic Artifex tool. Categories that share a code are
 still distinct in `CommandExitCategory`, the JSON fault and observers.
 `CommandApp.HandleTerminationSignals` (on by default) handles Ctrl+C, SIGTERM
 and SIGQUIT: the first signal cancels the command. A repeated signal while the
@@ -299,7 +299,7 @@ shows the full flow, and
 [adding a CLI to a WPF application](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/docs/guides/command-line/wpf.md)
 applies it to a desktop app.
 
-A Runic Desktop host must start on the main thread before any `await`, so a
+A Runic Artifex Desktop host must start on the main thread before any `await`, so a
 command such as `my-app ui` hands its start back to `Main` with
 `ContinueOnCallingThread`, and `Main` returns `CommandApp.Run(args)`, which
 runs it after the command, with SDK `0.8.0-preview.4`:
@@ -340,7 +340,7 @@ and
 ## Translate a CLI
 
 Help, parse errors and faults are English by default. The
-`RunicArtifex.Translations.CommandLine` adapter, which Runic Translations publishes,
+`RunicArtifex.Translations.CommandLine` adapter, which Runic Artifex Translations publishes,
 translates them with a [Translations](../translations/README.md) catalog. It
 ships English and German text for every framework key, including the prompt
 text that Command Line `0.7.0-preview.1` added and the response-file text of
@@ -507,7 +507,7 @@ list each change.
 ## New in 0.15.0
 
 Command Line `0.15.0` is the first release of the 0.24 release train, before
-Runic Translations `0.16` and Runic SDK `0.24`. Its public API is unchanged
+Translations `0.16` and Runic Artifex SDK `0.24`. Its public API is unchanged
 (package validation against `0.14.0` is clean). It decides the behaviours the
 specification had only described, so some catalogs that built before now fail
 validation.
@@ -565,7 +565,7 @@ Nothing is removed. Check:
   unchanged.
 - German text needs `RunicArtifex.Translations.CommandLine` `0.16`, which pairs with
   Command Line `0.15` (`NU1608` for a mismatched pair). The catalog's keys and
-  text are those of `0.14`. Runic SDK `0.24` bundles Command Line `0.15.0` in
+  text are those of `0.14`. SDK `0.24` bundles Command Line `0.15.0` in
   `RunicArtifex.Tool`, `RunicArtifex.Create` and the `RunicArtifex.Assets` packer.
 
 The
@@ -575,7 +575,7 @@ list every change.
 ## New in 0.14.0
 
 Command Line `0.14.0` is the first release of the 0.23 release train, before
-Runic Translations `0.15` and Runic SDK `0.23`. Its public API is unchanged
+Translations `0.15` and SDK `0.23`. Its public API is unchanged
 except that `CommandTextKeys.FaultPromptUnavailable` is now `[Obsolete]`.
 
 - **Every framework key has a catalog message.** The `RAXCLI4001` fault (a
@@ -606,7 +606,7 @@ Nothing is removed. Check:
   the root, in `fault` or in a diagnostic writes each name once per object;
   such a frame was accepted before.
 - German text needs `RunicArtifex.Translations.CommandLine` `0.15`, which pairs with
-  Command Line `0.14` (`NU1608` for a mismatched pair). Runic SDK `0.23`
+  Command Line `0.14` (`NU1608` for a mismatched pair). SDK `0.23`
   bundles Command Line `0.14.0` in `RunicArtifex.Tool`, `RunicArtifex.Create` and the
   `RunicArtifex.Assets` packer.
 

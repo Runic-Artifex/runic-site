@@ -1,18 +1,18 @@
 # Port a WPF view to a web page
 
-[Adopt Runic incrementally in WPF](wpf-incremental.md) and
-[Host Runic Views in a WPF app](wpf-hybrid.md) cover adoption, the project
+[Adopt Runic Artifex incrementally in WPF](wpf-incremental.md) and
+[Host Runic Artifex Views in a WPF app](wpf-hybrid.md) cover adoption, the project
 layout, `RaxViewHost` and close guards. This guide covers the view itself:
 where each habit of a WPF view goes when the view becomes a web page that
 presents the same ViewModel.
 
-Each section pairs a WPF pattern with the Runic feature that replaces it: a
+Each section pairs a WPF pattern with the Runic Artifex feature that replaces it: a
 minimal before and after, what behaves differently, and the package README
 section with the details. The examples are Angular; each section names the
 React, Vue and Svelte equivalent. This guide follows Application SDK `0.25.0`.
 
 Three applications ported from WPF to Angular wrote their own version of each
-of these features, because nothing linked the WPF pattern to the Runic one.
+of these features, because nothing linked the WPF pattern to the Runic Artifex one.
 Check this list before you write a queue, a guard or a test double by hand.
 
 ## Text boxes that write when they lose focus
@@ -333,7 +333,7 @@ Closing += (_, e) => e.Cancel = !viewModel.CanClose();
 ```
 
 The ports wrote a paint acknowledgement and a close handshake between the page
-and .NET, about 700 lines of TypeScript and C#. Runic has both in the
+and .NET, about 700 lines of TypeScript and C#. Runic Artifex has both in the
 `presented/1` feature:
 
 ```csharp docs-test=skip:illustrative-fragment
@@ -350,9 +350,9 @@ What differs:
 - When the application closes the window, each page delivers its pending
   states, renders them, acknowledges and reports the connection state
   `closed`. The page writes nothing for this.
-- A Runic Window guards a user close with `GuardClose` and `CanCloseAsync`. A
+- A Runic Artifex Window guards a user close with `GuardClose` and `CanCloseAsync`. A
   WPF window that hosts the page keeps `GuardWindowClose` on its
-  `NavigationHost`. A Runic Window with a close drain stays open until its
+  `NavigationHost`. A Runic Artifex Window with a close drain stays open until its
   accepted work has ended.
 
 The page side is the same for every framework. Details:
@@ -512,7 +512,7 @@ What differs:
   terminal: it becomes `connected` again when the host comes back.
 - `closed` means the application closed the window, so the page can say so
   instead of showing a lost connection.
-- Runic Desktop and CS-WebUI report a dropped connection within about 250 ms.
+- Runic Artifex Desktop and CS-WebUI report a dropped connection within about 250 ms.
 
 React, Vue and Svelte: `useBridgeConnection`. Details:
 [Angular connection state](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/angular/README.md#connection-state)
@@ -585,7 +585,7 @@ What differs:
   shared client's implementers need one owner (`RAXBRIDGE081`). A library
   that maps another library leaves the mapped modules out of its own barrel.
 - Mapping a client library has not been tried in a WPF application that hosts
-  Runic Views (`RaxViewHost`) yet.
+  Runic Artifex Views (`RaxViewHost`) yet.
 
 Details:
 [Share ViewModels and their clients through a library](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/README.md#share-viewmodels-and-their-clients-through-a-library),
@@ -596,7 +596,7 @@ in the template's README, and the
 
 ## Next steps
 
-- [Host Runic Views in a WPF app](wpf-hybrid.md) presents the ported page in
+- [Host Runic Artifex Views in a WPF app](wpf-hybrid.md) presents the ported page in
   the WPF window, next to the native views.
 - [Forms and validation](../guides/forms-and-validation.md) covers fields,
   forms and checked writes in all frameworks.

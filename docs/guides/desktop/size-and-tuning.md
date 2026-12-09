@@ -52,7 +52,7 @@ paths and command arguments: review it before sharing.
 
 ## The native server
 
-Since SDK `0.15.0`, the largest saving for a Runic Desktop application is its
+Since SDK `0.15.0`, the largest saving for a Runic Artifex Desktop application is its
 server: `RunicArtifex.Desktop.NativeServer`, which new projects use, replaces ASP.NET
 Core Kestrel (`RunicArtifex.Desktop.Kestrel`). For the SDK's first-window example on
 linux-x64, its NativeAOT executable is 9.97 instead of 12.96 MiB and serves its
@@ -86,18 +86,18 @@ The profile omits the slim builder's default configuration providers and other
 optional hosting defaults. Applications relying on host configuration or implicit
 services must test those assumptions; `ConfigureServices` still runs. It does
 not add MVC, authentication, HTTPS configuration or other ASP.NET facilities.
-It does not remove any documented Runic presentation or bridge capability.
+It does not remove any documented Runic Artifex presentation or bridge capability.
 The default profile remains available by omitting the property or setting false.
 This property has no role in CS-WebUI, which has no ASP.NET Core dependency.
 
 ## Making the executable smaller
 
-Runic already keeps a NativeAOT or trimmed publish small without a setting of
+Runic Artifex already keeps a NativeAOT or trimmed publish small without a setting of
 yours; SDK `0.22.0` made both hosts smaller, and `0.23.0` leaves Bridge blobs
 out where no Bridge uses them:
 
 - Its packages are built for trimming and NativeAOT, so the trimmer removes the
-  Runic code an application does not reach, including the platform backends of
+  Runic Artifex code an application does not reach, including the platform backends of
   other operating systems.
 - Development-only code sits behind feature switches that a trimmed or
   NativeAOT publish turns off: the development server fallback
@@ -113,10 +113,10 @@ out where no Bridge uses them:
   assembly is marked or names `RaxBlob` or `RaxUpload` in its metadata
   turns the feature switch `RunicArtifex.Application.Views.Blobs` off: the producer
   no longer lists `blobs/1` or grants uploads, the CS-WebUI host starts no
-  blob endpoint, Runic Desktop serves no blob exchange, and the trimmer removes
+  blob endpoint, Runic Artifex Desktop serves no blob exchange, and the trimmer removes
   the Window's blob store, its upload folder and the CS-WebUI loopback blob
   server. On linux-x64 the scaling suite's CS-WebUI fixture is 365 KB smaller
-  (7,431,440 instead of 7,796,672 bytes), its Runic Desktop fixture 163 KB and
+  (7,431,440 instead of 7,796,672 bytes), its Runic Artifex Desktop fixture 163 KB and
   its Translations fixture 353 KB. Such an application's pages get no upload
   grant, and `client.upload` rejects with `unavailable`. Builds, `dotnet run`
   and untrimmed publishes keep `blobs/1`; set
@@ -137,7 +137,7 @@ out where no Bridge uses them:
   reader adds 17 to 29 KB once per bridged assembly. Generated TypeScript and
   the wire protocol are unchanged.
 - **CS-WebUI on Linux and macOS** serves each window's blob and upload endpoint
-  from Runic's own loopback HTTP/1.1 server instead of .NET's `HttpListener`,
+  from Runic Artifex's own loopback HTTP/1.1 server instead of .NET's `HttpListener`,
   so the executable no longer carries `SslStream`, X.509 or an `HttpClient` for
   it: the CS-WebUI size fixture on linux-x64 goes from 10,710,336 to 7,743,328
   bytes (−28 %). Windows keeps http.sys. The new server is stricter: it answers
@@ -146,11 +146,11 @@ out where no Bridge uses them:
   lines, 32 KiB and 100 fields, and holds at most 128 connections; the
   [security guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/security.md)
   lists the limits.
-- **Runic Desktop** (0.22) no longer links the CS-WebUI endpoint, the macOS
+- **Runic Artifex Desktop** (0.22) no longer links the CS-WebUI endpoint, the macOS
   backend outside macOS, `HttpClient` for a hosted region's component
   manifest, or hosted mode in an application that never creates
   `RaxGuestOptions`. On Linux the CS-WebUI endpoint and the manifest read
-  take about 2.8 MB off a Runic Desktop executable, and the size fixture's
+  take about 2.8 MB off a Runic Artifex Desktop executable, and the size fixture's
   Desktop host goes from 11.79 MB to 10.75 MB with the rest. `RaxDesktopServer=None` now turns the presentation server off, as
   documented for an executable that opens no window, also when the project
   references `RunicArtifex.Desktop.Kestrel` (−4.6 MB in that case): a window then
@@ -169,10 +169,10 @@ out where no Bridge uses them:
   earlier cannot read a schema-2 archive, so an application that embeds an
   archive packed with 0.22 through `RaxAssetsEmbeddedArchive` needs 0.22 as
   well.
-- **Runic Translations 0.14** compresses each catalog's locale data, keeps its
+- **Runic Artifex Translations 0.14** compresses each catalog's locale data, keeps its
   messages in one table and links no Hot Reload reflection in a trimmed
   publish; see [Translations](../translations/README.md#upgrading-to-0140).
-- **Runic Translations 0.15** embeds each locale as binary data and the
+- **Translations 0.15** embeds each locale as binary data and the
   message table as DEFLATE data (RAMF2 runtime ABI 5), so a NativeAOT
   executable no longer links the JSON reader for generated data (about 34 KB)
   and grows by about 130 bytes per message instead of 198; see
@@ -183,7 +183,7 @@ The SDK's
 table lists every choice and setting above with what it saved.
 
 Beyond that, four .NET settings make the executable smaller in exchange for
-something the application gives up. Runic sets none of them and the templates
+something the application gives up. Runic Artifex sets none of them and the templates
 keep the defaults; each is the application's choice:
 
 ```xml docs-test=skip:illustrative-project-setting
@@ -199,12 +199,12 @@ The SDK measured each one alone on linux-x64 for the CS-WebUI reference
 application of its `tests/scaling/aot-size` suite; the savings vary by
 application, platform and .NET version:
 
-| Property                      | Saving                                          | What the application gives up                                                                                                                                                                                                                                                                      |
-| ----------------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `StackTraceSupport=false`     | 574 KB                                          | Stack traces have no method names, only offsets: `Exception.ToString()`, logged exceptions and crash output no longer say where an error happened.                                                                                                                                                 |
-| `InvariantGlobalization=true` | 222 KB                                          | .NET's culture-aware APIs behave like the invariant culture, and `CultureInfo` for any other culture throws `CultureNotFoundException` (unless `PredefinedCulturesOnly` is `false`). Runic Translations' own formatting of numbers, dates, plurals and lists uses its CLDR data and is unaffected. |
-| `OptimizationPreference=Size` | 213 KB                                          | The compiler optimizes for size rather than speed, so hot code can run slower. `dotnet rax size` already publishes with it.                                                                                                                                                                        |
-| `UseSystemResourceKeys=true`  | None measurable here; larger apps may save more | .NET's own exception messages become resource keys, such as `Arg_NullReferenceException`. The application's own messages and Runic's are unchanged.                                                                                                                                                |
+| Property                      | Saving                                          | What the application gives up                                                                                                                                                                                                                                                                |
+| ----------------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `StackTraceSupport=false`     | 574 KB                                          | Stack traces have no method names, only offsets: `Exception.ToString()`, logged exceptions and crash output no longer say where an error happened.                                                                                                                                           |
+| `InvariantGlobalization=true` | 222 KB                                          | .NET's culture-aware APIs behave like the invariant culture, and `CultureInfo` for any other culture throws `CultureNotFoundException` (unless `PredefinedCulturesOnly` is `false`). Translations' own formatting of numbers, dates, plurals and lists uses its CLDR data and is unaffected. |
+| `OptimizationPreference=Size` | 213 KB                                          | The compiler optimizes for size rather than speed, so hot code can run slower. `dotnet rax size` already publishes with it.                                                                                                                                                                  |
+| `UseSystemResourceKeys=true`  | None measurable here; larger apps may save more | .NET's own exception messages become resource keys, such as `Arg_NullReferenceException`. The application's own messages and Runic Artifex's are unchanged.                                                                                                                                  |
 
 To see what takes the space inside the executable, publish with
 `-p:IlcGenerateMstatFile=true`: the NativeAOT compiler writes

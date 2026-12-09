@@ -13,7 +13,7 @@
   } from '#lib/support-matrix.js';
 
   const description =
-    'Which runtime identifiers each Runic Window host supports, which ones Runic CI verifies, and what target machines need.';
+    'Which runtime identifiers each Runic Artifex Window host supports, which ones Runic Artifex CI verifies, and what target machines need.';
   const notes = supportMatrix.hosts.flatMap((host) =>
     host.targets
       .filter((target) => target.status !== 'ci-verified')
@@ -36,7 +36,7 @@
       Support for each Window host and runtime identifier (RID). Runtime
       identifiers that are not listed are unsupported. Run
       <code>dotnet rax doctor --rid &lt;rid&gt;</code> to check a project
-      against the same data. What Runic promises from 1.0 is in the
+      against the same data. What Runic Artifex promises from 1.0 is in the
       <a href={resolve('/support/policy')}>versioning and support policy</a>.
     </p>
   </div>
