@@ -26,7 +26,7 @@ SDK `0.25`'s `RunicArtifex.Application.Views.Translations` needs Translations
 overlay packs are loaded
 ([advisory GHSA-24g5-pcc5-4fg7](https://github.com/Runic-Artifex/translations/security/advisories/GHSA-24g5-pcc5-4fg7)). The VS Code and Visual Studio extensions, both named Runic DevKit
 since 0.22, release from
-[rax-editors](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.24.0)
+[editors](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.24.0)
 (0.24.0; its next release follows SDK `0.25`), no longer with Translations. Of the 0.9 line, use `0.9.1`, not the deprecated `0.9.0`.
 
 ## How it works
@@ -281,7 +281,7 @@ the editor extensions for
 [VS Code](https://github.com/Runic-Artifex/runic-editors/blob/v0.24.0/vscode/README.md)
 and
 [Visual Studio](https://github.com/Runic-Artifex/runic-editors/blob/v0.24.0/visualstudio/README.md)
-(both Runic DevKit since rax-editors 0.22), and the Editor; the
+(both Runic DevKit since editors 0.22), and the Editor; the
 [diagnostics reference](https://github.com/Runic-Artifex/translations/blob/v0.17.0/docs/guides/translations/diagnostics.md)
 explains each one.
 
@@ -366,9 +366,9 @@ changed, which CI holds to budgets. See
 and
 [client compatibility](https://github.com/Runic-Artifex/translations/blob/v0.17.0/docs/guides/translations/language-server.md#client-compatibility).
 
-**Runic DevKit** (rax-editors 0.23.0, the first release without the
+**Runic DevKit** (editors 0.23.0, the first release without the
 Marketplace Preview label) requests protocol 2 in both editors, and works with
-Translations `0.14.0` workspaces too. The extensions from rax-editors 0.21
+Translations `0.14.0` workspaces too. The extensions from editors 0.21
 and earlier cannot use the `0.15` language server:
 
 - **VS Code:** F2 renames inputs (`$name`), slot references (`ref=`),
@@ -405,7 +405,7 @@ and in Visual Studio 2026
 [runic-artifex.runic-devkit-vs](https://marketplace.visualstudio.com/items?itemName=runic-artifex.runic-devkit-vs)
 (Extensions → Manage Extensions, search for "Runic DevKit"). Both VSIX files
 are also on the
-[rax-editors 0.24.0 release](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.24.0).
+[editors 0.24.0 release](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.24.0).
 The [VS Code](https://github.com/Runic-Artifex/runic-editors/blob/v0.24.0/vscode/README.md)
 and
 [Visual Studio](https://github.com/Runic-Artifex/runic-editors/blob/v0.24.0/visualstudio/README.md)
@@ -570,7 +570,7 @@ the steps below are those of `0.15.0`.
   only shares the name. See
   [Framework text](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.15.1/docs/guides/translations/framework-text.md#messages-named-after-command-line-framework-keys).
 - **Breaking: the language server speaks only protocol revision 2.** Use
-  Runic DevKit 0.22 or later; the extensions of rax-editors 0.21 and
+  Runic DevKit 0.22 or later; the extensions of editors 0.21 and
   earlier report a refactoring as failed although the server made the edit.
   Other LSP clients need no change and can drop `raxProtocol`.
 - **Packs for releases before 0.15 need `--contract`.** Packs that the `0.15`
@@ -628,7 +628,7 @@ Command Line stays at `0.13`.
   `0.14.0` runtime gets `NU1608`. Pack a library update with `0.14.0`.
 - **Language server clients opt in to protocol 2**
   ([above](#editors-and-the-language-server)). A client that does not, such as
-  the editor extensions from rax-editors 0.21, gets the `0.13` behaviour.
+  the editor extensions from editors 0.21, gets the `0.13` behaviour.
   Move custom clients to protocol 2 during `0.14`.
 - **Deprecated: framework text from your own catalog in
   `RunicArtifex.Translations.CommandLine`.** A message in your application's catalog
@@ -716,7 +716,7 @@ loopback only from the user who runs the dev server; macOS and Windows log that
 they cannot tell local users apart. Reads and allowed remote clients are
 unchanged. `RunicArtifex.Application.Views.Translations` `0.21.0` needs Translations
 `0.13`; SDK `0.20` uses `0.12`. The editor extensions installed from the
-[rax-editors 0.21.0 release](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.21.0).
+[editors 0.21.0 release](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.21.0).
 
 The
 [0.13.0 release notes](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.15.1/eng/release/notes/0.13.0.md#upgrading-from-012)
@@ -747,7 +747,7 @@ removed; the changes are in the Vite plugin's development server.
   Runic Inspect edits translations on the page through it. See
   [in-page translation editing](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.15.1/docs/guides/translations/esm.md#in-page-translation-editing).
 - **The editor extensions** install from the
-  [rax-editors releases](https://github.com/Runic-Artifex/editors/releases)
+  [editors releases](https://github.com/Runic-Artifex/editors/releases)
   (0.20.0 with this train), not from a Translations release. In VS Code, the
   Runic MF2 Translations extension became **Runic** (`runic.vsix`); uninstall
   `runic-artifex.runic-translations` after installing it. Both still run

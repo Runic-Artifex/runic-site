@@ -24,10 +24,10 @@ a development revision never implies a new published product release.
 
 ## Review branches
 
-Site worktree: `.worktrees/rax-site-docs`, branch
+Site worktree: `.worktrees/runic-site-docs`, branch <!-- rax-rename: keep -->
 `codex/documentation-portal-migration`, based on
 `extraction-workspace-docs-site` (site PR #5).
-SDK worktree: `.worktrees/rax-sdk-docs`, branch
+SDK worktree: `.worktrees/runic-sdk-docs`, branch <!-- rax-rename: keep -->
 `codex/documentation-portal-extraction`, based on
 `extraction/sdk-integration` (SDK PR #48).
 Prepare site first; verify a standalone portal build before removing SDK portal
@@ -85,7 +85,7 @@ above. It happened on 2026-10-08; see the cutover record below.
 
 ## Cutover record (2026-10-08)
 
-Both builds came from rax-site `752d25bea36f08976aa51933b73ef81daf8e0e0d`.
+Both builds came from `runic-site` `752d25bea36f08976aa51933b73ef81daf8e0e0d`. <!-- rax-rename: keep -->
 The marketing and portal checks and tests passed first: svelte-check found 0
 errors in either, the marketing site passed 7 tests and the portal passed 75.
 The release was published as `/persist/rax-web/releases/20261007T225647-n2v41G`

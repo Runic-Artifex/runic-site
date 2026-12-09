@@ -74,14 +74,14 @@ Visual Studio lists its profiles next to the Start button:
   ([CS-WebUI pages in a JavaScript debugger](#cs-webui-pages-in-a-javascript-debugger)).
 
 **Runic DevKit for Visual Studio** (Visual Studio 2026 on Windows x64, without
-the Marketplace Preview label since rax-editors 0.23.0; see its
+the Marketplace Preview label since editors 0.23.0; see its
 [README](https://github.com/Runic-Artifex/runic-editors/blob/v0.24.0/visualstudio/README.md))
 adds the `dotnet rax dev` loop to Visual Studio. Install it from the Visual
 Studio Marketplace: in **Extensions → Manage Extensions**, search for **Runic
 DevKit**, or open
 [runic-artifex.runic-devkit-vs](https://marketplace.visualstudio.com/items?itemName=runic-artifex.runic-devkit-vs),
 and restart Visual Studio. `runic-devkit-vs.vsix` is also on the
-[rax-editors 0.24.0 release](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.24.0).
+[editors 0.24.0 release](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.24.0).
 Its commands
 are in **Tools → Runic** and in the Runic tool window (**View → Other Windows →
 Runic**):
@@ -215,12 +215,12 @@ project copies the `problemMatcher` from a new one. VS Code builds from other ve
 Microsoft's .NET debugger; use netcoredbg there.
 
 **Runic DevKit for VS Code** (`runic-artifex.runic-devkit`, from
-[rax-editors](https://github.com/Runic-Artifex/runic-editors/blob/v0.24.0/vscode/README.md))
+[editors](https://github.com/Runic-Artifex/runic-editors/blob/v0.24.0/vscode/README.md))
 adds a Dev Session view that follows `dotnet rax dev`, F5 of the Window
 without a `launch.json`, doctor results, and a ViewModels tree that opens the
 C# members. Install it from the VS Code Marketplace
 ([runic-artifex.runic-devkit](https://marketplace.visualstudio.com/items?itemName=runic-artifex.runic-devkit),
-since rax-editors 0.22.0, without the Preview label since 0.23.0); the template's
+since editors 0.22.0, without the Preview label since 0.23.0); the template's
 `.vscode/extensions.json` names it:
 
 ```sh docs-test=skip:sdk-guide-excerpt
@@ -228,7 +228,7 @@ code --install-extension runic-artifex.runic-devkit
 ```
 
 `runic-devkit.vsix` is also on the
-[rax-editors 0.24.0 release](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.24.0);
+[editors 0.24.0 release](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.24.0);
 VSCodium, Cursor and other editors that use Open VSX install it from there,
 since Runic DevKit is not on Open VSX. With `RunicArtifex.Tool` 0.22, its `dev` task passes
 `--debug-endpoint` to a `dev` with its Window, and **Stop dotnet rax dev**

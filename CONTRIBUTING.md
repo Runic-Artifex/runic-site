@@ -51,7 +51,7 @@ The root `bun run test` includes a check that every relative link in a tracked M
 file resolves to a tracked file or directory.
 
 Lint changed workflows with `actionlint .github/workflows/*.yml`. On NixOS in
-the shared workspace, run these commands through the rax-sdk development
+the shared workspace, run these commands through the sdk repository's development
 shell, for example `direnv exec ../sdk bun run test`; it provides the same
 actionlint version as CI.
 

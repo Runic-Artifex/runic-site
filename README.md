@@ -47,7 +47,7 @@ state to synchronize.
 ## Brand
 
 The palette, fonts, wordmark and product glyphs come from
-[rax-brand](https://github.com/Runic-Artifex/brand), whose guidelines
+[brand](https://github.com/Runic-Artifex/brand), whose guidelines
 explain the system. Its sync script writes `src/lib/brand/tokens.css`,
 `src/lib/brand/marks.json`, `static/brand/marks/`, `static/favicon.svg`,
 `static/icon.png` and `static/og.png` here, and the same files under `docs/`.

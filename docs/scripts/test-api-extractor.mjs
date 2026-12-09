@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 // Golden test for tools/ApiExtractor. Needs the .NET SDK (for example
-// `direnv exec <rax-sdk-checkout> bun docs/scripts/test-api-extractor.mjs`),
+// `direnv exec <sdk-checkout> bun docs/scripts/test-api-extractor.mjs`),
 // so it is not part of `bun run test`. It packs tools/ApiExtractor.Fixture,
 // extracts it and compares the result with
 // tools/ApiExtractor.Fixture/expected.json. Pass --update to rewrite it after

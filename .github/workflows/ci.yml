@@ -18,7 +18,7 @@ jobs:
         with:
           persist-credentials: false
 
-      # The rax-sdk flake provides the same actionlint version for local runs.
+      # The sdk repository's flake provides the same actionlint version for local runs.
       - name: Lint workflows
         env:
           ACTIONLINT_VERSION: 1.7.12

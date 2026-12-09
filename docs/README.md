@@ -19,7 +19,7 @@ bun run test
 ```
 
 On NixOS in the shared workspace reuse the existing locked SDK toolchain with
-`direnv exec <rax-sdk-checkout> bun run test` from this directory. The SDK is
+`direnv exec <sdk-checkout> bun run test` from this directory. The SDK is
 only a convenient local toolchain provider; the build does not read sibling
 source, need .NET, or access GitHub. CI independently builds `docs/build/` and
 retains a `documentation-site` artifact. Deploy that output at the existing docs
@@ -195,7 +195,7 @@ After changing the extractor, run its golden test, which packs
 `tools/ApiExtractor.Fixture/expected.json` (`--update` rewrites it):
 
 ```sh
-direnv exec <rax-sdk-checkout> bun docs/scripts/test-api-extractor.mjs
+direnv exec <sdk-checkout> bun docs/scripts/test-api-extractor.mjs
 ```
 
 Site CI has no .NET, so this test runs by hand. Search has one entry per type.

@@ -766,7 +766,7 @@ apply:
   Visual Studio 2026 it is `runic-artifex.runic-devkit-vs` (was Runic MF2
   Translations), on the Visual Studio Marketplace (Extensions → Manage
   Extensions, search for "Runic DevKit"). Both VSIX files are also on the
-  [rax-editors 0.22.0 release](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.22.0).
+  [editors 0.22.0 release](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.22.0).
   Uninstall the former extension.
 - **CS-WebUI's loopback server is stricter** on Linux and macOS than .NET's
   `HttpListener`: it answers `400` to ambiguous body framing, bare CR or LF line
@@ -780,7 +780,7 @@ apply:
   after moving to `@angular/build` 22.2.5 or later.
 - **`dotnet rax doctor`** accepts the npm 11 that Node 24 and 26 ship, from
   11.12.1, with a warning that names the certified npm 12.2.0. Its
-  `compatibility-set` check now checks only the train's packages: rax-sdk's
+  `compatibility-set` check now checks only the train's packages: the SDK's
   own, which must match exactly, and the Runic Command Line and Runic
   Translations packages, which warn when older than the train's or of another
   minor. Other packages whose IDs start with `Runic`, such as
