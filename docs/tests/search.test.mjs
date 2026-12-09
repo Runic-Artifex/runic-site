@@ -168,7 +168,9 @@ const queries = {
 // from 864 KiB raw and 224 KiB gzipped with the 0.24.0 API types (the Views
 // codegen entry, command handles, interaction controllers and field members)
 // and guides, which need about 875 KiB raw and 225 KiB gzipped.
-const budget = { raw: 896 * 1024, gzip: 232 * 1024 };
+// 944 KiB raw and 240 KiB gzipped since the 0.25.0 API types, whose RunicArtifex
+// names need about 906 KiB raw and 230 KiB gzipped.
+const budget = { raw: 944 * 1024, gzip: 240 * 1024 };
 
 test('representative queries keep their top results within the budget', async () => {
   for (const [query, top] of Object.entries(queries)) {
