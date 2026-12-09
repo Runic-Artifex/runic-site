@@ -5,7 +5,7 @@ import { posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
-// Adapted from rax-sdk tests/engineering/markdown-links.test.mjs. Checks every
+// Adapted from sdk tests/engineering/markdown-links.test.mjs. Checks every
 // tracked Markdown file in the repository, including the portal guides.
 const root = fileURLToPath(new URL('../', import.meta.url));
 

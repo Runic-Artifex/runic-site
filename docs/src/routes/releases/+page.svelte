@@ -34,7 +34,7 @@
     <DocSection title={`Runic SDK ${currentRelease.version}`}>
       <p>
         SDK libraries, tools and templates are published together from the
-        rax-sdk repository. Copy exact installation commands from the <a
+        sdk repository. Copy exact installation commands from the <a
           href={resolve('/packages')}>package catalog</a
         >, or
         <a href={resolve('/getting-started')}>create your first app</a>.
