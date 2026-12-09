@@ -1049,3 +1049,47 @@ The
 list every change, including the fixes, and the
 [migration guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/migration-1.0.md#from-023-to-024)
 collects them.
+
+## Upgrading from 0.24 to 0.25
+
+`0.25.0` is the Runic Artifex rename. Every NuGet package, namespace and
+assembly is `RunicArtifex.*`, the tool is `RunicArtifex.Tool` with the command
+`dotnet rax`, the templates are `rax-app` and `rax-view`, the Vite plugin is
+`@runic-artifex/vite-plugin-rax` with `rax()`, and type prefixes, build names,
+diagnostic codes, environment variables, files and protocol names use `Rax`,
+`RAX` or `rax`. Apart from the names, the API is the one of `0.24`.
+
+Commit, then run `dnx RunicArtifex.Tool@0.25.0 migrate --dry-run` to see the
+plan and `dnx RunicArtifex.Tool@0.25.0 migrate` to rewrite the project, and
+review what its report leaves to you. Every NuGet and npm package moves to
+`0.25.0` together (`RunicArtifex.Application.Views.CsWebUi` and
+`RunicArtifex.Spelling` to `0.25.0-preview.1`): Views protocol 5 is a strict
+match, so a page built with 0.24's npm packages doesn't connect to a 0.25
+host. [The rename guide](https://docs.runic-artifex.eu/rename/) lists every
+former name with its replacement. Check these too:
+
+- **Microsoft.Extensions.DependencyInjection 10.0.15.** The 0.24 template
+  pins 10.0.14; raise it where the restore reports `NU1605`.
+- **Lock files.** Install the frontend once without a frozen lock file, so the
+  lock file names the renamed npm packages, then rebuild and commit the
+  regenerated clients and lock files with the rewritten sources.
+- **Variables outside the project.** 0.25 reads only the `RAX_*` spellings; a
+  former variable that is still set while its new name is not is
+  `RAXBRIDGE086`.
+- **Runic Artifex Translations 0.17 and Command Line 0.16.**
+  `RunicArtifex.Application.Views.Translations` requires Translations
+  `[0.17.0, 0.18.0)`, which `rax migrate` moves to; the tool, the creator and
+  the Assets packer bundle Command Line `0.16.0`.
+- **ReactiveUI 28.** The ReactiveUI adapters require ReactiveUI `28.1.0` or a
+  later 28.x; move the application's own ReactiveUI references with them.
+- **Labels the software shows** say Runic Artifex (the DevTools dock and
+  extension, the templates' pages, diagnostics and `rax` output), so a UI test
+  or script that matches them needs the new wording.
+- **Runic Artifex DevKit**, the editor extensions, runs the `rax` tool and
+  reads the new settings from its release after 0.25.
+
+The
+[0.25.0 release notes](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/release/notes/0.25.0.md#upgrading-from-024)
+list every change, and the migration guide's
+[From 0.24 to 0.25](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/migration-1.0.md#from-024-to-025)
+has each step.
