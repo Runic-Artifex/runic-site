@@ -6,4 +6,4 @@
 
 Use this repository for SDK libraries, tools, templates, examples, and apps.
 Changes to independent projects such as CS-WebUI belong in their own repositories.
-See the [SDK contribution guide](https://github.com/Runic-Artifex/runic-sdk/blob/main/CONTRIBUTING.md).
+See the [SDK contribution guide](https://github.com/Runic-Artifex/sdk/blob/main/CONTRIBUTING.md).

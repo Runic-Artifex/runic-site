@@ -12,7 +12,7 @@ preferences, such as dark mode.
 | Examples       | Recent files, window size, a theme  | Light or dark scheme, accent color, reduced motion           |
 | Read or write  | Both                                | Read only                                                    |
 | Where it lives | A file in the app's data folder     | Windows settings, macOS AppKit, xdg-desktop-portal           |
-| Runic API      | None needed: plain .NET file access | `Runic.Platform`, registered by `AddRunicPlatformServices()` |
+| Runic API      | None needed: plain .NET file access | `RunicArtifex.Platform`, registered by `AddRaxPlatformServices()` |
 
 A setting such as "Theme: follow the system, light or dark" uses both: the app
 stores the user's choice, and when the choice is "follow the system", it reads
@@ -45,7 +45,7 @@ public sealed class SettingsStore(string path)
 
     // The per-user application data folder, in a folder named after the app.
     public static string DefaultPath { get; } = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "RunicMultiWindow", "settings.json");
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "RaxMultiWindow", "settings.json");
 
     public AppSettings Load()
     {
@@ -96,7 +96,7 @@ services.AddSingleton(new SettingsStore(SettingsStore.DefaultPath));
 
 ## Read the desktop's preferences
 
-`IDesktopSettings` from `Runic.Platform` reads the desktop's appearance:
+`IDesktopSettings` from `RunicArtifex.Platform` reads the desktop's appearance:
 
 - `ReadAsync()` returns the current `DesktopAppearance`.
 - `WatchAsync()` returns the current value first, then every change, including
@@ -112,14 +112,14 @@ value that you handle, not an exception.
 Since SDK `0.12.0`, an application that offers its own light or dark setting
 passes it to the window as `DesktopWindowOptions.ColorScheme` (or
 `DesktopWindowHostOptions.ColorScheme`): Runic Desktop windows on macOS and
-Windows, and the WPF `RunicWebView`, then show that scheme, and the page's
+Windows, and the WPF `RaxWebView`, then show that scheme, and the page's
 `prefers-color-scheme` follows. `NoPreference`, the default, follows the
 desktop; GTK windows ignore it. See
 [windows on macOS](../../desktop-services.md#windows-on-macos). To switch while the application runs,
 see [Light and dark at run time](#light-and-dark-at-run-time).
 
 Unlike the file dialogs, `IDesktopSettings` belongs to the application, not to
-a Window. Since SDK `0.7.0-preview.7`, `AddRunicPlatformServices()` registers
+a Window. Since SDK `0.7.0-preview.7`, `AddRaxPlatformServices()` registers
 it as one singleton, which it creates from the provider for the running
 platform when it is first resolved;
 the service provider disposes it. Windows reads its settings, macOS reads
@@ -127,12 +127,12 @@ AppKit, and Linux reads xdg-desktop-portal with either GTK version, without
 loading GTK. On other systems, and with CS-WebUI's registration, every read
 returns `Unavailable(ProviderNotConfigured)`. To replace it, for example in a
 test, register your own `IDesktopSettings` before calling
-`AddRunicPlatformServices()`, or after it as the multi-window tests do:
+`AddRaxPlatformServices()`, or after it as the multi-window tests do:
 
 ```csharp docs-test=source:examples/multi-window/Tests/ProjectWindowTests.cs
 _services = new ServiceCollection()
     .AddProject()
-    .AddSingleton<IRunicWindowService>(_windows)
+    .AddSingleton<IRaxWindowService>(_windows)
     .AddSingleton(new SettingsStore(_settingsPath))
     .AddSingleton<IDesktopSettings>(new FixedDesktopSettings(DesktopColorScheme.Dark))
     .BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true, ValidateOnBuild = true });
@@ -153,7 +153,7 @@ without loading a GTK toolkit. Before SDK `0.9.0`, the Linux factories were
 `PortalPlatformProvider.CreateSettings()`. The Windows provider's interactive
 check reads the preferences like this:
 
-```csharp docs-test=source:tests/dotnet/Runic.Platform.Windows.Tests/SettingsTests.cs
+```csharp docs-test=source:tests/dotnet/RunicArtifex.Platform.Windows.Tests/SettingsTests.cs
 await using var settings = WindowsPlatformProvider.CreateSettings();
 if (await settings.ReadAsync() is not PlatformResult<DesktopAppearance>.Success { Value: var appearance })
     throw new InvalidOperationException("Windows appearance read failed.");
@@ -223,12 +223,12 @@ settings.Saved += (_, saved) => _ = host.Desktop.SetColorSchemeAsync(saved.Color
   `Features.PerWindowColorScheme` tells which kind a window has. On Linux,
   `NoPreference` returns GTK's settings to the desktop's.
 - A ViewModel switches its own Window through
-  `IRunicWindowPresentation.SetColorSchemeAsync`; see
+  `IRaxWindowPresentation.SetColorSchemeAsync`; see
   [Control a Window from its ViewModel](../../desktop-services.md#control-a-window-from-its-viewmodel).
   Custom window hosts implement `IDesktopColorSchemeWindowHost`.
 
 The
-[Runic.Desktop README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Desktop/README.md#switching-while-the-application-runs)
+[RunicArtifex.Desktop README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Desktop/README.md#switching-while-the-application-runs)
 lists what each window host sets.
 
 ## Contrast, text size and accent colour
@@ -265,23 +265,23 @@ onAppearance(look => {
 - In tests, set `host.Content.Appearance` and read `host.AppearancePushes`; a
   page test calls the mock bridge's `setAppearance`.
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 host.Content.Appearance = new DesktopAppearance(DesktopColorScheme.Dark) { Contrast = DesktopContrast.More, TextScale = 1.5 };
 await Assert.That(host.AppearancePushes[^1]?.TextScale).IsEqualTo(1.5);
 ```
 
 [Contrast, forced colors and reduced motion](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Desktop/README.md#contrast-forced-colors-and-reduced-motion)
-in the Runic.Desktop README lists what each engine reports, and
+in the RunicArtifex.Desktop README lists what each engine reports, and
 [Appearance](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/views/README.md#appearance)
 in the Views npm README describes the store.
 
 ## The language
 
 Since SDK `0.16.0`, text that a ViewModel produces can follow the Window's
-language: give the member the type `Runic.Translations.TranslationReference`,
+language: give the member the type `RunicArtifex.Translations.TranslationReference`,
 and the page formats it with its Runic Translations runtime. Since SDK
-`0.17.0`, the language is the application's. `IRunicApplicationLocale`, which
-`AddRunicWindowService()` registers, switches every Window at once, and the
+`0.17.0`, the language is the application's. `IRaxApplicationLocale`, which
+`AddRaxWindowService()` registers, switches every Window at once, and the
 multi-window example saves the user's choice after a switch succeeded:
 
 ```csharp docs-test=source:examples/multi-window/ProjectViewModel.cs
@@ -294,8 +294,8 @@ ChooseLanguageCommand = ReactiveCommand.CreateFromTask<string>(async (language, 
 ```
 
 At the next start it passes the saved language to
-`IRunicApplicationLocale.SetLocaleAsync` before the first Window opens. A
-Window can still set a language of its own with `IRunicWindowLocale`; save its
+`IRaxApplicationLocale.SetLocaleAsync` before the first Window opens. A
+Window can still set a language of its own with `IRaxWindowLocale`; save its
 `OwnLocale`, which is `null` while the Window follows the application.
 [The application's language](../guides/languages.md) shows the whole setup,
 Runic's own text in English and German, and the tests.

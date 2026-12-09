@@ -8,15 +8,15 @@ same way.
 
 Use it when the application should ship as one executable instead of an
 executable and a folder, or when an ASP.NET Core application serves a single
-page application. Projects created with `dotnet new runic-app` do not need it:
+page application. Projects created with `dotnet new rax-app` do not need it:
 they copy the built frontend to a `www` folder next to the executable. Since
 SDK `0.11.0` such a Views project embeds its frontend with one build property
-instead, `<RunicApplicationFrontendDelivery>Embedded</RunicApplicationFrontendDelivery>`:
+instead, `<RaxApplicationFrontendDelivery>Embedded</RaxApplicationFrontendDelivery>`:
 the Views build packs what it would copy to `www/` with Runic Assets, and Runic
 Desktop and WPF hosts, and since SDK `0.15.0` CS-WebUI, serve it without
-application code. Do not also set `RunicAssetsDist` in such a project;
-`RunicDesktopHostOptions.Assets` and, since SDK `0.15.0`,
-`RunicCsWebUiHostOptions.Assets` serve an archive from elsewhere.
+application code. Do not also set `RaxAssetsDist` in such a project;
+`RaxDesktopHostOptions.Assets` and, since SDK `0.15.0`,
+`RaxCsWebUiHostOptions.Assets` serve an archive from elsewhere.
 
 > This guide follows Runic SDK 0.11.0. The few differences in
 > 0.6.0-preview.1 are marked where they occur.
@@ -28,18 +28,18 @@ from the package READMEs and checked against them.
 ## 1. Add the packages
 
 ```sh docs-test=commands
-dotnet add package Runic.Assets --version <VERSION>
+dotnet add package RunicArtifex.Assets --version <VERSION>
 ```
 
 Add the adapter for the host that serves the files:
 
 ```sh docs-test=commands
-dotnet add package Runic.Assets.AspNetCore --version <VERSION>
+dotnet add package RunicArtifex.Assets.AspNetCore --version <VERSION>
 # or, for Runic Desktop windows:
-dotnet add package Runic.Assets.Desktop --version <VERSION>
+dotnet add package RunicArtifex.Assets.Desktop --version <VERSION>
 ```
 
-`Runic.Assets` has no UI or web framework dependency. Each adapter brings it
+`RunicArtifex.Assets` has no UI or web framework dependency. Each adapter brings it
 along.
 
 ## 2. Embed the frontend build
@@ -47,21 +47,21 @@ along.
 Build the frontend first, for example with `npm run build`, so its output
 folder exists. Then point the .NET project at that folder:
 
-```xml docs-test=readme:packages/dotnet/Runic.Assets/README.md
+```xml docs-test=readme:packages/dotnet/RunicArtifex.Assets/README.md
 <PropertyGroup>
-  <RunicAssetsDist>../Client.Web/dist</RunicAssetsDist>
+  <RaxAssetsDist>../Client.Web/dist</RaxAssetsDist>
 </PropertyGroup>
 ```
 
 `dotnet build` packs the folder into a canonical archive and embeds it as the
-`Runic.Assets.StaticFiles` resource. The build skips packing when the files and
+`RunicArtifex.Assets.StaticFiles` resource. The build skips packing when the files and
 the project look unchanged by their timestamps, so after deleting a file from
 the folder run a rebuild. The same files always produce the same bytes. Load it at
 startup:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Assets/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Assets/README.md
 using System.Reflection;
-using Runic.Assets;
+using RunicArtifex.Assets;
 
 AssetArchiveSource assets = AssetArchive.ReadEmbedded(
     Assembly.GetExecutingAssembly());
@@ -80,27 +80,27 @@ before they return.
 
 | Property                          | Use                                                                                                                                                              |
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `RunicAssetsDist`                 | Folder to pack and embed.                                                                                                                                        |
-| `RunicAssetsEntryPoint`           | Entry document inside the folder. Defaults to `index.html`.                                                                                                      |
-| `RunicAssetsDistExclude`          | Paths to leave out, separated by semicolons. Defaults to `runic-assets.zip`; setting it replaces the default, so list that file again if the folder contains it. |
-| `RunicAssetsDefaultExcludes`      | Since 0.11.0, `true` by default: `.git` directories and files whose names start with `.env` are never packed. Set `false` to pack them.                          |
-| `RunicAssetsEmbeddedArchive`      | Embed an archive that was packed in a separate step (see below) instead of `RunicAssetsDist`.                                                                    |
-| `RunicAssetsEmbeddedResourceName` | Resource name, if not `Runic.Assets.StaticFiles`. Pass the same name to `ReadEmbedded`.                                                                          |
+| `RaxAssetsDist`                 | Folder to pack and embed.                                                                                                                                        |
+| `RaxAssetsEntryPoint`           | Entry document inside the folder. Defaults to `index.html`.                                                                                                      |
+| `RaxAssetsDistExclude`          | Paths to leave out, separated by semicolons. Defaults to `rax-assets.zip`; setting it replaces the default, so list that file again if the folder contains it. |
+| `RaxAssetsDefaultExcludes`      | Since 0.11.0, `true` by default: `.git` directories and files whose names start with `.env` are never packed. Set `false` to pack them.                          |
+| `RaxAssetsEmbeddedArchive`      | Embed an archive that was packed in a separate step (see below) instead of `RaxAssetsDist`.                                                                    |
+| `RaxAssetsEmbeddedResourceName` | Resource name, if not `RunicArtifex.Assets.StaticFiles`. Pass the same name to `ReadEmbedded`.                                                                          |
 
 Hashed file names, such as Vite's `index-Cf3tzbYH.js`, are cached as immutable.
 Every other file, including `index.html`, is revalidated with its entity tag.
-A packed source map (`*.map`) is build warning `RAS1005` since 0.11.0;
-`<NoWarn>$(NoWarn);RAS1005</NoWarn>` silences it.
+A packed source map (`*.map`) is build warning `RAXAS1005` since 0.11.0;
+`<NoWarn>$(NoWarn);RAXAS1005</NoWarn>` silences it.
 
 ## 3. Serve it from ASP.NET Core
 
 Map the source in `Program.cs`:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Assets.AspNetCore/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Assets.AspNetCore/README.md
 AssetArchiveSource assets = AssetArchive.ReadEmbedded(
     Assembly.GetExecutingAssembly());
 
-app.MapRunicAssetSource(assets);
+app.MapRaxAssetSource(assets);
 app.Run();
 ```
 
@@ -114,14 +114,14 @@ Because unknown extensionless paths return the entry point, an application that
 also serves an API should mount the assets under a prefix and build the
 frontend with the same absolute base (Vite's `base: "/ui/"`):
 
-```csharp docs-test=readme:packages/dotnet/Runic.Assets.AspNetCore/README.md
-app.MapRunicAssetSource(assets, "ui");
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Assets.AspNetCore/README.md
+app.MapRaxAssetSource(assets, "ui");
 ```
 
 or serve exact paths only:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Assets.AspNetCore/README.md
-app.MapRunicAssetSource(assets, routing: new AssetRoutingOptions
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Assets.AspNetCore/README.md
+app.MapRaxAssetSource(assets, routing: new AssetRoutingOptions
 {
     ServeEntryPointAtRoot = false,
     EnableSinglePageApplicationFallback = false,
@@ -131,20 +131,20 @@ app.MapRunicAssetSource(assets, routing: new AssetRoutingOptions
 Since 0.11.0, `AssetRoutingOptions.ContentSecurityPolicy` sends a policy with
 every HTML asset (the archive carries none, because only the application knows
 its origins). A minimal-API handler can return
-`RunicAssetResults.Asset(assets, path)`, and `RunicAssetFileProvider` exposes a
+`RaxAssetResults.Asset(assets, path)`, and `RaxAssetFileProvider` exposes a
 source as an `IFileProvider` for `UseStaticFiles` and other file provider
 consumers; the
 [ASP.NET Core adapter README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Assets.AspNetCore/README.md#content-security-policy)
 shows both.
 
-In 0.6.0-preview.1 `MapRunicAssetSource` serves exact manifest paths only, so
+In 0.6.0-preview.1 `MapRaxAssetSource` serves exact manifest paths only, so
 the entry point is at `/index.html` and there is no `AssetRoutingOptions`.
 
 ## 4. Serve it in a Runic Desktop window
 
 Pass the adapter's content handler as the surface content:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Assets.Desktop/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Assets.Desktop/README.md
 AssetArchiveSource assets = AssetArchive.ReadEmbedded(Assembly.GetExecutingAssembly());
 await using var host = await DesktopHost.StartAsync();
 await using var surface = await host.CreateSurfaceAsync(new DesktopSurfaceOptions
@@ -170,8 +170,8 @@ frontend of its own, for an archive that holds several frontends, each built
 into its own folder with its own `index.html`, such as a main window's and a
 settings window's:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Assets/README.md
-AssetArchiveSource archive = AssetArchive.ReadEmbedded(typeof(Program).Assembly, "Frontends.runic-assets");
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Assets/README.md
+AssetArchiveSource archive = AssetArchive.ReadEmbedded(typeof(Program).Assembly, "Frontends.rax-assets");
 IAssetSource main = archive.Subdirectory("main");
 IAssetSource settings = archive.Subdirectory("settings");
 ```
@@ -188,26 +188,26 @@ Most applications let `dotnet build` pack the folder. Run the packer yourself
 when the archive is produced in a separate step: a CI job that builds the
 frontend once for several .NET builds, an application that loads an archive
 file at run time, or to inspect exactly what the build would embed. Since SDK
-`0.11.0` the packer is also the `dotnet runic assets pack` command, with the
+`0.11.0` the packer is also the `dotnet rax assets pack` command, with the
 same arguments, exit codes and JSON payload:
 
-```sh docs-test=readme:tools/Runic.Assets.Packer/README.md
-dotnet runic assets pack Client.Web/dist artifacts/app.runic-assets --trusted-generated-output
+```sh docs-test=readme:tools/RunicArtifex.Assets.Packer/README.md
+dotnet rax assets pack Client.Web/dist artifacts/app.rax-assets --trusted-generated-output
 ```
 
-The packer itself ships inside the `Runic.Assets` package, so builds do not
-need `dotnet runic`:
+The packer itself ships inside the `RunicArtifex.Assets` package, so builds do not
+need `dotnet rax`:
 
-```sh docs-test=readme:tools/Runic.Assets.Packer/README.md
-packer="$HOME/.nuget/packages/runic.assets/<VERSION>/tools/net10.0/Runic.Assets.Packer.dll"
-dotnet "$packer" Client.Web/dist artifacts/app.runic-assets --trusted-generated-output
+```sh docs-test=readme:tools/RunicArtifex.Assets.Packer/README.md
+packer="$HOME/.nuget/packages/runicartifex.assets/<VERSION>/tools/net10.0/RunicArtifex.Assets.Packer.dll"
+dotnet "$packer" Client.Web/dist artifacts/app.rax-assets --trusted-generated-output
 ```
 
-Embed the result with `RunicAssetsEmbeddedArchive`, or open the file at run time
+Embed the result with `RaxAssetsEmbeddedArchive`, or open the file at run time
 with `AssetArchive.Read` or, since 0.11.0, `AssetArchive.ReadAsync`. Since SDK
 `0.15.0`, the packer reads back every archive it writes and checks each asset
-against its digest, and the build checks a `RunicAssetsEmbeddedArchive` with
-`Runic.Assets.Packer verify <archive>` before it embeds it. Both
+against its digest, and the build checks a `RaxAssetsEmbeddedArchive` with
+`RunicArtifex.Assets.Packer verify <archive>` before it embeds it. Both
 packers leave out `.git` and `.env*` unless you pass `--no-default-excludes`.
 From .NET code, `AssetArchive.WriteTrustedDirectoryAsync` packs your own build
 output on Linux, Windows and macOS, with `AssetArchiveDirectoryOptions` for the
@@ -231,30 +231,30 @@ directory.
 
 ## Troubleshooting
 
-- **`RAS2002`: `The RunicAssetsDist directory '...' does not exist.`** The frontend was not
+- **`RAXAS2002`: `The RaxAssetsDist directory '...' does not exist.`** The frontend was not
   built before `dotnet build`. Build it first, or make the build depend on it.
-- **`RAS2001`: `Set either RunicAssetsDist or RunicAssetsEmbeddedArchive, not both.`**
+- **`RAXAS2001`: `Set either RaxAssetsDist or RaxAssetsEmbeddedArchive, not both.`**
   Choose one source for the embedded archive.
-- **`Entry point '...' does not exist below '...' or was excluded.`** (`RAS1002`,
-  packer exit code `1`) Set `RunicAssetsEntryPoint` or `--entry-point` to a file in the
+- **`Entry point '...' does not exist below '...' or was excluded.`** (`RAXAS1002`,
+  packer exit code `1`) Set `RaxAssetsEntryPoint` or `--entry-point` to a file in the
   folder that is not excluded.
 - **`Directory archive compilation requires Linux handle-pinned traversal.`**
-  (`RAS1004`, packer exit code `1`) Without `--trusted-generated-output` the packer runs
+  (`RAXAS1004`, packer exit code `1`) Without `--trusted-generated-output` the packer runs
   only on Linux. Pass the option for your own build output on Windows and macOS.
-- **`RAS2006`: the archive that `RunicAssetsEmbeddedArchive` names failed the
+- **`RAXAS2006`: the archive that `RaxAssetsEmbeddedArchive` names failed the
   packer's check.** Since SDK `0.15.0` the build verifies the archive before
-  embedding it; the packer's `RAS1007` error above it in the build output has
+  embedding it; the packer's `RAXAS1007` error above it in the build output has
   the reason. Pack the archive again from its source, or correct the path.
 - **A request for `/` or a client route returns `404` on 0.6.0-preview.1.**
   0.6 serves exact paths only; request `/index.html` or upgrade.
 
 ## Reference
 
-- [`Runic.Assets`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Assets/README.md):
+- [`RunicArtifex.Assets`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Assets/README.md):
   explicit embedded resources, the development directory source,
   validation and inspection.
-- [`Runic.Assets.AspNetCore`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Assets.AspNetCore/README.md)
-  and [`Runic.Assets.Desktop`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Assets.Desktop/README.md):
+- [`RunicArtifex.Assets.AspNetCore`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Assets.AspNetCore/README.md)
+  and [`RunicArtifex.Assets.Desktop`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Assets.Desktop/README.md):
   HTTP behavior and routing.
 - [Archive format](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/specs/assets/archive-v1.md)
   and the [framework-neutral asset boundary](adr/0013-framework-neutral-asset-boundary.md).

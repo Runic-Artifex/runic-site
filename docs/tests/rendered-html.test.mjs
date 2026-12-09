@@ -87,9 +87,9 @@ test('renders the documentation home with complete metadata and branding', async
   assert.match(html, /href="\.\/getting-started"/);
   assert.match(html, /name="twitter:card" content="summary_large_image"/);
   assert.match(html, /rel="icon" href="\/icon\.png"/);
-  assert.match(html, /runic-docs\.theme-mode/);
-  assert.doesNotMatch(html, /runic-docs\.theme-palette/);
-  assert.doesNotMatch(html, /runic-translations\.theme-/);
+  assert.match(html, /rax-docs\.theme-mode/);
+  assert.doesNotMatch(html, /rax-docs\.theme-palette/);
+  assert.doesNotMatch(html, /rax-translations\.theme-/);
   assert.match(html, /aria-label="Appearance, System"/);
   assert.match(html, /data-appearance-trigger="compact"/);
   assert.match(
@@ -160,16 +160,16 @@ test('renders every primary documentation route with one page heading', async ()
 test('getting started offers the creator and the equivalent template commands', async () => {
   const html = stripMarkup(await render('/getting-started'));
   const version = activeSdkRelease.version;
-  assert.ok(html.includes(`dnx Runic.Create@${version}`));
-  assert.match(html, /cd MyApp dotnet tool restore dotnet runic dev/);
+  assert.ok(html.includes(`dnx RunicArtifex.Create@${version}`));
+  assert.match(html, /cd MyApp dotnet tool restore dotnet rax dev/);
   assert.ok(
     html.includes(
-      `dotnet new install Runic.Application.Templates@${version} dotnet new runic-app --name MyApp --frontend react --package-manager npm --host desktop --linux-gtk 3 --desktop-server native --view-models reactiveui`,
+      `dotnet new install RunicArtifex.Application.Templates@${version} dotnet new rax-app --name MyApp --frontend react --package-manager npm --host desktop --linux-gtk 3 --desktop-server native --view-models reactiveui`,
     ),
   );
-  assert.match(html, /dotnet runic doctor/);
+  assert.match(html, /dotnet rax doctor/);
   assert.match(html, /dotnet publish -c Release/);
-  assert.doesNotMatch(html, /runic-app-react|--packageManager/);
+  assert.doesNotMatch(html, /rax-app-react|--packageManager/);
 });
 
 test('create page prerenders the default project and every template choice', async () => {
@@ -178,7 +178,7 @@ test('create page prerenders the default project and every template choice', asy
   const version = activeSdkRelease.version;
   assert.ok(
     html.includes(
-      `dnx Runic.Create@${version} -- MyApp --frontend react --package-manager npm --host desktop --linux-gtk 3 --desktop-server native --view-models reactiveui`,
+      `dnx RunicArtifex.Create@${version} -- MyApp --frontend react --package-manager npm --host desktop --linux-gtk 3 --desktop-server native --view-models reactiveui`,
     ),
   );
   for (const [name, values] of [
@@ -210,18 +210,18 @@ test('create page prerenders the default project and every template choice', asy
   );
   assert.match(
     html,
-    /return RunicDesktopHost\.Run\(provider, options, hostOptions, RunAsync\);/,
+    /return RaxDesktopHost\.Run\(provider, options, hostOptions, RunAsync\);/,
   );
   assert.doesNotMatch(
     html,
-    /#if|#endif|RunicWindowApp|return RunicCsWebUiHost/,
+    /#if|#endif|RaxWindowApp|return RaxCsWebUiHost/,
   );
-  // The --application-id text option and the runic-view item template.
+  // The --application-id text option and the rax-view item template.
   assert.match(markup, /--application-id/);
   assert.match(markup, /placeholder="org\.example\.Notes"/);
   assert.ok(
     html.includes(
-      'dotnet new runic-view --name Settings --view-models reactiveui dotnet new runic-view --name Preferences --view-models reactiveui --window',
+      'dotnet new rax-view --name Settings --view-models reactiveui dotnet new rax-view --name Preferences --view-models reactiveui --window',
     ),
   );
   // The creator links the guide that explains the host and ViewModel choices.
@@ -243,7 +243,7 @@ test('home page leads with the guided creator', async () => {
   const markup = await render('/');
   assert.ok(
     stripMarkup(markup).includes(
-      `dnx Runic.Create@${activeSdkRelease.version}`,
+      `dnx RunicArtifex.Create@${activeSdkRelease.version}`,
     ),
   );
   assert.match(markup, /href="[^"]*\/create"/);
@@ -260,14 +260,14 @@ test('redirects the legacy Runic Application product slug', async () => {
 
 test('product pages use their own product glyph', async () => {
   for (const [slug, mark] of [
-    ['runic-flow', 'flow'],
-    ['runic-application', 'application'],
-    ['runic-desktop', 'desktop'],
+    ['rax-flow', 'flow'],
+    ['rax-application', 'application'],
+    ['rax-desktop', 'desktop'],
     ['cs-webui', 'webui'],
-    ['runic-assets', 'assets'],
-    ['runic-translations', 'translations'],
-    ['runic-translations-editor', 'translations'],
-    ['runic-command-line', 'command-line'],
+    ['rax-assets', 'assets'],
+    ['rax-translations', 'translations'],
+    ['rax-translations-editor', 'translations'],
+    ['rax-command-line', 'command-line'],
   ]) {
     const html = await render(`/products/${slug}`);
     const title = html.match(/<div class="product-title[\s\S]*?<\/h1>/)?.[0];
@@ -338,11 +338,11 @@ test('uses one page h1 followed by h2 product-card headings', async () => {
 test('uses the canonical Runic Translations identifiers', async () => {
   const html = await render('/products/runic-translations');
   assert.match(html, /<h1>Runic Translations<\/h1>/);
-  assert.match(html, /runic\.translations\/1/);
-  assert.match(html, /Runic\.Translations\.\*/);
-  assert.match(html, /runic-translations-sdk/);
+  assert.match(html, /rax\.translations\/1/);
+  assert.match(html, /RunicArtifex\.Translations\.\*/);
+  assert.match(html, /translations/);
   assert.match(stripMarkup(html), /released independently from the Runic SDK/);
-  assert.ok(html.includes('runic-translations-sdk/releases/tag/v0.16.0'));
+  assert.ok(html.includes('translations/releases/tag/v0.16.0'));
   assert.doesNotMatch(html, /releases\/tag\/v0\.9\.0/);
   assert.doesNotMatch(html, /independent preview is not yet published/);
 });
@@ -389,16 +389,16 @@ test('links SDK release notes and renders active SDK install commands', async ()
   );
   const applicationHtml = await render('/products/runic-application');
   for (const name of [
-    'Runic.Application.Views',
-    'Runic.Application.Testing',
-    'Runic.Application.Views.ReactiveUI',
-    'Runic.Application.Templates',
-    'Runic.Create',
+    'RunicArtifex.Application.Views',
+    'RunicArtifex.Application.Testing',
+    'RunicArtifex.Application.Views.ReactiveUI',
+    'RunicArtifex.Application.Templates',
+    'RunicArtifex.Create',
     '@runic-artifex/svelte',
     '@runic-artifex/views-effect',
   ])
     assert.ok(applicationHtml.includes(name), name);
-  assert.doesNotMatch(applicationHtml, /Runic\.Application\.Bridge/);
+  assert.doesNotMatch(applicationHtml, /RunicArtifex\.Application\.Bridge/);
 });
 
 // tests/link-check.test.mjs checks every link and fragment in the build.
@@ -419,14 +419,14 @@ test('published release is consistent across onboarding, catalog and release not
 test('product documentation areas link to their owning guides', async () => {
   const github = 'https://github.com/Runic-Artifex/';
   for (const [slug, guide] of [
-    ['runic-application', '/guides/application/'],
-    ['runic-desktop', '/guides/desktop/host-selection/'],
-    ['runic-assets', '/guides/assets/'],
+    ['rax-application', '/guides/application/'],
+    ['rax-desktop', '/guides/desktop/host-selection/'],
+    ['rax-assets', '/guides/assets/'],
     [
-      'runic-translations',
-      `${github}runic-translations-sdk/blob/main/docs/guides/translations/quickstart-dotnet.md`,
+      'rax-translations',
+      `${github}translations/blob/main/docs/guides/translations/quickstart-dotnet.md`,
     ],
-    ['runic-command-line', `${github}runic-cli-sdk/blob/v0.15.0/README.md`],
+    ['rax-command-line', `${github}command-line/blob/v0.15.0/README.md`],
   ]) {
     const html = await render(`/products/${slug}`);
     assert.match(html, /id="guides"/);
@@ -441,11 +441,11 @@ test('product documentation areas link to their owning guides', async () => {
     'translators.md',
     'migrate-resx.md',
     'migrate-i18next.md',
-    'runic-views.md',
+    'rax-views.md',
   ])
     assert.ok(
       translations.includes(
-        `href="${github}runic-translations-sdk/blob/main/docs/guides/translations/${quickstart}"`,
+        `href="${github}translations/blob/main/docs/guides/translations/${quickstart}"`,
       ),
       quickstart,
     );
@@ -529,16 +529,16 @@ test('states the 1.0 support policy and links each SDK release guide at main', a
   );
   assert.match(
     text,
-    /Runic\.Application\.Views\.CsWebUi and, since 0\.23\.0, Runic\.Spelling are the preview packages/,
+    /RunicArtifex\.Application\.Views\.CsWebUi and, since 0\.23\.0, RunicArtifex\.Spelling are the preview packages/,
   );
   assert.match(
     text,
     /Bug and security fixes ship in a patch of the latest minor only/,
   );
   for (const repository of [
-    'runic-sdk',
-    'runic-cli-sdk',
-    'runic-translations-sdk',
+    'sdk',
+    'command-line',
+    'translations',
   ])
     assert.ok(
       html.includes(

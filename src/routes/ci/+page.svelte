@@ -12,7 +12,7 @@
   <a
     rel="external"
     class="action action--primary"
-    href="https://github.com/Runic-Artifex/runic-sdk/actions"
+    href="https://github.com/Runic-Artifex/sdk/actions"
     >Open the SDK workflow results</a
   >
 </section>

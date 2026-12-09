@@ -54,7 +54,7 @@
         macOS, or GTK 3 with WebKitGTK 4.1 on Linux. The CS-WebUI host opens a
         browser window instead, in an installed browser in app mode, on a
         best-effort basis. Run
-        <code>dotnet runic doctor</code> in the generated project to check your setup.
+        <code>dotnet rax doctor</code> in the generated project to check your setup.
       </p>
     </DocSection>
     <DocSection title="Create and run">
@@ -68,8 +68,8 @@
       <CommandBlock command={commands.nextSteps.join('\n')} />
       <p>
         <code>dotnet tool restore</code> installs the project's
-        <code>dotnet runic</code>
-        tool. <code>dotnet runic dev</code>
+        <code>dotnet rax</code>
+        tool. <code>dotnet rax dev</code>
         restores the .NET and frontend packages, builds the app, starts the frontend
         development server and opens the app. Frontend edits reload in place; C# edits
         rebuild and restart the app. Plain <code>dotnet build</code> and
@@ -81,7 +81,7 @@
           >Put your app together</a
         >
         and copy one command. The creator runs the
-        <code>runic-app</code> template, which you can also use directly:
+        <code>rax-app</code> template, which you can also use directly:
       </p>
       <CommandBlock command={`${commands.install}\n${commands.create}`} />
     </DocSection>
@@ -103,7 +103,7 @@
         <a href={resolve('/views')}>learn about Windows and Views</a>, or
         explore the
         <a
-          href="https://github.com/Runic-Artifex/runic-sdk/tree/main/examples/notes-view-first"
+          href="https://github.com/Runic-Artifex/sdk/tree/main/examples/notes-view-first"
           >CommunityToolkit Notes example</a
         > for nested content, editing, and navigation.
       </p>
@@ -171,7 +171,7 @@
         when upgrading preview versions. Keep Runic packages on the same version.
         For SDK contributions, use the
         <a
-          href="https://github.com/Runic-Artifex/runic-sdk/blob/main/CONTRIBUTING.md"
+          href="https://github.com/Runic-Artifex/sdk/blob/main/CONTRIBUTING.md"
           >contributor guide</a
         >.
       </p>

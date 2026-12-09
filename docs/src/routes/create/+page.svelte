@@ -19,10 +19,10 @@
   import { onMount } from 'svelte';
 
   const version = currentRelease.version;
-  // The preview Runic.Application.Views.CsWebUi ships on a prerelease version
+  // The preview RunicArtifex.Application.Views.CsWebUi ships on a prerelease version
   // of its own.
   const csWebUiVersion =
-    catalogRows.find((row) => row.name === 'Runic.Application.Views.CsWebUi')
+    catalogRows.find((row) => row.name === 'RunicArtifex.Application.Views.CsWebUi')
       ?.version.value ?? version;
 
   // Prerequisites that depend on a choice. Every project needs the .NET 10 SDK.
@@ -43,12 +43,12 @@
       },
       desktop: {
         text: 'WebView2 on Windows, WKWebView on macOS, or GTK 3 with WebKitGTK 4.1 on Linux',
-        href: 'https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Desktop/README.md',
+        href: 'https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Desktop/README.md',
       },
       // Runic Desktop with --linux-gtk 4.
       'desktop-gtk4': {
         text: 'WebView2 on Windows, WKWebView on macOS, or GTK 4.12 with WebKitGTK 6.0 on Linux',
-        href: 'https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Desktop/README.md',
+        href: 'https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Desktop/README.md',
       },
     };
 
@@ -192,7 +192,7 @@
     <p class="lede">
       Choose a frontend, package manager, Window host, and ViewModel library.
       The command below creates exactly this project. It makes the same choices <code
-        >dnx Runic.Create</code
+        >dnx RunicArtifex.Create</code
       > asks for in your terminal.
     </p>
     <p class="create-intro">
@@ -312,7 +312,7 @@
               type="radio"
               bind:group={mode}
               value="creator"
-            />Runic.Create</label
+            />RunicArtifex.Create</label
           >
           <label
             ><input type="radio" bind:group={mode} value="template" />dotnet new</label
@@ -322,15 +322,15 @@
           <CommandBlock command={commands.creator} />
           <p class="creator-help">
             <code>dnx</code> runs the creator without installing it. It installs
-            <code>Runic.Application.Templates</code> and runs
-            <code>dotnet new runic-app</code>, then prints these commands again.
+            <code>RunicArtifex.Application.Templates</code> and runs
+            <code>dotnet new rax-app</code>, then prints these commands again.
             Run <code>{commands.interactive}</code> to answer the questions in your
             terminal instead.
           </p>
         {:else}
           <CommandBlock command={`${commands.install}\n${commands.create}`} />
           <p class="creator-help">
-            The template's own options. <code>dotnet new runic-app --help</code>
+            The template's own options. <code>dotnet new rax-app --help</code>
             lists them.
           </p>
         {/if}
@@ -348,8 +348,8 @@
             label="Copy View commands"
           />
           <p class="creator-help">
-            Run in the project directory. The <code>runic-view</code> item
-            template comes with <code>Runic.Application.Templates</code> and
+            Run in the project directory. The <code>rax-view</code> item
+            template comes with <code>RunicArtifex.Application.Templates</code> and
             adds a View, or with <code>--window</code> a Window, and its ViewModel;
             the next build writes its typed client.
           </p>

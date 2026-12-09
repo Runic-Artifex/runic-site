@@ -1,6 +1,6 @@
 // The Window host support matrix, read from the SDK's eng/support.json in the
 // pinned SDK snapshot (sources/sdk-inputs.json). The SDK README table and
-// `dotnet runic doctor --rid` use the same data.
+// `dotnet rax doctor --rid` use the same data.
 import support from '../../sources/sdk/eng/support.json';
 
 export type SupportStatus =

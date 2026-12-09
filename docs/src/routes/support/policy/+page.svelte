@@ -8,15 +8,15 @@
   const guides = [
     {
       name: 'Runic SDK',
-      href: 'https://github.com/Runic-Artifex/runic-sdk/blob/main/eng/release/README.md#versioning-and-support-from-10',
+      href: 'https://github.com/Runic-Artifex/sdk/blob/main/eng/release/README.md#versioning-and-support-from-10',
     },
     {
       name: 'Runic Command Line',
-      href: 'https://github.com/Runic-Artifex/runic-cli-sdk/blob/main/eng/release/README.md#versioning-and-support-from-10',
+      href: 'https://github.com/Runic-Artifex/command-line/blob/main/eng/release/README.md#versioning-and-support-from-10',
     },
     {
       name: 'Runic Translations',
-      href: 'https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/eng/release/README.md#versioning-and-support-from-10',
+      href: 'https://github.com/Runic-Artifex/translations/blob/main/eng/release/README.md#versioning-and-support-from-10',
     },
   ];
   const planned = [
@@ -70,9 +70,9 @@
         <code>hello</code>. The release candidates <code>1.0.0-rc.N</code> start
         when Runic is ready and take only fixes, stabilization and
         documentation.
-        <code>Runic.Application.Views.CsWebUi</code> keeps a prerelease version
+        <code>RunicArtifex.Application.Views.CsWebUi</code> keeps a prerelease version
         of its own while the CS-WebUI release it depends on is a prerelease, and
-        the new <code>Runic.Spelling</code> is a preview too.
+        the new <code>RunicArtifex.Spelling</code> is a preview too.
       </p>
     </Notice>
     <DocSection title="Version numbers" id="versions">
@@ -124,8 +124,8 @@
         </li>
         <li>
           Command-line commands, options, exit codes and versioned JSON
-          contracts such as <code>runic.create/2</code> or
-          <code>runic.application.tool.doctor/1</code>. A changed contract gets
+          contracts such as <code>rax.create/2</code> or
+          <code>rax.application.tool.doctor/1</code>. A changed contract gets
           a new identifier and the old one stays until the next major.
           Human-readable output is not a contract.
         </li>
@@ -205,8 +205,8 @@
       <p>
         Intel Macs (<code>osx-x64</code>) are not a Runic target since 0.12.0:
         CI runs only the latest macOS on Apple silicon, and
-        <code>dotnet runic package macos</code> builds no universal bundle.
-        <code>Runic.Platform.Administration.Windows</code> supports Windows x64
+        <code>dotnet rax package macos</code> builds no universal bundle.
+        <code>RunicArtifex.Platform.Administration.Windows</code> supports Windows x64
         only, by policy; no arm64 or x86 support is planned. On Windows on Arm,
         publish it for <code>win-x64</code>. Managed packages and Command Line
         apps run wherever .NET 10 does; Command Line NativeAOT apps are
@@ -233,7 +233,7 @@
           is a compile error until the project suppresses the ID, and the API
           may change in a minor release. The IDs are listed on the
           <a
-            href="https://github.com/Runic-Artifex/runic-sdk/blob/main/docs/experimental.md"
+            href="https://github.com/Runic-Artifex/sdk/blob/main/docs/experimental.md"
             rel="external">experimental APIs</a
           >
           page. An npm package exports experimental APIs only from its
@@ -241,31 +241,31 @@
           <code>./experimental</code> entry, and 0.11.0 to 0.17.0 add none.
           0.18.0 adds new <code>./experimental</code> entries for hosted
           regions, which with hosted applications are experimental under
-          <code>RUNICDESK103</code>. 0.19.0 adds <code>onBridgeDraining</code>
+          <code>RAXDESK103</code>. 0.19.0 adds <code>onBridgeDraining</code>
           to <code>@runic-artifex/views/experimental</code> for the close drain
-          (<code>RUNICDESK105</code>), and the side panel is experimental under
-          <code>RUNICDESK104</code>. 0.20.0 adds
-          <code>runicComponentMount</code> to
+          (<code>RAXDESK105</code>), and the side panel is experimental under
+          <code>RAXDESK104</code>. 0.20.0 adds
+          <code>raxComponentMount</code> to
           <code>@runic-artifex/angular/experimental</code> for Angular guests in
-          trusted component mode (<code>RUNICDESK103</code>). 0.21.0 moves the
+          trusted component mode (<code>RAXDESK103</code>). 0.21.0 moves the
           rest of trusted component mode from
           <code>@runic-artifex/views/component</code>
-          and the root <code>runic()</code> to
+          and the root <code>rax()</code> to
           <code>@runic-artifex/views/experimental</code> and
-          <code>@runic-artifex/vite-plugin-runic/experimental</code>. 0.22.0
+          <code>@runic-artifex/vite-plugin-rax/experimental</code>. 0.22.0
           graduates the side panel and the close drain, whose IDs
-          <code>RUNICDESK104</code> and <code>RUNICDESK105</code> are retired:
+          <code>RAXDESK104</code> and <code>RAXDESK105</code> are retired:
           <code>onBridgeDraining</code> is a root export of
           <code>@runic-artifex/views</code>, and the
           <code>./experimental</code> re-export, deprecated in 0.22, is gone in 0.23.0.
         </li>
         <li>
           <strong>Preview:</strong>
-          <code>Runic.Application.Views.CsWebUi</code> and, since 0.23.0,
-          <code>Runic.Spelling</code> are the preview packages. They ship with
+          <code>RunicArtifex.Application.Views.CsWebUi</code> and, since 0.23.0,
+          <code>RunicArtifex.Spelling</code> are the preview packages. They ship with
           each release on a prerelease version of their own, outside the 1.0
           promise, and may change in any release:
-          <code>Runic.Application.Views.CsWebUi</code> because it depends on the
+          <code>RunicArtifex.Application.Views.CsWebUi</code> because it depends on the
           prerelease <code>CsWebUi</code>.
         </li>
       </ul>

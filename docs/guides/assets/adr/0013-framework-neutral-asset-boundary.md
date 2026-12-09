@@ -8,7 +8,7 @@
 > 0.10.0 the source is stable and works on Linux, Windows and macOS. Linux and
 > macOS pin the root with a no-follow directory handle; Windows checks every
 > path component for a reparse point but does not pin the root. See the
-> [Runic.Assets README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Assets/README.md)
+> [RunicArtifex.Assets README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Assets/README.md)
 > and the
 > [0.10.0 release notes](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/eng/release/notes/0.10.0.md).
 > The rest of this decision stands as recorded.
@@ -30,7 +30,7 @@ Native AOT.
 
 ## Decision
 
-Introduce the dependency-free `Runic.Assets` package and namespace.
+Introduce the dependency-free `RunicArtifex.Assets` package and namespace.
 
 - `AssetManifest` is an immutable, ordinally sorted catalog with exactly one
   entry point.
@@ -53,7 +53,7 @@ Media type resolution is a deterministic package-owned table and never uses
 an operating-system registry. The package has no third-party or other
 WebUIToolkit package dependency.
 
-Host-specific adapters depend on `Runic.Assets`; the core package never depends
+Host-specific adapters depend on `RunicArtifex.Assets`; the core package never depends
 on CS-WebUI, ASP.NET Core, Runic Toolkit, or another UI framework.
 
 The CS-WebUI adapter uses CS-WebUI's public, policy-free custom file-handler API.

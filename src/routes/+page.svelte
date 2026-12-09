@@ -188,7 +188,7 @@
   <p class="start__examples">
     Prefer to read code first? The <a
       rel="external"
-      href="https://github.com/Runic-Artifex/runic-sdk/tree/main/examples"
+      href="https://github.com/Runic-Artifex/sdk/tree/main/examples"
       >SDK examples</a
     > include a first window, several windows, nested Views, DynamicData collections
     and WPF hosting.

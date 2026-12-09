@@ -35,7 +35,7 @@ async function fileDigest(file) {
 }
 
 test('translation schema mirror has a pinned canonical source', async () => {
-  assert.equal(source.repository, 'Runic-Artifex/runic-translations-sdk');
+  assert.equal(source.repository, 'Runic-Artifex/translations');
   assert.match(source.revision, /^[0-9a-f]{40}$/);
   assert.equal(
     source.archiveUrl,

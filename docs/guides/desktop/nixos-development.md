@@ -11,12 +11,12 @@ The repository's `.envrc` uses Git-aware `use flake` and watches the local `act`
 patch. Avoid `use flake path:.`: it can copy ignored dependency caches and build
 outputs into new Nix store snapshots. For workflow verification, use
 `bun run ci --job <id>` with Docker or rootless Podman; see the
-[local CI guide](https://github.com/Runic-Artifex/runic-sdk/blob/main/eng/ci/README.md) for resource limits and cleanup.
+[local CI guide](https://github.com/Runic-Artifex/sdk/blob/main/eng/ci/README.md) for resource limits and cleanup.
 
 Do not assemble a substitute shell from remembered Nix store paths. In
 particular, preserve the SDK wrapper, `DOTNET_ROOT`, native library paths and
 browser configuration. Restricted automation can put its Nix cache in a writable
-location with `XDG_CACHE_HOME=/tmp/runic-nix-cache nix develop`; ordinary
+location with `XDG_CACHE_HOME=/tmp/rax-nix-cache nix develop`; ordinary
 interactive development does not need that override.
 
 For isolated KDE Plasma and GNOME portal acceptance, use the
@@ -28,7 +28,7 @@ To build and install an application, rather than the SDK, with Nix, see
 [Package a Runic application with Nix](nix-packaging.md). Since SDK `0.12.0`,
 the SDK flake's `create` app also creates an application project on a machine
 without a .NET SDK
-(`nix run github:Runic-Artifex/runic-sdk/v0.24.0#create -- MyApp --nix`).
+(`nix run github:Runic-Artifex/sdk/v0.24.0#create -- MyApp --nix`).
 
 ## September 7, 2026 crash investigation
 
@@ -48,7 +48,7 @@ server directly. Requesting application exit before disposal exited 0.
 in the same process. Stopping this host also closes any other WebUI windows in
 that process. The host is not a restartable, independently owned native server.
 
-Since SDK `0.11.0`, `Runic.Application.Views.CsWebUi` requires
+Since SDK `0.11.0`, `RunicArtifex.Application.Views.CsWebUi` requires
 `CsWebUi.Native 2.5.0-beta.4.8` or later, which bundles WebUI nightly
 `2b35db13f864031543f61816c496b1035c026340`; the earlier `2.5.0-beta.4.7`
 bundled `efac0e24dd4e6199dd7308c485906c90fb8816a2`. The Reactive Notes server
@@ -65,8 +65,8 @@ active browser is polling. Both host choices run the same suite:
 
 ```sh docs-test=skip:sdk-repository-workflow
 nix develop
-CONFIGURATION=Release RunicHost=cswebui bun run verify:customers
-CONFIGURATION=Release RunicHost=desktop bun run verify:customers
+CONFIGURATION=Release RaxHost=cswebui bun run verify:customers
+CONFIGURATION=Release RaxHost=desktop bun run verify:customers
 ```
 
 NativeAOT was also verified through the actual development shell: a fresh console

@@ -13,7 +13,7 @@ still rejects with `BridgeError`.
 
 ## Before you add a declaration
 
-Adding `[RunicFailure]` to an existing command changes what its callers see.
+Adding `[RaxFailure]` to an existing command changes what its callers see.
 Before, a failed `save()` rejected, so `await save(); navigate()` stopped at
 the rejection. After, a declared failure resolves, so the same code continues
 and navigates away from an unsaved note. Find every call site of the command
@@ -41,46 +41,46 @@ list this with the other breaking changes.
 
 ## Shape the failure
 
-Describe the failure as a `[RunicUnion]` of records. Each case has a stable
+Describe the failure as a `[RaxUnion]` of records. Each case has a stable
 `$case` name for TypeScript and may carry data:
 
 ```csharp docs-test=source:examples/notes-view-first/ViewModels.cs
 /// <summary>Why a note could not be saved.</summary>
-[RunicUnion(typeof(TitleRequired), typeof(TitleTaken))]
+[RaxUnion(typeof(TitleRequired), typeof(TitleTaken))]
 public abstract record SaveFailure;
 /// <summary>The note has no title.</summary>
-[RunicUnionCase("titleRequired")]
+[RaxUnionCase("titleRequired")]
 public sealed record TitleRequired : SaveFailure;
 /// <summary>Another saved note already has the title.</summary>
-[RunicUnionCase("titleTaken")]
+[RaxUnionCase("titleTaken")]
 public sealed record TitleTaken(string ExistingTitle) : SaveFailure;
 ```
 
 A failure may also be a single record or another type the Bridge can encode,
 such as a string. `matchCase` and `catchCase` accept only `$case` unions
-(`[RunicUnion]`), so read such a failure directly: `outcome.failure` in
+(`[RaxUnion]`), so read such a failure directly: `outcome.failure` in
 TypeScript, or `Effect.catchTag("ViewDomainFailure", …)` in Effect. Keep it
 small: an encoded failure over 4 KiB is reported as an ordinary failure, as is
 a value that is not the declared type.
 
 ## Declare and throw it
 
-Put `[RunicFailure(typeof(X))]` on the command. With CommunityToolkit.Mvvm it
-goes on the `[RelayCommand]` method; throw `RunicFailureException` with the
+Put `[RaxFailure(typeof(X))]` on the command. With CommunityToolkit.Mvvm it
+goes on the `[RelayCommand]` method; throw `RaxFailureException` with the
 failure value:
 
 ```csharp docs-test=source:examples/notes-view-first/ViewModels.cs
 /// <summary>Saves the note. A missing title, or the title of another saved note, is a declared failure.</summary>
-[RelayCommand, RunicFailure(typeof(SaveFailure))]
+[RelayCommand, RaxFailure(typeof(SaveFailure))]
 private async Task SaveAsync(CancellationToken token)
 {
     var title = Title;
     if (string.IsNullOrWhiteSpace(title))
-        throw new RunicFailureException(new TitleRequired());
+        throw new RaxFailureException(new TitleRequired());
     // Saving under this editor's own saved title replaces that note; taking
     // the title of another note would overwrite it.
     if (title != _savedTitle && library.Contains(title))
-        throw new RunicFailureException(new TitleTaken(title));
+        throw new RaxFailureException(new TitleTaken(title));
     // ...
 }
 ```
@@ -89,30 +89,30 @@ With ReactiveUI, or any other command property, it goes on the property:
 
 ```csharp docs-test=source:examples/notes-reactive-views/ViewModels.cs
 /// <summary>Saves the note. A missing or overlong title is a declared failure.</summary>
-[RunicFailure(typeof(SaveFailure))]
+[RaxFailure(typeof(SaveFailure))]
 public ReactiveCommand<RxVoid, RxVoid> SaveCommand { get; }
 ```
 
-Since SDK `0.11.0`, `RunicFailureException<TFailure>` derives from
-`RunicFailureException`, which is no longer sealed, and keeps the failure's
+Since SDK `0.11.0`, `RaxFailureException<TFailure>` derives from
+`RaxFailureException`, which is no longer sealed, and keeps the failure's
 type. Code that catches it, such as a test or a `ThrownExceptions`
 subscription, reads `Failure` without a cast; the Bridge treats both the same
 way:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
-throw new RunicFailureException<SaveFailure>(new TitleTaken(existing.Title));
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
+throw new RaxFailureException<SaveFailure>(new TitleTaken(existing.Title));
 
-catch (RunicFailureException<SaveFailure> error) when (error.Failure is TitleTaken taken) { /* ... */ }
+catch (RaxFailureException<SaveFailure> error) when (error.Failure is TitleTaken taken) { /* ... */ }
 ```
 
 The Bridge replies `domain-failed` with the encoded failure in every
 environment, never with the development `detail` of an unexpected failure. It
 logs the failure at Debug, not as an error, and its trace span ends with the
 outcome `domain_failed`. A misplaced, repeated or unsupported declaration is
-the build error `RUNICBRIDGE012`. A synchronous plain `ICommand` reports only a
+the build error `RAXBRIDGE012`. A synchronous plain `ICommand` reports only a
 failure thrown before `Execute` returns; use an asynchronous command for
 failures that happen after an `await`. The
-[Runic.Application.Views README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#declared-failures)
+[RunicArtifex.Application.Views README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#declared-failures)
 has the full rules.
 
 ## Handle the outcome in TypeScript
@@ -139,7 +139,7 @@ state or `{ ok: false, failure }`, and its operation carries the failure type:
   startSave(options?: BridgeOperationStartOptions): Promise<EditorSaveOperation>;
 ```
 
-For a `[RunicUnion]` failure, `matchCase` from `@runic-artifex/views` needs a
+For a `[RaxUnion]` failure, `matchCase` from `@runic-artifex/views` needs a
 handler for every `$case`, so a case added in .NET is a compile error until
 the frontend handles it. The Notes frontends share one description of Save's
 failure:
@@ -267,7 +267,7 @@ The helpers come from `@runic-artifex/react`, `@runic-artifex/vue`,
 In `@runic-artifex/views-effect`, `command` and `operation` succeed with the
 outcome's value and move a declared failure into the error channel as the
 tagged `ViewDomainFailure<F>`. Commands without a declaration keep their
-types. For a `[RunicUnion]` failure, `catchCase` handles every case; for any
+types. For a `[RaxUnion]` failure, `catchCase` handles every case; for any
 other failure type, use `Effect.catchTag("ViewDomainFailure", …)` and read
 `error.failure`:
 
@@ -296,7 +296,7 @@ retries it.
 ## ReactiveUI: ThrownExceptions
 
 A `ReactiveCommand` reports every exception on `ThrownExceptions`, including a
-declared `RunicFailureException` that the Bridge already sent to the client.
+declared `RaxFailureException` that the Bridge already sent to the client.
 Without a subscriber, ReactiveUI's default handler breaks into the debugger and
 throws.
 
@@ -310,19 +310,19 @@ Each exception is reported once:
 | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
 | Declared failure or cancellation                                                           | The reply to the client (`domain-failed`, `cancelled`); not logged as an error                                              |
 | Unexpected exception of a Bridge call                                                      | The Views runtime: the reply and event 1000 (awaited call) or 1004 (operation)                                              |
-| Unexpected exception that no Bridge call received, such as `Execute().Subscribe()` in .NET | The Bridge: `ReactiveCommandFailed` (event 1042) in category `Runic.Application.Views`, through the Window's logger factory |
+| Unexpected exception that no Bridge call received, such as `Execute().Subscribe()` in .NET | The Bridge: `ReactiveCommandFailed` (event 1042) in category `RunicArtifex.Application.Views`, through the Window's logger factory |
 
 Two Bridges that present one ViewModel log an exception once. A command that no
 Bridge presents keeps ReactiveUI's behaviour; subscribe to it yourself, or set
 ReactiveUI's handler with `WithExceptionHandler`.
 
 To handle a command's exceptions yourself, use `ObserveBridgeExceptions` from
-`Runic.Application.Views.ReactiveUI` (or its `.Reactive` flavor). While it observes a
+`RunicArtifex.Application.Views.ReactiveUI` (or its `.Reactive` flavor). While it observes a
 command, the Bridge doesn't log that command's exceptions. It ignores declared
 failures and cancellations, and passes everything else to your callback, or
 logs it as event 1042 when you pass a logger:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views.ReactiveUI/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views.ReactiveUI/README.md
 DiscardCommand.ObserveBridgeExceptions(error => status.Report(error));
 ```
 
@@ -343,7 +343,7 @@ compare the calls.
 
 ## Test declared failures
 
-In .NET, `RunicWindowTestHost` drives the command by ViewModel member. The
+In .NET, `RaxWindowTestHost` drives the command by ViewModel member. The
 reply and the operation status carry the encoded failure:
 
 ```csharp docs-test=source:examples/notes-view-first/Tests/NotesWindowTests.cs
@@ -353,7 +353,7 @@ await Assert.That(reply.Failure?.GetRawText()).IsEqualTo("""{"$case":"titleTaken
 
 // The operation path reports the same failure.
 var status = await editor.Start(vm => vm.SaveCommand).WaitAsync();
-await Assert.That(status.Kind).IsEqualTo(RunicOperationStatusKind.DomainFailed);
+await Assert.That(status.Kind).IsEqualTo(RaxOperationStatusKind.DomainFailed);
 await Assert.That(status.Failure?.GetProperty("$case").GetString()).IsEqualTo("titleTaken");
 ```
 
@@ -362,7 +362,7 @@ Since SDK `0.11.0`, a reply's `ErrorReason` refines a `rejected` call:
 
 In the frontend, the generated typed mock fails with a declared failure in
 three ways: a handler throws `mockFailure(failure)` from
-`@runic-artifex/views/mock`, as .NET throws `RunicFailureException`;
+`@runic-artifex/views/mock`, as .NET throws `RaxFailureException`;
 `failNext(method, { kind: "domain-failed", failure })` fails the next call
 (since SDK `0.11.0`, `{ kind: "rejected", reason }` injects a rejection with a
 reason); and

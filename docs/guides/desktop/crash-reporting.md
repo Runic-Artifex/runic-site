@@ -17,7 +17,7 @@ and have not been run for Runic.
 | A close guard, a `DesktopWindow.StateChanged` or `FilesDropped` handler                                          | Logged (1052, 3011, 3012). The application keeps running.                                                                                                                                                                                            |
 | Since SDK `0.11.0`: a `DesktopWindow.Closed` handler, a menu command target, a `MenuBarPlacementChanged` handler | Logged (3013, 3014, 3017). The application keeps running.                                                                                                                                                                                            |
 | A status icon's `Activated` handler                                                                              | Rethrown on the thread pool: the process ends as for any thread-pool exception.                                                                                                                                                                      |
-| The application body passed to `RunicDesktopHost.Run`                                                            | Runic closes the windows and disposes the host, then `Run` throws it. Returned from `Main`, it ends the process.                                                                                                                                     |
+| The application body passed to `RaxDesktopHost.Run`                                                            | Runic closes the windows and disposes the host, then `Run` throws it. Returned from `Main`, it ends the process.                                                                                                                                     |
 
 An exception that ends the process is not logged by Runic. The .NET runtime
 prints it with its stack to standard error and ends the process: on Linux
@@ -50,7 +50,7 @@ AppDomain.CurrentDomain.UnhandledException += (_, e) =>
 TaskScheduler.UnobservedTaskException += (_, e) =>
     crashes.LogError(e.Exception, "A task failed and nobody awaited it.");
 
-return RunicDesktopHost.Run(provider, options, RunAsync);
+return RaxDesktopHost.Run(provider, options, RunAsync);
 ```
 
 - Flush in the handler: the process ends when it returns, so an asynchronous
@@ -73,7 +73,7 @@ Since SDK `0.16.0`, call `installErrorReporting()` from `@runic-artifex/views`
 once when the page starts, before the first View connects:
 
 <!-- prettier-ignore -->
-```ts docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```ts docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 import { installErrorReporting } from "@runic-artifex/views";
 
 installErrorReporting({
@@ -84,8 +84,8 @@ installErrorReporting({
 
 The page then reports uncaught errors, unhandled promise rejections and the
 errors the Views runtime catches to the .NET host, which logs each as event
-1150 `PageError` in the category `Runic.Application.Views.Page`
-(`RunicViewsTelemetry.PageLogCategory`), with the stack last. A crash reporter
+1150 `PageError` in the category `RunicArtifex.Application.Views.Page`
+(`RaxViewsTelemetry.PageLogCategory`), with the stack last. A crash reporter
 or log forwarder that reads `ILogger` picks them up beside the host's own
 errors; filter or route the category on its own.
 
@@ -179,10 +179,10 @@ For a report about Runic itself, run doctor in the application's project and
 attach its output:
 
 ```sh docs-test=skip:illustrative-command
-dotnet runic doctor --format json > doctor.json
+dotnet rax doctor --format json > doctor.json
 ```
 
 The envelope lists every check with its result, including the WebView runtimes and the Linux
 portal. It also holds absolute paths, such as the project file's, so review
 it before you post it. Add the RID you publish for, NativeAOT or JIT, and the
-host (`RunicDesktopHost` with GTK 3 or GTK 4, CS-WebUI or WPF).
+host (`RaxDesktopHost` with GTK 3 or GTK 4, CS-WebUI or WPF).

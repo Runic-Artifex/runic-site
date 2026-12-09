@@ -7,7 +7,7 @@
 //   ```sh docs-test=commands
 //   ```csharp docs-test=template:Program.cs host=desktop
 //   ```ts docs-test=source:examples/notes-view-first/Frontend/test/notes.test.ts
-//   ```xml docs-test=readme:packages/dotnet/Runic.Assets/README.md
+//   ```xml docs-test=readme:packages/dotnet/RunicArtifex.Assets/README.md
 //   ```sh docs-test=skip:sdk-repository-workflow
 //
 // - `commands`: every line is a command the portal or the template documents:
@@ -15,7 +15,7 @@
 //   template's own declarations, a package install command for a catalog
 //   package or a package the template references, or a command from the
 //   generated README. `<VERSION>` stands for the release version.
-// - `template:<path>`: an excerpt of a runic-app template file, rendered for
+// - `template:<path>`: an excerpt of a rax-app template file, rendered for
 //   the selection given as `symbol=value` (or `flag=value`) arguments over
 //   the template defaults, with the project named `MyApp` and its derived
 //   values (application ID `com.example.MyApp`) filled in. The SDK's template
@@ -57,7 +57,7 @@ import { renderTemplate } from '../src/lib/template-conditions.ts';
 const guidesRoot = new URL('../guides/', import.meta.url);
 const snapshotRoot = new URL('../sources/sdk/', import.meta.url);
 const templateRoot = new URL(
-  'tools/Runic.Application.Templates/content/runic-app/',
+  'tools/RunicArtifex.Application.Templates/content/rax-app/',
   snapshotRoot,
 );
 
@@ -154,8 +154,8 @@ function renderTemplateFile(path, selection) {
     text = text.replaceAll(from, to);
   return text
     .replaceAll(templateSourceName, projectName)
-    .replaceAll('__RUNIC_NUGET_VERSION__', versionPlaceholder)
-    .replaceAll('__RUNIC_NPM_VERSION__', versionPlaceholder);
+    .replaceAll('__RAX_NUGET_VERSION__', versionPlaceholder)
+    .replaceAll('__RAX_NPM_VERSION__', versionPlaceholder);
 }
 
 const gap = /^\s*(?:\.\.\.|\/\/ \.\.\.|# \.\.\.|<!-- \.\.\. -->)\s*$/;
@@ -246,7 +246,7 @@ function documentedCommands() {
     for (const [, code] of readme.matchAll(/`(dotnet [^`]+)`/g))
       commands.add(code);
     // Third-party packages at the versions the template references.
-    const project = renderTemplateFile('RunicWindowApp.csproj', selection);
+    const project = renderTemplateFile('RaxWindowApp.csproj', selection);
     for (const [, name, version] of project.matchAll(
       /<PackageReference Include="([^"]+)" Version="([^"]+)"/g,
     ))
@@ -406,7 +406,7 @@ test('app-facing guides import only the root Views entry', () => {
   // their tests use the root entry and the mock Bridge. SDK 0.10.0 removed the
   // experimental entry of 0.9; SDK 0.18.0 adds a new one for hosted regions
   // (`defineHostedRegion`), which host pages import, and the component entry
-  // (`RunicComponentMount`), which a guest's component build imports.
+  // (`RaxComponentMount`), which a guest's component build imports.
   for (const guide of guideFiles()) {
     const markdown = readFileSync(new URL(guide, guidesRoot), 'utf8');
     assert.doesNotMatch(
@@ -442,7 +442,7 @@ test('the snippet checker rejects edited and reordered excerpts', () => {
   assert.throws(() =>
     verifyBlock(
       {
-        test: 'source:tools/Runic.Assets.Packer/README.md',
+        test: 'source:tools/RunicArtifex.Assets.Packer/README.md',
         options: {},
         code: '',
       },
@@ -458,21 +458,21 @@ test('the snippet checker rejects edited and reordered excerpts', () => {
     ),
   );
   const commands = documentedCommands();
-  assert.ok(commands.has('dnx Runic.Create@<VERSION>'));
+  assert.ok(commands.has('dnx RunicArtifex.Create@<VERSION>'));
   assert.ok(
     commands.has(
-      'dotnet new runic-app --name MyApp --frontend svelte --package-manager bun --host desktop --linux-gtk 3 --desktop-server native --view-models reactiveui',
+      'dotnet new rax-app --name MyApp --frontend svelte --package-manager bun --host desktop --linux-gtk 3 --desktop-server native --view-models reactiveui',
     ),
   );
   assert.ok(
     !commands.has(
-      'dotnet new runic-app --name MyApp --host desktop --linux-gtk 3 --desktop-server native --frontend svelte --package-manager bun --view-models reactiveui',
+      'dotnet new rax-app --name MyApp --host desktop --linux-gtk 3 --desktop-server native --frontend svelte --package-manager bun --view-models reactiveui',
     ),
   );
   assert.ok(
-    commands.has('dotnet add package Runic.Assets --version <VERSION>'),
+    commands.has('dotnet add package RunicArtifex.Assets --version <VERSION>'),
   );
   assert.ok(
-    !commands.has('dotnet add package Runic.Translations --version <VERSION>'),
+    !commands.has('dotnet add package RunicArtifex.Translations --version <VERSION>'),
   );
 });

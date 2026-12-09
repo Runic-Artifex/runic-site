@@ -4,7 +4,7 @@ Runic Desktop has no public `WebUi*` identity. It models the actual ownership
 graph instead of making one “window” own content, a listener, sessions, and a
 platform presentation at once. Calls between the page and .NET go through
 [Runic Windows and Views](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views.Desktop/README.md)
-(`Runic.Application.Views.Desktop`): ViewModel commands and operations over
+(`RunicArtifex.Application.Views.Desktop`): ViewModel commands and operations over
 the generated Bridge. This page follows SDK `0.11.0`; SDK `0.10.0` made the
 low-level presentation transport of `DesktopSurface` internal.
 
@@ -13,7 +13,7 @@ low-level presentation transport of `DesktopSurface` internal.
 | `WebUiApplication` process globals          | immutable `DesktopHostOptions` and `await using DesktopHost`                    | configuration and shutdown belong to one host                                |
 | `WebUiWindow` server/content state          | `DesktopSurface`                                                                | content, connections, requests, and sessions share one isolated namespace    |
 | `WebUiWindow` browser/WebView state         | `DesktopWindow`                                                                 | closing a presentation no longer implicitly closes its surface               |
-| `BindAsync`                                 | ViewModel commands and operations of a `RunicWindow<T>` over the Bridge         | the generated TypeScript client is typed, and Views report typed errors      |
+| `BindAsync`                                 | ViewModel commands and operations of a `RaxWindow<T>` over the Bridge         | the generated TypeScript client is typed, and Views report typed errors      |
 | `WebUiEvent`                                | the Bridge call of a generated client; `DesktopConnectionEvent` for connections | invocations and sessions are not exposed; count pages with `ConnectionCount` |
 | `WebUiResult`                               | the command's or operation's typed result                                       | the Bridge carries the ViewModel's own types                                 |
 | `WebUiContent` / `WebUiFileHandler`         | `ContentResponse` / `ContentHandler`                                            | handlers receive request-scoped services and cancellation                    |
@@ -31,10 +31,10 @@ var surfaceOptions = new DesktopSurfaceOptions { Content = new DesktopContent.Di
 await using var surface = await desktop.CreateSurfaceAsync(surfaceOptions);
 ```
 
-A Runic Views application on `RunicDesktopHost` needs no such branch to serve
+A Runic Views application on `RaxDesktopHost` needs no such branch to serve
 without a window: since SDK `0.7.0-preview.8`, the host honours
-`RUNIC_APPLICATION_SERVE_ONLY=1` as the CS-WebUI host does. It opens no window,
-writes `RUNIC_APPLICATION_URL=<url>` and serves until a line is read from
+`RAX_APPLICATION_SERVE_ONLY=1` as the CS-WebUI host does. It opens no window,
+writes `RAX_APPLICATION_URL=<url>` and serves until a line is read from
 standard input, as in the
 [First Window on Runic Desktop](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/examples/first-window-desktop/README.md)
 browser test.
@@ -50,19 +50,19 @@ map each 0.6 form to its case.
 ## Calls between the page and .NET
 
 Move each bound function to the ViewModel of a Runic Window, and open the
-Window with `RunicDesktopHost.Run`, which creates the host and surface:
+Window with `RaxDesktopHost.Run`, which creates the host and surface:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views.Desktop/README.md
-return RunicDesktopHost.Run(provider, options, async host =>
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views.Desktop/README.md
+return RaxDesktopHost.Run(provider, options, async host =>
 {
     // Stops at startup when a registration, WebView runtime or window option is missing.
     host.ValidateWindow<MainWindow>().ThrowIfInvalid();
-    await using var window = await host.OpenWindowAsync<MainWindow>(new RunicWindowOptions { Width = 800, Height = 600 });
+    await using var window = await host.OpenWindowAsync<MainWindow>(new RaxWindowOptions { Width = 800, Height = 600 });
     await window.WaitForCloseAsync();
     return 0;
 });
 
-public sealed partial class MainWindow : RunicWindow<MainViewModel>;
+public sealed partial class MainWindow : RaxWindow<MainViewModel>;
 ```
 
 The page calls the ViewModel through the TypeScript client that the build
@@ -70,7 +70,7 @@ generates for `MainViewModel`; see
 [Runic Application](../../application/README.md). Code that only needs the
 surface, without Views, opens a window and runs scripts on the page:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Desktop/pack/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Desktop/pack/README.md
 await using var window = await surface.OpenWindowAsync();
 using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
 Console.WriteLine(await surface.ExecuteJavaScriptAsync("return document.title;", timeout.Token));
@@ -83,11 +83,11 @@ maps the removed surface members:
 
 | SDK 0.9                                                                            | SDK 0.10.0                                                                                             |
 | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `surface.RegisterCapability(name, handler)` and `PresentationResult`               | ViewModel commands and operations over the Bridge (`Runic.Application.Views.Desktop`)                  |
+| `surface.RegisterCapability(name, handler)` and `PresentationResult`               | ViewModel commands and operations over the Bridge (`RunicArtifex.Application.Views.Desktop`)                  |
 | `surface.RunJavaScriptAsync(script)`                                               | `await surface.ExecuteJavaScriptAsync(script + "; return '';")`                                        |
 | `surface.NavigateAsync(url)`, `surface.SendAsync(…)`, `PresentationSession`        | No public replacement; navigate with the window's content or through Views                             |
 | `surface.SubscribeConnectionEvents(invocation => …)` with `PresentationInvocation` | `surface.SubscribeConnectionEvents(connection => …)` with `DesktopConnectionEvent` (`Kind`, `Surface`) |
-| `#pragma warning disable RUNICDESK101`                                             | Remove it; `ExecuteJavaScriptAsync`, `ConnectionCount` and `SubscribeConnectionEvents` are stable      |
+| `#pragma warning disable RAXDESK101`                                             | Remove it; `ExecuteJavaScriptAsync`, `ConnectionCount` and `SubscribeConnectionEvents` are stable      |
 
 `WaitForCloseAsync` completes when the window closes, while the platform
 window loop stays responsive, including AppKit's main-thread loop on macOS.
@@ -116,7 +116,7 @@ WKWebView denies camera and microphone without `MediaCapture` instead of
 prompting, WebKitGTK denies them while a cross-origin subframe exists, and
 installed Chromium-based browsers ask the user instead of granting.
 `DesktopSurfaceOptions.ContentSecurityPolicy`, and
-`RunicDesktopHostOptions.ContentSecurityPolicy` for every Window of a Views
+`RaxDesktopHostOptions.ContentSecurityPolicy` for every Window of a Views
 application, send a policy with the surface's pages. The Views Bridge no longer
 needs `'unsafe-eval'`, and new projects send a policy without it outside
 `Development`:
@@ -124,7 +124,7 @@ needs `'unsafe-eval'`, and new projects send a policy without it outside
 ```csharp docs-test=template:Program.cs host=desktop
 const string contentSecurityPolicy = "default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'";
 ...
-var hostOptions = new RunicDesktopHostOptions { ContentSecurityPolicy = developing ? null : contentSecurityPolicy };
+var hostOptions = new RaxDesktopHostOptions { ContentSecurityPolicy = developing ? null : contentSecurityPolicy };
 ```
 
 Remove `'unsafe-eval'` from an existing application's policy, or add a policy.

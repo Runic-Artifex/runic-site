@@ -9,9 +9,9 @@ build, and the publish stops when the bundle was built from other ViewModels.
 
 The
 [split CI example](https://github.com/Runic-Artifex/runic-sdk/tree/v0.24.0/examples/split-ci)
-in runic-sdk is a complete repository with this setup: a Runic Desktop
+in rax-sdk is a complete repository with this setup: a Runic Desktop
 application, its headless tests, one workflow for GitHub Actions and Gitea
-Actions, and one for Forgejo Actions. runic-sdk runs it against its packed
+Actions, and one for Forgejo Actions. rax-sdk runs it against its packed
 packages on every package pull request. The workflow excerpts below are from
 that example.
 
@@ -30,7 +30,7 @@ runner. Most of a Runic application's build runs on any OS:
 | A framework-dependent or self-contained `win-x64` publish       |                                                             |
 
 The same split works for macOS: the bundle comes from Linux, and only
-`dotnet runic package macos` runs on the Mac.
+`dotnet rax package macos` runs on the Mac.
 
 ## The pipeline
 
@@ -40,7 +40,7 @@ The same split works for macOS: the bundle comes from Linux, and only
      ┌───────────┴───────────┐                           │
      ▼                       ▼                           │
    test                   web-bundle                     │   Linux runners, in parallel
-   dotnet test            dotnet runic bundle            │
+   dotnet test            dotnet rax bundle            │
                           upload the web-bundle artifact │
      └───────────┬───────────┘                           │
                  ▼  needs: [test, web-bundle], if: a push to main or a tag
@@ -48,7 +48,7 @@ The same split works for macOS: the bundle comes from Linux, and only
      ▼                                 ▼
    windows-package                   linux-package
    download web-bundle               download web-bundle
-   dotnet runic package windows      dotnet runic package deb
+   dotnet rax package windows      dotnet rax package deb
      --frontend-bundle                 --frontend-bundle
    upload the MSIX                   upload the deb
 ```
@@ -75,16 +75,16 @@ packaging jobs' `needs:`.
 ## Build the web bundle on Linux
 
 The `web-bundle` job sets up .NET and Node.js, restores the pinned
-`dotnet-runic` tool, writes the bundle and uploads it:
+`RunicArtifex.Tool` tool, writes the bundle and uploads it:
 
 <!-- prettier-ignore -->
 ```yaml docs-test=skip:split-ci-example
-      - name: Restore dotnet-runic
+      - name: Restore RunicArtifex.Tool
         run: dotnet tool restore
       # Builds the application in Release, which generates the TypeScript clients, installs the frontend from its lock
       # file and builds it, then writes each project's page, clients and View fingerprints (rax.web-bundle/1).
       - name: Write the web bundle
-        run: dotnet runic bundle --project src/Acme.App --output-directory "$RUNNER_TEMP/web-bundle"
+        run: dotnet rax bundle --project src/Acme.App --output-directory "$RUNNER_TEMP/web-bundle"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: web-bundle
@@ -93,8 +93,8 @@ The `web-bundle` job sets up .NET and Node.js, restores the pinned
           retention-days: 7
 ```
 
-`dotnet runic bundle` runs `dotnet build -c Release` with
-`RunicApplicationFrontendBundleDirectory`, so every project that declares
+`dotnet rax bundle` runs `dotnet build -c Release` with
+`RaxApplicationFrontendBundleDirectory`, so every project that declares
 Views, the application's references included, writes its entry. It then checks
 the bundle and prints one line per project: its kind, its Views, and the files,
 size and SHA-256 of its page:
@@ -106,12 +106,12 @@ Web bundle (rax.web-bundle/1): /home/runner/work/_temp/web-bundle
 
 A client library's line says `no page`.
 
-`--format json` prints the same as `runic.application.tool.bundle/1`, and
+`--format json` prints the same as `rax.application.tool.bundle/1`, and
 `--property` (`-p:NAME=VALUE`) passes MSBuild properties to the build. Without
 the tool, the property does the same in any build:
 
 ```sh docs-test=skip:sdk-guide-excerpt
-dotnet build -c Release -p:RunicApplicationFrontendBundleDirectory=$RUNNER_TEMP/web-bundle
+dotnet build -c Release -p:RaxApplicationFrontendBundleDirectory=$RUNNER_TEMP/web-bundle
 ```
 
 The bundle has a folder per project and a manifest, `web-bundle.json` (format
@@ -128,16 +128,16 @@ web-bundle/
 ```
 
 For each project the manifest records its View fingerprints from the contract
-IR, its host (`RUNIC_APPLICATION_HOST`), its `NODE_ENV`, its lock file's hash,
+IR, its host (`RAX_APPLICATION_HOST`), its `NODE_ENV`, its lock file's hash,
 the `@runic-artifex/views` version it resolved, the hash of its page's files,
 the .NET SDK and Node.js versions, and the commit. A WPF application's model
 project and the application write their entries side by side. The format is in
 [specs/application/web-bundle.md](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/specs/application/web-bundle.md).
 
 Bundle the application project, not a solution that includes the test project:
-the tests build the application with `RunicApplicationFrontendBuildEnabled=false`,
-and a project that doesn't build its page can't write it (`RUNICBRIDGE092`). The
-output folder must be new, empty, or an earlier bundle (`RAPPBUNDLE1001`).
+the tests build the application with `RaxApplicationFrontendBuildEnabled=false`,
+and a project that doesn't build its page can't write it (`RAXBRIDGE092`). The
+output folder must be new, empty, or an earlier bundle (`RAXBUNDLE1001`).
 Keep the artifact only as long as the packaging jobs may need it; the example
 keeps it 7 days.
 
@@ -145,7 +145,7 @@ keeps it 7 days.
 
 The `test` job runs `dotnet test` and starts at once, beside `web-bundle`. The
 template's `--tests` project opens the Window headless with
-`RunicWindowTestHost` and runs its commands through the generated Bridge, as
+`RaxWindowTestHost` and runs its commands through the generated Bridge, as
 the page does (see [The .NET side](frontend-testing.md#the-net-side)), so it
 needs no window, browser or Windows runner:
 
@@ -176,68 +176,68 @@ up .NET only:
         with:
           name: web-bundle
           path: web-bundle
-      - name: Restore dotnet-runic
+      - name: Restore RunicArtifex.Tool
         run: dotnet tool restore
       # NativeAOT and makeappx, with the page from the bundle: no frontend install, no Vite and no client emission, so
       # the job sets up neither Node.js nor Bun. The build first checks every View's fingerprint against the bundle
-      # (RUNICBRIDGE094). Add --certificate and RUNIC_SIGNING_PASSWORD to sign.
+      # (RAXBRIDGE094). Add --certificate and RAX_SIGNING_PASSWORD to sign.
       - name: Package the MSIX from the web bundle
-        run: dotnet runic package windows --project src/Acme.App --frontend-bundle web-bundle --output-directory artifacts/msix
+        run: dotnet rax package windows --project src/Acme.App --frontend-bundle web-bundle --output-directory artifacts/msix
 ```
 
-`--frontend-bundle` publishes with `RunicApplicationFrontendPrebuiltDirectory`.
+`--frontend-bundle` publishes with `RaxApplicationFrontendPrebuiltDirectory`.
 Every project that declares Views finds its entry by assembly name and uses its
-`www/` as its frontend output; `RunicApplicationFrontendDelivery=Embedded`
+`www/` as its frontend output; `RaxApplicationFrontendDelivery=Embedded`
 packs it into the assembly as usual. The build runs no frontend install, no
-frontend build and no client emission. `dotnet runic package` also passes
+frontend build and no client emission. `dotnet rax package` also passes
 `-p:NAME=VALUE` to the publish, so the job can set `Version` or
 `ApplicationId` from the tag:
 
 ```sh docs-test=skip:sdk-guide-excerpt
-dotnet runic package windows --frontend-bundle web-bundle -p:Version=1.4.0
+dotnet rax package windows --frontend-bundle web-bundle -p:Version=1.4.0
 ```
 
 `dotnet publish` takes the property directly:
 
 ```sh docs-test=skip:sdk-guide-excerpt
-dotnet publish App -c Release -r win-x64 -p:RunicApplicationFrontendPrebuiltDirectory=web-bundle
+dotnet publish App -c Release -r win-x64 -p:RaxApplicationFrontendPrebuiltDirectory=web-bundle
 ```
 
 Before the build uses a page, it checks the bundle against the contract IR
 that the .NET generator has just written:
 
 - The bundle must have an entry for the project whose files hash as recorded,
-  so a truncated download does not publish (`RAPPPKG1008` from
-  `dotnet runic package`, `RUNICBRIDGE093` from the build).
+  so a truncated download does not publish (`RAXPKG1008` from
+  `dotnet rax package`, `RAXBRIDGE093` from the build).
 - Every View must have the same fingerprint in the bundle as in this build,
-  and both must have the same Views (`RUNICBRIDGE094`).
-- The page must have been built for this build's host (`RUNICBRIDGE095`).
+  and both must have the same Views (`RAXBRIDGE094`).
+- The page must have been built for this build's host (`RAXBRIDGE095`).
 - An optimized build warns when the page was not built with
-  `NODE_ENV=production` (`RUNICBRIDGE096`).
+  `NODE_ENV=production` (`RAXBRIDGE096`).
 
 A ViewModel that changed after the bundle was written stops the publish, with
 the View and both fingerprints:
 
 ```text docs-test=skip:sdk-guide-excerpt
-src/Acme.App/Acme.App.csproj : error RUNICBRIDGE094: The prebuilt frontend in web-bundle/ was built from other
+src/Acme.App/Acme.App.csproj : error RAXBRIDGE094: The prebuilt frontend in web-bundle/ was built from other
 ViewModels: Acme.App.CounterViewModel is B841442095549CE212F0198A1D4F9DF04546F1CBC4BA4C7B8EEC24208B170412 in this
 build and C4212F571CFBD3580C1F987E71902FAE577D37C7DDBA2E243B381BD6FA230679 in the bundle. Build the bundle from the
-same commit, or set RunicApplicationFrontendPrebuiltCheck=warning to publish anyway.
+same commit, or set RaxApplicationFrontendPrebuiltCheck=warning to publish anyway.
 ```
 
-`RunicApplicationFrontendPrebuiltCheck=warning` turns `RUNICBRIDGE094` and
-`RUNICBRIDGE095` into warnings; no value skips the check. Write the bundle from
+`RaxApplicationFrontendPrebuiltCheck=warning` turns `RAXBRIDGE094` and
+`RAXBRIDGE095` into warnings; no value skips the check. Write the bundle from
 the same commit, configuration and Runic release as the package.
-`dotnet runic doctor --bundle web-bundle` checks a downloaded bundle offline,
+`dotnet rax doctor --bundle web-bundle` checks a downloaded bundle offline,
 without Node.js: its format, its files and hashes, and an entry for the
 project.
 
 The package is a NativeAOT MSIX, unsigned unless the job passes
-`--certificate app.pfx` with the password in `RUNIC_SIGNING_PASSWORD`. See
+`--certificate app.pfx` with the password in `RAX_SIGNING_PASSWORD`. See
 [Ship a Desktop application](../../desktop/shipping.md#msix) for the MSIX and
 [Sign with Authenticode](../../desktop/shipping.md#sign-with-authenticode) for
 signing. The example's `linux-package` job packages the same bundle as a Debian
-package with `dotnet runic package deb`.
+package with `dotnet rax package deb`.
 
 ## No Windows runner?
 
@@ -245,7 +245,7 @@ Without NativeAOT, a Linux runner can publish for Windows from the same bundle:
 
 ```sh docs-test=skip:split-ci-example
 dotnet publish src/Acme.App -c Release -r win-x64 --self-contained false \
-  -p:RunicApplicationFrontendPrebuiltDirectory="$PWD/web-bundle" -o out-win
+  -p:RaxApplicationFrontendPrebuiltDirectory="$PWD/web-bundle" -o out-win
 ```
 
 The result is a GUI executable, `Acme.App.exe`, with `www/` from the bundle;
@@ -266,7 +266,7 @@ application's own `Directory.Build.props`:
 <EnableWindowsTargeting Condition="'$(EnableWindowsTargeting)' == '' and !$([MSBuild]::IsOSPlatform('Windows'))">true</EnableWindowsTargeting>
 ```
 
-`dotnet runic doctor` on Linux or macOS reports a Windows target framework
+`dotnet rax doctor` on Linux or macOS reports a Windows target framework
 without it as its `windows-targeting` check. With the property, the Linux jobs
 build the application, test its `net10.0` ViewModels and write the bundle,
 with the model project's entry beside the application's
@@ -316,7 +316,7 @@ and checks that every action is pinned to a commit SHA.
 
 - Cache the NuGet packages folder per OS, keyed on the project files, or on
   `packages.lock.json` once you commit lock files
-  (`RestorePackagesWithLockFile`, as the `runic-app` template sets, with
+  (`RestorePackagesWithLockFile`, as the `rax-app` template sets, with
   `dotnet restore --locked-mode`). The runtime packs differ per OS.
 - Cache the package manager's download cache, keyed on the frontend's lock
   file.
@@ -334,16 +334,16 @@ the frontend on every run.
 
 | Message                                         | Meaning                                                                                                                                                                         |
 | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `RUNICBRIDGE092`                                | A project whose frontend build is off can't write its page to a bundle: bundle the application project, not a solution with the test project, and not during `dotnet runic dev` |
-| `RAPPPKG1008`, `RUNICBRIDGE093`                 | The bundle is missing, has no entry for the project, or its files don't match the manifest, as after a truncated download                                                       |
-| `RAPPPKG1008` (exit code 2)                     | A `-p:` value of `package` sets `Configuration`, `RuntimeIdentifier`, `PublishAot` or the prebuilt directory: use the command's own options                                     |
-| `RUNICBRIDGE094`                                | A View changed after the bundle was written: write the bundle from the commit you package                                                                                       |
-| `RUNICBRIDGE095`                                | The page was built for another host                                                                                                                                             |
-| `RUNICBRIDGE096` (warning)                      | An optimized publish takes a page not built with `NODE_ENV=production`                                                                                                          |
-| `RAPPBUNDLE1001`                                | The output folder of `dotnet runic bundle` has other files                                                                                                                      |
-| `RAPPBUNDLE1002`                                | The build that writes the bundle failed; the output above names the error                                                                                                       |
-| `RAPPBUNDLE1003`                                | The build passed, but the bundle is missing or doesn't check, as `dotnet runic doctor --bundle` checks it                                                                       |
-| `RAPPBUNDLE1004`                                | A `-p:` value of `bundle` isn't `NAME=VALUE`, or sets `Configuration` or one of the two bundle directories                                                                      |
+| `RAXBRIDGE092`                                | A project whose frontend build is off can't write its page to a bundle: bundle the application project, not a solution with the test project, and not during `dotnet rax dev` |
+| `RAXPKG1008`, `RAXBRIDGE093`                 | The bundle is missing, has no entry for the project, or its files don't match the manifest, as after a truncated download                                                       |
+| `RAXPKG1008` (exit code 2)                     | A `-p:` value of `package` sets `Configuration`, `RuntimeIdentifier`, `PublishAot` or the prebuilt directory: use the command's own options                                     |
+| `RAXBRIDGE094`                                | A View changed after the bundle was written: write the bundle from the commit you package                                                                                       |
+| `RAXBRIDGE095`                                | The page was built for another host                                                                                                                                             |
+| `RAXBRIDGE096` (warning)                      | An optimized publish takes a page not built with `NODE_ENV=production`                                                                                                          |
+| `RAXBUNDLE1001`                                | The output folder of `dotnet rax bundle` has other files                                                                                                                      |
+| `RAXBUNDLE1002`                                | The build that writes the bundle failed; the output above names the error                                                                                                       |
+| `RAXBUNDLE1003`                                | The build passed, but the bundle is missing or doesn't check, as `dotnet rax doctor --bundle` checks it                                                                       |
+| `RAXBUNDLE1004`                                | A `-p:` value of `bundle` isn't `NAME=VALUE`, or sets `Configuration` or one of the two bundle directories                                                                      |
 | `NETSDK1100`                                    | A Windows target framework on Linux without `EnableWindowsTargeting`                                                                                                            |
 | `Cross-OS native compilation is not supported.` | NativeAOT for another OS: package on that OS                                                                                                                                    |
 | `not currently supported on GHES`               | The stock artifact actions on Forgejo: use `.forgejo/workflows/ci.yml`                                                                                                          |
@@ -359,13 +359,13 @@ it against. Upload the frontend's `dist` folder from the Linux job and, on
 Windows:
 
 ```sh docs-test=skip:illustrative-command
-dotnet publish -c Release -r win-x64 -p:RunicApplicationFrontendBuildEnabled=false -p:RunicApplicationFrontendOutputDirectory=<downloaded dist>
+dotnet publish -c Release -r win-x64 -p:RaxApplicationFrontendBuildEnabled=false -p:RaxApplicationFrontendOutputDirectory=<downloaded dist>
 ```
 
 The properties also work as environment variables, so
-`dotnet runic package windows` takes them the same way. A page built from
+`dotnet rax package windows` takes them the same way. A page built from
 older ViewModels then publishes silently and fails only at run time, one
-`RunicApplicationFrontendOutputDirectory` serves every project, and the 0.24
+`RaxApplicationFrontendOutputDirectory` serves every project, and the 0.24
 SDK needs Node.js or Bun for client emission even then. Use the bundle once
 you are on 0.24.
 
@@ -375,11 +375,11 @@ you are on 0.24.
   and its
   [README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/examples/split-ci/README.md).
 - [Building the frontend in another job](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#building-the-frontend-in-another-job)
-  in the `Runic.Application.Views` README: the build properties.
+  in the `RunicArtifex.Application.Views` README: the build properties.
 - [Write a web bundle](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/tools/dotnet-runic/README.md#write-a-web-bundle)
   and
   [Package the application](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/tools/dotnet-runic/README.md#package-the-application)
-  in the `dotnet-runic` README.
+  in the `RunicArtifex.Tool` README.
 - [Building a Windows application on Linux or macOS](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/packaging.md#building-a-windows-application-on-linux-or-macos)
   in the SDK's packaging guide.
 - [Ship a Desktop application](../../desktop/shipping.md) for every package

@@ -16,20 +16,20 @@ test('published catalog has unique installable packages and matching registry li
     assert.ok(packageInstallCommand(row), row.name);
     assert.ok(row.registryUrl.endsWith(`/${row.version.value}`));
   }
-  assert.ok(rows.some((row) => row.name === 'Runic.Application.Templates'));
-  assert.ok(rows.some((row) => row.name === 'Runic.Application.Views'));
-  assert.ok(rows.some((row) => row.name === 'Runic.Application.Testing'));
+  assert.ok(rows.some((row) => row.name === 'RunicArtifex.Application.Templates'));
+  assert.ok(rows.some((row) => row.name === 'RunicArtifex.Application.Views'));
+  assert.ok(rows.some((row) => row.name === 'RunicArtifex.Application.Testing'));
   assert.ok(
-    rows.some((row) => row.name === 'Runic.Application.Views.ReactiveUI'),
+    rows.some((row) => row.name === 'RunicArtifex.Application.Views.ReactiveUI'),
   );
   assert.ok(rows.some((row) => row.name === '@runic-artifex/svelte'));
-  assert.ok(!rows.some((row) => row.name === 'Runic.CommandLine'));
-  assert.ok(!rows.some((row) => row.name === 'Runic.Translations'));
+  assert.ok(!rows.some((row) => row.name === 'RunicArtifex.CommandLine'));
+  assert.ok(!rows.some((row) => row.name === 'RunicArtifex.Translations'));
   assert.ok(
     rows.every(
       (row) =>
         !row.name.includes('Editor') &&
-        row.name !== 'Runic.Application.Bridge' &&
+        row.name !== 'RunicArtifex.Application.Bridge' &&
         row.name !== '@runic-artifex/application-bridge',
     ),
   );
@@ -37,8 +37,8 @@ test('published catalog has unique installable packages and matching registry li
 
 test('the unified 0.6 catalog remains immutable release history', () => {
   const rows = createReleaseDocs(publishedRelease).catalogRows;
-  assert.ok(rows.some((row) => row.name === 'Runic.CommandLine'));
-  assert.ok(rows.some((row) => row.name === 'Runic.Translations'));
+  assert.ok(rows.some((row) => row.name === 'RunicArtifex.CommandLine'));
+  assert.ok(rows.some((row) => row.name === 'RunicArtifex.Translations'));
   assert.equal(publishedRelease.version, '0.6.0-preview.1');
 });
 
@@ -98,20 +98,20 @@ test('commands cover libraries, templates, tools and npm packages', () => {
   const version = { state: 'published', value: '1.2.3-preview.4' };
   for (const [name, installKind, expected] of [
     [
-      'Runic.Application',
+      'RunicArtifex.Application',
       'nuget-package',
-      'dotnet add package Runic.Application --version 1.2.3-preview.4',
+      'dotnet add package RunicArtifex.Application --version 1.2.3-preview.4',
     ],
     [
-      'Runic.Application.Templates',
+      'RunicArtifex.Application.Templates',
       'dotnet-template',
-      'dotnet new install Runic.Application.Templates@1.2.3-preview.4',
+      'dotnet new install RunicArtifex.Application.Templates@1.2.3-preview.4',
     ],
-    ['Runic.Create', 'dotnet-tool-exec', 'dnx Runic.Create@1.2.3-preview.4'],
+    ['RunicArtifex.Create', 'dotnet-tool-exec', 'dnx RunicArtifex.Create@1.2.3-preview.4'],
     [
-      'dotnet-runic',
+      'RunicArtifex.Tool',
       'dotnet-tool',
-      'dotnet tool install --local dotnet-runic --version 1.2.3-preview.4',
+      'dotnet tool install --local RunicArtifex.Tool --version 1.2.3-preview.4',
     ],
     [
       '@runic-artifex/svelte',

@@ -10,7 +10,7 @@ import test from 'node:test';
 const buildDirectory = fileURLToPath(new URL('../build/', import.meta.url));
 const origin = 'https://docs.runic-artifex.eu';
 const githubGuideSource =
-  /^https:\/\/github\.com\/Runic-Artifex\/runic-site\/(?:blob|tree)\/main\/docs\/guides\//;
+  /^https:\/\/github\.com\/Runic-Artifex\/site\/(?:blob|tree)\/main\/docs\/guides\//;
 
 function htmlFiles(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {

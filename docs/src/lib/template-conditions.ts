@@ -1,4 +1,4 @@
-// Line conditionals of the .NET template engine, as used by runic-app:
+// Line conditionals of the .NET template engine, as used by rax-app:
 // `#if (...)` in code and `<!--#if (...) -->` in markup.
 export type TemplateSymbols = Readonly<Record<string, string>>;
 

@@ -2,7 +2,7 @@
 
 Status: implemented, independently reviewed and deployed. The hosting cutover happened on 2026-10-08 from `752d25be`.
 
-The shared documentation portal belongs to `Runic-Artifex/runic-site`. The
+The shared documentation portal belongs to `Runic-Artifex/site`. The
 marketing app at the repository root and the portal in `docs/` have separate
 lockfiles, checks, builds and deployment outputs. SDK package development must
 not build or deploy the all-product portal.
@@ -12,7 +12,7 @@ not build or deploy the all-product portal.
 Move the portal application, assets, tests and portal guides from SDK revision
 `0e3370eb` into this repository. Keep package READMEs and specifications with
 their products. Runic Translations maintains its canonical consumer guides in
-`runic-translations-sdk/docs/guides/translations`; link those guides directly.
+`translations/docs/guides/translations`; link those guides directly.
 The portal's product pages provide per-product entry points and navigation.
 
 The creator preview consumes a small checked-in SDK template snapshot. Record
@@ -24,10 +24,10 @@ a development revision never implies a new published product release.
 
 ## Review branches
 
-Site worktree: `.worktrees/runic-site-docs`, branch
+Site worktree: `.worktrees/rax-site-docs`, branch
 `codex/documentation-portal-migration`, based on
 `extraction-workspace-docs-site` (site PR #5).
-SDK worktree: `.worktrees/runic-sdk-docs`, branch
+SDK worktree: `.worktrees/rax-sdk-docs`, branch
 `codex/documentation-portal-extraction`, based on
 `extraction/sdk-integration` (SDK PR #48).
 Prepare site first; verify a standalone portal build before removing SDK portal
@@ -85,11 +85,11 @@ above. It happened on 2026-10-08; see the cutover record below.
 
 ## Cutover record (2026-10-08)
 
-Both builds came from runic-site `752d25bea36f08976aa51933b73ef81daf8e0e0d`.
+Both builds came from rax-site `752d25bea36f08976aa51933b73ef81daf8e0e0d`.
 The marketing and portal checks and tests passed first: svelte-check found 0
 errors in either, the marketing site passed 7 tests and the portal passed 75.
-The release was published as `/persist/runic-web/releases/20261007T225647-n2v41G`
-with `deploy-runic-web.sh`. The previous release stays available through
+The release was published as `/persist/rax-web/releases/20261007T225647-n2v41G`
+with `deploy-rax-web.sh`. The previous release stays available through
 `--rollback`.
 
 - Before the cutover, a crawl of the live portal found 20 pages. Every one

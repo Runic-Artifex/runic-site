@@ -26,7 +26,7 @@ export type AppearanceMediaQuery = {
   removeEventListener(type: 'change', listener: () => void): void;
 };
 
-export const appearanceKey = 'runic-docs.theme-mode';
+export const appearanceKey = 'rax-docs.theme-mode';
 
 export const defaultThemeMode: ThemeMode = 'system';
 

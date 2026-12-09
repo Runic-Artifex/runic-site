@@ -85,28 +85,28 @@ is lazy: the first read or `wait()` begins one cached terminal observation.
 
 Result cardinality is explicit. `RxVoid`/`Unit` has no result; non-void
 ReactiveUI commands require exactly one value by default. The
-`[RunicCommandResult]` attribute opts into `Last` or bounded `Stream`. A stream
+`[RaxCommandResult]` attribute opts into `Last` or bounded `Stream`. A stream
 stores sequenced, cursor-readable values with a bounded replay buffer and
 reports overflow. Combined ReactiveUI commands produce a collection as their
 single command result unless their property is explicitly marked as a stream.
 No-result commands use completion semantics and may publish zero internal
 values without turning a successful effect into a cardinality failure.
 
-`[RunicCommandInput(typeof(T))]` supplies the typed payload contract for a
+`[RaxCommandInput(typeof(T))]` supplies the typed payload contract for a
 plain synchronous `ICommand`. It generates only fire-and-snapshot execution;
 there is no operation result, stream, or cancellation shape to infer from that
 interface.
 
-Since SDK `0.11.0`, `[RunicCommandKey(nameof(Resolver))]` presents a command
+Since SDK `0.11.0`, `[RaxCommandKey(nameof(Resolver))]` presents a command
 whose parameter has no wire form. The wire carries the resolver's key; .NET
 resolves it inside the generated call, evaluates `CanExecute` with the resolved
 object and runs the command with it. A key that resolves to `null` is rejected
 with reason `unresolved-key`. A repeated operation start with the same request
 ID and key observes the admitted operation: its identity is the key, not the
-object. Misuse is `RUNICBRIDGE027`.
+object. Misuse is `RAXBRIDGE027`.
 
 Operations belong to the window, not to the page that started them. Since SDK
-`0.11.0`, `[RunicOperationRetirement]` (`Keep`, `Cancel` or `Drain`) declares
+`0.11.0`, `[RaxOperationRetirement]` (`Keep`, `Cancel` or `Drain`) declares
 what happens to an operation when the navigation entry whose page started it
 retires. `Cancel` and `Drain` defer the page's disposal, through the navigator's
 `INavigationPresentation.ForgetAsync`, until the operation's work ended,
@@ -125,9 +125,9 @@ must not casually retry an effect.
 
 ## Model execution and delivery
 
-`IRunicModelContext` owns short serialized reads and mutations for a mutable
-model graph. These types and `RunicModelContextRegistry` are in the
-`Runic.Navigation` package and namespace. `RunicModelContext` provides the default
+`IRaxModelContext` owns short serialized reads and mutations for a mutable
+model graph. These types and `RaxModelContextRegistry` are in the
+`RunicArtifex.Navigation` package and namespace. `RaxModelContext` provides the default
 queue. A synchronous bridge route enters a synchronous turn only to decode,
 inspect state, or change state. It never holds that turn across a task, I/O
 operation, or interaction.
@@ -138,7 +138,7 @@ await: storage, network, or interaction
 turn: apply the result / take the next snapshot
 ```
 
-`RunicModelContextRegistry` maps reference identities to that owner. A window
+`RaxModelContextRegistry` maps reference identities to that owner. A window
 root receives an acquired default context. Composition roots can bind an
 application-owned context to an application-shared root and its independently
 presented children. A model cannot silently move to another context; conflicting
@@ -165,23 +165,23 @@ setter or checked write is sent after the state frames that the call produced
 on every View of the window, waiting at most 5 s. Code after an awaited call
 can therefore read another View's snapshot.
 
-The `Runic.Application.Views.ReactiveUI` adapters expose a context-backed
+The `RunicArtifex.Application.Views.ReactiveUI` adapters expose a context-backed
 scheduler provider. The default flavor returns `ReactiveUI.Primitives.Concurrency.ISequencer`; the System.Reactive
 flavor returns `System.Reactive.Concurrency.IScheduler`.
-`AddRunicReactiveModelContext()` also installs a main-thread scheduler that
+`AddRaxReactiveModelContext()` also installs a main-thread scheduler that
 delivers on the model context of the running turn, so commands need no
 scheduler argument; a scheduler the application or UI platform set, such as
 WPF's dispatcher, is kept. Native UI dispatch and browser rendering remain
 owned by their hosts.
 
-`services.AddRunicReactiveModelContext()` is the DI setup for either selected
-adapter. It uses `TryAdd` for the scoped `IRunicModelContext`, singleton
+`services.AddRaxReactiveModelContext()` is the DI setup for either selected
+adapter. It uses `TryAdd` for the scoped `IRaxModelContext`, singleton
 scheduler provider, and selected flavor's transient scheduler registration,
 preserving application overrides. The provider returns one scheduler per context
 for as long as that context is alive; repeated resolutions share that instance.
 The default context is drained by asynchronous scope disposal. Application
 composition still binds each root and independently
-presented child through `RunicModelContextRegistry`.
+presented child through `RaxModelContextRegistry`.
 
 ## Interaction ownership and delivery
 
@@ -192,16 +192,16 @@ Each `WindowContentSession` owns only its route registration, mounted endpoint
 leases, pending requests, and receipts.
 
 When a command or operation calls `Interaction.Handle`, the bridge enters a
-trusted `RunicInteractionInvocation` scope. The adapter uses the scope's
+trusted `RaxInteractionInvocation` scope. The adapter uses the scope's
 session, route, client, and authenticated connection identity to choose an
 eligible browser endpoint. It never chooses the most recently mounted view.
 Without a current scope or active matching endpoint, the Runic handler returns
 without output, so ReactiveUI continues with application-installed .NET
 handlers or its usual unhandled behavior.
 
-The selected browser endpoint waits on `__runicInteractionWait`; its own
+The selected browser endpoint waits on `__raxInteractionWait`; its own
 authenticated request receives the prompt and it replies through
-`__runicInteractionReply`. A reply is accepted only if its request ID,
+`__raxInteractionReply`. A reply is accepted only if its request ID,
 contract, route, presentation, connection, handler generation, and output
 codec match the pending request. Duplicate equal replies return the original
 receipt; stale or conflicting replies cannot complete another request.
@@ -230,7 +230,7 @@ contexts, operation retention, session routing, and transport validation. The
 optional default and System.Reactive adapters own ReactiveUI command execution,
 interaction attachment, view location, activation, and scheduler adaptation.
 
-Each mounted `ReactiveRunicView<T>`, and each open `RunicWindow<T>`, gets a
+Each mounted `ReactiveRaxView<T>`, and each open `RaxWindow<T>`, gets a
 separate activation lease. The ViewModel's `IActivatableViewModel.Activator` remains
 active until the final lease releases it. A get-only `NavigationRegion<TContent>`
 property presents its `Current` as generated content. Since SDK `0.12.0`, a
@@ -245,12 +245,12 @@ The two ReactiveUI flavors expose different namespaces and unit/scheduler
 types. An application selects exactly one adapter. Since SDK `0.10.0` the
 generated bridge calls the command helpers of the adapter the project
 references, so there is no flavor property to set; setting the removed
-`RunicApplicationFrontendReactiveUiFlavor` fails with `RUNICBRIDGE017`, and
+`RunicApplicationFrontendReactiveUiFlavor` fails with `RAXBRIDGE017`, and
 adapters of both flavors, directly or through another package or project, fail
-with `RUNICBRIDGE023`. Since SDK `0.11.0`, a project that references both
-navigation adapters, `Runic.Navigation.ReactiveUI` and
-`Runic.Navigation.ReactiveUI.Reactive`, without a Views ReactiveUI adapter gets
-warning `RUNICNAV002`.
+with `RAXBRIDGE023`. Since SDK `0.11.0`, a project that references both
+navigation adapters, `RunicArtifex.Navigation.ReactiveUI` and
+`RunicArtifex.Navigation.ReactiveUI.Reactive`, without a Views ReactiveUI adapter gets
+warning `RAXNAV002`.
 
 The exact generated codec/command path is covered by a ReactiveUI Native AOT
 fixture with no warnings. That verifies the bridge contract under AOT; it does

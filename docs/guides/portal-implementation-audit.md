@@ -37,9 +37,9 @@ types and shared request infrastructure. XML only specifies many options as
 
 Reuse the existing native prototype fixture instead of creating a second product
 application. `--native-services` supports isolated Notifications, Open,
-ChooseApplication and Reveal via `RUNIC_TEST_SERVICE`; notifications include
+ChooseApplication and Reveal via `RAX_TEST_SERVICE`; notifications include
 opt-in diagnostics and require the actual Open result callback. Supply an
-installed desktop identity using `RUNIC_TEST_APP_ID`. The 120-second notification
+installed desktop identity using `RAX_TEST_APP_ID`. The 120-second notification
 wait withdraws the item when it ends, so check history before cleanup. The
 portal-only test executable also supports `--settings` without a GTK host.
 

@@ -18,7 +18,7 @@ import {
 import { evaluate, renderTemplate } from '../src/lib/template-conditions.ts';
 
 const template = new URL(
-  '../sources/sdk/tools/Runic.Application.Templates/content/runic-app/',
+  '../sources/sdk/tools/RunicArtifex.Application.Templates/content/rax-app/',
   import.meta.url,
 );
 const read = (path) => readFileSync(new URL(path, template), 'utf8');
@@ -47,7 +47,7 @@ test('picker options are the template choice parameters in order', () => {
   );
 });
 
-test('--angular-build applies to Angular only and --editor none is left out, as in Runic.Create', () => {
+test('--angular-build applies to Angular only and --editor none is left out, as in RunicArtifex.Create', () => {
   const angularBuild = creatorOptions.find(
     (option) => option.symbol === 'angularBuild',
   );
@@ -63,14 +63,14 @@ test('--angular-build applies to Angular only and --editor none is left out, as 
       angularBuild: 'vite',
       editor: 'vscode',
     }).creator,
-    'dnx Runic.Create@1.2.3 -- MyApp --frontend angular --angular-build vite --package-manager npm --host desktop --linux-gtk 3 --desktop-server native --view-models reactiveui --editor vscode',
+    'dnx RunicArtifex.Create@1.2.3 -- MyApp --frontend angular --angular-build vite --package-manager npm --host desktop --linux-gtk 3 --desktop-server native --view-models reactiveui --editor vscode',
   );
   assert.equal(
     creatorCommands('1.2.3', 'MyApp', {
       ...defaultSelection(),
       frontend: 'angular',
     }).create,
-    'dotnet new runic-app --name MyApp --frontend angular --angular-build cli --package-manager npm --host desktop --linux-gtk 3 --desktop-server native --view-models reactiveui',
+    'dotnet new rax-app --name MyApp --frontend angular --angular-build cli --package-manager npm --host desktop --linux-gtk 3 --desktop-server native --view-models reactiveui',
   );
 });
 
@@ -114,7 +114,7 @@ test('a given application ID follows the toggles and replaces the default', () =
   const commands = creatorCommands('1.2.3', 'MyApp', selection);
   assert.equal(
     commands.creator,
-    'dnx Runic.Create@1.2.3 -- MyApp --frontend react --package-manager npm --host desktop --linux-gtk 3 --desktop-server native --view-models reactiveui --restore --application-id org.example.Notes',
+    'dnx RunicArtifex.Create@1.2.3 -- MyApp --frontend react --package-manager npm --host desktop --linux-gtk 3 --desktop-server native --view-models reactiveui --restore --application-id org.example.Notes',
   );
   assert.match(
     commands.create,
@@ -122,16 +122,16 @@ test('a given application ID follows the toggles and replaces the default', () =
   );
   assert.deepEqual(
     templateReplacements(selection, 'MyApp').find(
-      ([token]) => token === '__RUNIC_APPLICATION_ID__',
+      ([token]) => token === '__RAX_APPLICATION_ID__',
     ),
-    ['__RUNIC_APPLICATION_ID__', 'org.example.Notes'],
+    ['__RAX_APPLICATION_ID__', 'org.example.Notes'],
   );
   // Left out, the template derives com.example. and the project name.
   assert.deepEqual(
     templateReplacements(defaultSelection(), 'My-App').find(
-      ([token]) => token === '__RUNIC_APPLICATION_ID__',
+      ([token]) => token === '__RAX_APPLICATION_ID__',
     ),
-    ['__RUNIC_APPLICATION_ID__', 'com.example.MyApp'],
+    ['__RAX_APPLICATION_ID__', 'com.example.MyApp'],
   );
   assert.doesNotMatch(
     creatorCommands('1.2.3', 'MyApp', defaultSelection()).creator,
@@ -144,10 +144,10 @@ test('a given application ID follows the toggles and replaces the default', () =
   assert.ok(!isValidApplicationId(`org.${'a'.repeat(50)}`));
 });
 
-test('the runic-view item template command follows the ViewModel choice', () => {
+test('the rax-view item template command follows the ViewModel choice', () => {
   assert.equal(
     viewCommand('Settings', defaultSelection()),
-    'dotnet new runic-view --name Settings --view-models reactiveui',
+    'dotnet new rax-view --name Settings --view-models reactiveui',
   );
   assert.equal(
     viewCommand(
@@ -155,7 +155,7 @@ test('the runic-view item template command follows the ViewModel choice', () => 
       { ...defaultSelection(), viewModels: 'toolkit' },
       true,
     ),
-    'dotnet new runic-view --name Preferences --view-models toolkit --window',
+    'dotnet new rax-view --name Preferences --view-models toolkit --window',
   );
 });
 
@@ -175,7 +175,7 @@ test('the SvelteKit frontend renders cleanly and loads the Views client', () => 
     );
   assert.match(
     read('frontends/sveltekit/src/app.html'),
-    /<script src="runic-views\.js">/,
+    /<script src="rax-views\.js">/,
   );
 });
 
@@ -186,26 +186,26 @@ test('the tests toggle adds its flag and the test command', () => {
   });
   assert.equal(
     commands.creator,
-    'dnx Runic.Create@1.2.3 -- MyApp --frontend react --package-manager npm --host desktop --linux-gtk 3 --desktop-server native --view-models reactiveui --tests',
+    'dnx RunicArtifex.Create@1.2.3 -- MyApp --frontend react --package-manager npm --host desktop --linux-gtk 3 --desktop-server native --view-models reactiveui --tests',
   );
   assert.equal(
     commands.create,
-    'dotnet new runic-app --name MyApp --frontend react --package-manager npm --host desktop --linux-gtk 3 --desktop-server native --view-models reactiveui --tests',
+    'dotnet new rax-app --name MyApp --frontend react --package-manager npm --host desktop --linux-gtk 3 --desktop-server native --view-models reactiveui --tests',
   );
   assert.deepEqual(commands.nextSteps, [
     'cd MyApp',
     'dotnet tool restore',
-    'dotnet runic dev',
+    'dotnet rax dev',
     'dotnet test --project MyApp.Tests',
   ]);
   const project = renderTemplate(
-    read('RunicWindowApp.csproj'),
+    read('RaxWindowApp.csproj'),
     templateSymbols({ ...defaultSelection(), tests: 'true' }),
   );
   assert.match(project, /Tests/);
   assert.doesNotMatch(
     renderTemplate(
-      read('RunicWindowApp.Tests/WorkspaceWindowTests.cs'),
+      read('RaxWindowApp.Tests/WorkspaceWindowTests.cs'),
       templateSymbols({ ...defaultSelection(), tests: 'true' }),
     ),
     /^\s*(#|<!--#)(if|elif|else|endif)\b/m,
@@ -231,19 +231,19 @@ test('the nix toggle adds its flag and a flake for the chosen host', () => {
   assert.match(flake, /packageManager = "bun";/);
   assert.match(flake, /host = "desktop-gtk4";/);
   assert.match(flake, /hash = lib\.fakeHash;/);
-  // The preview replaces __RUNIC_NUGET_VERSION__ with the selected release.
+  // The preview replaces __RAX_NUGET_VERSION__ with the selected release.
   assert.doesNotMatch(
-    flake.replaceAll('__RUNIC_NUGET_VERSION__', '1.2.3'),
+    flake.replaceAll('__RAX_NUGET_VERSION__', '1.2.3'),
     /__[A-Z_]+__|^\s*#(if|else|endif)\b/m,
   );
   assert.match(
-    renderTemplate(read('RunicWindowApp.csproj'), templateSymbols(selection)),
+    renderTemplate(read('RaxWindowApp.csproj'), templateSymbols(selection)),
     /<RestorePackagesWithLockFile>true</,
   );
 });
 
 test('commands match the creator and the template', () => {
-  // Like Runic.Create, a CS-WebUI project leaves out --linux-gtk and
+  // Like RunicArtifex.Create, a CS-WebUI project leaves out --linux-gtk and
   // --desktop-server.
   const commands = creatorCommands('1.2.3', 'MyApp', {
     ...defaultSelection(),
@@ -252,23 +252,23 @@ test('commands match the creator and the template', () => {
     linuxGtk: '4',
     desktopServer: 'kestrel',
   });
-  assert.equal(commands.interactive, 'dnx Runic.Create@1.2.3');
+  assert.equal(commands.interactive, 'dnx RunicArtifex.Create@1.2.3');
   assert.equal(
     commands.creator,
-    'dnx Runic.Create@1.2.3 -- MyApp --frontend svelte --package-manager npm --host cswebui --view-models reactiveui',
+    'dnx RunicArtifex.Create@1.2.3 -- MyApp --frontend svelte --package-manager npm --host cswebui --view-models reactiveui',
   );
   assert.equal(
     commands.install,
-    'dotnet new install Runic.Application.Templates@1.2.3',
+    'dotnet new install RunicArtifex.Application.Templates@1.2.3',
   );
   assert.equal(
     commands.create,
-    'dotnet new runic-app --name MyApp --frontend svelte --package-manager npm --host cswebui --view-models reactiveui',
+    'dotnet new rax-app --name MyApp --frontend svelte --package-manager npm --host cswebui --view-models reactiveui',
   );
   assert.deepEqual(commands.nextSteps, [
     'cd MyApp',
     'dotnet tool restore',
-    'dotnet runic dev',
+    'dotnet rax dev',
   ]);
   assert.ok(isValidProjectName('Company.App-2'));
   assert.ok(!isValidProjectName('2App'));
@@ -374,7 +374,7 @@ test('every template file renders cleanly for every host and ViewModel choice', 
     'WorkspaceServices.cs',
     'Views.cs',
     'WorkspaceViewModel.cs',
-    'RunicWindowApp.csproj',
+    'RaxWindowApp.csproj',
     'README.md',
     'frontends/react/index.html',
     'frontends/angular/src/index.html',
@@ -408,11 +408,11 @@ test('every template file renders cleanly for every host and ViewModel choice', 
             `${path} ${host} ${linuxGtk} ${desktopServer} ${viewModels}`,
           );
         assert.equal(
-          files['Program.cs'].includes('return RunicDesktopHost.Run('),
+          files['Program.cs'].includes('return RaxDesktopHost.Run('),
           desktop,
         );
         assert.equal(
-          files['Program.cs'].includes('return RunicCsWebUiHost.Run('),
+          files['Program.cs'].includes('return RaxCsWebUiHost.Run('),
           !desktop,
         );
         assert.equal(
@@ -420,19 +420,19 @@ test('every template file renders cleanly for every host and ViewModel choice', 
           gtk4,
         );
         assert.equal(
-          files['RunicWindowApp.csproj'].includes('Runic.Desktop.Gtk4'),
+          files['RaxWindowApp.csproj'].includes('RunicArtifex.Desktop.Gtk4'),
           gtk4,
         );
         // Runic Desktop references the server it serves the page from.
         assert.equal(
-          files['RunicWindowApp.csproj'].includes(
-            'Include="Runic.Desktop.NativeServer"',
+          files['RaxWindowApp.csproj'].includes(
+            'Include="RunicArtifex.Desktop.NativeServer"',
           ),
           native,
         );
         assert.equal(
-          files['RunicWindowApp.csproj'].includes(
-            'Include="Runic.Desktop.Kestrel"',
+          files['RaxWindowApp.csproj'].includes(
+            'Include="RunicArtifex.Desktop.Kestrel"',
           ),
           desktop && !native,
         );
@@ -441,10 +441,10 @@ test('every template file renders cleanly for every host and ViewModel choice', 
           'frontends/react/index.html',
           'frontends/angular/src/index.html',
         ]) {
-          assert.match(files[index], /<script src="runic-views\.js">/);
+          assert.match(files[index], /<script src="rax-views\.js">/);
           assert.doesNotMatch(
             files[index],
-            /runic-desktop-views\.js|runic-cswebui\.js/,
+            /rax-desktop-views\.js|rax-cswebui\.js/,
           );
         }
         assert.equal(
@@ -452,18 +452,18 @@ test('every template file renders cleanly for every host and ViewModel choice', 
           viewModels === 'reactiveui',
         );
         assert.equal(
-          files['RunicWindowApp.csproj'].includes(
-            'Runic.Application.Views.ReactiveUI',
+          files['RaxWindowApp.csproj'].includes(
+            'RunicArtifex.Application.Views.ReactiveUI',
           ),
           viewModels === 'reactiveui',
         );
         assert.equal(
           files['WorkspaceServices.cs'].includes(
-            'AddRunicReactiveModelContext()',
+            'AddRaxReactiveModelContext()',
           ),
           viewModels === 'reactiveui',
         );
         // The optional test project stays off unless --tests is passed.
-        assert.doesNotMatch(files['RunicWindowApp.csproj'], /Tests/);
+        assert.doesNotMatch(files['RaxWindowApp.csproj'], /Tests/);
       }
 });

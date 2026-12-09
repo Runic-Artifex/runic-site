@@ -17,7 +17,7 @@ take an `AbortSignal`, as do `connect<Name>({ signal })` and
 sends no cancellation request, and the operation continues; call `cancel()` to
 stop it.
 
-Since `Runic.Desktop` `0.7.0-preview.6`, draft and Cancel callbacks run while
+Since `RunicArtifex.Desktop` `0.7.0-preview.6`, draft and Cancel callbacks run while
 an awaited command or operation wait remains in flight. With earlier packages,
 use Start followed by short `status()` calls and request `outcome()` only
 after terminal status; a running wait can hold later callbacks.
@@ -34,20 +34,20 @@ through the producer's `watch` pushes, so polling its status is unnecessary.
 ### Report progress
 
 Since SDK `0.13.0`, a command started as an operation can report how far it got
-with `RunicOperationProgress.Report(fraction)`, a number from 0 to 1. The call is
+with `RaxOperationProgress.Report(fraction)`, a number from 0 to 1. The call is
 ambient: it reaches the operation whose command runs on the current asynchronous
 flow, so the command keeps its signature, and it does nothing outside an
 operation, such as an awaited call or a unit test. Values outside 0 to 1 are
 clamped and NaN is ignored:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 [RelayCommand(IncludeCancelCommand = true)]
 private async Task ImportAsync(ImportSource source, CancellationToken token)
 {
     for (var index = 0; index < source.Files.Count; index++)
     {
         await importer.ImportAsync(source.Files[index], token);
-        RunicOperationProgress.Report((index + 1) / (double)source.Files.Count);
+        RaxOperationProgress.Report((index + 1) / (double)source.Files.Count);
     }
 }
 ```
@@ -58,7 +58,7 @@ binds it as CommunityToolkit binds the `CancellationToken`: the page sends
 nothing for it, and the generated client calls `import()` and `startImport()`
 without an argument:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 private Task ImportAsync(IProgress<double> progress, CancellationToken token) =>
     importer.ImportAllAsync(progress, token);
 ```
@@ -68,8 +68,8 @@ operation, also from a worker thread, and reports after it ended are ignored;
 through the awaited call it receives one that does nothing. Only a
 CommunityToolkit `IAsyncRelayCommand<IProgress<double>>` or a ReactiveUI
 `ReactiveCommand<IProgress<double>, TResult>` binds it: a command that also
-takes input keeps `RunicOperationProgress.Report`. .NET code that runs such a
-command itself passes `RunicOperationProgress.Current`.
+takes input keeps `RaxOperationProgress.Report`. .NET code that runs such a
+command itself passes `RaxOperationProgress.Current`.
 
 Pages that watch the operation receive the latest value at most every 100 ms as
 `progress` on its `running` status. `BridgeOperation.subscribe(listener)`
@@ -92,13 +92,13 @@ checked write's reply reaches the page after the state frames that the call
 produced on every View of the Window, so code after `await view.command()` can
 read another View's `snapshot`.
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 [RelayCommand(IncludeCancelCommand = true)]
 private async Task<CleanupEstimate> MeasureAsync(CleanupChoice choice, CancellationToken token) =>
     new(choice.Retention, await estimator.FreedBytesAsync(choice.Retention, token), DateTimeOffset.Now);
 ```
 
-```ts docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```ts docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 const outcome = await cleanup.startMeasure({ retention: 3 }).outcome();
 if (outcome.ok) render(outcome.value.bytes);
 ```
@@ -115,11 +115,11 @@ newer choice cancels the one it supersedes.
 
 A command whose parameter is a .NET object without a wire form, such as
 `ReactiveCommand<Item, RxVoid>`, is presented with
-`[RunicCommandKey(nameof(FindItem))]`, new in SDK `0.11.0`. The generated client
+`[RaxCommandKey(nameof(FindItem))]`, new in SDK `0.11.0`. The generated client
 takes the resolver's key, .NET resolves it with the named method and evaluates
 `CanExecute` with the resolved object. A key that resolves to `null` is
 rejected with reason `unresolved-key`, and the command doesn't run. Misuse is
-warning `RUNICBRIDGE027`. See
+warning `RAXBRIDGE027`. See
 [Commands whose parameter has no wire form](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#commands-whose-parameter-has-no-wire-form).
 
 Since SDK `0.11.0`, every Bridge input is limited to the Window's
@@ -127,7 +127,7 @@ Since SDK `0.11.0`, every Bridge input is limited to the Window's
 includes setter values and command arguments, which were unlimited before;
 operation starts, checked writes and interactions move from 64 KiB to the same
 limit. A larger input is rejected with reason `invalid-input`. Raise the limit
-on `RunicWindowOptions` or the host options if a page legitimately sends more;
+on `RaxWindowOptions` or the host options if a page legitimately sends more;
 see
 [Bridge input limit](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#bridge-input-limit).
 
@@ -140,11 +140,11 @@ explain why a result such as a byte count shown in the UI is better a `double`
 than a `long`, which becomes a `bigint`.
 
 Since SDK `0.8.0-preview.4`, a read-only `string` state property marked
-`[RunicAppendOnlyText]`, such as an operation's output, crosses as the text it
+`[RaxAppendOnlyText]`, such as an operation's output, crosses as the text it
 appends:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
-[ObservableProperty, RunicAppendOnlyText]
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
+[ObservableProperty, RaxAppendOnlyText]
 public partial string Log { get; private set; } = "";
 
 private void OnOutput(string text)
@@ -201,7 +201,7 @@ and [published-package desktop onboarding](../package-consumer.md).
 
 By default an operation keeps running when the navigation entry whose page
 started it retires, and the navigator disposes the page and its entry scope at
-once. Since SDK `0.11.0`, `[RunicOperationRetirement]` on the command property,
+once. Since SDK `0.11.0`, `[RaxOperationRetirement]` on the command property,
 or on the ViewModel class for all its operations, declares what retirement does:
 
 - `Keep`, the default, keeps the operation running.
@@ -213,7 +213,7 @@ are disposed only after the operation's work ended, also for a ReactiveUI
 command that already reported `cancelled`. Back still commits at once. A
 retained entry keeps every operation, and only `start…` operations carry the
 policy: on anything else the attribute has no effect and the generator warns
-`RUNICBRIDGE028`. The retirement logs Views event 1017. See
+`RAXBRIDGE028`. The retirement logs Views event 1017. See
 [Operations and navigation entries](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#operations-and-navigation-entries).
 
 ## Bind operation feedback

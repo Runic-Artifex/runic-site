@@ -1,9 +1,9 @@
-// The runic-app template's own declarations drive the picker, so its choices,
-// defaults, and flags cannot drift from `dotnet new runic-app` or Runic.Create.
-import hostJson from '../../sources/sdk/tools/Runic.Application.Templates/content/runic-app/.template.config/dotnetcli.host.json';
-import templateJson from '../../sources/sdk/tools/Runic.Application.Templates/content/runic-app/.template.config/template.json';
-import viewHostJson from '../../sources/sdk/tools/Runic.Application.Templates/content/runic-view/.template.config/dotnetcli.host.json';
-import viewTemplateJson from '../../sources/sdk/tools/Runic.Application.Templates/content/runic-view/.template.config/template.json';
+// The rax-app template's own declarations drive the picker, so its choices,
+// defaults, and flags cannot drift from `dotnet new rax-app` or RunicArtifex.Create.
+import hostJson from '../../sources/sdk/tools/RunicArtifex.Application.Templates/content/rax-app/.template.config/dotnetcli.host.json';
+import templateJson from '../../sources/sdk/tools/RunicArtifex.Application.Templates/content/rax-app/.template.config/template.json';
+import viewHostJson from '../../sources/sdk/tools/RunicArtifex.Application.Templates/content/rax-view/.template.config/dotnetcli.host.json';
+import viewTemplateJson from '../../sources/sdk/tools/RunicArtifex.Application.Templates/content/rax-view/.template.config/template.json';
 import { evaluate } from './template-conditions';
 
 export type CreatorChoice = {
@@ -94,7 +94,7 @@ export const creatorOptions: readonly CreatorOption[] = Object.entries(symbols)
     })),
   }));
 
-// Runic.Create offers the same Boolean parameters and appends them after the
+// RunicArtifex.Create offers the same Boolean parameters and appends them after the
 // choices (TemplateToggle in CreatePlan.cs).
 export const creatorToggles: readonly CreatorToggle[] = Object.entries(symbols)
   .filter(
@@ -117,7 +117,7 @@ export const creatorToggles: readonly CreatorToggle[] = Object.entries(symbols)
  */
 const previewlessTexts = new Set(['library']);
 
-// Runic.Create offers the template's text parameters, such as
+// RunicArtifex.Create offers the template's text parameters, such as
 // `--application-id`, as options and appends those given a value after the
 // toggles (TemplateText in TemplateOptionModel.cs). The creator offers those
 // it can preview.
@@ -145,7 +145,7 @@ export function textValue(
 }
 
 /**
- * The rule of `dotnet runic doctor`'s `application-id` check: a reverse-DNS
+ * The rule of `dotnet rax doctor`'s `application-id` check: a reverse-DNS
  * name of ASCII letters and digits in at least two dot-separated parts, each
  * starting with a letter, at most 50 characters.
  */
@@ -185,7 +185,7 @@ const desktopOptions = new Set(['linuxGtk', 'desktopServer']);
 const angularOptions = new Set(['angularBuild']);
 
 /**
- * Whether an option applies to the selection. Like Runic.Create, the creator
+ * Whether an option applies to the selection. Like RunicArtifex.Create, the creator
  * neither shows nor passes `--linux-gtk` or `--desktop-server` unless the host
  * is Runic Desktop, nor `--angular-build` unless the frontend is Angular.
  */
@@ -201,7 +201,7 @@ export function optionApplies(
 }
 
 /**
- * Whether the commands print an option. Like Runic.Create (CreatePlan.cs), a
+ * Whether the commands print an option. Like RunicArtifex.Create (CreatePlan.cs), a
  * choice whose default is `none`, such as `--editor`, adds nothing then, so
  * the commands leave it out.
  */
@@ -259,7 +259,7 @@ export function templateSymbols(
 }
 
 /**
- * The text that each parameter with `replaces`, such as `__RUNIC_HOST__`,
+ * The text that each parameter with `replaces`, such as `__RAX_HOST__`,
  * stands for in the template files, mapped to its selected value.
  */
 export function templateReplacements(
@@ -324,12 +324,12 @@ export function choiceFor(
   );
 }
 
-/** Project names accepted by Runic.Create. */
+/** Project names accepted by RunicArtifex.Create. */
 export function isValidProjectName(name: string): boolean {
   return /^[A-Za-z][A-Za-z0-9_.-]{0,99}$/.test(name);
 }
 
-// Matches Runic.Create's CreatePlan formatting so both print the same text.
+// Matches RunicArtifex.Create's CreatePlan formatting so both print the same text.
 function quote(argument: string): string {
   return /^[A-Za-z0-9\-_./:@=+,]+$/.test(argument)
     ? argument
@@ -372,10 +372,10 @@ export function creatorCommands(
   selection: CreatorSelection,
 ): CreatorCommands {
   return {
-    interactive: format(['dnx', `Runic.Create@${version}`]),
+    interactive: format(['dnx', `RunicArtifex.Create@${version}`]),
     creator: format([
       'dnx',
-      `Runic.Create@${version}`,
+      `RunicArtifex.Create@${version}`,
       '--',
       name,
       ...optionArguments(selection),
@@ -384,7 +384,7 @@ export function creatorCommands(
       'dotnet',
       'new',
       'install',
-      `Runic.Application.Templates@${version}`,
+      `RunicArtifex.Application.Templates@${version}`,
     ]),
     create: format([
       'dotnet',
@@ -397,8 +397,8 @@ export function creatorCommands(
     nextSteps: [
       format(['cd', name]),
       'dotnet tool restore',
-      'dotnet runic dev',
-      // As Runic.Create prints after creating a project with --tests.
+      'dotnet rax dev',
+      // As RunicArtifex.Create prints after creating a project with --tests.
       ...(creatorToggles.some(
         (toggle) => toggle.symbol === 'tests' && isEnabled(toggle, selection),
       )
@@ -408,7 +408,7 @@ export function creatorCommands(
   };
 }
 
-// The runic-view item template, which ships in the same template package,
+// The rax-view item template, which ships in the same template package,
 // adds a View, or with --window a Window, and its ViewModel to a project.
 const viewSymbols = viewTemplateJson.symbols as Readonly<
   Record<string, TemplateSymbol>
@@ -422,7 +422,7 @@ const viewFlag = (symbol: string) =>
 export const viewTemplateShortName: string = viewTemplateJson.shortName;
 
 /**
- * The `dotnet new runic-view` command that adds a View named `name`, or a
+ * The `dotnet new rax-view` command that adds a View named `name`, or a
  * Window, with the project's ViewModel library.
  */
 export function viewCommand(

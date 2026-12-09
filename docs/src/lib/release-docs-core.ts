@@ -17,7 +17,7 @@ export type PublishedRelease = {
     readonly product: string;
     readonly installKind: string;
     /** A package's own version when it differs from the release, such as
-     * the prerelease `Runic.Application.Views.CsWebUi`. */
+     * the prerelease `RunicArtifex.Application.Views.CsWebUi`. */
     readonly version?: string;
   }[];
 };

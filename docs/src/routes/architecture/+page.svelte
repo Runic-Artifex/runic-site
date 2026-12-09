@@ -53,16 +53,16 @@
     </DocSection>
     <DocSection title="One coordinated SDK package set">
       <p>
-        The runic-sdk repository supplies SDK libraries, tools and templates
+        The rax-sdk repository supplies SDK libraries, tools and templates
         through NuGet and npm. Command Line and Translations, including
         Translations Editor, have their own repositories and release lifecycles.
         CS-WebUI remains an independent upstream compatibility product; the SDK
-        includes its CS-WebUI integration, Runic.Application.Views.CsWebUi.
+        includes its CS-WebUI integration, RunicArtifex.Application.Views.CsWebUi.
       </p>
     </DocSection>
     <DocSection title="Behavior stays with the product that defines it">
       <p>
-        <code>Runic.Assets</code> owns asset behavior within the SDK monorepo. Package
+        <code>RunicArtifex.Assets</code> owns asset behavior within the SDK monorepo. Package
         boundaries preserve that ownership when a product connects to an external
         framework or development tool.
       </p>

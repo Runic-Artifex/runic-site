@@ -100,7 +100,7 @@ export const guideNavigation: readonly GuideNavigationGroup[] = [
     // (plans/documentation-ownership.md); the start page links them at a release.
     external: [
       {
-        href: 'https://github.com/Runic-Artifex/runic-translations-sdk/tree/main/docs/guides/translations',
+        href: 'https://github.com/Runic-Artifex/translations/tree/main/docs/guides/translations',
         label: 'Translations guides',
       },
     ],

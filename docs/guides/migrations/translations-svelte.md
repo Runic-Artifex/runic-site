@@ -21,8 +21,8 @@ application on Translations `0.7` moves
 `@runic-artifex/translations-sveltekit/translations` imports to the package
 root, and their `/translations/testing` and `/translations/navigation`
 subpaths to `/testing` and `/navigation`. The SvelteKit exports lose their
-`Runic` prefix: `createRunicLocaleRouting`, `createRunicLocaleHandle` and
-`createRunicLocaleReroute` become `createLocaleRouting`, `createLocaleHandle`
+`Runic` prefix: `createRaxLocaleRouting`, `createRaxLocaleHandle` and
+`createRaxLocaleReroute` become `createLocaleRouting`, `createLocaleHandle`
 and `createLocaleReroute`, with the option types renamed the same way. The
 Vite plugin requires Vite 8.3.3 or a later 8.x, and the Svelte package Svelte
 5.57.1 or later.

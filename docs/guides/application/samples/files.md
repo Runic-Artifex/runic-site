@@ -4,14 +4,14 @@ A ViewModel opens and saves files through its Window's file dialog service.
 This sample reads a text file, replaces it atomically, and handles platforms
 that can't.
 
-The services in this guide, `AddRunicPlatformServices()` and its per-Window
+The services in this guide, `AddRaxPlatformServices()` and its per-Window
 registrations, are new in SDK `0.7.0-preview.7`. With `0.7.0-preview.6`, create
 the providers yourself as the
 [desktop services guide](../../desktop-services.md) describes.
 
 ## Register the services
 
-`services.AddRunicPlatformServices()` registers the file dialogs, the text
+`services.AddRaxPlatformServices()` registers the file dialogs, the text
 clipboard and the file launcher once for each Window's DI scope. The template
 calls it in `WorkspaceServices.cs`:
 
@@ -20,7 +20,7 @@ calls it in `WorkspaceServices.cs`:
 // ViewModel can take IFileDialogs, ITextClipboard or IWindowPlatformServices in its constructor; they
 // bind to the native window when it opens and report OwnerUnavailable until then, as in tests.
 ...
-services.AddRunicPlatformServices();
+services.AddRaxPlatformServices();
 ```
 
 It registers these services:
@@ -45,7 +45,7 @@ A ViewModel takes them in its constructor, like any other service. The
 constructor runs before the Window opens, so the services can't show a dialog
 yet:
 
-```csharp docs-test=source:tests/dotnet/Runic.Application.Views.Desktop.Tests/PlatformServicesChecks.cs
+```csharp docs-test=source:tests/dotnet/RunicArtifex.Application.Views.Desktop.Tests/PlatformServicesChecks.cs
 // Takes its services in the constructor, before its window opens.
 sealed class FileViewModel : INotifyPropertyChanged
 {
@@ -68,7 +68,7 @@ an exception:
 
 `IWindowPlatformServices.GetSnapshot()` reports the same state for each
 capability, such as `platform.files.save`, so a ViewModel can disable a
-command that can't work. `dotnet runic doctor` names the provider it selects
+command that can't work. `dotnet rax doctor` names the provider it selects
 and, on Linux, checks for the session bus and xdg-desktop-portal.
 
 ## Open and read a file
@@ -78,7 +78,7 @@ and, on Linux, checks for the session bus and xdg-desktop-portal.
 `Failed` are the other outcomes. The lease grants access to that one file;
 dispose it when you are done:
 
-```csharp docs-test=source:tests/dotnet/Runic.Application.Views.Desktop.Tests/PlatformServicesChecks.cs
+```csharp docs-test=source:tests/dotnet/RunicArtifex.Application.Views.Desktop.Tests/PlatformServicesChecks.cs
 public async Task OpenAsync()
 {
     if (await files.OpenFileAsync(new() { Filters = [new("Notes", ["txt", "md"])] }) is not PickerResult<IReadFileLease>.Selected(var lease)) return;
@@ -104,7 +104,7 @@ you write the new content to the transaction's `Content` stream, and
 `CommitAsync` replaces the file in one step. The file is either fully replaced
 or left as it was; a reader never sees half of it.
 
-```csharp docs-test=source:tests/dotnet/Runic.Application.Views.Desktop.Tests/PlatformServicesChecks.cs
+```csharp docs-test=source:tests/dotnet/RunicArtifex.Application.Views.Desktop.Tests/PlatformServicesChecks.cs
 public async Task<bool> SaveAsync()
 {
     if (await files.SaveFileAsync(new("notes.txt") { Filters = [new("Notes", ["txt"])] }) is not PickerResult<ISaveFileLease>.Selected(var lease)) return false;
@@ -161,7 +161,7 @@ and autosave. Since SDK `0.12.0`, `OpenDocumentAsync` and `SaveDocumentAsync`
 `OpenReadAsync` and writes it as often as the application saves. Keep it for as
 long as the document is open:
 
-```csharp docs-test=source:tests/dotnet/Runic.Application.Views.Desktop.Tests/PlatformServicesChecks.cs
+```csharp docs-test=source:tests/dotnet/RunicArtifex.Application.Views.Desktop.Tests/PlatformServicesChecks.cs
     public async Task OpenAsync()
     {
         if (await files.OpenDocumentAsync(new() { Filters = [new("Notes", ["txt", "md"])] }) is not PickerResult<IDocumentFileLease>.Selected(var document)) return;
@@ -229,9 +229,9 @@ cross to and from the page without JSON. It works on every host, and on
 CS-WebUI, which has no file dialogs, an upload is the way to get a file into
 .NET.
 
-**A blob for the page.** A `RunicBlob` is an image, thumbnail or download that
+**A blob for the page.** A `RaxBlob` is an image, thumbnail or download that
 a ViewModel produces: a state property, a DTO or collection member, or a
-command or operation result. Create one with `RunicBlob.FromBytes`, `FromFile`
+command or operation result. Create one with `RaxBlob.FromBytes`, `FromFile`
 or `FromStream`. The page receives `{url, type, size, name}` and uses `url`
 directly:
 
@@ -248,17 +248,17 @@ directly:
 - Every response carries a sandboxing content security policy, so uploaded
   HTML or SVG runs no script in the application's origin.
 - A Window keeps at most 1,024 blobs of command results and interaction
-  inputs; blobs in state and `[RunicCollection]` rows stay while shown.
-- A `RunicBlob` property is read-only for the page, and a `RunicBlob` command
-  input is `RUNICBRIDGE065`; take a `RunicUpload`.
+  inputs; blobs in state and `[RaxCollection]` rows stay while shown.
+- A `RaxBlob` property is read-only for the page, and a `RaxBlob` command
+  input is `RAXBRIDGE065`; take a `RaxUpload`.
 
-**An upload from the page.** A command whose parameter is a `RunicUpload`
+**An upload from the page.** A command whose parameter is a `RaxUpload`
 takes a file the user picked in the page:
 
 <!-- prettier-ignore -->
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 [RelayCommand]
-private async Task AttachAsync(RunicUpload file, CancellationToken cancellationToken)
+private async Task AttachAsync(RaxUpload file, CancellationToken cancellationToken)
 {
     // Everything about an upload comes from the page: check what you read before you use it.
     await file.SaveToFileAsync(Path.Combine(_attachments, Guid.NewGuid().ToString("N")), cancellationToken: cancellationToken);
@@ -271,7 +271,7 @@ The page streams the file over HTTP to the Window's host with
 `@runic-artifex/views`, and passes the resulting reference to the command:
 
 <!-- prettier-ignore -->
-```ts docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```ts docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 const file = input.files![0]!;
 const ref = await client.upload(file, { signal, onProgress: ({ loaded, total }) => setProgress(loaded / total) });
 await client.attach(ref);
@@ -282,7 +282,7 @@ await client.attach(ref);
 - An upload works only on the connection that sent it, only once, for at most
   10 minutes, and is dropped after 30 seconds without data.
 - `MaximumUploadBytes` (256 MiB per upload) and `MaximumPendingUploadBytes`
-  (1 GiB of unclaimed uploads per Window) on `RunicWindowOptions` and the host
+  (1 GiB of unclaimed uploads per Window) on `RaxWindowOptions` and the host
   options limit uploads.
 
 On CS-WebUI, each Window serves blobs and uploads from a loopback endpoint of
@@ -290,9 +290,9 @@ its own, on another origin than the page. A page `Content-Security-Policy` must
 allow `http://localhost:*` for `img-src`, `media-src` and `connect-src`. A
 Window whose endpoint cannot start opens without blobs and uploads.
 
-**Testing.** `RunicWindowTestHost.UploadAsync` simulates a page's upload that a
+**Testing.** `RaxWindowTestHost.UploadAsync` simulates a page's upload that a
 command then takes, and `ReadBlobAsync` returns what the host serves for a
-blob URL. A ViewModel test without a Window uses `RunicUpload.FromBytes`. On
+blob URL. A ViewModel test without a Window uses `RaxUpload.FromBytes`. On
 the page, `mockBlob()` makes a blob whose URL loads in a test, and the mock
 Bridge's `uploads` keeps what the page uploaded.
 
@@ -311,5 +311,5 @@ lists each host's endpoint.
 - [Desktop preferences, notifications, file handoff, and clipboard](../../desktop-services.md)
   covers the providers behind these services.
 - The
-  [Runic.Application.Views.Desktop README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views.Desktop/README.md)
+  [RunicArtifex.Application.Views.Desktop README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views.Desktop/README.md)
   lists every per-Window service and owner.

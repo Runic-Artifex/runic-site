@@ -22,7 +22,7 @@ Set both on the root element whenever the language changes. With
 import {
   getLocale,
   localeDirection,
-} from 'virtual:runic-translations/app/runtime';
+} from 'virtual:rax-translations/app/runtime';
 
 const locale = getLocale();
 document.documentElement.lang = locale;
@@ -88,16 +88,16 @@ with `DesktopPlatformTexts.Current`; see
 [Runic's own text](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Platform/README.md#runics-own-text).
 
 Since SDK `0.11.0`, `DesktopWindowOptions.LayoutDirection` (`Default`,
-`LeftToRight` or `RightToLeft`, from `Runic.Platform`) sets the direction of a
+`LeftToRight` or `RightToLeft`, from `RunicArtifex.Platform`) sets the direction of a
 window's native parts; `Default` keeps the platform's. `RightToLeft` mirrors
 the Windows frame, its caption buttons, system menu, menu bar and context menus
-([#389](https://github.com/Runic-Artifex/runic-sdk/issues/389)); the WebView2
+([#389](https://github.com/Runic-Artifex/sdk/issues/389)); the WebView2
 page is not mirrored and sets its own `dir`. On Linux it sets the direction of
 the GTK window, its header bar with GTK 4, and Runic's menu bar and context
 menus. macOS and installed browsers ignore it, and `Validate` reports each
 option a presentation ignores. Choose it with the application's language, as
 in the
-[Runic.Desktop README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Desktop/README.md#right-to-left-languages):
+[RunicArtifex.Desktop README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Desktop/README.md#right-to-left-languages):
 
 ```csharp docs-test=skip:illustrative-fragment
 var culture = CultureInfo.CurrentUICulture;

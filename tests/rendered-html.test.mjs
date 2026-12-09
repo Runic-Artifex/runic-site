@@ -29,11 +29,11 @@ test('links each SDK capability to its guide, current source, and brand mark', a
     assert.ok(html.includes(`href="${product.docs}"`));
     assert.ok(html.includes(`href="${product.source}"`));
     const sourceRepository =
-      product.slug === 'runic-command-line'
-        ? 'runic-cli-sdk'
-        : product.slug === 'runic-translations'
-          ? 'runic-translations-sdk'
-          : 'runic-sdk';
+      product.slug === 'rax-command-line'
+        ? 'command-line'
+        : product.slug === 'rax-translations'
+          ? 'translations'
+          : 'sdk';
     assert.ok(
       product.source.startsWith(
         `https://github.com/Runic-Artifex/${sourceRepository}/tree/main/`,
@@ -55,12 +55,12 @@ test('offers setup and runnable examples without embedding release state', async
     html.includes('href="https://docs.runic-artifex.eu/getting-started/"'),
   );
   // The creator command carries no version; dnx resolves the latest preview.
-  assert.ok(html.includes('dnx Runic.Create --prerelease'));
+  assert.ok(html.includes('dnx RunicArtifex.Create --prerelease'));
   assert.ok(html.includes('href="https://docs.runic-artifex.eu/create/"'));
-  assert.doesNotMatch(html, /runic-app-(?:react|vue|svelte|angular)/);
+  assert.doesNotMatch(html, /rax-app-(?:react|vue|svelte|angular)/);
   assert.ok(
     html.includes(
-      'href="https://github.com/Runic-Artifex/runic-sdk/tree/main/examples"',
+      'href="https://github.com/Runic-Artifex/sdk/tree/main/examples"',
     ),
   );
   assert.doesNotMatch(
@@ -70,9 +70,9 @@ test('offers setup and runnable examples without embedding release state', async
   assert.ok(
     !products.some((product) =>
       [
-        'runic-flow',
-        'runic-toolkit',
-        'runic-translations-editor',
+        'rax-flow',
+        'rax-toolkit',
+        'rax-translations-editor',
         'cs-webui',
       ].includes(product.slug),
     ),
@@ -82,7 +82,7 @@ test('offers setup and runnable examples without embedding release state', async
 test('preserves the CI bookmark with a direct link to current workflow results', async () => {
   const html = await readPage('ci/index.html');
   assert.ok(
-    html.includes('href="https://github.com/Runic-Artifex/runic-sdk/actions"'),
+    html.includes('href="https://github.com/Runic-Artifex/sdk/actions"'),
   );
   assert.match(html, /<main id="content"/);
   const home = await readPage('index.html');

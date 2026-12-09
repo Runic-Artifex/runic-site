@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 // Golden test for tools/ApiExtractor. Needs the .NET SDK (for example
-// `direnv exec <runic-sdk-checkout> bun docs/scripts/test-api-extractor.mjs`),
+// `direnv exec <rax-sdk-checkout> bun docs/scripts/test-api-extractor.mjs`),
 // so it is not part of `bun run test`. It packs tools/ApiExtractor.Fixture,
 // extracts it and compares the result with
 // tools/ApiExtractor.Fixture/expected.json. Pass --update to rewrite it after
@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 const tools = fileURLToPath(new URL('../tools/', import.meta.url));
 const expectedPath = path.join(tools, 'ApiExtractor.Fixture/expected.json');
 const update = process.argv.includes('--update');
-const work = await mkdtemp(path.join(tmpdir(), 'runic-api-extractor-'));
+const work = await mkdtemp(path.join(tmpdir(), 'rax-api-extractor-'));
 const run = (args) =>
   execFileSync('dotnet', args, {
     encoding: 'utf8',
@@ -60,7 +60,7 @@ try {
     '-v',
     'q',
   ]);
-  const id = 'Runic.ApiExtractor.Fixture';
+  const id = 'RunicArtifex.ApiExtractor.Fixture';
   const nupkg = path.join(work, `${id}.1.0.0.nupkg`);
   assert.throws(() =>
     execFileSync(

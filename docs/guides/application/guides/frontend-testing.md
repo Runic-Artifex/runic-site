@@ -7,8 +7,8 @@ generated clients as a .NET Window does. A test installs the mock Bridge,
 describes each View's state and handlers, renders the page and checks what it
 shows.
 
-> Since SDK `0.14.0`, every `runic-app` frontend has such a test. Every code
-> block is an excerpt of the `runic-app` template, of the
+> Since SDK `0.14.0`, every `rax-app` frontend has such a test. Every code
+> block is an excerpt of the `rax-app` template, of the
 > [Notes example](https://github.com/Runic-Artifex/runic-sdk/tree/v0.24.0/examples/notes-view-first)
 > or of a package README, at SDK `0.24.0`.
 
@@ -128,7 +128,7 @@ beforeEach(() => { bridge = installMockBridge(createMockBridge()); });
 ```
 
 `createMockBridge(options)` creates the producer and `installMockBridge`
-installs it as the page's `__runicBridge`, before the first `connect<Name>()`
+installs it as the page's `__raxBridge`, before the first `connect<Name>()`
 call. Without an argument, `installMockBridge()` creates one with the default
 options.
 
@@ -142,7 +142,7 @@ A definition takes:
 - `setters`, `commands` and `canExecute`: handlers by client method. A handler
   receives the decoded state and arguments and returns state changes; a thrown
   error becomes the client's `BridgeError`.
-- `resolveKey`: for a command with `[RunicCommandKey]`, whether .NET would find
+- `resolveKey`: for a command with `[RaxCommandKey]`, whether .NET would find
   an object for the key.
 - `operations`: handlers for `start<Command>()`. `"manual"` keeps each operation
   running until the test calls `succeed(result)`, `fail(message)`,
@@ -172,7 +172,7 @@ page features:
 - `queries` serves a query collection's rows, filtered, sorted and by range,
   with optional `latency`; see
   [Query collections](dynamicdata.md#query-collections).
-- `mockBlob(content, { type, name })` makes a `RunicBlob` whose URL loads in a
+- `mockBlob(content, { type, name })` makes a `RaxBlob` whose URL loads in a
   test, and `bridge.uploads`, `uploadContent(ref)` and
   `failNextUpload({ status: 413 })` check uploads; see
   [Blobs and uploads](../samples/files.md#blobs-and-uploads).
@@ -194,7 +194,7 @@ await assert.rejects(client.save(), (error: unknown) => error instanceof BridgeE
 ```
 
 A handler that throws `mockFailure(failure)` fails with the declared failure,
-as `throw new RunicFailureException(...)` does in .NET.
+as `throw new RaxFailureException(...)` does in .NET.
 `pushFailure({ message })` pushes a failure notice: the client keeps its last
 state and reports the error. On the Bridge,
 `bridge.failNext({ route, kind, member? }, { kind: "transport" })` rejects the
@@ -213,12 +213,12 @@ because .NET never sends it.
 Since SDK `0.15.0`, the mock Bridge has test counterparts of
 [scoped commands and presented states](pages-and-navigation.md#commands-scoped-to-their-page):
 
-- `mock.renew()` renews the mock's route as `RunicPresentation.Renew` does: the
+- `mock.renew()` renews the mock's route as `RaxPresentation.Renew` does: the
   next publication is a full state with a new epoch, and a scoped command that
   the page sent for the earlier epoch is answered `superseded` and resolves
   without running. `mock.raw.epoch` is the current epoch.
 - `mock.waitPresented(timeout?)` asks the page to report that it painted the
-  route, as `RunicPresentation.WaitForPresentedAsync` does, and resolves `true`
+  route, as `RaxPresentation.WaitForPresentedAsync` does, and resolves `true`
   once it did, or `false` after `timeout` milliseconds (5000 by default, in
   virtual time with `scheduling: "manual"`).
 - `bridge.closeWindow(timeout?)` closes the window as the application does:
@@ -269,10 +269,10 @@ result, and fails when it cannot settle without time passing.
 `region-collections/1`, `query-collections/1`, `field-paths/1` and
 `navigation-path/1`. A test that compared its messages exactly updates them.
 
-**Connection keys.** `RunicInteractionInvocation.ConnectionKey` is the
+**Connection keys.** `RaxInteractionInvocation.ConnectionKey` is the
 window's key for the connection, which no later connection reuses
 (`connection-1#1`), no longer the transport's key (`connection-1`). Compare it
-with a driver's `Connection` or with `IRunicConnections`; messages the test
+with a driver's `Connection` or with `IRaxConnections`; messages the test
 transport records keep the transport's keys. See
 [Who is connected](../samples/cross-window.md#who-is-connected).
 
@@ -285,8 +285,8 @@ guard can run up to 1 second later. In .NET tests set
 `InMemoryBridgeTransport.FieldFlush` to write what a page would.
 
 **Serve-only output.** Runic Desktop and CS-WebUI follow each
-`RUNIC_APPLICATION_URL=<url>` line with
-`RUNIC_APPLICATION_WINDOW=<url> <Window type>`. A harness that reads standard
+`RAX_APPLICATION_URL=<url>` line with
+`RAX_APPLICATION_WINDOW=<url> <Window type>`. A harness that reads standard
 output strictly accepts it and reads its first two space-separated fields; see
 [Every Window in serve-only tests](#every-window-in-serve-only-tests).
 
@@ -300,7 +300,7 @@ epoch without reading it again. A test that expected no push after
 
 **Notifications.** Since SDK `0.14.0`, a client delivers new state to its
 subscribers once per animation frame, so a burst of frames renders once.
-happy-dom has animation frames, so a test double of `__runicBridge` sees
+happy-dom has animation frames, so a test double of `__raxBridge` sees
 subscribers notified at the next one. The mock Bridge delivers the state of
 each push to subscribers at once, and `flush()` delivers the rest, so a test
 reads the result of a push right after it. An awaited call, such as
@@ -320,7 +320,7 @@ mock before the connection's `hello` is held up to 5 seconds and admitted
 after the `hello`, as a .NET Window does; it no longer answers `no-hello` at
 once. To test `no-hello`, use `scheduling: "manual"` and advance the virtual
 clock past the 5 seconds. The client sends a connection's first requests,
-such as `open`, right after its `hello`, so a test double of `__runicBridge`
+such as `open`, right after its `hello`, so a test double of `__raxBridge`
 can receive them before it answered the `hello`.
 
 **Typing.** With the default mock, every reply arrives before the next key, so
@@ -345,21 +345,21 @@ the field bindings these tests exercise.
 
 ## The .NET side
 
-`Runic.Application.Testing` tests the ViewModels and their generated .NET
-handlers without a browser: `RunicWindowTestHost` runs a real
+`RunicArtifex.Application.Testing` tests the ViewModels and their generated .NET
+handlers without a browser: `RaxWindowTestHost` runs a real
 `WindowContentSession` over an in-memory transport, and its drivers address
-members as the generated TypeScript client does. `dotnet new runic-app --tests`
+members as the generated TypeScript client does. `dotnet new rax-app --tests`
 adds a TUnit project that uses it.
 
 Since SDK `0.14.0`, every driver request has an asynchronous method that does
 not block a thread: `SnapshotAsync`, `SetAsync`, `ExecuteAsync`, `StartAsync`,
 `ViewAsync` and others. Use them in suites that run tests in parallel.
 `ExecuteAsync(command, input)` takes the command input as a .NET value instead
-of JSON, and `RunicWindowTestHost.Create(services, viewModel)` creates a host
+of JSON, and `RaxWindowTestHost.Create(services, viewModel)` creates a host
 for a ViewModel the test constructed, with the Bridge and other services from
 the provider:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Testing/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Testing/README.md
 var sidebar = await host.Root.ViewAsync<SidebarViewModel>(vm => vm.Sidebar);
 (await sidebar.ExecuteAsync(vm => vm.OpenNotesCommand)).ThrowIfFailed();
 var document = await host.Root.ViewAsync<DocumentViewModel>(vm => vm.Main);
@@ -369,18 +369,18 @@ var editor = await document.ViewAsync<EditorViewModel>(vm => vm.CurrentPane);
 ```
 
 The
-[`Runic.Application.Testing` README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Testing/README.md)
+[`RunicArtifex.Application.Testing` README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Testing/README.md)
 covers hosts, deterministic time, navigation and interactions. For
 operations, see [Operations and cancellation](operations-and-cancellation.md).
 
 ## Platform fakes
 
-Since SDK `0.16.0`, `services.AddRunicTestPlatform()` registers scripted,
+Since SDK `0.16.0`, `services.AddRaxTestPlatform()` registers scripted,
 recording fakes for a window's platform services, in place of those of
-`AddRunicPlatformServices()`, and `RunicWindowTestHost.Platform` returns them.
+`AddRaxPlatformServices()`, and `RaxWindowTestHost.Platform` returns them.
 Queue what the user does, run the command, then check what happened:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Testing/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Testing/README.md
 host.Platform!.FileDialogs.EnqueueOpen("notes.txt", "Hello");
 var saved = host.Platform.FileDialogs.EnqueueSave("notes-copy.txt");
 host.Platform.MessageBoxes.EnqueueAnswer("save");
@@ -400,10 +400,10 @@ records its `Calls`. An unscripted call answers as a user who dismissed it: a
 dialog or menu is dismissed, a message box gets its cancel button.
 
 A serve-only browser test runs the application in another process and scripts
-the same fakes through files: the test creates a `RunicServeOnlyTestPlatform`,
+the same fakes through files: the test creates a `RaxServeOnlyTestPlatform`,
 and a test build of the application calls
-`services.AddRunicServeOnlyTestPlatform()` after `AddRunicPlatformServices()`
-and carries `[assembly: RunicServeOnlyTestPlatform]`. Active fakes log warning
+`services.AddRaxServeOnlyTestPlatform()` after `AddRaxPlatformServices()`
+and carries `[assembly: RaxServeOnlyTestPlatform]`. Active fakes log warning
 1158 `ServeOnlyTestPlatformActive`. Keep the call, the attribute and the package
 reference out of production builds. See
 [platform services](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Testing/README.md#platform-services)
@@ -412,14 +412,14 @@ and
 
 ## Real Windows in tests
 
-`RunicWindowTestHost.Create` drives one ViewModel. Since SDK `0.16.0`,
-`RunicWindowTestHost.CreateWindowAsync<TWindow>(services)` opens a real Window
+`RaxWindowTestHost.Create` drives one ViewModel. Since SDK `0.16.0`,
+`RaxWindowTestHost.CreateWindowAsync<TWindow>(services)` opens a real Window
 headless, with its parameter, result, close guard and the application's own
 window service, so the Windows its ViewModels open are test Windows too:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Testing/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Testing/README.md
 await using var services = new ServiceCollection().AddMyApplication().BuildServiceProvider();
-await using var shell = await RunicWindowTestHost.CreateWindowAsync<ShellWindow>(services);
+await using var shell = await RaxWindowTestHost.CreateWindowAsync<ShellWindow>(services);
 
 // A guarded editor keeps unsaved changes.
 (await shell.Root<ShellViewModel>().ExecuteAsync(vm => vm.OpenDocumentCommand, "\"notes.md\"")).ThrowIfFailed();
@@ -436,10 +436,10 @@ command still waits for its result. Owned and window-modal Windows behave as on
 Runic Desktop; see
 [windows and their close decision](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Testing/README.md#windows-and-their-close-decision).
 
-A ViewModel that takes `IRunicWindowPresentation` (see
+A ViewModel that takes `IRaxWindowPresentation` (see
 [Control a Window from its ViewModel](../../desktop-services.md#control-a-window-from-its-viewmodel))
-gets a recording `RunicTestWindowPresentation` from
-`AddRunicTestWindowPresentation()`. `host.Presentation` returns it with its
+gets a recording `RaxTestWindowPresentation` from
+`AddRaxTestWindowPresentation()`. `host.Presentation` returns it with its
 `Requests`, `host.SetWindowActivityAsync(activity)` changes the Window's
 activity and waits until the ViewModel received it, and
 `host.FlushWindowPresentationAsync()` waits for the changes a command's
@@ -448,18 +448,18 @@ requests caused. See
 
 ## Every Window in serve-only tests
 
-`RunicServeOnlyApplication` starts the built application in serve-only mode
+`RaxServeOnlyApplication` starts the built application in serve-only mode
 for a browser test. Since SDK `0.16.0`, `Urls` lists the URL of each Window
 the application opened, in order, and `WaitForWindowUrlAsync` waits for a
 later one by its position or its Window type:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Testing/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Testing/README.md
 var settings = await app.WaitForWindowUrlAsync("SettingsWindow", TimeSpan.FromSeconds(10));
 var second = await app.WaitForWindowUrlAsync(1, TimeSpan.FromSeconds(10));
 ```
 
 The type is the Window class's full name or its name without the namespace,
-as the host writes it on its `RUNIC_APPLICATION_WINDOW=` line. A wait that runs
+as the host writes it on its `RAX_APPLICATION_WINDOW=` line. A wait that runs
 out throws `TimeoutException` and leaves the application running. See
 [the whole application in a browser](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Testing/README.md#the-whole-application-in-a-browser).
 

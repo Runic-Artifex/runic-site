@@ -7,7 +7,7 @@ import test from 'node:test';
 import { appearanceKey, themeModes } from '../src/lib/appearance.ts';
 
 const expectedThemeModes = ['system', 'light', 'dark'];
-const expectedAppearanceKey = 'runic-docs.theme-mode';
+const expectedAppearanceKey = 'rax-docs.theme-mode';
 
 test('initializes validated docs appearance before SvelteKit head rendering', async () => {
   const html = await readFile(
@@ -44,7 +44,7 @@ test('initializes validated docs appearance before SvelteKit head rendering', as
   assert.match(initializer, /style\.colorScheme = dark \? 'dark' : 'light'/);
   assert.match(initializer, /root\.classList\.add\('js'\)/);
   assert.doesNotMatch(html, /palette|data-theme/);
-  assert.doesNotMatch(html, /runic-translations\.theme-/);
+  assert.doesNotMatch(html, /rax-translations\.theme-/);
   assert.doesNotMatch(html, /webui\.js|translations-editor/i);
 });
 

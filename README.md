@@ -18,7 +18,7 @@ bun run check
 bun run test
 ```
 
-`bun run test` builds the site and checks the rendered routes and links. After dependencies are installed, builds need no network access or sibling repository. On NixOS in the shared workspace, reuse the locked application SDK environment with `direnv exec ../runic-sdk bun run test`.
+`bun run test` builds the site and checks the rendered routes and links. After dependencies are installed, builds need no network access or sibling repository. On NixOS in the shared workspace, reuse the locked application SDK environment with `direnv exec ../sdk bun run test`.
 
 Run `bun install --frozen-lockfile` separately in `docs/`, then use
 `bun run docs:check` and `bun run docs:test` from this repository root.
@@ -47,12 +47,12 @@ state to synchronize.
 ## Brand
 
 The palette, fonts, wordmark and product glyphs come from
-[runic-brand](https://github.com/Runic-Artifex/runic-brand), whose guidelines
+[rax-brand](https://github.com/Runic-Artifex/brand), whose guidelines
 explain the system. Its sync script writes `src/lib/brand/tokens.css`,
 `src/lib/brand/marks.json`, `static/brand/marks/`, `static/favicon.svg`,
 `static/icon.png` and `static/og.png` here, and the same files under `docs/`.
 Do not edit those files by hand; change the brand source and run
-`npm run sync:workspace` in `runic-brand`.
+`npm run sync:workspace` in `brand`.
 
 ## Deployment contract
 

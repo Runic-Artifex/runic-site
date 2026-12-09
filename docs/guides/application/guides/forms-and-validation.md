@@ -103,15 +103,15 @@ const title = useField(() => editor, EditorFields.title, { commit: "pause" });
 ```
 
 Angular's `injectField` returns signals (`value()`, `errors()`, …) and actions.
-The `[runicField]` directive from `@runic-artifex/angular/forms` wires the
+The `[raxField]` directive from `@runic-artifex/angular/forms` wires the
 element and is also the `ControlValueAccessor` and validator of a
 `formControl` or `formControlName` on the same element:
 
 <!-- prettier-ignore -->
 ```ts docs-test=source:examples/notes-view-first/Angular/src/app/bound-editor.ts
 <form [formGroup]="form">
-  <label>Title <input formControlName="title" [runicField]="title" /></label>
-  <label>Body <textarea formControlName="body" [runicField]="body"></textarea></label>
+  <label>Title <input formControlName="title" [raxField]="title" /></label>
+  <label>Body <textarea formControlName="body" [raxField]="body"></textarea></label>
 </form>
 // ...
 readonly title = injectField(this.editor, this.operations.field(EditorFields.title), { commit: "pause" });
@@ -120,19 +120,19 @@ readonly title = injectField(this.editor, this.operations.field(EditorFields.tit
 The View's value flows into the control without marking it dirty, `setValue`
 and `reset` write through to the View, and the control has the error
 `{ runic: errors }` while the member has validation messages. For Signal Forms,
-`runicFieldModel(handle)` is a `WritableSignal` for `form()`, and
-`validateRunicField(path, handle)` adds the field's messages as errors of kind
+`raxFieldModel(handle)` is a `WritableSignal` for `form()`, and
+`validateRaxField(path, handle)` adds the field's messages as errors of kind
 `runic`:
 
 <!-- prettier-ignore -->
 ```ts docs-test=readme:packages/web/angular/README.md
 readonly title = injectField(this.editor, EditorFields.title);
-readonly titleForm = form(runicFieldModel(this.title), path => validateRunicField(path, this.title));
+readonly titleForm = form(raxFieldModel(this.title), path => validateRaxField(path, this.title));
 ```
 
 Signal Forms does not report blur to the field, so bind
 `(blur)="title.commit()"` next to `[formField]`; it also writes during IME
-composition, where `[runicField]` does not. `@angular/forms` is an optional
+composition, where `[raxField]` does not. `@angular/forms` is an optional
 peer dependency, needed only for `@runic-artifex/angular/forms`.
 
 Without a framework, `bindField(element, client, field, options?)` creates the
@@ -207,7 +207,7 @@ UTC `DateTime` that starts as `null` is written as a local date-time, which
 shows.
 
 Without its own `locale`, a field follows the window's locale when the
-application sets one with `IRunicWindowLocale`; see
+application sets one with `IRaxWindowLocale`; see
 [The application's language](languages.md).
 Otherwise it keeps the invariant form `1.5` and the ISO forms. The ViewModel
 receives the same values either way. `<input type="number">`, `type="date"`,
@@ -224,7 +224,7 @@ undo step or starts work in .NET.
 
 Since SDK `0.24.0`, `commit: "change"` writes only when the field is
 committed, with no timer, as WPF's `UpdateSourceTrigger=LostFocus` does: on
-blur (`[runicField]`, `bindField`, React's `inputProps`, Svelte's `attach`, or
+blur (`[raxField]`, `bindField`, React's `inputProps`, Svelte's `attach`, or
 a Vue or Svelte blur handler that calls `commit()`), on a form's `submit()`
 and `commit()`, on `commitAllFields()`, and before a window closes or the page
 departs. Use it for a ported setter that validates, normalizes or starts a
@@ -294,7 +294,7 @@ value before it calls the setter. Nothing changes in application code; see
 
 ## Forms and edit sessions
 
-Since SDK `0.16.0`, `RunicEditSession<T>` (`Runic.Navigation`) keeps a form's
+Since SDK `0.16.0`, `RaxEditSession<T>` (`RunicArtifex.Navigation`) keeps a form's
 saved baseline and tells whether the edited values differ from it: `IsDirty`,
 with change notification. It works with ReactiveUI, CommunityToolkit and WPF
 ViewModels. The
@@ -343,7 +343,7 @@ With a 0.16 page and host (`field-flush/1`), the window asks its pages to write
 them before a guard runs and waits up to 1 second: for a navigation from a
 menu, a shortcut or the model, `RequestCloseAsync` and the close button of a
 guarded window. Register other presentations with
-`RunicDraftFlush.Register(context, …)`. In tests, set
+`RaxDraftFlush.Register(context, …)`. In tests, set
 `InMemoryBridgeTransport.FieldFlush`, or call `flushFields()` on the mock
 bridge.
 
@@ -358,14 +358,14 @@ when another writer changed the same cell.
 
 Settable object members get these fields automatically, down to three objects
 deep; a write assigns a copy with the one member changed through the setter. A
-`[RunicCollection]` becomes editable when the ViewModel declares a row editor:
+`[RaxCollection]` becomes editable when the ViewModel declares a row editor:
 
 <!-- prettier-ignore -->
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
-[RunicCollection(nameof(InvoiceLine.Id))]
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
+[RaxCollection(nameof(InvoiceLine.Id))]
 public ObservableCollection<InvoiceLine> Lines { get; } = [];
 
-[RunicRowEditor]
+[RaxRowEditor]
 internal void UpdateLine(int id, InvoiceLine line)
 {
     if (line.Quantity > 10_000) throw new ArgumentException("At most 10,000 per line.");
@@ -375,18 +375,18 @@ internal void UpdateLine(int id, InvoiceLine line)
 ```
 
 - The editor receives a copy of the row with one cell changed, replaces it,
-  may normalize it, or throws to refuse it. An optional `RunicRowEdit`
+  may normalize it, or throws to refuse it. An optional `RaxRowEdit`
   parameter tells which cell changed and what the row was before.
-- Copies keep members the page does not see, such as a `[RunicIgnore]`
+- Copies keep members the page does not see, such as a `[RaxIgnore]`
   database id. Use records, or sealed classes with a copy constructor or
   `Clone()`.
-- `Conflicts = RunicRowConflicts.Row` makes any change of the row meanwhile a
-  conflict. `[RunicNoField]` keeps a member read-only.
-- `RUNICBRIDGE050`–`052` and warning `RUNICBRIDGE053` report editors that
+- `Conflicts = RaxRowConflicts.Row` makes any change of the row meanwhile a
+  conflict. `[RaxNoField]` keeps a member read-only.
+- `RAXBRIDGE050`–`052` and warning `RAXBRIDGE053` report editors that
   match no single collection, two editors for one collection, and rows or
   objects that cannot be copied exactly.
 - Tests write a cell with
-  `RunicViewDriver.WritePathAsync(vm => vm.Lines, ["7", "quantity"], 3)`.
+  `RaxViewDriver.WritePathAsync(vm => vm.Lines, ["7", "quantity"], 3)`.
 
 The
 [invoice grid example](https://github.com/Runic-Artifex/runic-sdk/tree/v0.24.0/examples/invoice-grid)
@@ -425,14 +425,14 @@ property reports at the object's path. Since SDK `0.14.0`:
 - a type that implements only `IValidatableViewModel`, without
   `INotifyDataErrorInfo`, also gets `validation` (but no `{name}Errors`
   arrays); its `ValidationContext` property is not part of the contract;
-- `RunicValidationMessage.MemberPaths` may index lists and dictionaries, such
+- `RaxValidationMessage.MemberPaths` may index lists and dictionaries, such
   as `Items[0].Name` or `Lookup[primary].Name`;
 - an empty or blank message is reported as `Invalid value.`;
 - a checked write's `applied` receipt carries the property's messages as
   `validation` when the write left it invalid.
 
 A type that implements another interface named `IValidatableViewModel` gets
-warning `RUNICBRIDGE031`. Since SDK `0.14.0`, Runic is built and tested
+warning `RAXBRIDGE031`. Since SDK `0.14.0`, Runic is built and tested
 against the first stable releases of the ReactiveUI.Validation fork:
 `RunicArtifex.ReactiveUI.Validation` 9.0.0 for ReactiveUI.Primitives and
 `RunicArtifex.ReactiveUI.Validation.Reactive` 9.0.0 for System.Reactive
@@ -448,24 +448,24 @@ describe paths, order and limits.
 
 Since SDK `0.16.0`, a validation message can carry a text reference that the
 page shows in the window's language, with the message as the fallback: set
-`RunicValidationMessage.Text`, return a `RunicValidationResult` from a
+`RaxValidationMessage.Text`, return a `RaxValidationResult` from a
 DataAnnotations or `ObservableValidator` check, or implement
-`IRunicTextReferenceSource` for ReactiveUI.Validation. A field's `errors` are
+`IRaxTextReferenceSource` for ReactiveUI.Validation. A field's `errors` are
 translated automatically; see
 [The application's language](languages.md).
 
 ## Validation in progress
 
 Since SDK `0.16.0`, a ViewModel can report that a check is still running, such
-as an asynchronous check of a user name. Implement `IRunicPendingValidation` by
-delegating to a `RunicPendingValidation`, and wrap the check in
+as an asynchronous check of a user name. Implement `IRaxPendingValidation` by
+delegating to a `RaxPendingValidation`, and wrap the check in
 `Pending.Track`, which cancels the previous check of the same member:
 
 <!-- prettier-ignore -->
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
-public sealed partial class SignUpViewModel : ObservableValidator, IRunicPendingValidation
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
+public sealed partial class SignUpViewModel : ObservableValidator, IRaxPendingValidation
 {
-    public RunicPendingValidation Pending { get; } = new();
+    public RaxPendingValidation Pending { get; } = new();
 // ...
     partial void OnUserNameChanged(string value) => _ = Pending.Track(nameof(UserName), async cancellationToken =>
     {
@@ -481,7 +481,7 @@ With ReactiveUI.Validation, follow a rule's state stream with `TrackPending`.
 The field's `validating` is then true, so a form can show "checking…", and a
 form's `pending` includes it. A pending member is not an error. The wire
 feature is `validation-pending/1`; pages and hosts before 0.16 ignore it. In
-tests, `RunicViewState.IsValidating(vm => vm.UserName)` reads it. See
+tests, `RaxViewState.IsValidating(vm => vm.UserName)` reads it. See
 [validation in progress](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#validation-in-progress).
 
 ## Upgrading from 0.15
@@ -496,7 +496,7 @@ Fields changed in SDK `0.16.0`:
   UTC `DateTime` that starts as `null` needs a `parse` that writes UTC.
 - `time` text omits zero seconds (`10:30`), and number text rejects `0x10` and
   `0b1`.
-- Once the application sets `IRunicWindowLocale`, number, date and time fields
+- Once the application sets `IRaxWindowLocale`, number, date and time fields
   without their own `locale` follow the window's locale. Give a field bound to
   a native number, date or time input `locale: null`.
 - With a 0.16 page and host, a departure guard runs after the pages wrote
@@ -522,8 +522,8 @@ For generated members, move to the field API:
 - a number or choice member set through a command per key or a hand-made
   computed becomes `useField(view, CounterFields.step)` or `injectField`;
 - app-local adapters, such as a Reactive Forms bridge or a Svelte function
-  binding, become `[runicField]`, `runicFieldModel` with
-  `validateRunicField`, or Svelte's `useField`;
+  binding, become `[raxField]`, `raxFieldModel` with
+  `validateRaxField`, or Svelte's `useField`;
 - a hand-written debounce or a native `change` event becomes
   `commit: "pause"` with `delay`, and `await field.commit()` before Save;
 - `{name}Errors` or `validation.errors` shown next to an input by hand become

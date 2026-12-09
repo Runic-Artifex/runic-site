@@ -18,7 +18,7 @@ if (result is PlatformResult<IDesktopInhibitionLease>.Success acquired)
 
 Create the service with `WindowsPlatformProvider.CreateInhibition()`,
 `MacOSPlatformProvider.CreateInhibition()`, or `PortalApplication.CreateInhibition()`;
-a Views application gets it from `AddRunicPlatformServices()` or
+a Views application gets it from `AddRaxPlatformServices()` or
 `DesktopPlatformServices.CreateInhibition(applicationId)`. On Linux, as on Windows
 and macOS, the request is application-scoped and not tied to a window.
 Cancellation applies to acquisition; the operation must observe its own token
@@ -52,7 +52,7 @@ passed in the logged-in desktop session; do not assume a service can keep a
 user's display awake. Run the focused test there:
 
 ```sh docs-test=skip:sdk-repository-workflow
-dotnet run --project tests/dotnet/Runic.Platform.Windows.Tests -c Release -- --native-inhibition
+dotnet run --project tests/dotnet/RunicArtifex.Platform.Windows.Tests -c Release -- --native-inhibition
 ```
 
 The optional `--inspect-power-requests` flag also checks the OS request list and

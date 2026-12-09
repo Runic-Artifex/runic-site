@@ -9,11 +9,11 @@ Application SDK `0.12.0` and independently versioned Translations
 
 Localization can move one screen at a time. Follow the
 [Translations WPF quick start](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.16.0/packages/dotnet/Runic.Translations.Wpf/README.md#wpf-quick-start)
-to add `Runic.Translations.Wpf` and build integration, author an RMF2 catalog,
+to add `RunicArtifex.Translations.Wpf` and build integration, author an RAMF2 catalog,
 and supply a `TranslationSource` over the generated `text.Messages` surface.
 `{rt:Message}` binds plain messages; `TranslationProperties.RichMessage` renders
 inline rich content with typed slots. These bindings coexist with `.resx` and
-resource dictionaries. Optional `RunicTranslationsXamlCatalog` assertions enable
+resource dictionaries. Optional `RaxTranslationsXamlCatalog` assertions enable
 build-time checks of static XAML declarations. Locale switching remains separate
 from the WPF culture and `FrameworkElement.Language` you configure.
 
@@ -24,9 +24,9 @@ Neither product requires Views, navigation, a web frontend or a shell migration.
 
 ## 2. Share navigation, retain native MVVM
 
-Install `Runic.Navigation.Wpf` at `0.12.0`. It brings the host-neutral
-`Runic.Navigation` engine and adds `DispatcherModelContext`, `NavigationHost`
-and `NavigationDialogHost`. Register `AddRunicWpfNavigation()` and map your
+Install `RunicArtifex.Navigation.Wpf` at `0.12.0`. It brings the host-neutral
+`RunicArtifex.Navigation` engine and adds `DispatcherModelContext`, `NavigationHost`
+and `NavigationDialogHost`. Register `AddRaxWpfNavigation()` and map your
 native Views with `MapView`, a naming convention or data templates. Follow the
 [WPF navigation example](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/examples/wpf-navigation/README.md)
 for typed page inputs, results from dialogs, nested tabs and departure guards.
@@ -37,7 +37,7 @@ selection to borrowed replacement, for existing models without stacks of their
 own; `ViewHost` presents a plain application-owned model without a navigation
 entry.
 
-`RunicNavigator` is the shared engine for history, guards, outcomes, cancellation
+`RaxNavigator` is the shared engine for history, guards, outcomes, cancellation
 and ownership. CommunityToolkit models call its async operations from native
 `AsyncRelayCommand` or `[RelayCommand]` methods and forward their cancellation
 tokens. Handle `Committed`, `Rejected`, `Failed` and `Superseded` results as
@@ -88,9 +88,9 @@ application that the tab merely exposes is not asked when the tab is left, so
 create a tab's page region with the tab model as its owner, as the SDK's WPF
 navigation tests do:
 
-```csharp docs-test=source:tests/dotnet/Runic.Navigation.Wpf.Tests/Support.cs
+```csharp docs-test=source:tests/dotnet/RunicArtifex.Navigation.Wpf.Tests/Support.cs
 // A tab model that creates its page region with itself as the owner.
-public PagesTab(string name, RunicNavigator navigator, INavigationTarget<object> initial)
+public PagesTab(string name, RaxNavigator navigator, INavigationTarget<object> initial)
 {
     Name = name;
     Pages = navigator.CreateRegion(this, initial);
@@ -100,11 +100,11 @@ public PagesTab(string name, RunicNavigator navigator, INavigationTarget<object>
 For tabs that each keep their own pages, let the page own one region per tab
 and choose among them with a `NavigationSelection`, as the same tests do:
 
-```csharp docs-test=source:tests/dotnet/Runic.Navigation.Wpf.Tests/Support.cs
+```csharp docs-test=source:tests/dotnet/RunicArtifex.Navigation.Wpf.Tests/Support.cs
 // A page whose tabs each keep their own stack (#648): one region per tab, owned by the page, and a selection among them.
 internal sealed class TabsPage : Page
 {
-    public TabsPage(string name, RunicNavigator navigator, params Page[] roots) : base(name)
+    public TabsPage(string name, RaxNavigator navigator, params Page[] roots) : base(name)
     {
         Tabs = [.. roots.Select(root => navigator.CreateRegion(this, NavigationTarget.Own<object>(root)))];
         Selection = navigator.CreateSelection(this, Tabs);
@@ -126,30 +126,30 @@ Moving tab models selected with `Region` to `Selection`: the page owns the tab
 regions and creates the selection, tab header models become plain data or
 static `TabItem`s, the binding changes to `rn:NavigationSelector.Selection`,
 and hand-written "can I leave this tab?" checks go, because the switch asks the
-pages' departure guards. See the Runic.Navigation.Wpf README,
+pages' departure guards. See the RunicArtifex.Navigation.Wpf README,
 ["Tabs with their own stacks"](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Navigation.Wpf/README.md#tabs-with-their-own-stacks).
 
-The [Runic.Navigation guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Navigation/README.md#which-departures-ask-a-child-region)
+The [RunicArtifex.Navigation guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Navigation/README.md#which-departures-ask-a-child-region)
 lists which departures ask a child region.
 
 ## 3. Optionally replace one View with a web View
 
-Add `Runic.Application.Views.Wpf` (`Runic.Application.Wpf` up to
+Add `RunicArtifex.Application.Views.Wpf` (`RunicArtifex.Application.Wpf` up to
 0.7.0-preview.6) for an embedded child WebView2. Referencing it turns Bridge
 generation on. Since SDK `0.15.0`, the WPF project also references the server
-that serves the WebView's page, `Runic.Desktop.NativeServer` or
-`Runic.Desktop.Kestrel`; without either the build fails with `RUNICDESK004`
+that serves the WebView's page, `RunicArtifex.Desktop.NativeServer` or
+`RunicArtifex.Desktop.Kestrel`; without either the build fails with `RAXDESK004`
 (see [the presentation server](../../desktop/host-selection.md#presentation-server)). Keep the
-ViewModels in the WPF project, declare a logical `RunicView<TModel>` for the one
+ViewModels in the WPF project, declare a logical `RaxView<TModel>` for the one
 you migrate, and put the frontend in a `Frontend` folder next to the project.
 The build writes the generated client to `Frontend/src/generated`, builds the
-frontend and copies it to `www/`. Register the generated `AddRunicViews()` with
+frontend and copies it to `www/`. Register the generated `AddRaxViews()` with
 the application's services. The application keeps its WPF `Window`.
 
-Present the web View with `RunicViewHost` where the native View was, for example
+Present the web View with `RaxViewHost` where the native View was, for example
 in the page's existing `DataTemplate` View. Bind its `ViewModel`, keep the native
 View inside it as the fallback, and set the services once on the window with
-`RunicViewHost.SetServices`. The host opens after loading, serializes swaps,
+`RaxViewHost.SetServices`. The host opens after loading, serializes swaps,
 cancels an open on unload, disposes in order and shows the fallback when the
 web View can't open.
 [Host Runic Views in a WPF app](wpf-hybrid.md) walks through this step: the
@@ -157,16 +157,16 @@ one-project layout and the optional split into a WPF-free model project, the
 page's `webui.js` script, how the frontend reaches the output, window-close
 guards and why to start windows in code rather than with `StartupUri`.
 
-Since SDK `0.11.0`, `RunicViewHost` also takes `WebContent`,
+Since SDK `0.11.0`, `RaxViewHost` also takes `WebContent`,
 `ContentSecurityPolicy` and a shared `Desktop`, and serves a frontend that the
-build embedded with `RunicApplicationFrontendDelivery=Embedded`.
+build embedded with `RaxApplicationFrontendDelivery=Embedded`.
 `WpfPlatformServices.ForWindow` gives ViewModels screen reader announcements,
 context menus, message boxes, file drag-out, clipboard formats beyond text, and
 a taskbar badge and progress for the WPF window.
 
-`Runic.Application.Views.Wpf`, `RunicViewHost` and the one-project layout are
+`RunicArtifex.Application.Views.Wpf`, `RaxViewHost` and the one-project layout are
 new in SDK `0.7.0-preview.7`. An
-application built on `0.7.0-preview.6` keeps its `RunicWebView` and
+application built on `0.7.0-preview.6` keeps its `RaxWebView` and
 `DesktopHost` code compiling after the
 [upgrade steps in the 0.7.0-preview.7 release notes](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/eng/release/notes/0.7.0-preview.7.md#upgrading),
 which also cover a two-project application.
@@ -196,13 +196,13 @@ page.
 
 WPF targets .NET 10 on Windows and requires the Microsoft Edge WebView2 Runtime
 for embedded web Views. The WPF web adapter is stable since SDK `0.9.0`; remove
-earlier `RUNICWPF001` suppressions, as that ID is retired. Since SDK `0.10.0`,
-`WpfBridgeView` and `RunicViewHost` open with the default web content policy:
+earlier `RAXWPF001` suppressions, as that ID is retired. Since SDK `0.10.0`,
+`WpfBridgeView` and `RaxViewHost` open with the default web content policy:
 links to other sites open in the default browser, downloads are refused and
 developer tools are on only in Development; since SDK `0.11.0`, their
 `WebContent` property changes that policy. Also since `0.11.0`,
-`Runic.Desktop`, which the WPF adapter brings, depends on
-`Runic.Platform.Linux.DBus` and Tmds.DBus.Protocol on every OS, so a WPF
+`RunicArtifex.Desktop`, which the WPF adapter brings, depends on
+`RunicArtifex.Platform.Linux.DBus` and Tmds.DBus.Protocol on every OS, so a WPF
 application ships those two managed assemblies, unused on Windows.
 The child supports one surface per
 control and follows normal HWND airspace constraints. WPF owns the shell's

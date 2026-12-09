@@ -2,7 +2,7 @@
 
 These guides are published on the [documentation site](https://docs.runic-artifex.eu/guides/)
 under the same paths; for example, `application/tutorial/README.md` is
-`/guides/application/tutorial/`. The [SDK contributor guide](https://github.com/Runic-Artifex/runic-sdk/blob/main/CONTRIBUTING.md)
+`/guides/application/tutorial/`. The [SDK contributor guide](https://github.com/Runic-Artifex/sdk/blob/main/CONTRIBUTING.md)
 describes workspace commands.
 
 ## Start here
@@ -32,9 +32,9 @@ needs and leads on from there:
   [right-to-left layouts](desktop/right-to-left.md), [hosted applications](desktop/hosted-applications.md): show another Runic application's windows as your own, and [hosted regions](desktop/hosted-regions.md): show them inside a region of your own page.
 - [Ship a Desktop application](desktop/shipping.md), [package it with Nix](desktop/nix-packaging.md), and [report crashes](desktop/crash-reporting.md).
 - [Runic Command Line](command-line/README.md).
-- [Runic Translations](translations/README.md), the [Translations repository's guides](https://github.com/Runic-Artifex/runic-translations-sdk/tree/main/docs/guides/translations) and [migrating Svelte translation imports](migrations/translations-svelte.md).
+- [Runic Translations](translations/README.md), the [Translations repository's guides](https://github.com/Runic-Artifex/translations/tree/main/docs/guides/translations) and [migrating Svelte translation imports](migrations/translations-svelte.md).
 - [Embed and serve assets](assets/README.md) with Runic Assets.
-- [Troubleshooting and diagnostic IDs](troubleshooting.md): which product owns an ID such as `RUNICBRIDGE016`, `RCLI5000` or `RTR0011`, and where to start.
+- [Troubleshooting and diagnostic IDs](troubleshooting.md): which product owns an ID such as `RAXBRIDGE016`, `RAXCLI5000` or `RAXTR0011`, and where to start.
 
 ## Contributing
 

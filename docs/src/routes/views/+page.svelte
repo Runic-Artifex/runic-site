@@ -37,7 +37,7 @@
         >Follow the tutorial</ActionLink
       >
       <ActionLink
-        href="https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Application.Views/README.md"
+        href="https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md"
         >Read the package guide</ActionLink
       >
     </div>
@@ -45,14 +45,14 @@
   <div class="doc-sections">
     <DocSection title="Select a Window explicitly">
       <p>
-        A partial <code>RunicWindow&lt;TViewModel&gt;</code> declares the logical
+        A partial <code>RaxWindow&lt;TViewModel&gt;</code> declares the logical
         window boundary. Dependency injection owns the Window's ViewModel scope; a
         host adapter supplies native presentation and lifecycle.
       </p>
     </DocSection>
     <DocSection title="Views carry typed context">
       <p>
-        A partial <code>RunicView&lt;TViewModel&gt;</code> selects a content
+        A partial <code>RaxView&lt;TViewModel&gt;</code> selects a content
         contract and exposes a typed <code>DataContext</code>. The browser
         acknowledges mount and unmount so .NET can create and dispose logical
         Views as routes change.
@@ -87,7 +87,7 @@
     </DocSection>
     <DocSection title="Test both sides without a window">
       <p>
-        <code>Runic.Application.Testing</code> drives the real ViewModels and
+        <code>RunicArtifex.Application.Testing</code> drives the real ViewModels and
         generated Bridges in a .NET test, without a browser or native window.
         Frontend tests run the generated clients against the mock Bridge in
         <code>@runic-artifex/views</code>. Typed drivers and generated mocks
@@ -103,15 +103,15 @@
       </p>
       <div class="actions">
         <ActionLink
-          href="https://github.com/Runic-Artifex/runic-sdk/tree/main/examples/first-window"
+          href="https://github.com/Runic-Artifex/sdk/tree/main/examples/first-window"
           >First Window</ActionLink
         >
         <ActionLink
-          href="https://github.com/Runic-Artifex/runic-sdk/tree/main/examples/notes-view-first"
+          href="https://github.com/Runic-Artifex/sdk/tree/main/examples/notes-view-first"
           >CommunityToolkit Notes</ActionLink
         >
         <ActionLink
-          href="https://github.com/Runic-Artifex/runic-sdk/tree/main/examples/notes-reactive-views"
+          href="https://github.com/Runic-Artifex/sdk/tree/main/examples/notes-reactive-views"
           >Reactive Notes</ActionLink
         >
       </div>

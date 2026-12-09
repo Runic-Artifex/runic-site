@@ -5,12 +5,12 @@ from nuget.org: [`RunicArtifex.DynamicData`](https://www.nuget.org/packages/Runi
 for the Primitives flavor, or
 [`RunicArtifex.DynamicData.Reactive`](https://www.nuget.org/packages/RunicArtifex.DynamicData.Reactive)
 for the System.Reactive flavor, both `10.0.0`, the fork's first stable release
-(SDK `0.13.0` used `10.0.0-runic.118`; drop `--prerelease` when you move to it).
+(SDK `0.13.0` used `10.0.0-rax.118`; drop `--prerelease` when you move to it).
 Both target .NET 10. The Primitives flavor keeps
 the `DynamicData` namespaces; the System.Reactive flavor uses the
 `DynamicData.Reactive.*` namespaces, such as `DynamicData.Reactive.Binding`.
 Earlier previews, published only as GitHub release assets, used the IDs
-`Runic.DynamicData` and `Runic.DynamicData.Reactive`. Select one flavor and
+`RunicArtifex.DynamicData` and `RunicArtifex.DynamicData.Reactive`. Select one flavor and
 remove the equivalent upstream package. Current Runic uses ReactiveUI 26.0.1 and
 Primitives 9.0.0; the fork also tests Primitives 8.4.0 used by ReactiveUI 25.
 
@@ -22,9 +22,9 @@ viewport for each presentation.
 
 ## Bind on the model context
 
-Inject `IRunicModelContext` and obtain its sequencer from
+Inject `IRaxModelContext` and obtain its sequencer from
 `ReactiveSchedulers.For(context)`. Bind the model with
-`RunicModelContextRegistry.Shared.Bind(context, model)` and retain the lease
+`RaxModelContextRegistry.Shared.Bind(context, model)` and retain the lease
 until disposal. Each window owns its model context; native UI dispatch remains
 the host's responsibility.
 
@@ -43,7 +43,7 @@ binding = changes
 `ObserveOn` and before `Bind` or `SortAndBind`; an outer batch around
 `SourceCache.Edit` ends before deferred notifications reach the collection.
 Dispose the binding, viewport signal, commands and model-context lease with
-the presentation. The extension is in the `Runic.Application.Views` namespace
+the presentation. The extension is in the `RunicArtifex.Application.Views` namespace
 and works with either flavor.
 
 ## Opt into collection updates
@@ -51,7 +51,7 @@ and works with either flavor.
 ```csharp docs-test=skip:illustrative-fragment
 public sealed record Row(int Id, string Label, int Value);
 
-[RunicCollection(nameof(Row.Id))]
+[RaxCollection(nameof(Row.Id))]
 public ReadOnlyObservableCollection<Row> Rows { get; }
 ```
 
@@ -116,24 +116,24 @@ so a bounded viewport remains useful even when delta payloads are small.
 
 ## Query collections
 
-A DynamicData-bound `[RunicCollection]` sends its rows to every page, so its
+A DynamicData-bound `[RaxCollection]` sends its rows to every page, so its
 source must fit in memory and a page bounds its share with a viewport. Since
-SDK `0.16.0`, use a `RunicQueryCollection<TRow, TKey>` instead when the list
+SDK `0.16.0`, use a `RaxQueryCollection<TRow, TKey>` instead when the list
 is too large to send, such as a database table, and the page should sort,
-filter and scroll it. The rows stay in an `IRunicRowSource`;
-`RunicQueryableRowSource` runs over any `IQueryable`, such as Entity Framework
-Core or an in-memory list, with the fields `RunicQueryFields` allows:
+filter and scroll it. The rows stay in an `IRaxRowSource`;
+`RaxQueryableRowSource` runs over any `IQueryable`, such as Entity Framework
+Core or an in-memory list, with the fields `RaxQueryFields` allows:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
-public OrdersViewModel(Func<ShopContext> database, IRunicModelContext context)
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
+public OrdersViewModel(Func<ShopContext> database, IRaxModelContext context)
 {
-    var fields = new RunicQueryFields<Order>()
+    var fields = new RaxQueryFields<Order>()
         .AddText("customer", order => order.Customer)
         .Add("amount", order => order.Amount)
         .Add("placed", order => order.Placed)
         .AddCustom("mine", (orders, _) => orders.Where(order => order.Customer == Environment.UserName));
-    Orders = new(new RunicQueryableRowSource<Order, int>(() => database().Orders, fields, order => order.Id),
-        order => order.Id, new RunicQueryCollectionOptions { ModelContext = context });
+    Orders = new(new RaxQueryableRowSource<Order, int>(() => database().Orders, fields, order => order.Id),
+        order => order.Id, new RaxQueryCollectionOptions { ModelContext = context });
 }
 ```
 
@@ -148,12 +148,12 @@ public OrdersViewModel(Func<ShopContext> database, IRunicModelContext context)
   search in flight per collection; more are `rejected` with the reason
   `busy`, and the client retries them.
 - Field names, filter values and `custom` arguments come from the page:
-  `RunicQueryFields` rejects anything it doesn't list as invalid input. A row
+  `RaxQueryFields` rejects anything it doesn't list as invalid input. A row
   source of your own implements `Validate` the same way.
 - Call `Invalidate(key)` after a row changed in place and `Refresh()` after
   rows were added or removed.
-- Keys are `string`, `Guid` or `int`. A setter, `[RunicCollection]` on the same
-  property, another key type or rows that aren't DTOs are `RUNICBRIDGE060`.
+- Keys are `string`, `Guid` or `int`. A setter, `[RaxCollection]` on the same
+  property, another key type or rows that aren't DTOs are `RAXBRIDGE060`.
 
 On the page, the generated client has `client.queries.{name}`:
 
@@ -184,10 +184,10 @@ return <div ref={list.ref} style={{ height: 480, overflow: "auto" }}>
 ```
 
 A WPF View binds `Orders.CreateView()` to a virtualizing `ItemsControl`. A
-`SourceCache` can be the row source, through `RunicQueryableRowSource` over
+`SourceCache` can be the row source, through `RaxQueryableRowSource` over
 `cache.Items.AsQueryable()`, with its changes invalidating the collection:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 _changes = cache.Connect().Subscribe(changes =>
 {
     // Adds and removes move the rows after them; updates stay where they are.
@@ -197,12 +197,12 @@ _changes = cache.Connect().Subscribe(changes =>
 ```
 
 In tests, `QueryRowsAsync`, `SetQueryAsync` and `IndexOfAsync` send what a
-page sends, and `RunicTestRowSource` serves rows with latency and records what
+page sends, and `RaxTestRowSource` serves rows with latency and records what
 was loaded:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Testing/README.md
-var source = new RunicTestRowSource<Order, int>(orders, fields, order => order.Id);
-using var host = RunicWindowTestHost.Create(services, new OrdersViewModel(source, context));
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Testing/README.md
+var source = new RaxTestRowSource<Order, int>(orders, fields, order => order.Id);
+using var host = RaxWindowTestHost.Create(services, new OrdersViewModel(source, context));
 var rows = await host.Root.QueryRowsAsync(vm => vm.Orders, 500, 40);
 Assert.Equal(1, source.Loads.Count);
 ```

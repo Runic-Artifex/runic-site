@@ -1,7 +1,7 @@
 # Runic documentation portal
 
 [docs.runic-artifex.eu](https://docs.runic-artifex.eu) is built from this directory
-in `runic-site`. The portal serves all Runic products with separate product pages,
+in `site`. The portal serves all Runic products with separate product pages,
 installation status, guides and release history. Start with the
 [Application getting-started guide](guides/application/getting-started/README.md).
 
@@ -19,7 +19,7 @@ bun run test
 ```
 
 On NixOS in the shared workspace reuse the existing locked SDK toolchain with
-`direnv exec <runic-sdk-checkout> bun run test` from this directory. The SDK is
+`direnv exec <rax-sdk-checkout> bun run test` from this directory. The SDK is
 only a convenient local toolchain provider; the build does not read sibling
 source, need .NET, or access GitHub. CI independently builds `docs/build/` and
 retains a `documentation-site` artifact. Deploy that output at the existing docs
@@ -135,7 +135,7 @@ bun run docs:release <published-version>
 
 This reads the published tagged SDK package inventory using `gh` and updates
 `src/lib/active-sdk-release.json`. A package with a version of its own, such as
-the prerelease `Runic.Application.Views.CsWebUi`, keeps it in that snapshot, and
+the prerelease `RunicArtifex.Application.Views.CsWebUi`, keeps it in that snapshot, and
 its install command and registry link use it. Review that snapshot and any affected guides
 before deployment. Refresh the pinned SDK input inventory for its matching
 release revision as needed. Development version bumps never publish package
@@ -148,8 +148,8 @@ of the product in `src/lib/docs-data.ts`.
 
 `/api/` documents the public API of every NuGet and npm library package in
 `src/lib/active-sdk-release.json`; templates and tools have no library API.
-A NuGet package without a managed library, such as `Runic.Desktop.NativeServer`
-and its `Runic.Desktop.NativeServer.Static.<rid>` packages, has none either:
+A NuGet package without a managed library, such as `RunicArtifex.Desktop.NativeServer`
+and its `RunicArtifex.Desktop.NativeServer.Static.<rid>` packages, has none either:
 `sources/api-inputs.json` lists it under `withoutLibrary`, and the catalog
 shows no reference link for it.
 The build reads only the checked-in models in `sources/api/` and their pins in
@@ -182,7 +182,7 @@ After changing the extractor, run its golden test, which packs
 `tools/ApiExtractor.Fixture/expected.json` (`--update` rewrites it):
 
 ```sh
-direnv exec <runic-sdk-checkout> bun docs/scripts/test-api-extractor.mjs
+direnv exec <rax-sdk-checkout> bun docs/scripts/test-api-extractor.mjs
 ```
 
 Site CI has no .NET, so this test runs by hand. Search has one entry per type.
