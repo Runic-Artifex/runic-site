@@ -7,15 +7,15 @@
     'What Runic 1.0 promises: SemVer rules, breaking changes, how the three SDKs version, supported platforms, package tiers, deprecation and fixes.';
   const guides = [
     {
-      name: 'Runic SDK',
+      name: 'Runic Artifex SDK',
       href: 'https://github.com/Runic-Artifex/sdk/blob/main/eng/release/README.md#versioning-and-support-from-10',
     },
     {
-      name: 'Runic Command Line',
+      name: 'Runic Artifex Command Line',
       href: 'https://github.com/Runic-Artifex/command-line/blob/main/eng/release/README.md#versioning-and-support-from-10',
     },
     {
-      name: 'Runic Translations',
+      name: 'Runic Artifex Translations',
       href: 'https://github.com/Runic-Artifex/translations/blob/main/eng/release/README.md#versioning-and-support-from-10',
     },
   ];

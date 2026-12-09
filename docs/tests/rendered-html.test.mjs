@@ -100,7 +100,7 @@ test('renders the documentation home with complete metadata and branding', async
   assert.equal(html.match(/<main\b/g)?.length, 1);
   assert.match(html, /data-mark="application"/);
   assert.doesNotMatch(html, /\/products\/[a-z-]+\.png/);
-  assert.match(html, /Runic Application/);
+  assert.match(html, /Runic Artifex Application/);
   assert.match(html, /CS-WebUI/);
   assert.doesNotMatch(
     html,
@@ -323,11 +323,11 @@ test('uses one page h1 followed by h2 product-card headings', async () => {
   assert.equal(headings[0][0], 1);
   assert.ok(headings.slice(1).every(([level]) => level === 2));
   for (const name of [
-    'Runic Application',
-    'Runic Desktop',
-    'Runic Assets',
-    'Runic Translations',
-    'Runic Command Line',
+    'Runic Artifex Application',
+    'Runic Artifex Desktop',
+    'Runic Artifex Assets',
+    'Runic Artifex Translations',
+    'Runic Artifex Command Line',
   ])
     assert.ok(
       headings.some(([, text]) => text === name),
@@ -337,7 +337,7 @@ test('uses one page h1 followed by h2 product-card headings', async () => {
 
 test('uses the canonical Runic Translations identifiers', async () => {
   const html = await render('/products/translations');
-  assert.match(html, /<h1>Runic Translations<\/h1>/);
+  assert.match(html, /<h1>Runic Artifex Translations<\/h1>/);
   assert.match(html, /rax\.translations\/1/);
   assert.match(html, /RunicArtifex\.Translations\.\*/);
   assert.match(html, /translations/);

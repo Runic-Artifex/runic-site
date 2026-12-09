@@ -12,17 +12,17 @@
   <title>Releases · Runic Artifex</title>
   <meta
     name="description"
-    content="Published Runic SDK versions, release notes and upgrade guidance."
+    content="Published Runic Artifex SDK versions, release notes and upgrade guidance."
   />
   <meta property="og:title" content="Releases · Runic Artifex" />
   <meta
     property="og:description"
-    content="Published Runic SDK versions, release notes and upgrade guidance."
+    content="Published Runic Artifex SDK versions, release notes and upgrade guidance."
   />
   <meta name="twitter:title" content="Releases · Runic Artifex" />
   <meta
     name="twitter:description"
-    content="Published Runic SDK versions, release notes and upgrade guidance."
+    content="Published Runic Artifex SDK versions, release notes and upgrade guidance."
   />
 </svelte:head>
 <div class="shell">
