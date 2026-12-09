@@ -4,8 +4,8 @@ Runic Command Line turns typed C# methods into commands with help, validation
 and human or JSON output. This page takes you from an empty folder to a
 working command.
 
-It covers release `0.15.0`. Every link to the
-[Command Line repository](https://github.com/Runic-Artifex/runic-cli-sdk/tree/v0.15.0)
+It covers release `0.16.0`. Every link to the
+[Command Line repository](https://github.com/Runic-Artifex/command-line/tree/v0.16.0)
 points at that release, so the code matches the packages you install.
 
 ## What it is
@@ -482,6 +482,28 @@ The
 [`RunicArtifex.Translations.CommandLine` README](https://github.com/Runic-Artifex/translations/blob/v0.17.0/packages/dotnet/RunicArtifex.Translations.CommandLine/README.md)
 describes the resolver in full.
 
+## New in 0.16.0
+
+Command Line `0.16.0` is the Runic Artifex rename and the first release under
+the new package IDs: `RunicArtifex.CommandLine`, `RunicArtifex.CommandLine.Processes`,
+`RunicArtifex.CommandLine.Spectre` and `RunicArtifex.CommandLine.Testing`. The
+namespaces follow the IDs, diagnostic codes are `RAXCLI` with the same four
+digits, the JSON envelope's protocol is `rax.commandline/1`, and the
+environment variables are `RAX_COMMANDLINE_*`. Apart from the names, the public
+API is unchanged. A C# compiler older than Roslyn 5.0 now fails the build with
+`RAXCLI7004`; every .NET 10 SDK band builds as before.
+
+### Upgrading from 0.15
+
+Every rename is breaking, and the former names are not accepted beside the new
+ones. `rax migrate` of Runic Artifex SDK `0.25.0` (`dnx RunicArtifex.Tool migrate`
+without a tool manifest) moves a project to the new names, and
+[the rename guide](https://docs.runic-artifex.eu/rename/) lists every former
+name with its replacement. German text needs
+`RunicArtifex.Translations.CommandLine` `0.17`. The
+[0.16.0 release notes](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/eng/release/notes/0.16.0.md#upgrading-from-015)
+list each change.
+
 ## New in 0.15.0
 
 Command Line `0.15.0` is the first release of the 0.24 release train, before
@@ -589,7 +611,7 @@ Nothing is removed. Check:
   `RunicArtifex.Assets` packer.
 
 The
-[0.14.0 release notes](https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.14.0/eng/release/notes/0.14.0.md#upgrading-from-013)
+[0.14.0 release notes](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/eng/release/notes/0.14.0.md#upgrading-from-013)
 list every change.
 
 ## New in 0.13.0
@@ -642,7 +664,7 @@ Nothing is removed, and the API changes are additive. Check:
 - German text needs `RunicArtifex.Translations.CommandLine` `0.11.0`.
 
 The
-[0.13.0 release notes](https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.14.0/eng/release/notes/0.13.0.md#upgrading-from-012)
+[0.13.0 release notes](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/eng/release/notes/0.13.0.md#upgrading-from-012)
 list every change.
 
 ## New in 0.12.0
@@ -682,25 +704,25 @@ parses, exits and writes JSON as before. Check:
 - German text needs `RunicArtifex.Translations.CommandLine` `0.10.0`.
 
 The
-[0.12.0 release notes](https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.14.0/eng/release/notes/0.12.0.md#upgrading-from-011)
+[0.12.0 release notes](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/eng/release/notes/0.12.0.md#upgrading-from-011)
 list every change.
 
 ## Next steps
 
-- [From one command to an application](https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.14.0/examples/command-line/README.md)
+- [From one command to an application](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/examples/command-line/README.md)
   grows the example step by step: command trees, file input, services,
   progress, tests, child processes and localized help.
 - The
-  [`RunicArtifex.CommandLine` package README](https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.14.0/packages/dotnet/Runic.CommandLine/README.md)
+  [`RunicArtifex.CommandLine` package README](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/packages/dotnet/RunicArtifex.CommandLine/README.md)
   lists every supported parameter type and attribute property.
 - The
-  [grammar](https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.14.0/specs/command-line/grammar.md)
+  [grammar](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/specs/command-line/grammar.md)
   and
-  [protocol](https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.14.0/specs/command-line/protocol/README.md)
+  [protocol](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/specs/command-line/protocol/README.md)
   specifications define parsing and the JSON response.
-- [Source generator diagnostics](https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.14.0/docs/guides/command-line/diagnostics.md)
+- [Source generator diagnostics](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/docs/guides/command-line/diagnostics.md)
   explains each `RAXCLI9xxx` error.
-- [Release notes for 0.14.0](https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.14.0/eng/release/notes/0.14.0.md)
+- [Release notes for 0.16.0](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/eng/release/notes/0.16.0.md)
   list what changed in this release, and those for
-  [0.13.0](https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.14.0/eng/release/notes/0.13.0.md)
+  [0.15.0](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/eng/release/notes/0.15.0.md)
   what changed before it.
