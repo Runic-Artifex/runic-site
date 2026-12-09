@@ -40,7 +40,7 @@ Create a console project and add the core package:
 ```sh docs-test=skip:cli-repository
 dotnet new console --framework net10.0 --name HelloCli
 cd HelloCli
-dotnet add package RunicArtifex.CommandLine --version 0.15.0
+dotnet add package RunicArtifex.CommandLine --version 0.16.0
 ```
 
 Replace `Program.cs` with this program. It is the maintained
@@ -357,8 +357,8 @@ Add the adapter and the build package to the project from
 [your first command](#your-first-command):
 
 ```sh docs-test=skip:translations-repository
-dotnet add package RunicArtifex.Translations.CommandLine --version 0.16.0
-dotnet add package RunicArtifex.Translations.Build --version 0.16.0
+dotnet add package RunicArtifex.Translations.CommandLine --version 0.17.0
+dotnet add package RunicArtifex.Translations.Build --version 0.17.0
 ```
 
 The build package compiles a `translations/` folder next to the project file.
