@@ -29,9 +29,9 @@ test('links each SDK capability to its guide, current source, and brand mark', a
     assert.ok(html.includes(`href="${product.docs}"`));
     assert.ok(html.includes(`href="${product.source}"`));
     const sourceRepository =
-      product.slug === 'rax-command-line'
+      product.slug === 'command-line'
         ? 'command-line'
-        : product.slug === 'rax-translations'
+        : product.slug === 'translations'
           ? 'translations'
           : 'sdk';
     assert.ok(
@@ -70,9 +70,9 @@ test('offers setup and runnable examples without embedding release state', async
   assert.ok(
     !products.some((product) =>
       [
-        'rax-flow',
+        'flow',
         'rax-toolkit',
-        'rax-translations-editor',
+        'translations-editor',
         'cs-webui',
       ].includes(product.slug),
     ),

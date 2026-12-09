@@ -59,7 +59,7 @@
       <p>
         Runic Flow is retired; its <a
           rel="external"
-          href={`${docs}/products/runic-flow/`}>archive page</a
+          href={`${docs}/products/flow/`}>archive page</a
         > explains how to move to Runic Application.
       </p>
     </div>

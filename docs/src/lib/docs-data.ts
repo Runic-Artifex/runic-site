@@ -34,7 +34,7 @@ export type Product = {
   kind?: 'package-family' | 'application';
   related?: {
     href:
-      'products/runic-translations/' | 'products/runic-translations-editor/';
+      'products/translations/' | 'products/translations-editor/';
     label: string;
   };
 };
@@ -60,7 +60,7 @@ function releaseMetadata(releaseProduct: ReleaseProductId): ReleaseMetadata {
 
 export const products: Product[] = [
   {
-    slug: 'rax-flow',
+    slug: 'flow',
     guides: [
       {
         href: '/guides/application/',
@@ -86,7 +86,7 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: 'rax-application',
+    slug: 'application',
     guides: [
       {
         href: '/guides/application/',
@@ -141,7 +141,7 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: 'rax-desktop',
+    slug: 'desktop',
     guides: [
       {
         href: '/guides/desktop/host-selection/',
@@ -214,7 +214,7 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: 'rax-assets',
+    slug: 'assets',
     guides: [
       {
         href: '/guides/assets/',
@@ -248,7 +248,7 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: 'rax-translations',
+    slug: 'translations',
     guides: [
       {
         href: '/guides/translations/',
@@ -328,12 +328,12 @@ export const products: Product[] = [
       'The desktop authoring experience and its releases belong to Runic Translations Editor',
     ],
     related: {
-      href: 'products/runic-translations-editor/',
+      href: 'products/translations-editor/',
       label: 'Explore the source-only Editor',
     },
   },
   {
-    slug: 'rax-translations-editor',
+    slug: 'translations-editor',
     guides: [
       {
         href: 'https://github.com/Runic-Artifex/translations/blob/main/apps/translations-editor/README.md',
@@ -367,12 +367,12 @@ export const products: Product[] = [
     ],
     kind: 'application',
     related: {
-      href: 'products/runic-translations/',
+      href: 'products/translations/',
       label: 'Explore Runic Translations',
     },
   },
   {
-    slug: 'rax-command-line',
+    slug: 'command-line',
     guides: [
       {
         href: '/guides/command-line/',

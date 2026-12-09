@@ -25,15 +25,15 @@ const primaryRoutes = [
   '/support',
   '/support/policy',
   '/readiness',
-  '/products/runic-application',
-  '/products/runic-desktop',
+  '/products/application',
+  '/products/desktop',
   '/views',
-  '/products/runic-assets',
-  '/products/runic-translations',
-  '/products/runic-translations-editor',
-  '/products/runic-command-line',
+  '/products/assets',
+  '/products/translations',
+  '/products/translations-editor',
+  '/products/command-line',
   '/products/cs-webui',
-  '/products/runic-flow',
+  '/products/flow',
   '/guides',
   '/guides/application/tutorial',
   '/search',
@@ -260,14 +260,14 @@ test('redirects the legacy Runic Application product slug', async () => {
 
 test('product pages use their own product glyph', async () => {
   for (const [slug, mark] of [
-    ['rax-flow', 'flow'],
-    ['rax-application', 'application'],
-    ['rax-desktop', 'desktop'],
+    ['flow', 'flow'],
+    ['application', 'application'],
+    ['desktop', 'desktop'],
     ['cs-webui', 'webui'],
-    ['rax-assets', 'assets'],
-    ['rax-translations', 'translations'],
-    ['rax-translations-editor', 'translations'],
-    ['rax-command-line', 'command-line'],
+    ['assets', 'assets'],
+    ['translations', 'translations'],
+    ['translations-editor', 'translations'],
+    ['command-line', 'command-line'],
   ]) {
     const html = await render(`/products/${slug}`);
     const title = html.match(/<div class="product-title[\s\S]*?<\/h1>/)?.[0];
@@ -336,7 +336,7 @@ test('uses one page h1 followed by h2 product-card headings', async () => {
 });
 
 test('uses the canonical Runic Translations identifiers', async () => {
-  const html = await render('/products/runic-translations');
+  const html = await render('/products/translations');
   assert.match(html, /<h1>Runic Translations<\/h1>/);
   assert.match(html, /rax\.translations\/1/);
   assert.match(html, /RunicArtifex\.Translations\.\*/);
@@ -358,11 +358,11 @@ test('links SDK release notes and renders active SDK install commands', async ()
   for (const path of primaryRoutes.filter(
     (route) =>
       ![
-        '/products/runic-translations',
-        '/products/runic-translations-editor',
-        '/products/runic-command-line',
+        '/products/translations',
+        '/products/translations-editor',
+        '/products/command-line',
         '/products/cs-webui',
-        '/products/runic-flow',
+        '/products/flow',
       ].includes(route),
   )) {
     assert.match(
@@ -387,7 +387,7 @@ test('links SDK release notes and renders active SDK install commands', async ()
     packageHtml,
     />(?:views-effect|administration-windows) on /,
   );
-  const applicationHtml = await render('/products/runic-application');
+  const applicationHtml = await render('/products/application');
   for (const name of [
     'RunicArtifex.Application.Views',
     'RunicArtifex.Application.Testing',
@@ -419,20 +419,20 @@ test('published release is consistent across onboarding, catalog and release not
 test('product documentation areas link to their owning guides', async () => {
   const github = 'https://github.com/Runic-Artifex/';
   for (const [slug, guide] of [
-    ['rax-application', '/guides/application/'],
-    ['rax-desktop', '/guides/desktop/host-selection/'],
-    ['rax-assets', '/guides/assets/'],
+    ['application', '/guides/application/'],
+    ['desktop', '/guides/desktop/host-selection/'],
+    ['assets', '/guides/assets/'],
     [
-      'rax-translations',
+      'translations',
       `${github}translations/blob/main/docs/guides/translations/quickstart-dotnet.md`,
     ],
-    ['rax-command-line', `${github}command-line/blob/v0.15.0/README.md`],
+    ['command-line', `${github}command-line/blob/v0.15.0/README.md`],
   ]) {
     const html = await render(`/products/${slug}`);
     assert.match(html, /id="guides"/);
     assert.ok(html.includes(`href="${guide}"`), slug);
   }
-  const translations = await render('/products/runic-translations');
+  const translations = await render('/products/translations');
   for (const quickstart of [
     'quickstart-vite.md',
     'quickstart-sveltekit.md',

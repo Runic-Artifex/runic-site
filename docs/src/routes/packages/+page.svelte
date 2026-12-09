@@ -39,11 +39,11 @@
         package commands from your project directory and npm commands from your
         frontend directory. Runic Translations and Runic Command Line have their
         own <a
-          href={resolve('/products/[slug]', { slug: 'rax-translations' })}
+          href={resolve('/products/[slug]', { slug: 'translations' })}
           >Translations</a
         >
         and
-        <a href={resolve('/products/[slug]', { slug: 'rax-command-line' })}
+        <a href={resolve('/products/[slug]', { slug: 'command-line' })}
           >Command Line</a
         > installation guides.
       </p>

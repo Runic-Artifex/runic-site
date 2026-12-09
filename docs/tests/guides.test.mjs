@@ -334,13 +334,13 @@ test('all guides are reachable from the guide navigation of every guide page', (
 
 test('portal pages link the rendered guides', () => {
   for (const [path, guide] of [
-    ['/products/runic-application/', '/guides/application/'],
-    ['/products/runic-application/', '/guides/application/tutorial/'],
-    ['/products/runic-desktop/', '/guides/desktop/host-selection/'],
-    ['/products/runic-assets/', '/guides/assets/'],
+    ['/products/application/', '/guides/application/'],
+    ['/products/application/', '/guides/application/tutorial/'],
+    ['/products/desktop/', '/guides/desktop/host-selection/'],
+    ['/products/assets/', '/guides/assets/'],
     ['/packages/', '/guides/application/existing-app/'],
-    ['/products/runic-command-line/', '/guides/command-line/'],
-    ['/products/runic-translations/', '/guides/translations/'],
+    ['/products/command-line/', '/guides/command-line/'],
+    ['/products/translations/', '/guides/translations/'],
   ])
     assert.ok(render(path).includes(`href="${guide}"`), `${path} -> ${guide}`);
   assert.match(
@@ -366,7 +366,7 @@ test('the offline search index covers all guides and products', () => {
   const pages = new Set(index.entries.map((entry) => entry.u.split('#')[0]));
   for (const guide of renderGuides(sources, docsFileExists))
     assert.ok(pages.has(guide.href), guide.href);
-  assert.ok(pages.has('/products/runic-translations/'));
+  assert.ok(pages.has('/products/translations/'));
   index.entries.forEach((entry, id) => {
     assert.equal(typeof entry.t, 'string');
     const text =
