@@ -53,7 +53,7 @@
     </DocSection>
     <DocSection title="One coordinated SDK package set">
       <p>
-        The rax-sdk repository supplies SDK libraries, tools and templates
+        The sdk repository supplies SDK libraries, tools and templates
         through NuGet and npm. Command Line and Translations, including
         Translations Editor, have their own repositories and release lifecycles.
         CS-WebUI remains an independent upstream compatibility product; the SDK
