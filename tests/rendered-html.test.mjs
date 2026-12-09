@@ -71,7 +71,7 @@ test('offers setup and runnable examples without embedding release state', async
     !products.some((product) =>
       [
         'flow',
-        'rax-toolkit',
+        'runic-toolkit', // rax-rename: keep
         'translations-editor',
         'cs-webui',
       ].includes(product.slug),

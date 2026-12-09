@@ -2,7 +2,7 @@
   import { resolve } from '$app/paths';
 </script>
 
-<!-- The Runic Application product page used the legacy rax-toolkit slug. -->
+<!-- The Runic Application product page used the legacy `runic-toolkit` slug (rax-rename: keep). -->
 <svelte:head>
   <title>Runic Application moved · Runic Artifex</title>
   <meta http-equiv="refresh" content="0;url=/products/application/" />
