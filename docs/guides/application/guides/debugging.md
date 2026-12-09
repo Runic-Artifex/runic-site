@@ -3,12 +3,12 @@
 A Runic application has two halves to debug: the .NET Window with its
 ViewModels, and the page that renders them in a web engine. This guide shows
 how to debug both under `dotnet rax dev`, from your IDE's .NET debugger to
-the browser's developer tools, and how the development tools of SDK `0.24.0`
+the browser's developer tools, and how the development tools of SDK `0.25.0`
 connect a click in the page to the C# that runs for it.
 
 > Adapted from the SDK's
 > [debugging guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/debugging.md)
-> at SDK `0.24.0`. Each section links the README that describes its tool in
+> at SDK `0.25.0`. Each section links the README that describes its tool in
 > full.
 
 | You want to…                                                                     | Use                                                                        |

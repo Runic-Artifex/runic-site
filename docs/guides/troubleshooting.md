@@ -24,8 +24,8 @@ something fails without one.
 | `RAXCLI`                                 | Runic Command Line and any tool built on it, including `dotnet rax`                                                                       | [Command Line diagnostics](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/docs/guides/command-line/diagnostics.md) |
 | `RAXTR`                                  | The Translations compiler, in the build, the tool and the editors, and `rax-translations support`                                         | [Translations diagnostics](https://github.com/Runic-Artifex/translations/blob/v0.17.0/docs/guides/translations/diagnostics.md) |
 
-The links above are for SDK `0.24.0`, Command Line `0.15.0`
-and Translations `0.16.0`. For another release, change the tag in the
+The links above are for SDK `0.25.0`, Command Line `0.16.0`
+and Translations `0.17.0`. For another release, change the tag in the
 address. `dotnet rax` reports a few `RAXCLI8xxx` codes of its own; the SDK
 diagnostics list them.
 
