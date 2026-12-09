@@ -115,8 +115,8 @@ const queries = {
   ],
   DynamicData: ['/guides/application/guides/dynamicdata/'],
   MessageFormat: [
-    '/products/runic-translations-editor/',
-    '/products/runic-translations/',
+    '/products/translations-editor/',
+    '/products/translations/',
     '/guides/translations/#message-files',
   ],
   'sleep inhibition': ['/guides/desktop/inhibition/'],

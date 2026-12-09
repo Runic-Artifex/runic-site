@@ -39,12 +39,12 @@
     {
       title: 'A command-line tool',
       text: 'Write commands as typed C# methods and publish a NativeAOT executable.',
-      href: `${docs}/products/runic-command-line/`,
+      href: `${docs}/products/command-line/`,
     },
     {
       title: 'Messages to translate',
       text: 'Compile MessageFormat 2 files into typed APIs for .NET, Vite or SvelteKit.',
-      href: `${docs}/products/runic-translations/`,
+      href: `${docs}/products/translations/`,
     },
   ];
 </script>
