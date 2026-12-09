@@ -473,6 +473,8 @@ test('the snippet checker rejects edited and reordered excerpts', () => {
     commands.has('dotnet add package RunicArtifex.Assets --version <VERSION>'),
   );
   assert.ok(
-    !commands.has('dotnet add package RunicArtifex.Translations --version <VERSION>'),
+    !commands.has(
+      'dotnet add package RunicArtifex.Translations --version <VERSION>',
+    ),
   );
 });

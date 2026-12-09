@@ -306,10 +306,10 @@ subscription of its own. This is new in SDK `0.7.0-preview.7`; with
 `0.7.0-preview.6`, observe each command with `ObserveBridgeExceptions`.
 Each exception is reported once:
 
-| Exception                                                                                  | Reported by                                                                                                                 |
-| ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| Declared failure or cancellation                                                           | The reply to the client (`domain-failed`, `cancelled`); not logged as an error                                              |
-| Unexpected exception of a Bridge call                                                      | The Views runtime: the reply and event 1000 (awaited call) or 1004 (operation)                                              |
+| Exception                                                                                  | Reported by                                                                                                                        |
+| ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Declared failure or cancellation                                                           | The reply to the client (`domain-failed`, `cancelled`); not logged as an error                                                     |
+| Unexpected exception of a Bridge call                                                      | The Views runtime: the reply and event 1000 (awaited call) or 1004 (operation)                                                     |
 | Unexpected exception that no Bridge call received, such as `Execute().Subscribe()` in .NET | The Bridge: `ReactiveCommandFailed` (event 1042) in category `RunicArtifex.Application.Views`, through the Window's logger factory |
 
 Two Bridges that present one ViewModel log an exception once. A command that no

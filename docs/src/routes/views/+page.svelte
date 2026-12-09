@@ -45,9 +45,9 @@
   <div class="doc-sections">
     <DocSection title="Select a Window explicitly">
       <p>
-        A partial <code>RaxWindow&lt;TViewModel&gt;</code> declares the logical
-        window boundary. Dependency injection owns the Window's ViewModel scope; a
-        host adapter supplies native presentation and lifecycle.
+        A partial <code>RaxWindow&lt;TViewModel&gt;</code> declares the logical window
+        boundary. Dependency injection owns the Window's ViewModel scope; a host adapter
+        supplies native presentation and lifecycle.
       </p>
     </DocSection>
     <DocSection title="Views carry typed context">
@@ -87,9 +87,10 @@
     </DocSection>
     <DocSection title="Test both sides without a window">
       <p>
-        <code>RunicArtifex.Application.Testing</code> drives the real ViewModels and
-        generated Bridges in a .NET test, without a browser or native window.
-        Frontend tests run the generated clients against the mock Bridge in
+        <code>RunicArtifex.Application.Testing</code> drives the real ViewModels
+        and generated Bridges in a .NET test, without a browser or native
+        window. Frontend tests run the generated clients against the mock Bridge
+        in
         <code>@runic-artifex/views</code>. Typed drivers and generated mocks
         arrive with SDK 0.7.
       </p>

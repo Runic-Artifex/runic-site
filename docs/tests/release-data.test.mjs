@@ -16,11 +16,17 @@ test('published catalog has unique installable packages and matching registry li
     assert.ok(packageInstallCommand(row), row.name);
     assert.ok(row.registryUrl.endsWith(`/${row.version.value}`));
   }
-  assert.ok(rows.some((row) => row.name === 'RunicArtifex.Application.Templates'));
-  assert.ok(rows.some((row) => row.name === 'RunicArtifex.Application.Views'));
-  assert.ok(rows.some((row) => row.name === 'RunicArtifex.Application.Testing'));
   assert.ok(
-    rows.some((row) => row.name === 'RunicArtifex.Application.Views.ReactiveUI'),
+    rows.some((row) => row.name === 'RunicArtifex.Application.Templates'),
+  );
+  assert.ok(rows.some((row) => row.name === 'RunicArtifex.Application.Views'));
+  assert.ok(
+    rows.some((row) => row.name === 'RunicArtifex.Application.Testing'),
+  );
+  assert.ok(
+    rows.some(
+      (row) => row.name === 'RunicArtifex.Application.Views.ReactiveUI',
+    ),
   );
   assert.ok(rows.some((row) => row.name === '@runic-artifex/svelte'));
   assert.ok(!rows.some((row) => row.name === 'RunicArtifex.CommandLine'));
@@ -107,7 +113,11 @@ test('commands cover libraries, templates, tools and npm packages', () => {
       'dotnet-template',
       'dotnet new install RunicArtifex.Application.Templates@1.2.3-preview.4',
     ],
-    ['RunicArtifex.Create', 'dotnet-tool-exec', 'dnx RunicArtifex.Create@1.2.3-preview.4'],
+    [
+      'RunicArtifex.Create',
+      'dotnet-tool-exec',
+      'dnx RunicArtifex.Create@1.2.3-preview.4',
+    ],
     [
       'RunicArtifex.Tool',
       'dotnet-tool',

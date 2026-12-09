@@ -55,8 +55,7 @@ test('maps guide files to site paths', () => {
 });
 
 test('maps GitHub guide source URLs to site paths, keeping anchors', () => {
-  const github =
-    'https://github.com/Runic-Artifex/site/blob/main/docs/guides';
+  const github = 'https://github.com/Runic-Artifex/site/blob/main/docs/guides';
   assert.equal(
     siteHrefForGitHubGuide(
       `${github}/application/tutorial/README.md#5-render-the-views`,

@@ -36,13 +36,14 @@
         SDK 0.25.0, Translations 0.17.0 and Command Line 0.16.0 move every
         package and name to Runic Artifex. <a href={resolve('/rename')}
           >Move a project to the new names</a
-        > with <code>rax migrate</code> and the tables of former names.
+        >
+        with <code>rax migrate</code> and the tables of former names.
       </p>
     </DocSection>
     <DocSection title={`Runic SDK ${currentRelease.version}`}>
       <p>
-        SDK libraries, tools and templates are published together from the
-        sdk repository. Copy exact installation commands from the <a
+        SDK libraries, tools and templates are published together from the sdk
+        repository. Copy exact installation commands from the <a
           href={resolve('/packages')}>package catalog</a
         >, or
         <a href={resolve('/getting-started')}>create your first app</a>.
@@ -50,9 +51,8 @@
       <p>
         <a href={currentRelease.url} rel="external">Read the release notes</a>
         for changes, migration steps and known issues.
-        <a href="https://github.com/Runic-Artifex/sdk/releases"
-          >All releases</a
-        > remain available on GitHub.
+        <a href="https://github.com/Runic-Artifex/sdk/releases">All releases</a> remain
+        available on GitHub.
       </p>
     </DocSection>
     <DocSection title="Security advisories">
@@ -69,8 +69,9 @@
           <a
             href="https://github.com/Runic-Artifex/sdk/security/advisories/GHSA-vhx5-crr3-7pv5"
             rel="external">GHSA-vhx5-crr3-7pv5</a
-          >: <code>RunicArtifex.Application.Views.CsWebUi</code> 0.16.0-preview.1 and earlier,
-          including the blob and upload endpoint on Linux and macOS. Fixed in 0.17.0-preview.1.
+          >: <code>RunicArtifex.Application.Views.CsWebUi</code> 0.16.0-preview.1
+          and earlier, including the blob and upload endpoint on Linux and macOS.
+          Fixed in 0.17.0-preview.1.
         </li>
         <li>
           <a
@@ -81,7 +82,8 @@
           <a
             href="https://github.com/Runic-Artifex/cs-webui/releases/tag/v2.5.0-beta.4.9"
             rel="external">CS-WebUI 2.5.0-beta.4.9</a
-          >, which <code>RunicArtifex.Application.Views.CsWebUi</code> 0.17.0-preview.1 requires.
+          >, which <code>RunicArtifex.Application.Views.CsWebUi</code> 0.17.0-preview.1
+          requires.
         </li>
       </ul>
       <p>

@@ -91,12 +91,12 @@ window reports and restores its placement
 |                                        | Runic Desktop                                                          | CS-WebUI                                                    |
 | -------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------- |
 | Window                                 | Native window with the embedded WebView; installed browser as fallback | Installed browser in app mode; platform WebView as fallback |
-| File dialogs, clipboard, file launcher | Native, through `AddRaxPlatformServices()`                           | Report `OwnerUnavailable`                                   |
+| File dialogs, clipboard, file launcher | Native, through `AddRaxPlatformServices()`                             | Report `OwnerUnavailable`                                   |
 | Linux runtime                          | GTK 3 and WebKitGTK 4.1, or GTK 4.12 and WebKitGTK 6.0                 | A Chromium-based browser, or GTK 3 and WebKitGTK 4.1        |
 | Menu bar                               | Native, in the Linux global menu, or rendered by the page              | Rendered by the page                                        |
 | Frontend                               | `www` folder, or in the assembly (`Embedded`)                          | `www` folder, or in the assembly (`Embedded`, since 0.15.0) |
-| .NET package                           | `RunicArtifex.Application.Views.Desktop`                                      | `RunicArtifex.Application.Views.CsWebUi`                           |
-| Host script in `index.html`            | `rax-views.js` (`rax-desktop-views.js` was removed in 0.23)        | `rax-views.js` (`rax-cswebui.js` was removed in 0.23)   |
+| .NET package                           | `RunicArtifex.Application.Views.Desktop`                               | `RunicArtifex.Application.Views.CsWebUi`                    |
+| Host script in `index.html`            | `rax-views.js` (`rax-desktop-views.js` was removed in 0.23)            | `rax-views.js` (`rax-cswebui.js` was removed in 0.23)       |
 | Support                                | First-class                                                            | Best effort                                                 |
 
 ### Switching host later
@@ -212,14 +212,14 @@ private void Increment() => Count += Step;
 
 ### What stays the same
 
-|                    | ReactiveUI                                 | CommunityToolkit.Mvvm                   |
-| ------------------ | ------------------------------------------ | --------------------------------------- |
-| .NET package       | `RunicArtifex.Application.Views.ReactiveUI`       | `CommunityToolkit.Mvvm`                 |
-| Window             | `RaxWindow<TViewModel>`                  | `RaxWindow<TViewModel>`               |
-| Views              | `ReactiveRaxView<TViewModel>`            | `RaxView<TViewModel>`                 |
-| Commands           | `ReactiveCommand.Create`, `CreateFromTask` | `[RelayCommand]`                        |
-| Model context      | `AddRaxReactiveModelContext()`           | Provided by the host                    |
-| Navigation helpers | `RunicArtifex.Navigation.ReactiveUI`              | Region properties and `PropertyChanged` |
+|                    | ReactiveUI                                  | CommunityToolkit.Mvvm                   |
+| ------------------ | ------------------------------------------- | --------------------------------------- |
+| .NET package       | `RunicArtifex.Application.Views.ReactiveUI` | `CommunityToolkit.Mvvm`                 |
+| Window             | `RaxWindow<TViewModel>`                     | `RaxWindow<TViewModel>`                 |
+| Views              | `ReactiveRaxView<TViewModel>`               | `RaxView<TViewModel>`                   |
+| Commands           | `ReactiveCommand.Create`, `CreateFromTask`  | `[RelayCommand]`                        |
+| Model context      | `AddRaxReactiveModelContext()`              | Provided by the host                    |
+| Navigation helpers | `RunicArtifex.Navigation.ReactiveUI`        | Region properties and `PropertyChanged` |
 
 In both, the C# setter's accessibility decides what the frontend may set: a
 public setter adds `set<Property>` to the generated client, and a private

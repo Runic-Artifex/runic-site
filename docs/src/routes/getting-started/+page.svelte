@@ -170,8 +170,7 @@
         Read the <a href={currentRelease.url} rel="external">release notes</a>
         when upgrading preview versions. Keep Runic packages on the same version.
         For SDK contributions, use the
-        <a
-          href="https://github.com/Runic-Artifex/sdk/blob/main/CONTRIBUTING.md"
+        <a href="https://github.com/Runic-Artifex/sdk/blob/main/CONTRIBUTING.md"
           >contributor guide</a
         >.
       </p>

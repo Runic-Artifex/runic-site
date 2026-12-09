@@ -33,8 +33,7 @@ export type Product = {
   releaseNotes?: string;
   kind?: 'package-family' | 'application';
   related?: {
-    href:
-      'products/translations/' | 'products/translations-editor/';
+    href: 'products/translations/' | 'products/translations-editor/';
     label: string;
   };
 };

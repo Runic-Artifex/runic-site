@@ -212,10 +212,7 @@ test('create page prerenders the default project and every template choice', asy
     html,
     /return RaxDesktopHost\.Run\(provider, options, hostOptions, RunAsync\);/,
   );
-  assert.doesNotMatch(
-    html,
-    /#if|#endif|RaxWindowApp|return RaxCsWebUiHost/,
-  );
+  assert.doesNotMatch(html, /#if|#endif|RaxWindowApp|return RaxCsWebUiHost/);
   // The --application-id text option and the rax-view item template.
   assert.match(markup, /--application-id/);
   assert.match(markup, /placeholder="org\.example\.Notes"/);
@@ -342,7 +339,9 @@ test('uses the canonical Runic Translations identifiers', async () => {
   assert.match(html, /RunicArtifex\.Translations\.\*/);
   assert.match(html, /translations/);
   assert.match(stripMarkup(html), /released independently from the Runic SDK/);
-  assert.ok(html.includes('translations/blob/v0.17.0/eng/release/notes/0.17.0.md'));
+  assert.ok(
+    html.includes('translations/blob/v0.17.0/eng/release/notes/0.17.0.md'),
+  );
   assert.doesNotMatch(html, /releases\/tag\/v0\.9\.0/);
   assert.doesNotMatch(html, /independent preview is not yet published/);
 });
@@ -535,11 +534,7 @@ test('states the 1.0 support policy and links each SDK release guide at main', a
     text,
     /Bug and security fixes ship in a patch of the latest minor only/,
   );
-  for (const repository of [
-    'sdk',
-    'command-line',
-    'translations',
-  ])
+  for (const repository of ['sdk', 'command-line', 'translations'])
     assert.ok(
       html.includes(
         `href="https://github.com/Runic-Artifex/${repository}/blob/main/eng/release/README.md#versioning-and-support-from-10"`,

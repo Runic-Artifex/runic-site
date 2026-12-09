@@ -22,8 +22,9 @@
   // The preview RunicArtifex.Application.Views.CsWebUi ships on a prerelease version
   // of its own.
   const csWebUiVersion =
-    catalogRows.find((row) => row.name === 'RunicArtifex.Application.Views.CsWebUi')
-      ?.version.value ?? version;
+    catalogRows.find(
+      (row) => row.name === 'RunicArtifex.Application.Views.CsWebUi',
+    )?.version.value ?? version;
 
   // Prerequisites that depend on a choice. Every project needs the .NET 10 SDK.
   const requirements: Readonly<Record<string, { text: string; href: string }>> =
@@ -349,8 +350,8 @@
           />
           <p class="creator-help">
             Run in the project directory. The <code>rax-view</code> item
-            template comes with <code>RunicArtifex.Application.Templates</code> and
-            adds a View, or with <code>--window</code> a Window, and its ViewModel;
+            template comes with <code>RunicArtifex.Application.Templates</code>
+            and adds a View, or with <code>--window</code> a Window, and its ViewModel;
             the next build writes its typed client.
           </p>
         </div>

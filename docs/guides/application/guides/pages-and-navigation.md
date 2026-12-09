@@ -90,7 +90,7 @@ navigator, not the View, owns the pages it created.
 | Run code each time a page becomes current | `entry.WhenNavigatedTo(...)`, or `INavigationAware`                        |
 | Refuse to leave a page                    | `INavigationDepartureGuard` with `ReactiveLeaveConfirmation`               |
 | Return a value to the caller              | `PushForResult<TPage, TResult>()` and `entry.CreateCompleteCommand()`      |
-| Ask before the Window closes              | `GuardClose = true` on the `RaxWindow<T>`                                |
+| Ask before the Window closes              | `GuardClose = true` on the `RaxWindow<T>`                                  |
 
 An app that keeps an existing `RoutingState` exposes a content property of its
 own that follows `RoutingState.CurrentViewModel`, without guards, results or

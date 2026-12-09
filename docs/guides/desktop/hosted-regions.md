@@ -159,11 +159,11 @@ default-src 'self'; script-src 'self'; frame-src http:; object-src 'none'; base-
 ### Engines
 
 |                                              | WebView2                         | WKWebView                          | WebKitGTK 4.1 (GTK 3)                                                | WebKitGTK 6 (`RunicArtifex.Desktop.Gtk4`) |
-| -------------------------------------------- | -------------------------------- | ---------------------------------- | -------------------------------------------------------------------- | ---------------------------------- |
-| Files dropped onto the frame                 | To the guest                     | To the guest                       | To the guest                                                         | Discarded                          |
-| Camera and microphone of the frame           | By `Permissions`                 | By `Permissions`                   | Denied; while a region is attached, the host page's own requests too | Denied                             |
-| A shortcut the guest's page leaves unhandled | Runs the host window's menu item | Native key equivalents             | Native unhandled-key path                                            | —                                  |
-| The frame's content process ends             | Detach `crashed`, attach again   | Detach `crashed`; the page reloads | Detach `crashed`; the page reloads                                   | Detach `reload`                    |
+| -------------------------------------------- | -------------------------------- | ---------------------------------- | -------------------------------------------------------------------- | ----------------------------------------- |
+| Files dropped onto the frame                 | To the guest                     | To the guest                       | To the guest                                                         | Discarded                                 |
+| Camera and microphone of the frame           | By `Permissions`                 | By `Permissions`                   | Denied; while a region is attached, the host page's own requests too | Denied                                    |
+| A shortcut the guest's page leaves unhandled | Runs the host window's menu item | Native key equivalents             | Native unhandled-key path                                            | —                                         |
+| The frame's content process ends             | Detach `crashed`, attach again   | Detach `crashed`; the page reloads | Detach `crashed`; the page reloads                                   | Detach `reload`                           |
 
 `RunicArtifex.Desktop.Gtk4`'s window routes nothing of a region's frame. On Linux,
 prefer the GTK 3 host for an application that shows regions. Whether a region

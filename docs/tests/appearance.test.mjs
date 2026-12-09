@@ -232,10 +232,7 @@ test('maps the shadcn theme names onto the rune tokens in one place', async () =
     assert.ok(tokens.includes(scheme), scheme);
 
   for (const source of [css, appCss]) {
-    assert.doesNotMatch(
-      source,
-      /data-theme|--docs-accent|--rax-(?:gold|moss)/,
-    );
+    assert.doesNotMatch(source, /data-theme|--docs-accent|--rax-(?:gold|moss)/);
     assert.doesNotMatch(source, /oklch\(\d/);
     assert.doesNotMatch(source, /Newsreader|Geist|Inter Variable/);
   }

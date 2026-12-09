@@ -332,21 +332,21 @@ the frontend on every run.
 
 ## Troubleshooting
 
-| Message                                         | Meaning                                                                                                                                                                         |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `RAXBRIDGE092`                                | A project whose frontend build is off can't write its page to a bundle: bundle the application project, not a solution with the test project, and not during `dotnet rax dev` |
-| `RAXPKG1008`, `RAXBRIDGE093`                 | The bundle is missing, has no entry for the project, or its files don't match the manifest, as after a truncated download                                                       |
-| `RAXPKG1008` (exit code 2)                     | A `-p:` value of `package` sets `Configuration`, `RuntimeIdentifier`, `PublishAot` or the prebuilt directory: use the command's own options                                     |
-| `RAXBRIDGE094`                                | A View changed after the bundle was written: write the bundle from the commit you package                                                                                       |
-| `RAXBRIDGE095`                                | The page was built for another host                                                                                                                                             |
-| `RAXBRIDGE096` (warning)                      | An optimized publish takes a page not built with `NODE_ENV=production`                                                                                                          |
-| `RAXBUNDLE1001`                                | The output folder of `dotnet rax bundle` has other files                                                                                                                      |
-| `RAXBUNDLE1002`                                | The build that writes the bundle failed; the output above names the error                                                                                                       |
-| `RAXBUNDLE1003`                                | The build passed, but the bundle is missing or doesn't check, as `dotnet rax doctor --bundle` checks it                                                                       |
-| `RAXBUNDLE1004`                                | A `-p:` value of `bundle` isn't `NAME=VALUE`, or sets `Configuration` or one of the two bundle directories                                                                      |
-| `NETSDK1100`                                    | A Windows target framework on Linux without `EnableWindowsTargeting`                                                                                                            |
-| `Cross-OS native compilation is not supported.` | NativeAOT for another OS: package on that OS                                                                                                                                    |
-| `not currently supported on GHES`               | The stock artifact actions on Forgejo: use `.forgejo/workflows/ci.yml`                                                                                                          |
+| Message                                         | Meaning                                                                                                                                                                       |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `RAXBRIDGE092`                                  | A project whose frontend build is off can't write its page to a bundle: bundle the application project, not a solution with the test project, and not during `dotnet rax dev` |
+| `RAXPKG1008`, `RAXBRIDGE093`                    | The bundle is missing, has no entry for the project, or its files don't match the manifest, as after a truncated download                                                     |
+| `RAXPKG1008` (exit code 2)                      | A `-p:` value of `package` sets `Configuration`, `RuntimeIdentifier`, `PublishAot` or the prebuilt directory: use the command's own options                                   |
+| `RAXBRIDGE094`                                  | A View changed after the bundle was written: write the bundle from the commit you package                                                                                     |
+| `RAXBRIDGE095`                                  | The page was built for another host                                                                                                                                           |
+| `RAXBRIDGE096` (warning)                        | An optimized publish takes a page not built with `NODE_ENV=production`                                                                                                        |
+| `RAXBUNDLE1001`                                 | The output folder of `dotnet rax bundle` has other files                                                                                                                      |
+| `RAXBUNDLE1002`                                 | The build that writes the bundle failed; the output above names the error                                                                                                     |
+| `RAXBUNDLE1003`                                 | The build passed, but the bundle is missing or doesn't check, as `dotnet rax doctor --bundle` checks it                                                                       |
+| `RAXBUNDLE1004`                                 | A `-p:` value of `bundle` isn't `NAME=VALUE`, or sets `Configuration` or one of the two bundle directories                                                                    |
+| `NETSDK1100`                                    | A Windows target framework on Linux without `EnableWindowsTargeting`                                                                                                          |
+| `Cross-OS native compilation is not supported.` | NativeAOT for another OS: package on that OS                                                                                                                                  |
+| `not currently supported on GHES`               | The stock artifact actions on Forgejo: use `.forgejo/workflows/ci.yml`                                                                                                        |
 
 The SDK's
 [diagnostics reference](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md)

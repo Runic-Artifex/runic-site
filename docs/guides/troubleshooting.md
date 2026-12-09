@@ -8,21 +8,21 @@ something fails without one.
 
 ## Find the reference for an ID
 
-| Prefix                                      | Reported by                                                                                                                               | Reference                                                                                                                                |
-| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `RAXBRIDGE`                               | The bridge code generator and the Views build targets, during `dotnet build`; since SDK `0.20.0` also the Views analyzers, while you type | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#bridge-code-generator)                     |
-| `RAXTOOL`, `RAXDEV`, `RAXSIZE`, `RAXPKG` | `dotnet rax` commands, such as `dev`, `doctor`, `size` and `package`                                                                    | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#dotnet-rax)                              |
-| `RAS`                                       | The asset packer and the RunicArtifex.Assets build targets                                                                                       | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#asset-packer)                              |
-| `RAXDESK`                                 | The Runic Desktop build targets                                                                                                           | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#runic-artifex-desktop-build)                       |
-| `RAXCREATE`                                   | `dnx RunicArtifex.Create`                                                                                                                        | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#runicartifexcreate)                               |
-| `RAXPA`, `RAXEL`                        | The privileged-action build targets of RunicArtifex.Platform and its platform packages                                                           | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#privileged-actions)                        |
-| `RAXPLAT`                                 | The RunicArtifex.Platform analyzers, such as the swapped menu item strings of `RAXPLAT001`, while you type and in a build                      | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#runicartifexplatform-analyzers)                   |
-| `RAXNAV`                                  | The RunicArtifex.Navigation ReactiveUI build targets                                                                                             | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#navigation-reactiveui-build)               |
-| `RAXDBUS`                                 | The D-Bus source generator                                                                                                                | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#d-bus-source-generator)                    |
-| `RAXVITE`                                    | `@runic-artifex/vite-plugin-rax`                                                                                                        | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#vite-plugin)                               |
-| `RUNICDESK1xx`, `RAXASSETS`               | Retired experimental-API IDs, such as the native server's `RAXDESK102` until SDK `0.15.0`; remove their suppressions                    | [Experimental APIs](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/experimental.md)                                        |
-| `RAXCLI`                                      | Runic Command Line and any tool built on it, including `dotnet rax`                                                                     | [Command Line diagnostics](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/docs/guides/command-line/diagnostics.md)          |
-| `RAXTR`                                       | The Translations compiler, in the build, the tool and the editors, and `rax-translations support`                                       | [Translations diagnostics](https://github.com/Runic-Artifex/translations/blob/v0.17.0/docs/guides/translations/diagnostics.md) |
+| Prefix                                   | Reported by                                                                                                                               | Reference                                                                                                                      |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `RAXBRIDGE`                              | The bridge code generator and the Views build targets, during `dotnet build`; since SDK `0.20.0` also the Views analyzers, while you type | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#bridge-code-generator)                 |
+| `RAXTOOL`, `RAXDEV`, `RAXSIZE`, `RAXPKG` | `dotnet rax` commands, such as `dev`, `doctor`, `size` and `package`                                                                      | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#dotnet-rax)                            |
+| `RAS`                                    | The asset packer and the RunicArtifex.Assets build targets                                                                                | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#asset-packer)                          |
+| `RAXDESK`                                | The Runic Desktop build targets                                                                                                           | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#runic-artifex-desktop-build)           |
+| `RAXCREATE`                              | `dnx RunicArtifex.Create`                                                                                                                 | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#runicartifexcreate)                    |
+| `RAXPA`, `RAXEL`                         | The privileged-action build targets of RunicArtifex.Platform and its platform packages                                                    | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#privileged-actions)                    |
+| `RAXPLAT`                                | The RunicArtifex.Platform analyzers, such as the swapped menu item strings of `RAXPLAT001`, while you type and in a build                 | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#runicartifexplatform-analyzers)        |
+| `RAXNAV`                                 | The RunicArtifex.Navigation ReactiveUI build targets                                                                                      | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#navigation-reactiveui-build)           |
+| `RAXDBUS`                                | The D-Bus source generator                                                                                                                | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#d-bus-source-generator)                |
+| `RAXVITE`                                | `@runic-artifex/vite-plugin-rax`                                                                                                          | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#vite-plugin)                           |
+| `RUNICDESK1xx`, `RAXASSETS`              | Retired experimental-API IDs, such as the native server's `RAXDESK102` until SDK `0.15.0`; remove their suppressions                      | [Experimental APIs](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/experimental.md)                                    |
+| `RAXCLI`                                 | Runic Command Line and any tool built on it, including `dotnet rax`                                                                       | [Command Line diagnostics](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/docs/guides/command-line/diagnostics.md) |
+| `RAXTR`                                  | The Translations compiler, in the build, the tool and the editors, and `rax-translations support`                                         | [Translations diagnostics](https://github.com/Runic-Artifex/translations/blob/v0.17.0/docs/guides/translations/diagnostics.md) |
 
 The links above are for SDK `0.24.0`, Command Line `0.15.0`
 and Translations `0.16.0`. For another release, change the tag in the
@@ -363,18 +363,18 @@ found missing or invalid exits 1, as a failed build already did; under SDK
 
 | Code           | Failure                                                                                                  |
 | -------------- | -------------------------------------------------------------------------------------------------------- |
-| `RAXDEV1002`  | The project does not exist, is not a `.csproj`, or the directory has none or several                     |
-| `RAXDEV1003`  | MSBuild could not evaluate the project (`dev`, `doctor`)                                                 |
-| `RAXDEV1004`  | A required program could not be started                                                                  |
-| `RAXDEV1005`  | The project is not a Views Window project or its frontend configuration is invalid                       |
-| `RAXDEV1006`  | The Window rebuild after a C# edit failed (`dev`)                                                        |
-| `RAXDEV1008`  | `--no-restore` without installed frontend packages                                                       |
-| `RAXDEV1009`  | A Window entry page does not exist                                                                       |
-| `RAXSIZE1003` | The `size --report` file already exists                                                                  |
-| `RAXPKG1001`  | The application identity in the project is invalid, or the package icon is missing                       |
-| `RAXPKG1007`  | The Flathub sources cannot be generated; neither or both of `--git-commit` and `--git-tag` still exits 2 |
-| `RAXAS1001`      | The packer's source directory does not exist                                                             |
-| `RAXCREATE003`   | The `rax-create` destination is not empty and `--force` is not given                                   |
+| `RAXDEV1002`   | The project does not exist, is not a `.csproj`, or the directory has none or several                     |
+| `RAXDEV1003`   | MSBuild could not evaluate the project (`dev`, `doctor`)                                                 |
+| `RAXDEV1004`   | A required program could not be started                                                                  |
+| `RAXDEV1005`   | The project is not a Views Window project or its frontend configuration is invalid                       |
+| `RAXDEV1006`   | The Window rebuild after a C# edit failed (`dev`)                                                        |
+| `RAXDEV1008`   | `--no-restore` without installed frontend packages                                                       |
+| `RAXDEV1009`   | A Window entry page does not exist                                                                       |
+| `RAXSIZE1003`  | The `size --report` file already exists                                                                  |
+| `RAXPKG1001`   | The application identity in the project is invalid, or the package icon is missing                       |
+| `RAXPKG1007`   | The Flathub sources cannot be generated; neither or both of `--git-commit` and `--git-tag` still exits 2 |
+| `RAXAS1001`    | The packer's source directory does not exist                                                             |
+| `RAXCREATE003` | The `rax-create` destination is not empty and `--force` is not given                                     |
 
 Unknown options and commands, missing arguments, invalid values and a target
 of another operating system (`RAXPKG1004`) still exit 2. Human output writes a
