@@ -31,6 +31,14 @@
     <p class="lede">{releaseSummary}</p>
   </div>
   <div class="doc-sections">
+    <DocSection title="Renamed in 0.25" id="rename">
+      <p>
+        SDK 0.25.0, Translations 0.17.0 and Command Line 0.16.0 move every
+        package and name to Runic Artifex. <a href={resolve('/rename')}
+          >Move a project to the new names</a
+        > with <code>rax migrate</code> and the tables of former names.
+      </p>
+    </DocSection>
     <DocSection title={`Runic SDK ${currentRelease.version}`}>
       <p>
         SDK libraries, tools and templates are published together from the

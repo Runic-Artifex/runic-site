@@ -144,6 +144,19 @@ availability. `published-release.json` preserves the immutable unified
 lifecycles: after one of their releases, update `version` and `releaseNotes`
 of the product in `src/lib/docs-data.ts`.
 
+## Rename guide and redirects
+
+The Runic Artifex rename (0.25) moved the API pages of every package and the
+product pages. `/rename/` lists every former name with its replacement, from
+the public rows of the rename map in `sources/rename/` (refresh them with
+`bun docs/scripts/sync-rename-map.mjs <rax-map.csv>` after a map change).
+`sources/redirects/pages-0.24.json` records every page of the last portal
+before the rename, and `former-urls.json` maps the ones that moved
+(`bun docs/scripts/sync-former-urls.mjs`). After `vite build`,
+`scripts/write-redirects.mjs` writes a redirect page with a meta refresh and a
+canonical link at each former address; `tests/redirects.test.mjs` checks that
+every 0.24 page resolves to a page of the build.
+
 ## API reference
 
 `/api/` documents the public API of every NuGet and npm library package in

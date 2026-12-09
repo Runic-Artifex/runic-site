@@ -11,3 +11,5 @@ static
 sources/sdk
 sources/api
 tools/ApiExtractor.Fixture/expected.json
+sources/redirects
+sources/rename
