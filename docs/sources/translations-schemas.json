@@ -1,9 +1,9 @@
 {
-  "repository": "Runic-Artifex/runic-translations-sdk",
-  "revision": "5db91665edaa0607551805c2708e007a95063551",
-  "archiveUrl": "https://github.com/Runic-Artifex/runic-translations-sdk/archive/5db91665edaa0607551805c2708e007a95063551.tar.gz",
+  "repository": "Runic-Artifex/translations",
+  "revision": "8a7edba59828ac8c360ef1fec51b5d6f9836691a",
+  "archiveUrl": "https://github.com/Runic-Artifex/translations/archive/8a7edba59828ac8c360ef1fec51b5d6f9836691a.tar.gz",
   "sourcePath": "specs/translations/schemas",
-  "contentDigest": "sha256:ac4e6bb740776437eb9931323576e1e73132d0d756409234804444d0518fb93b",
+  "contentDigest": "sha256:bc858c483580a396e986f937910e40a3560ae335966be74a7fbac52aa851b4ad",
   "retained": [
     {
       "name": "editor-state-v1.schema.json",
