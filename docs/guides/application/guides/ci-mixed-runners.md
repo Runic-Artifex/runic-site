@@ -9,9 +9,9 @@ build, and the publish stops when the bundle was built from other ViewModels.
 
 The
 [split CI example](https://github.com/Runic-Artifex/sdk/tree/v0.25.0/examples/split-ci)
-in rax-sdk is a complete repository with this setup: a Runic Desktop
+in the sdk repository is a complete repository with this setup: a Runic Desktop
 application, its headless tests, one workflow for GitHub Actions and Gitea
-Actions, and one for Forgejo Actions. rax-sdk runs it against its packed
+Actions, and one for Forgejo Actions. The SDK's CI runs it against its packed
 packages on every package pull request. The workflow excerpts below are from
 that example.
 

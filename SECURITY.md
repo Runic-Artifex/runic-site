@@ -23,10 +23,10 @@ both built from `main`.
 This repository covers the two static sites, their build scripts and the
 published Translations schema mirror under `runic-artifex.eu/schemas/`. Report
 vulnerabilities in the Runic packages and tools to their own repositories:
-[rax-sdk](https://github.com/Runic-Artifex/sdk/security),
-[rax-cli-sdk](https://github.com/Runic-Artifex/command-line/security) and
-[rax-translations-sdk](https://github.com/Runic-Artifex/translations/security).
-The schemas themselves are owned by rax-translations-sdk.
+[sdk](https://github.com/Runic-Artifex/sdk/security),
+[command-line](https://github.com/Runic-Artifex/command-line/security) and
+[translations](https://github.com/Runic-Artifex/translations/security).
+The schemas themselves are owned by the translations repository.
 
 The required `verify` workflow runs `bun audit --audit-level=high` for the
 marketing site on every pull request and push to `main`. The documentation

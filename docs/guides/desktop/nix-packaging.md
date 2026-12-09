@@ -38,7 +38,7 @@ the .NET 10 SDK, Node, pnpm and Bun from nixpkgs; its arguments follow `--`, as
 they do for `dnx RunicArtifex.Create`:
 
 ```sh docs-test=skip:release-tag-pin
-nix run github:Runic-Artifex/sdk/v0.24.0#create -- MyApp --frontend react --nix
+nix run github:Runic-Artifex/sdk/v0.25.0#create -- MyApp --frontend react --nix
 cd MyApp
 git init && git add -A
 nix develop              # the .NET SDK, Node and the package manager, from the new flake
@@ -64,19 +64,19 @@ files and URLs the desktop opens (`%U`); see
 
 ## A flake for an existing application
 
-Every function of `rax-sdk.lib` takes the consumer's nixpkgs first. Pin the
+Every function of `runic-artifex-sdk.lib` takes the consumer's nixpkgs first. Pin the
 SDK input to the release your packages use:
 
 ```nix docs-test=skip:release-tag-pin
 inputs = {
   nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-  rax-sdk = {
-    url = "github:Runic-Artifex/sdk/v0.24.0";
+  runic-artifex-sdk = {
+    url = "github:Runic-Artifex/sdk/v0.25.0";
     inputs.nixpkgs.follows = "nixpkgs";
   };
 };
 ...
-packages.x86_64-linux.default = rax-sdk.lib.buildRunicArtifexApplication pkgs {
+packages.x86_64-linux.default = runic-artifex-sdk.lib.buildRunicArtifexApplication pkgs {
   pname = "my-app";
   version = "1.0.0";
   src = ./.;

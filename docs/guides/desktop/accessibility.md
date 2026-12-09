@@ -31,7 +31,7 @@ for the details.
 
 A message that appears without moving focus, such as "Saved" or an error, is
 an `aria-live` region or `role="status"` on the web. WebKitGTK sends no event
-for it, so Orca stays silent ([rax-sdk #318](https://github.com/Runic-Artifex/sdk/issues/318)).
+for it, so Orca stays silent ([sdk#318](https://github.com/Runic-Artifex/sdk/issues/318)).
 Ask the screen reader from the backend instead; every embedded window offers it:
 
 ```csharp docs-test=skip:illustrative-fragment
@@ -66,7 +66,7 @@ screen readers; see [menus](../desktop-services.md#menus).
   styles) is not a list for Orca. Add `role="list"`.
 - A list item whose only content is a button can crash the page when Orca
   focuses the button
-  ([rax-sdk #342](https://github.com/Runic-Artifex/sdk/issues/342)).
+  ([sdk#342](https://github.com/Runic-Artifex/sdk/issues/342)).
   Give such items `display: contents` and `aria-setsize`/`aria-posinset`:
 
   ```html docs-test=skip:illustrative-fragment
@@ -85,7 +85,7 @@ screen readers; see [menus](../desktop-services.md#menus).
   the content.
 - With GTK 4, start Orca before the application: a page whose web process
   started before the screen reader reports no value, selection or focus changes
-  ([rax-sdk #395](https://github.com/Runic-Artifex/sdk/issues/395)).
+  ([sdk#395](https://github.com/Runic-Artifex/sdk/issues/395)).
 
 ## Range and spin controls
 
