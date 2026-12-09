@@ -11,15 +11,15 @@ construction, typed commands, property writes, and operation lifetimes. The
 browser opens and closes a presentation of each View it shows, so a content
 session can create and release its logical View as frontend routes change. Generated clients are framework-neutral;
 React, Vue, Svelte, Angular, and plain TypeScript use the same contract. They
-share one browser runtime, [`@runic-artifex/views`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/views/README.md),
+share one browser runtime, [`@runic-artifex/views`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/views/README.md),
 which also provides a mock Bridge for development without .NET. The
-[React](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/react/README.md) and
-[Vue](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/vue/README.md) packages, `useView` in
-[`@runic-artifex/svelte`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/svelte/README.md) and
-`injectView()` in [`@runic-artifex/angular`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/angular/README.md)
+[React](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/react/README.md) and
+[Vue](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/vue/README.md) packages, `useView` in
+[`@runic-artifex/svelte`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/svelte/README.md) and
+`injectView()` in [`@runic-artifex/angular`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/angular/README.md)
 connect and dispose clients with component lifetimes. Since SDK `0.11.0`, a
 SvelteKit frontend uses `@runic-artifex/svelte` with
-[`@runic-artifex/sveltekit`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/sveltekit/README.md),
+[`@runic-artifex/sveltekit`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/sveltekit/README.md),
 which prerenders its pages for the Window.
 
 Start with [getting started](getting-started/README.md), follow
@@ -27,11 +27,11 @@ Start with [getting started](getting-started/README.md), follow
 [add Runic to an existing app](existing-app.md). Existing WPF applications can
 [adopt Runic incrementally](migrations/wpf-incremental.md), keeping their shell
 and models while adding native navigation and optional embedded web Views. The
-[first Window](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/examples/first-window/README.md) is the smallest example; then read the
-[CommunityToolkit Notes](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/examples/notes-view-first/README.md) and
-[Reactive Notes](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/examples/notes-reactive-views/README.md) examples. The
+[first Window](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/examples/first-window/README.md) is the smallest example; then read the
+[CommunityToolkit Notes](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/examples/notes-view-first/README.md) and
+[Reactive Notes](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/examples/notes-reactive-views/README.md) examples. The
 package API and build properties are in the
-[`RunicArtifex.Application.Views` package guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md).
+[`RunicArtifex.Application.Views` package guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/README.md).
 The package is built from `packages/dotnet/RunicArtifex.Application.Views`, and its
 types are in the `RunicArtifex.Application.Views` namespace; the
 [reference](reference/README.md) lists every package with its source folder.
@@ -42,7 +42,7 @@ on another runner takes without Node.js; see
 ## Navigation and model context packages
 
 Since 0.7.0-preview.4, navigation and model contexts live in
-[`RunicArtifex.Navigation`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Navigation/README.md).
+[`RunicArtifex.Navigation`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Navigation/README.md).
 It can be used independently of Views; `RunicArtifex.Application.Views` references it
 transitively. Add `using RunicArtifex.Navigation;` for `RaxNavigator`, regions,
 `IRaxModelContext`, `RaxModelContext` and `RaxModelContextRegistry`, then
@@ -55,7 +55,7 @@ scheduling helpers, `AddRaxReactiveModelContext()` and
 `using RunicArtifex.Application.Views.ReactiveUI;` for them.
 [Pages and navigation](guides/pages-and-navigation.md) and
 [ViewModel state and threads](guides/model-context.md) show both in use. The
-[preview.4 migration tables](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/eng/release/notes/0.7.0-preview.4.md)
+[preview.4 migration tables](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/release/notes/0.7.0-preview.4.md)
 list the moved types.
 
 ## Upgrading generated clients
@@ -103,9 +103,9 @@ together, and add `@runic-artifex/views` to the frontend's dependencies.
   [forms and validation](guides/forms-and-validation.md).
 
 The
-[0.13.0 release notes](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/eng/release/notes/0.13.0.md#upgrading)
+[0.13.0 release notes](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/release/notes/0.13.0.md#upgrading)
 list everything to check when upgrading, and the
-[migration guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/migration-1.0.md#from-012-to-013)
+[migration guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/migration-1.0.md#from-012-to-013)
 has before and after tables.
 
 ## Upgrading from 0.13 to 0.14
@@ -178,9 +178,9 @@ change: the new features are negotiated in `hello`, so a `0.13` page and a
   older than 10.0.403 or a Bun older than 1.4.4.
 
 The
-[0.14.0 release notes](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/eng/release/notes/0.14.0.md#upgrading)
+[0.14.0 release notes](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/release/notes/0.14.0.md#upgrading)
 list everything to check, and the
-[migration guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/migration-1.0.md#from-013-to-014)
+[migration guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/migration-1.0.md#from-013-to-014)
 has before and after tables for each area, including tests, Windows, Nix and
 the CLI tools.
 
@@ -189,7 +189,7 @@ the CLI tools.
 Update every Runic NuGet and npm package to `0.15.1` together
 (`RunicArtifex.Application.Views.CsWebUi` to `0.15.1-preview.1`) and rebuild, so the
 generated clients, bridges and mocks regenerate. `0.15.1` is `0.15.0` with
-[one fix](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/eng/release/notes/0.15.1.md):
+[one fix](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/release/notes/0.15.1.md):
 a Svelte `$effect` that reads only `client`, `error` or `pending` from
 `useView` no longer runs again with every state. Views protocol 4 does not
 change: the new features `presentation-epoch/1` and `presented/1` are
@@ -278,9 +278,9 @@ behave as in `0.14`. Check these if they apply:
   Code that awaited it and then read `title.error` still works.
 
 The
-[0.15.0 release notes](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/eng/release/notes/0.15.0.md#upgrading)
+[0.15.0 release notes](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/release/notes/0.15.0.md#upgrading)
 list everything to check, and the
-[migration guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/migration-1.0.md#from-014-to-015)
+[migration guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/migration-1.0.md#from-014-to-015)
 has before and after tables for each area, including the native server's
 library version and Nix.
 
@@ -382,9 +382,9 @@ fake file dialog of your own becomes
 and [page errors in .NET logs](../desktop/crash-reporting.md#page-errors-in-net-logs).
 
 The
-[0.16.0 release notes](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/eng/release/notes/0.16.0.md#upgrading)
+[0.16.0 release notes](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/release/notes/0.16.0.md#upgrading)
 list everything to check, and the
-[migration guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/migration-1.0.md#from-015-to-016)
+[migration guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/migration-1.0.md#from-015-to-016)
 has before and after tables for each area, including tests.
 
 ## Upgrading from 0.16 to 0.17
@@ -433,9 +433,9 @@ owner-less file dialogs for CS-WebUI, and, experimental,
 [hosted applications](../desktop/hosted-applications.md).
 
 The
-[0.17.0 release notes](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/eng/release/notes/0.17.0.md#upgrading-from-016)
+[0.17.0 release notes](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/release/notes/0.17.0.md#upgrading-from-016)
 list everything to check, and the
-[migration guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/migration-1.0.md#from-016-to-017)
+[migration guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/migration-1.0.md#from-016-to-017)
 collects them.
 
 ## Upgrading from 0.17 to 0.18
@@ -479,16 +479,16 @@ these if they apply:
 New in `0.18.0`, experimental under `RAXDESK103`: a host can show a guest
 application's Window in a region of its own page (region mode), or a guest's
 Views as a component in its document (trusted component mode); see the SDK's
-[hosted regions guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/hosted-regions.md).
+[hosted regions guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/hosted-regions.md).
 An elevated host can host an elevated guest of the same user. Stable: exact
 window bounds and a run-time minimum size (`DesktopWindow.SetBoundsAsync`,
 `SetMinimumSizeAsync`, `DesktopWindowState.Bounds`), and Runic's own page text
 in German.
 
 The
-[0.18.0 release notes](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/eng/release/notes/0.18.0.md#upgrading-from-017)
+[0.18.0 release notes](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/release/notes/0.18.0.md#upgrading-from-017)
 list everything to check, and the
-[migration guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/migration-1.0.md#from-017-to-018)
+[migration guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/migration-1.0.md#from-017-to-018)
 collects them.
 
 ## Upgrading from 0.18 to 0.19
@@ -534,7 +534,7 @@ Check these if they apply:
 
 New in `0.19.0`, experimental: a **side panel** beside the window's page, by
 which the window grows (`OpenSidePanelAsync`, `RAXDESK104`; see the SDK's
-[side panel guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/side-panel.md)),
+[side panel guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/side-panel.md)),
 a **close drain** that keeps a Window open until its accepted work has finished,
 also at shutdown (`RaxWindowOptions.CloseDrain`, `[RaxOperationClose]`,
 `RAXDESK105`), and an
@@ -547,9 +547,9 @@ opened itself (`DesktopPlatformServices.AttachWindowServices`), and
 about 24 KiB per bridged ViewModel instead of about 118 KiB.
 
 The
-[0.19.0 release notes](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/eng/release/notes/0.19.0.md#upgrading-from-018)
+[0.19.0 release notes](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/release/notes/0.19.0.md#upgrading-from-018)
 list everything to check, and the
-[migration guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/migration-1.0.md#from-018-to-019)
+[migration guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/migration-1.0.md#from-018-to-019)
 collects them.
 
 ## Upgrading from 0.19 to 0.20
@@ -610,9 +610,9 @@ the Angular Package Format, and an Angular guest can be shown in trusted
 component mode (experimental, `RAXDESK103`).
 
 The
-[0.20.0 release notes](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/eng/release/notes/0.20.0.md#upgrading-from-019)
+[0.20.0 release notes](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/release/notes/0.20.0.md#upgrading-from-019)
 list everything to check, and the
-[migration guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/migration-1.0.md#from-019-to-020)
+[migration guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/migration-1.0.md#from-019-to-020)
 collects them.
 
 ## Upgrading from 0.20 to 0.21
@@ -701,7 +701,7 @@ React DevTools and Vue DevTools, and custom object formatters; see
 `injectTextLocale()` and the field types in `@runic-artifex/angular`.
 
 The
-[0.21.0 release notes](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/eng/release/notes/0.21.0.md#upgrading-from-020)
+[0.21.0 release notes](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/release/notes/0.21.0.md#upgrading-from-020)
 list every change.
 
 ## Upgrading from 0.21 to 0.22
@@ -805,9 +805,9 @@ Edge fallback windows under a compatibility layer, and the Linux CDP adapter's
 stops after a reload or restart.
 
 The
-[0.22.0 release notes](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/eng/release/notes/0.22.0.md#upgrading-from-021)
+[0.22.0 release notes](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/release/notes/0.22.0.md#upgrading-from-021)
 list every change, and the
-[migration guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/migration-1.0.md#from-021-to-022)
+[migration guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/migration-1.0.md#from-021-to-022)
 collects them.
 
 ## Upgrading from 0.22 to 0.23
@@ -838,7 +838,7 @@ before 1.0 and removes what 0.22 deprecated. Check these if they apply:
   `RaxBridgeJsonIgnoreAttribute`, `IBridgeArguments`,
   `RaxReactiveSchedulerProvider` and `INativePickerOwner`. Code that still
   names one fails with `CS0246` instead of `CS0619`; the
-  [migration guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/migration-1.0.md#removed-types)
+  [migration guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/migration-1.0.md#removed-types)
   names the replacements.
 - **Removed: vite-plugin-rax's reader of the 0.20 source-map name**
   `rax-bridge-sources/1`. Only a 0.20 generator writes it; rebuilding with
@@ -932,12 +932,12 @@ New in `0.23.0`:
   WPF window ([screen-reader announcements](../desktop-services.md#screen-reader-announcements)).
   0.23 also hardens the development tools and the new spelling package; see
   the
-  [security guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/security.md#development-server).
+  [security guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/security.md#development-server).
 
 The
-[0.23.0 release notes](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/eng/release/notes/0.23.0.md#upgrading-from-022)
+[0.23.0 release notes](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/release/notes/0.23.0.md#upgrading-from-022)
 list every change, and the
-[migration guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/migration-1.0.md#from-022-to-023)
+[migration guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/migration-1.0.md#from-022-to-023)
 collects them.
 
 ## Upgrading from 0.23 to 0.24
@@ -1011,28 +1011,28 @@ New in `0.24.0`:
   `dotnet new rax-app --library MyApp.Core` creates an application and a
   client library in one solution (not with `--translations` or `--nix` yet).
   See
-  [share ViewModels and their clients through a library](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#share-viewmodels-and-their-clients-through-a-library)
+  [share ViewModels and their clients through a library](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/README.md#share-viewmodels-and-their-clients-through-a-library)
   and
-  [a solution with a library](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/tools/Runic.Application.Templates/README.md#a-solution-with-a-library).
+  [a solution with a library](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/tools/RunicArtifex.Application.Templates/README.md#a-solution-with-a-library).
 - **Split CI.** A build on Linux writes a web bundle (`rax.web-bundle/1`)
   with every project's page and View fingerprints, and a build on Windows or
   macOS publishes from it with neither Node.js nor Bun, failing with
   `RAXBRIDGE094` when its own Views no longer match. `dotnet rax bundle`
   writes and checks a bundle, and `dotnet rax package --frontend-bundle`
   publishes from one;
-  [`examples/split-ci`](https://github.com/Runic-Artifex/runic-sdk/tree/v0.24.0/examples/split-ci)
+  [`examples/split-ci`](https://github.com/Runic-Artifex/sdk/tree/v0.25.0/examples/split-ci)
   shows the workflow for GitHub, Gitea and Forgejo Actions.
 - **For application code:** a field that writes when it loses focus
   (`commit: "change"`, [when fields write](guides/forms-and-validation.md#when-fields-write));
   command handles that a View makes on demand (`injectCommands`,
   `useCommands`,
-  [command handles](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/views/README.md#command-handles));
+  [command handles](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/views/README.md#command-handles));
   an interaction answered from the component's own template
   (`injectInteraction`, `useInteraction`,
   [prompts](samples/prompts.md#ask-the-page-and-await-its-answer)); explicit
   publication, where a ViewModel publishes only the members marked
   `[RaxInclude]`
-  ([which members are published](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#which-members-are-published));
+  ([which members are published](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/README.md#which-members-are-published));
   and hosted regions that tell a slow guest from a failed one (experimental,
   [hosted regions](../desktop/hosted-regions.md#show-a-guests-window-in-a-region)).
 - **For development:** `dotnet rax dev` and the IDEs start the Window with
@@ -1045,7 +1045,7 @@ New in `0.24.0`:
   with one language-neutral conformance driver.
 
 The
-[0.24.0 release notes](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/eng/release/notes/0.24.0.md#upgrading-from-023)
+[0.24.0 release notes](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/release/notes/0.24.0.md#upgrading-from-023)
 list every change, including the fixes, and the
-[migration guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/migration-1.0.md#from-023-to-024)
+[migration guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/migration-1.0.md#from-023-to-024)
 collects them.

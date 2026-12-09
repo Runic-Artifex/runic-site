@@ -10,19 +10,19 @@ something fails without one.
 
 | Prefix                                      | Reported by                                                                                                                               | Reference                                                                                                                                |
 | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `RAXBRIDGE`                               | The bridge code generator and the Views build targets, during `dotnet build`; since SDK `0.20.0` also the Views analyzers, while you type | [SDK diagnostics](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/diagnostics.md#bridge-code-generator)                     |
-| `RAXTOOL`, `RAXDEV`, `RAXSIZE`, `RAXPKG` | `dotnet rax` commands, such as `dev`, `doctor`, `size` and `package`                                                                    | [SDK diagnostics](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/diagnostics.md#dotnet-runic)                              |
-| `RAS`                                       | The asset packer and the RunicArtifex.Assets build targets                                                                                       | [SDK diagnostics](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/diagnostics.md#asset-packer)                              |
-| `RAXDESK`                                 | The Runic Desktop build targets                                                                                                           | [SDK diagnostics](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/diagnostics.md#runic-desktop-build)                       |
-| `RAXCREATE`                                   | `dnx RunicArtifex.Create`                                                                                                                        | [SDK diagnostics](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/diagnostics.md#runiccreate)                               |
-| `RAXPA`, `RAXEL`                        | The privileged-action build targets of RunicArtifex.Platform and its platform packages                                                           | [SDK diagnostics](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/diagnostics.md#privileged-actions)                        |
-| `RAXPLAT`                                 | The RunicArtifex.Platform analyzers, such as the swapped menu item strings of `RAXPLAT001`, while you type and in a build                      | [SDK diagnostics](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/diagnostics.md#runicplatform-analyzers)                   |
-| `RAXNAV`                                  | The RunicArtifex.Navigation ReactiveUI build targets                                                                                             | [SDK diagnostics](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/diagnostics.md#navigation-reactiveui-build)               |
-| `RAXDBUS`                                 | The D-Bus source generator                                                                                                                | [SDK diagnostics](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/diagnostics.md#d-bus-source-generator)                    |
-| `RAXVITE`                                    | `@runic-artifex/vite-plugin-rax`                                                                                                        | [SDK diagnostics](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/diagnostics.md#vite-plugin)                               |
-| `RUNICDESK1xx`, `RAXASSETS`               | Retired experimental-API IDs, such as the native server's `RAXDESK102` until SDK `0.15.0`; remove their suppressions                    | [Experimental APIs](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/experimental.md)                                        |
-| `RAXCLI`                                      | Runic Command Line and any tool built on it, including `dotnet rax`                                                                     | [Command Line diagnostics](https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.15.0/docs/guides/command-line/diagnostics.md)          |
-| `RAXTR`                                       | The Translations compiler, in the build, the tool and the editors, and `rax-translations support`                                       | [Translations diagnostics](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.16.0/docs/guides/translations/diagnostics.md) |
+| `RAXBRIDGE`                               | The bridge code generator and the Views build targets, during `dotnet build`; since SDK `0.20.0` also the Views analyzers, while you type | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#bridge-code-generator)                     |
+| `RAXTOOL`, `RAXDEV`, `RAXSIZE`, `RAXPKG` | `dotnet rax` commands, such as `dev`, `doctor`, `size` and `package`                                                                    | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#dotnet-rax)                              |
+| `RAS`                                       | The asset packer and the RunicArtifex.Assets build targets                                                                                       | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#asset-packer)                              |
+| `RAXDESK`                                 | The Runic Desktop build targets                                                                                                           | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#runic-artifex-desktop-build)                       |
+| `RAXCREATE`                                   | `dnx RunicArtifex.Create`                                                                                                                        | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#runicartifexcreate)                               |
+| `RAXPA`, `RAXEL`                        | The privileged-action build targets of RunicArtifex.Platform and its platform packages                                                           | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#privileged-actions)                        |
+| `RAXPLAT`                                 | The RunicArtifex.Platform analyzers, such as the swapped menu item strings of `RAXPLAT001`, while you type and in a build                      | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#runicartifexplatform-analyzers)                   |
+| `RAXNAV`                                  | The RunicArtifex.Navigation ReactiveUI build targets                                                                                             | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#navigation-reactiveui-build)               |
+| `RAXDBUS`                                 | The D-Bus source generator                                                                                                                | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#d-bus-source-generator)                    |
+| `RAXVITE`                                    | `@runic-artifex/vite-plugin-rax`                                                                                                        | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#vite-plugin)                               |
+| `RUNICDESK1xx`, `RAXASSETS`               | Retired experimental-API IDs, such as the native server's `RAXDESK102` until SDK `0.15.0`; remove their suppressions                    | [Experimental APIs](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/experimental.md)                                        |
+| `RAXCLI`                                      | Runic Command Line and any tool built on it, including `dotnet rax`                                                                     | [Command Line diagnostics](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/docs/guides/command-line/diagnostics.md)          |
+| `RAXTR`                                       | The Translations compiler, in the build, the tool and the editors, and `rax-translations support`                                       | [Translations diagnostics](https://github.com/Runic-Artifex/translations/blob/v0.17.0/docs/guides/translations/diagnostics.md) |
 
 The links above are for SDK `0.24.0`, Command Line `0.15.0`
 and Translations `0.16.0`. For another release, change the tag in the
@@ -95,7 +95,7 @@ diagnostics list them.
   `rax-cswebui.js` kept outside the web content, and reload open pages. An
   operation started under `0.12` and recovered after the upgrade is `unknown`.
   See the
-  [migration guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/migration-1.0.md#from-012-to-013).
+  [migration guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/migration-1.0.md#from-012-to-013).
 - **A script sees exit code 1 where it expected 2.** Since SDK `0.14.0` the
   SDK tools run on Runic Command Line `0.11.0`: a failure on what a command
   found, such as a missing project (`RAXDEV1002`), exits 1, and 2 means that
@@ -129,7 +129,7 @@ diagnostics list them.
 - **A build fails with `CS0619` naming a replacement.** Since SDK `0.14.0`,
   types removed in 0.9 or 0.13 fail with an error that names their
   replacement; see the
-  [migration guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/migration-1.0.md#removed-types).
+  [migration guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/migration-1.0.md#removed-types).
 - **A Runic Desktop build fails with `RAXDESK004` after updating to SDK
   `0.15.0`.** `RunicArtifex.Desktop` no longer carries a presentation server or
   references ASP.NET Core. Add `RunicArtifex.Desktop.NativeServer` or, for an
@@ -215,7 +215,7 @@ diagnostics list them.
   `RAXBRIDGE060` (a query collection), `RAXBRIDGE065` (a `RaxBlob`
   command input; take a `RaxUpload`) and `RAXBRIDGE070`/`071` (region
   collections). See the
-  [SDK diagnostics](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/diagnostics.md#runicbridge035).
+  [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#raxbridge035).
 - **The page loads but its Views never connect after updating to SDK
   `0.23.0`, and the build warns `RAXBRIDGE019`.** The page loads
   `rax-desktop-views.js` or `rax-cswebui.js`, which 0.23 removed. Load
@@ -227,7 +227,7 @@ diagnostics list them.
 - **`CS0246` for `RaxBridgeJsonIgnoreAttribute`, `IBridgeArguments`,
   `RaxReactiveSchedulerProvider` or another type removed in 0.9 or 0.13.**
   0.23 removed their error tombstones; the
-  [migration guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/migration-1.0.md#removed-types)
+  [migration guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/migration-1.0.md#removed-types)
   names the replacements.
 - **`RAXICON001` to `RAXICON003`.** Since 0.23 the build derives the
   Windows and macOS icons from `icons/icon.png`; replace an icon that is not a
@@ -322,7 +322,7 @@ type>`. Accept it, or use `RaxServeOnlyApplication.Urls`; see
   needs `raxDevSessionProxy()` in its `proxyConfig`, and a SvelteKit
   frontend uses `runic({ html: false })` (since SDK `0.14.0`; `raxDevSession()`
   before, which SDK `0.15.0` removed). See
-  [`RAXDEV1007`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/diagnostics.md#rappdev1007).
+  [`RAXDEV1007`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#raxdev1007).
 - **A page fails in the published application but works in `dev`.** Since SDK
   `0.11.0`, new projects send a Content-Security-Policy without
   `'unsafe-eval'` outside `Development`
@@ -394,11 +394,11 @@ machine with only a newer .NET SDK builds the application.
 - Guides with their own troubleshooting sections:
   [embed and serve assets](assets/README.md#troubleshooting) and the
   [Translations .NET quick start](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.15.1/docs/guides/translations/quickstart-dotnet.md#troubleshooting).
-- The [0.13.0 release notes](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/eng/release/notes/0.13.0.md#upgrading)
+- The [0.13.0 release notes](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/release/notes/0.13.0.md#upgrading)
   list the steps for upgrading from 0.12, the
-  [migration guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/migration-1.0.md#from-012-to-013)
+  [migration guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/migration-1.0.md#from-012-to-013)
   has before and after tables, and the
-  [0.12.1 release notes](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/eng/release/notes/0.12.1.md#what-to-update)
+  [0.12.1 release notes](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/release/notes/0.12.1.md#what-to-update)
   the .NET, Node and Bun versions of the security patch.
 - [Debugging an application](application/guides/debugging.md) covers the
   .NET debugger, the browser's developer tools, the dock and Runic Inspect,

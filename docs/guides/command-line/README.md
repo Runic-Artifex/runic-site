@@ -44,7 +44,7 @@ dotnet add package RunicArtifex.CommandLine --version 0.16.0
 ```
 
 Replace `Program.cs` with this program. It is the maintained
-[`hello-world/Program.cs`](https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.15.0/examples/command-line/hello-world/Program.cs)
+[`hello-world/Program.cs`](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/examples/command-line/hello-world/Program.cs)
 example:
 
 ```csharp docs-test=skip:cli-repository
@@ -116,7 +116,7 @@ Input is checked in two places:
   `[Command]` method it cannot use, for example a parameter without
   `[Argument]`, `[Option]` or `[FromServices]`. The command is skipped until you
   fix the error. Each ID is explained in
-  [source generator diagnostics](https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.15.0/docs/guides/command-line/diagnostics.md).
+  [source generator diagnostics](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/docs/guides/command-line/diagnostics.md).
 - **At run time.** Unknown options, missing required values, values outside
   `Minimum`/`Maximum`, `Choices`, `MustExist` paths and `Requires` or
   `ConflictsWith` rules fail before the method runs. The error names the
@@ -153,7 +153,7 @@ the English text.
 An option can fall back to an environment variable. An explicit argument wins
 over the environment, which wins over the C# default. This command comes from
 the release's
-[command tree example](https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.15.0/examples/command-line/Program.cs):
+[command tree example](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/examples/command-line/Program.cs):
 
 ```csharp docs-test=skip:cli-repository
 [Command("config show", Description = "Show the chosen environment.")]
@@ -190,7 +190,7 @@ stands for a literal leading `@`. In PowerShell, quote the argument
 itself). Help lists `@<file>`, and the generated completions complete a file
 name after `@`. `CommandLineHostingAdapter.Classify` expands the files too.
 See
-[read arguments from response files](https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.15.0/packages/dotnet/Runic.CommandLine/README.md#read-arguments-from-response-files).
+[read arguments from response files](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/packages/dotnet/RunicArtifex.CommandLine/README.md#read-arguments-from-response-files).
 
 ## Output for people and for scripts
 
@@ -207,7 +207,7 @@ Give that context camelCase property names, for example with
 `[JsonSourceGenerationOptions(JsonSerializerDefaults.Web)]`; otherwise the
 generator warns with `RAXCLI9044`, because the payload would keep the C#
 property names inside the camelCase envelope. The
-[protocol specification](https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.15.0/specs/command-line/protocol/README.md)
+[protocol specification](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/specs/command-line/protocol/README.md)
 describes every field.
 
 `builder.Present<T>(path, …)` changes the human output of a command's result.
@@ -265,7 +265,7 @@ categories to other nonzero codes.
 Command Line 0.8.0 changed these codes and renamed the output selector from
 `--output` to `--format`; a catalog keeps the old spelling as a hidden alias
 with `OutputSelector("--format", "--output")`. See the
-[0.8.0 upgrade table](https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.15.0/eng/release/notes/0.8.0.md#upgrading).
+[0.8.0 upgrade table](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/eng/release/notes/0.8.0.md#upgrading).
 
 ## Styled output with Spectre
 
@@ -294,9 +294,9 @@ the UI, and `decision.SuggestedCommand` names the command. Call
 `adapter.WriteSuggestionAsync(decision)` before opening the UI to write the
 standalone "Did you mean 'list'?" line to standard error. This is new in
 `0.6.0-preview.5`. The
-[hosted example](https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.15.0/examples/command-line/HostedExample.cs)
+[hosted example](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/examples/command-line/HostedExample.cs)
 shows the full flow, and
-[adding a CLI to a WPF application](https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.15.0/docs/guides/command-line/wpf.md)
+[adding a CLI to a WPF application](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/docs/guides/command-line/wpf.md)
 applies it to a desktop app.
 
 A Runic Desktop host must start on the main thread before any `await`, so a
@@ -333,9 +333,9 @@ internal static class WindowCommands
 ```
 
 Capture values such as `settings`, not the command's scoped services.
-See [from a command line](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views.Desktop/README.md#from-a-command-line)
+See [from a command line](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views.Desktop/README.md#from-a-command-line)
 and
-[start a UI host on the main thread](https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.15.0/packages/dotnet/Runic.CommandLine/README.md#start-a-ui-host-on-the-main-thread).
+[start a UI host on the main thread](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/packages/dotnet/RunicArtifex.CommandLine/README.md#start-a-ui-host-on-the-main-thread).
 
 ## Translate a CLI
 
@@ -450,7 +450,7 @@ command names, option spellings, codes and `messageKey` values never change.
   `TranslationContextBuilder` to resolve in the invocation's culture and to
   add languages with overlays, such as French packs. A message name is the key with each hyphen removed and the
   next letter capitalized: `help.show-help` is `help.showHelp`. The
-  [framework text keys](https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.15.0/docs/guides/command-line/text-keys.md)
+  [framework text keys](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/docs/guides/command-line/text-keys.md)
   list every key and its arguments.
 - **`CommandScopes`.** `CommandScopes.FromServices` makes application-owned
   objects available to `[FromServices]` parameters without a
@@ -479,7 +479,7 @@ error; an override file in `translations/overrides/rax-command-line/` adds
 that locale.
 
 The
-[`RunicArtifex.Translations.CommandLine` README](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.16.0/packages/dotnet/Runic.Translations.CommandLine/README.md)
+[`RunicArtifex.Translations.CommandLine` README](https://github.com/Runic-Artifex/translations/blob/v0.17.0/packages/dotnet/RunicArtifex.Translations.CommandLine/README.md)
 describes the resolver in full.
 
 ## New in 0.15.0
@@ -547,7 +547,7 @@ Nothing is removed. Check:
   `RunicArtifex.Tool`, `RunicArtifex.Create` and the `RunicArtifex.Assets` packer.
 
 The
-[0.15.0 release notes](https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.15.0/eng/release/notes/0.15.0.md#upgrading-from-014)
+[0.15.0 release notes](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/eng/release/notes/0.15.0.md#upgrading-from-014)
 list every change.
 
 ## New in 0.14.0

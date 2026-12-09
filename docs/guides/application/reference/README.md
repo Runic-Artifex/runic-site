@@ -3,29 +3,29 @@
 Each package ID is also its namespace and source folder name. Before
 0.7.0-preview.7 the Application packages had shorter IDs, such as
 `RunicArtifex.Application` and `RunicArtifex.Application.Desktop`; the
-[rename table](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#moved-and-renamed-since-070-preview6)
+[rename table](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/README.md#moved-and-renamed-since-070-preview6)
 lists them. Independent navigation packages use `RunicArtifex.Navigation`.
 
 | Package                                                                                                                                                                        | Source folder                                                 | Namespace                                     |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------- | --------------------------------------------- |
-| [`RunicArtifex.Application.Views`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md)                                         | `packages/dotnet/RunicArtifex.Application.Views`                     | `RunicArtifex.Application.Views`                     |
-| [`RunicArtifex.Application.Views.CsWebUi`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views.CsWebUi/README.md)                         | `packages/dotnet/RunicArtifex.Application.Views.CsWebUi`             | `RunicArtifex.Application.Views.CsWebUi`             |
-| [`RunicArtifex.Application.Views.Desktop`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views.Desktop/README.md)                         | `packages/dotnet/RunicArtifex.Application.Views.Desktop`             | `RunicArtifex.Application.Views.Desktop`             |
-| [`RunicArtifex.Application.Views.ReactiveUI`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views.ReactiveUI/README.md)                   | `packages/dotnet/RunicArtifex.Application.Views.ReactiveUI`          | `RunicArtifex.Application.Views.ReactiveUI`          |
-| [`RunicArtifex.Application.Views.ReactiveUI.Reactive`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views.ReactiveUI.Reactive/README.md) | `packages/dotnet/RunicArtifex.Application.Views.ReactiveUI.Reactive` | `RunicArtifex.Application.Views.ReactiveUI.Reactive` |
-| [`RunicArtifex.Application.Testing`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Testing/README.md)                                     | `packages/dotnet/RunicArtifex.Application.Testing`                   | `RunicArtifex.Application.Testing`                   |
-| [`RunicArtifex.Application.Views.Wpf`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views.Wpf/README.md)                                 | `packages/dotnet/RunicArtifex.Application.Views.Wpf`                 | `RunicArtifex.Application.Views.Wpf`                 |
-| [`RunicArtifex.Navigation`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Navigation/README.md)                                                       | `packages/dotnet/RunicArtifex.Navigation`                            | `RunicArtifex.Navigation`                            |
-| [`RunicArtifex.Navigation.Wpf`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Navigation.Wpf/README.md)                                               | `packages/dotnet/RunicArtifex.Navigation.Wpf`                        | `RunicArtifex.Navigation.Wpf`                        |
-| [`RunicArtifex.Navigation.ReactiveUI`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Navigation.ReactiveUI/README.md)                                 | `packages/dotnet/RunicArtifex.Navigation.ReactiveUI`                 | `RunicArtifex.Navigation.ReactiveUI`                 |
-| [`RunicArtifex.Navigation.ReactiveUI.Reactive`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Navigation.ReactiveUI.Reactive/README.md)               | `packages/dotnet/RunicArtifex.Navigation.ReactiveUI.Reactive`        | `RunicArtifex.Navigation.ReactiveUI.Reactive`        |
+| [`RunicArtifex.Application.Views`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/README.md)                                         | `packages/dotnet/RunicArtifex.Application.Views`                     | `RunicArtifex.Application.Views`                     |
+| [`RunicArtifex.Application.Views.CsWebUi`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views.CsWebUi/README.md)                         | `packages/dotnet/RunicArtifex.Application.Views.CsWebUi`             | `RunicArtifex.Application.Views.CsWebUi`             |
+| [`RunicArtifex.Application.Views.Desktop`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views.Desktop/README.md)                         | `packages/dotnet/RunicArtifex.Application.Views.Desktop`             | `RunicArtifex.Application.Views.Desktop`             |
+| [`RunicArtifex.Application.Views.ReactiveUI`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views.ReactiveUI/README.md)                   | `packages/dotnet/RunicArtifex.Application.Views.ReactiveUI`          | `RunicArtifex.Application.Views.ReactiveUI`          |
+| [`RunicArtifex.Application.Views.ReactiveUI.Reactive`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views.ReactiveUI.Reactive/README.md) | `packages/dotnet/RunicArtifex.Application.Views.ReactiveUI.Reactive` | `RunicArtifex.Application.Views.ReactiveUI.Reactive` |
+| [`RunicArtifex.Application.Testing`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Testing/README.md)                                     | `packages/dotnet/RunicArtifex.Application.Testing`                   | `RunicArtifex.Application.Testing`                   |
+| [`RunicArtifex.Application.Views.Wpf`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views.Wpf/README.md)                                 | `packages/dotnet/RunicArtifex.Application.Views.Wpf`                 | `RunicArtifex.Application.Views.Wpf`                 |
+| [`RunicArtifex.Navigation`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Navigation/README.md)                                                       | `packages/dotnet/RunicArtifex.Navigation`                            | `RunicArtifex.Navigation`                            |
+| [`RunicArtifex.Navigation.Wpf`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Navigation.Wpf/README.md)                                               | `packages/dotnet/RunicArtifex.Navigation.Wpf`                        | `RunicArtifex.Navigation.Wpf`                        |
+| [`RunicArtifex.Navigation.ReactiveUI`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Navigation.ReactiveUI/README.md)                                 | `packages/dotnet/RunicArtifex.Navigation.ReactiveUI`                 | `RunicArtifex.Navigation.ReactiveUI`                 |
+| [`RunicArtifex.Navigation.ReactiveUI.Reactive`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Navigation.ReactiveUI.Reactive/README.md)               | `packages/dotnet/RunicArtifex.Navigation.ReactiveUI.Reactive`        | `RunicArtifex.Navigation.ReactiveUI.Reactive`        |
 
 - [Incremental WPF migration](../migrations/wpf-incremental.md)
 - [ReactiveUI 26 capabilities and Avalonia comparison](reactiveui.md)
-- [Views build targets](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/build/Runic.Application.Views.targets), shipped in the `RunicArtifex.Application.Views` package
-- [`dotnet rax`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/tools/dotnet-runic/README.md) development and doctor commands
-- [`@runic-artifex/views`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/views/README.md): the shared browser runtime and mock Bridge for generated clients
-- [React package](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/react/README.md), [Vue package](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/vue/README.md), [Svelte package](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/svelte/README.md) and [Angular package](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/angular/README.md)
+- [Views build targets](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/build/RunicArtifex.Application.Views.targets), shipped in the `RunicArtifex.Application.Views` package
+- [`dotnet rax`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/tools/RunicArtifex.Tool/README.md) development and doctor commands
+- [`@runic-artifex/views`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/views/README.md): the shared browser runtime and mock Bridge for generated clients
+- [React package](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/react/README.md), [Vue package](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/vue/README.md), [Svelte package](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/svelte/README.md) and [Angular package](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/angular/README.md)
 
 The examples show complete Window composition, generated client use, browser
 mount lifecycle, and frontend integration.
@@ -51,7 +51,7 @@ The exclusion applies to unconditional `[JsonIgnore]` and
 ViewModel's DTO graph, including DTOs in another assembly. Conditional ignores
 remain included, and root ViewModel properties still use `[RaxIgnore]`. To
 keep ignored members on the wire, as before `0.9.0`, put the assembly-level
-[`RaxIncludeJsonIgnored`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#shared-dto-exclusions)
+[`RaxIncludeJsonIgnored`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/README.md#shared-dto-exclusions)
 in the assembly declaring the ViewModel. The former `RaxBridgeJsonIgnore`
 opt-in is now the default; delete it.
 
@@ -77,5 +77,5 @@ a recognized identity with `TryGet`. Failure data reports recovery state; it doe
 not make automatic retry safe.
 
 Follow the independent
-[Command Line guide](https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.15.0/packages/dotnet/Runic.CommandLine/README.md)
+[Command Line guide](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/packages/dotnet/RunicArtifex.CommandLine/README.md)
 for the owning contract and adoption instructions.
