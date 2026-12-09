@@ -426,7 +426,7 @@ test('product documentation areas link to their owning guides', async () => {
       'translations',
       `${github}translations/blob/main/docs/guides/translations/quickstart-dotnet.md`,
     ],
-    ['command-line', `${github}command-line/blob/v0.15.0/README.md`],
+    ['command-line', `${github}command-line/blob/v0.16.0/README.md`],
   ]) {
     const html = await render(`/products/${slug}`);
     assert.match(html, /id="guides"/);
