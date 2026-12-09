@@ -253,9 +253,9 @@ test('redirects the legacy Runic Application product slug', async () => {
   const html = await render('/products/runic-toolkit');
   assert.match(
     html,
-    /<meta http-equiv="refresh" content="0;url=\/products\/runic-application\/"/,
+    /<meta http-equiv="refresh" content="0;url=\/products\/application\/"/,
   );
-  assert.match(html, /href="[^"]*products\/runic-application\/?"/);
+  assert.match(html, /href="[^"]*products\/application\/?"/);
 });
 
 test('product pages use their own product glyph', async () => {
