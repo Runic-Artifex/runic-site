@@ -10,7 +10,7 @@ development tools.
 
 > Adapted from the SDK's
 > [tracing guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/tracing.md)
-> at SDK `0.24.0`.
+> at SDK `0.25.0`.
 
 Everything here is for development. The page side is in the development build
 of `@runic-artifex/views`, which `vite dev` resolves; a production build

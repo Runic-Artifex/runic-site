@@ -10,7 +10,7 @@ shows.
 > Since SDK `0.14.0`, every `rax-app` frontend has such a test. Every code
 > block is an excerpt of the `rax-app` template, of the
 > [Notes example](https://github.com/Runic-Artifex/sdk/tree/v0.25.0/examples/notes-view-first)
-> or of a package README, at SDK `0.24.0`.
+> or of a package README, at SDK `0.25.0`.
 
 ## The template's test
 

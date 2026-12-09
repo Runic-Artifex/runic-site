@@ -1,8 +1,8 @@
 # Migrating Svelte translation imports
 
 Runic Translations now owns its Svelte integrations independently of the SDK.
-Use the published Translations `0.16.0` package family; its version does
-not need to match Application SDK `0.24.0`. Existing applications can
+Use the published Translations `0.17.0` package family; its version does
+not need to match Application SDK `0.25.0`. Existing applications can
 keep their current SDK release while migrating localization. See the
 [Translations SvelteKit quick start](https://github.com/Runic-Artifex/translations/blob/v0.17.0/docs/guides/translations/quickstart-sveltekit.md).
 

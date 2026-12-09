@@ -9,7 +9,7 @@ presents the same ViewModel.
 Each section pairs a WPF pattern with the Runic feature that replaces it: a
 minimal before and after, what behaves differently, and the package README
 section with the details. The examples are Angular; each section names the
-React, Vue and Svelte equivalent. This guide follows Application SDK `0.24.0`.
+React, Vue and Svelte equivalent. This guide follows Application SDK `0.25.0`.
 
 Three applications ported from WPF to Angular wrote their own version of each
 of these features, because nothing linked the WPF pattern to the Runic one.
