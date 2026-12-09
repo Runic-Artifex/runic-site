@@ -189,7 +189,7 @@ package, for build steps that run one:
 ```nix docs-test=readme:nix/README.md
 dotnetTools = {
   manifest = "MyApp/.config/dotnet-tools.json";
-  hashes."RunicArtifex.Translations.Tool" = "sha256-/sG0ngRIx6fh0LLQzBNvpCk6N1kYB1NYhhKpI6NjDPY=";
+  hashes."RunicArtifex.Translations.Tool" = "sha256-3hnqyktFvimKZrZBa8tFQaAg1Mn/rIVCmyiYCkqivLs=";
 };
 ```
 
@@ -268,7 +268,7 @@ that enchant finds. `spellingDictionaries` adds the share directories of the
 given packages to the wrapper's `XDG_DATA_DIRS`, ahead of the user's:
 
 ```nix docs-test=readme:nix/README.md
-rax-sdk.lib.buildRunicArtifexApplication pkgs {
+runic-artifex-sdk.lib.buildRunicArtifexApplication pkgs {
   # ...
   host = "desktop-gtk4";
   spellingDictionaries = with pkgs.hunspellDicts; [ de_CH en_US ];
@@ -291,7 +291,7 @@ for example for an application with a status icon:
 
 ```nix docs-test=readme:nix/README.md
 {
-  imports = [ rax-sdk.nixosModules.rax-applications ];
+  imports = [ runic-artifex-sdk.nixosModules.runic-artifex-applications ];
   programs.runic-artifex.applications.my-app = {
     package = my-app.packages.x86_64-linux.default;
     userService = {
@@ -314,7 +314,7 @@ single instance.
 Clang and zlib for NativeAOT, and the run-time environment of the chosen hosts:
 
 ```nix docs-test=readme:nix/README.md
-devShells.x86_64-linux.default = rax-sdk.lib.mkDevShell pkgs {
+devShells.x86_64-linux.default = runic-artifex-sdk.lib.mkDevShell pkgs {
   hosts = [ "desktop" ];
   packageManagers = [ "bun" ];
 };

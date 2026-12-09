@@ -42,7 +42,7 @@ injection container at the version the template uses:
 
 ```sh docs-test=commands
 dotnet add package RunicArtifex.Application.Views.ReactiveUI --version <VERSION>
-dotnet add package Microsoft.Extensions.DependencyInjection --version 10.0.14
+dotnet add package Microsoft.Extensions.DependencyInjection --version 10.0.15
 ```
 
 For CommunityToolkit.Mvvm ViewModels, add `CommunityToolkit.Mvvm` instead of

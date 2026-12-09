@@ -234,7 +234,7 @@ The template references what each choice needs. For the defaults:
 ```xml docs-test=template:RaxWindowApp.csproj
 <PackageReference Include="RunicArtifex.Application.Views.ReactiveUI" Version="<VERSION>" />
 <PackageReference Include="RunicArtifex.Application.Views.Desktop" Version="<VERSION>" />
-<!-- The server Runic Desktop serves the page from: the native server, without ASP.NET Core. RunicArtifex.Desktop.Kestrel
+<!-- The server Runic Artifex Desktop serves the page from: the native server, without ASP.NET Core. RunicArtifex.Desktop.Kestrel
      replaces it for an application that uses ASP.NET Core itself. -->
 <PackageReference Include="RunicArtifex.Desktop.NativeServer" Version="<VERSION>" />
 ```
