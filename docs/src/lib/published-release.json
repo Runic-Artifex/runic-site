@@ -3,193 +3,193 @@
   "url": "https://github.com/Runic-Artifex/runic-sdk/releases/tag/v0.6.0-preview.1",
   "packages": [
     {
-      "identity": "Runic.Platform.Administration.Windows",
+      "identity": "RunicArtifex.Platform.Administration.Windows",
       "ecosystem": "nuget",
       "product": "administration-windows",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.Assets",
+      "identity": "RunicArtifex.Assets",
       "ecosystem": "nuget",
       "product": "assets",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.Assets.AspNetCore",
+      "identity": "RunicArtifex.Assets.AspNetCore",
       "ecosystem": "nuget",
       "product": "assets",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.Assets.Desktop",
+      "identity": "RunicArtifex.Assets.Desktop",
       "ecosystem": "nuget",
       "product": "assets",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.CommandLine",
+      "identity": "RunicArtifex.CommandLine",
       "ecosystem": "nuget",
       "product": "command-line",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.CommandLine.Processes",
+      "identity": "RunicArtifex.CommandLine.Processes",
       "ecosystem": "nuget",
       "product": "command-line",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.CommandLine.Spectre",
+      "identity": "RunicArtifex.CommandLine.Spectre",
       "ecosystem": "nuget",
       "product": "command-line",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.CommandLine.Testing",
+      "identity": "RunicArtifex.CommandLine.Testing",
       "ecosystem": "nuget",
       "product": "command-line",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.Desktop",
+      "identity": "RunicArtifex.Desktop",
       "ecosystem": "nuget",
       "product": "desktop",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.Application",
+      "identity": "RunicArtifex.Application",
       "ecosystem": "nuget",
       "product": "application",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.Application.Testing",
+      "identity": "RunicArtifex.Application.Testing",
       "ecosystem": "nuget",
       "product": "application",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.Application.ReactiveUI",
+      "identity": "RunicArtifex.Application.ReactiveUI",
       "ecosystem": "nuget",
       "product": "application",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.Application.ReactiveUI.Reactive",
+      "identity": "RunicArtifex.Application.ReactiveUI.Reactive",
       "ecosystem": "nuget",
       "product": "application",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.Application.CsWebUi",
+      "identity": "RunicArtifex.Application.CsWebUi",
       "ecosystem": "nuget",
       "product": "application",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.Application.Desktop",
+      "identity": "RunicArtifex.Application.Desktop",
       "ecosystem": "nuget",
       "product": "application",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.Application.Templates",
+      "identity": "RunicArtifex.Application.Templates",
       "ecosystem": "nuget",
       "product": "application",
       "installKind": "dotnet-template"
     },
     {
-      "identity": "dotnet-runic",
+      "identity": "RunicArtifex.Tool",
       "ecosystem": "nuget",
       "product": "application",
       "installKind": "dotnet-tool"
     },
     {
-      "identity": "Runic.Create",
+      "identity": "RunicArtifex.Create",
       "ecosystem": "nuget",
       "product": "application",
       "installKind": "dotnet-tool-exec"
     },
     {
-      "identity": "Runic.Translations",
+      "identity": "RunicArtifex.Translations",
       "ecosystem": "nuget",
       "product": "translations",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.Translations.Build",
+      "identity": "RunicArtifex.Translations.Build",
       "ecosystem": "nuget",
       "product": "translations",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.Translations.Tooling",
+      "identity": "RunicArtifex.Translations.Tooling",
       "ecosystem": "nuget",
       "product": "translations",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.Translations.Templates",
+      "identity": "RunicArtifex.Translations.Templates",
       "ecosystem": "nuget",
       "product": "translations",
       "installKind": "dotnet-template"
     },
     {
-      "identity": "dotnet-runic-translations",
+      "identity": "RunicArtifex.Translations.Tool",
       "ecosystem": "nuget",
       "product": "translations",
       "installKind": "dotnet-tool"
     },
     {
-      "identity": "Runic.Platform",
+      "identity": "RunicArtifex.Platform",
       "ecosystem": "nuget",
       "product": "platform",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.Platform.Runtime",
+      "identity": "RunicArtifex.Platform.Runtime",
       "ecosystem": "nuget",
       "product": "platform",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.Platform.Windows",
+      "identity": "RunicArtifex.Platform.Windows",
       "ecosystem": "nuget",
       "product": "platform",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.Platform.Linux",
+      "identity": "RunicArtifex.Platform.Linux",
       "ecosystem": "nuget",
       "product": "platform",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.Platform.MacOS",
+      "identity": "RunicArtifex.Platform.MacOS",
       "ecosystem": "nuget",
       "product": "platform",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.Desktop.Gtk4",
+      "identity": "RunicArtifex.Desktop.Gtk4",
       "ecosystem": "nuget",
       "product": "desktop",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.Platform.Linux.Portal",
+      "identity": "RunicArtifex.Platform.Linux.Portal",
       "ecosystem": "nuget",
       "product": "platform",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.Platform.Linux.Gtk4",
+      "identity": "RunicArtifex.Platform.Linux.Gtk4",
       "ecosystem": "nuget",
       "product": "platform",
       "installKind": "nuget-package"
     },
     {
-      "identity": "Runic.Translations.Wpf",
+      "identity": "RunicArtifex.Translations.Wpf",
       "ecosystem": "nuget",
       "product": "translations",
       "installKind": "nuget-package"
@@ -201,13 +201,13 @@
       "installKind": "npm-package"
     },
     {
-      "identity": "@runic-artifex/vite-plugin-runic-translations",
+      "identity": "@runic-artifex/vite-plugin-rax-translations",
       "ecosystem": "npm",
       "product": "translations",
       "installKind": "npm-package"
     },
     {
-      "identity": "@runic-artifex/vite-plugin-runic",
+      "identity": "@runic-artifex/vite-plugin-rax",
       "ecosystem": "npm",
       "product": "vite",
       "installKind": "npm-package"

@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace Runic.ApiExtractor.Fixture;
+namespace RunicArtifex.ApiExtractor.Fixture;
 
 /// <summary>Selects how a <see cref="Widget"/> starts.</summary>
 public enum StartMode

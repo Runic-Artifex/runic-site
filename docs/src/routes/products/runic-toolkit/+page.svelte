@@ -2,7 +2,7 @@
   import { resolve } from '$app/paths';
 </script>
 
-<!-- The Runic Application product page used the legacy runic-toolkit slug. -->
+<!-- The Runic Application product page used the legacy rax-toolkit slug. -->
 <svelte:head>
   <title>Runic Application moved · Runic Artifex</title>
   <meta http-equiv="refresh" content="0;url=/products/runic-application/" />
@@ -13,7 +13,7 @@
   <h1>Runic Application has moved.</h1>
   <p class="lede">The Runic Application product page has a new address.</p>
   <p>
-    <a href={resolve('/products/[slug]', { slug: 'runic-application' })}
+    <a href={resolve('/products/[slug]', { slug: 'rax-application' })}
       >Open Runic Application</a
     >
   </p>

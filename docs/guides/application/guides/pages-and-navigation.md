@@ -48,7 +48,7 @@ the pages are fixed and switching between them is all you need.
 
 ## Navigation regions
 
-A `NavigationRegion<TContent>` from `Runic.Navigation` is a page property with
+A `NavigationRegion<TContent>` from `RunicArtifex.Navigation` is a page property with
 history. It adds what a page property leaves to you:
 
 - Back history, with `CanGoBack`, `BackAsync` and a ready-made Back command.
@@ -59,7 +59,7 @@ history. It adds what a page property leaves to you:
   exception, and a page can return a value to the code that opened it.
 
 The
-[Runic.Navigation guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Navigation/README.md)
+[RunicArtifex.Navigation guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Navigation/README.md)
 is the reference for every operation, hook and ownership rule, and the
 [ReactiveUI walkthrough](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Navigation.ReactiveUI/README.md#walkthrough)
 covers the adapter.
@@ -90,7 +90,7 @@ navigator, not the View, owns the pages it created.
 | Run code each time a page becomes current | `entry.WhenNavigatedTo(...)`, or `INavigationAware`                        |
 | Refuse to leave a page                    | `INavigationDepartureGuard` with `ReactiveLeaveConfirmation`               |
 | Return a value to the caller              | `PushForResult<TPage, TResult>()` and `entry.CreateCompleteCommand()`      |
-| Ask before the Window closes              | `GuardClose = true` on the `RunicWindow<T>`                                |
+| Ask before the Window closes              | `GuardClose = true` on the `RaxWindow<T>`                                |
 
 An app that keeps an existing `RoutingState` exposes a content property of its
 own that follows `RoutingState.CurrentViewModel`, without guards, results or
@@ -98,30 +98,30 @@ owned pages.
 
 ### Set up
 
-Add the ReactiveUI adapter, which brings `Runic.Navigation`:
+Add the ReactiveUI adapter, which brings `RunicArtifex.Navigation`:
 
 ```sh docs-test=commands
-dotnet add package Runic.Navigation.ReactiveUI --version <VERSION>
+dotnet add package RunicArtifex.Navigation.ReactiveUI --version <VERSION>
 ```
 
 An app on ReactiveUI's System.Reactive distribution adds
-`Runic.Navigation.ReactiveUI.Reactive` instead. Reference one of the two:
+`RunicArtifex.Navigation.ReactiveUI.Reactive` instead. Reference one of the two:
 since SDK `0.11.0`, a project whose references contain both gets build warning
-`RUNICNAV002`.
+`RAXNAV002`.
 
 Register the navigator with the Window's other services.
-`AddRunicNavigation()` adds one navigator per Window scope, on the model
-context that `AddRunicReactiveModelContext()` registers. The
+`AddRaxNavigation()` adds one navigator per Window scope, on the model
+context that `AddRaxReactiveModelContext()` registers. The
 [Reactive Notes example](https://github.com/Runic-Artifex/runic-sdk/tree/v0.24.0/examples/notes-reactive-views),
 which this guide follows, registers:
 
 ```csharp docs-test=source:examples/notes-reactive-views/NotesApplication.cs
 // A window scope owns one execution lane for the whole reactive graph, and
 // ReactiveUI commands deliver their notifications on it without a scheduler.
-services.AddRunicReactiveModelContext();
+services.AddRaxReactiveModelContext();
 // One navigator per window scope, on that model context. It constructs each
 // DocumentViewModel from the window's services and owns it.
-services.AddRunicNavigation();
+services.AddRaxNavigation();
 services.AddScoped<HomeViewModel>();
 services.AddScoped<EditorViewModel>();
 services.AddScoped<PreviewViewModel>();
@@ -132,14 +132,14 @@ No command in this guide takes a scheduler: the model context is ReactiveUI's
 main-thread scheduler. In WPF the dispatcher is, once ReactiveUI's WPF platform
 is built; the
 [WPF ReactiveUI example](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/examples/wpf-navigation/README.md#the-reactiveui-variant)
-registers the navigator with `AddRunicWpfNavigation()`:
+registers the navigator with `AddRaxWpfNavigation()`:
 
 ```csharp docs-test=source:examples/wpf-navigation/NotesNavigation.ReactiveUI/App.xaml.cs
 // ReactiveUI's WPF platform, once per process: commands deliver on the dispatcher, and Views activate.
 static App() => RxAppBuilder.CreateReactiveUIBuilder().WithWpf().BuildApp();
 // ...
 public static IServiceCollection AddNotes(IServiceCollection services) => services
-    .AddRunicWpfNavigation(options => options.UseViewNamingConvention()) // NotesListViewModel -> NotesListView
+    .AddRaxWpfNavigation(options => options.UseViewNamingConvention()) // NotesListViewModel -> NotesListView
     .AddSingleton<NoteStore>()
     .AddSingleton<AppRegions>();
 ```
@@ -149,13 +149,13 @@ public static IServiceCollection AddNotes(IServiceCollection services) => servic
 ### A region in the shell
 
 Create the region in the Window's ViewModel with the injected
-`RunicNavigator`, and expose it as a get-only property. The region starts on a
+`RaxNavigator`, and expose it as a get-only property. The region starts on a
 borrowed home page; the Window's scope owns that ViewModel, so the navigator
-never disposes it. The adapter in `Runic.Navigation.ReactiveUI` turns the
+never disposes it. The adapter in `RunicArtifex.Navigation.ReactiveUI` turns the
 region's state into observables and commands:
 
 ```csharp docs-test=source:examples/notes-reactive-views/ViewModels.cs
-public ShellViewModel(RunicNavigator navigator, HomeViewModel home, EditorViewModel editor)
+public ShellViewModel(RaxNavigator navigator, HomeViewModel home, EditorViewModel editor)
 {
     // ...
     Main = navigator.CreateRegion<IMainPage>(this, NavigationTarget.Borrow<IMainPage>(home));
@@ -194,10 +194,10 @@ the region with the page as its initial target, because building the page
 would need the service again. Create the region empty in the service, and
 start it in the Window's ViewModel, where both exist:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Navigation/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Navigation/README.md
 public sealed class AppNavigation // registered per window scope
 {
-    public AppNavigation(RunicNavigator navigator) => Main = navigator.CreateRegion<IPage>(this);
+    public AppNavigation(RaxNavigator navigator) => Main = navigator.CreateRegion<IPage>(this);
 
     public NavigationRegion<IPage> Main { get; }
 }
@@ -276,7 +276,7 @@ the command is back on the Window's model context, so it sets state directly.
 Since SDK `0.8.0-preview.5`, a region has `IsBusy` from a request's admission
 until its task completes, including the retirement of the entries it departed.
 `IsTransitioning` ends earlier, in the commit turn. Bind a progress indicator
-to `Main.WhenIsBusyChanged()`. Since SDK `0.10.0`, `RunicNavigator.IsBusy` says
+to `Main.WhenIsBusyChanged()`. Since SDK `0.10.0`, `RaxNavigator.IsBusy` says
 whether the navigator's `WhenIdleAsync()` would wait now. It is a snapshot
 without change notification, so don't bind to it.
 
@@ -302,7 +302,7 @@ takes it as a constructor parameter, next to its services:
 public sealed class DocumentViewModel : ReactiveObject, IMainPage, INavigationDepartureGuard
 {
     // ...
-    public DocumentViewModel(NavigationEntryContext entry, RunicNavigator navigator, EditorViewModel editor,
+    public DocumentViewModel(NavigationEntryContext entry, RaxNavigator navigator, EditorViewModel editor,
         PreviewViewModel preview)
 ```
 
@@ -423,9 +423,9 @@ SDK `0.11.0`, `ReactiveNavigationRegionGuard.WithInteraction(interaction,
 prompt, hasUnsavedChanges, discard)` creates one that asks through an
 `Interaction`, with the same fail-closed rules.
 
-Since SDK `0.14.0`, `RunicModelContext` schedules navigator hooks, as WPF's
+Since SDK `0.14.0`, `RaxModelContext` schedules navigator hooks, as WPF's
 `DispatcherModelContext` already did: both implement
-`IRunicModelHookScheduler`. Factories, departure guards, initialize, resume and
+`IRaxModelHookScheduler`. Factories, departure guards, initialize, resume and
 arrival hooks, and the disposal of owned content, each run in the model
 context as an operation of their own: a hook starts in a turn of its own,
 never inline in the caller or inside a commit turn, and its awaits resume in
@@ -435,10 +435,10 @@ before and after `await`, like a command body; that is why the WPF note page's
 `InitializeAsync` above sets `Title` directly. Don't block in a hook with
 `Wait()`, `Thread.Sleep` or synchronous I/O, because that blocks the model
 context; await instead. Under SDK `0.13.0` these hooks ran on the thread pool
-with `RunicModelContext`, so a Desktop, served or CS-WebUI application without
-WPF had to commit their writes with `IRunicModelContext.InvokeAsync`, which
+with `RaxModelContext`, so a Desktop, served or CS-WebUI application without
+WPF had to commit their writes with `IRaxModelContext.InvokeAsync`, which
 still works and runs inline; a wrapper that implemented
-`IRunicModelHookScheduler` to post hooks as turns can be removed. A decorator
+`IRaxModelHookScheduler` to post hooks as turns can be removed. A decorator
 that wraps a scheduling context must implement and forward the interface, or
 hooks run outside turns again; see
 [threading](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Navigation/README.md#threading).
@@ -529,7 +529,7 @@ independently, such as an error from a background operation while a
 confirmation is open. Since SDK `0.15.0`, `NavigationAdmission.Queue` stacks
 them instead:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Navigation/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Navigation/README.md
 Dialog = navigator.CreateRegion<IDialogViewModel>(this,
     options: new NavigationRegionOptions { Admission = NavigationAdmission.Queue });
 
@@ -563,8 +563,8 @@ Disposing a navigator retires its entries without asking their guards, so by
 default closing the Window loses unsaved edits. To ask the guards first, set
 `GuardClose` on the Window, as the SDK's close-guard tests do:
 
-```csharp docs-test=source:tests/dotnet/Runic.Application.Views.Desktop.Tests/CloseGuardTests.cs
-sealed class GuardedWindow : RunicWindow<GuardedShellModel>
+```csharp docs-test=source:tests/dotnet/RunicArtifex.Application.Views.Desktop.Tests/CloseGuardTests.cs
+sealed class GuardedWindow : RaxWindow<GuardedShellModel>
 {
     public GuardedWindow() => GuardClose = true;
 }
@@ -578,7 +578,7 @@ sealed class GuardedWindow : RunicWindow<GuardedShellModel>
   and returns `false` when the guards kept it open. Keep the Window that
   `OpenWindowAsync` returned and call it from a `ReactiveCommand`:
 
-  ```csharp docs-test=source:tests/dotnet/Runic.Application.Testing.Tests/LeaveGuardRoutingTests.cs
+  ```csharp docs-test=source:tests/dotnet/RunicArtifex.Application.Testing.Tests/LeaveGuardRoutingTests.cs
   CloseEditorCommand = ReactiveCommand.CreateFromTask(async token =>
   {
       if (!await _editor.RequestCloseAsync(token)) StatusText = "The editor has unsaved changes.";
@@ -586,8 +586,8 @@ sealed class GuardedWindow : RunicWindow<GuardedShellModel>
   ```
 
   A ViewModel closes its own Window, for example from a Quit command, by
-  taking `IRunicWindowContext` in its constructor and calling its
-  `RequestCloseAsync`. `AddRunicWindowService()` registers it per Window, and
+  taking `IRaxWindowContext` in its constructor and calling its
+  `RequestCloseAsync`. `AddRaxWindowService()` registers it per Window, and
   it is new in SDK `0.7.0-preview.8`; see
   [Closing a ViewModel's own Window](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#closing-a-viewmodels-own-window).
 
@@ -633,10 +633,10 @@ section, so a tab's pages and drafts stay while another tab is shown. Since
 SDK `0.12.0`, make each tab a region owned by the page, and let a
 `NavigationSelection` choose which one is presented:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Navigation/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Navigation/README.md
 public sealed class CustomersPage
 {
-    public CustomersPage(RunicNavigator navigator)
+    public CustomersPage(RaxNavigator navigator)
     {
         List = navigator.CreateRegion<IPage>(this, NavigationTarget.Create<CustomerListViewModel>());
         Reports = navigator.CreateRegion<IPage>(this, NavigationTarget.Create<ReportsViewModel>());
@@ -677,7 +677,7 @@ without being asked. Since SDK `0.15.0`, when the shown tab's page should be
 asked too, for example because it holds unsaved work or a lock, set
 `AskOnParentRetain` on the tab regions:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Navigation/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Navigation/README.md
 var options = new NavigationRegionOptions { AskOnParentRetain = true };
 Customers = navigator.CreateRegion<IPage>(this, NavigationTarget.Create<CustomerListViewModel>(), options);
 Orders = navigator.CreateRegion<IPage>(this, NavigationTarget.Create<OrderListViewModel>(), options);
@@ -690,7 +690,7 @@ what a page shows without navigating, such as switching the signed-in account,
 asks the page's guards with `ConfirmDepartureAsync` and does the work in the
 same model turn:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Navigation/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Navigation/README.md
 var result = await page.Customers.ConfirmDepartureAsync(NavigationDepartureKind.Retire,
     onConfirmed: () => session.SwitchAccount(account));
 if (result.Outcome.Kind != NavigationOutcomeKind.Committed) return; // a guard said no, or the page changed meanwhile
@@ -709,7 +709,7 @@ pages' guards; see
 With ReactiveUI, `ReactiveNavigationSelectionExtensions` observes the
 selection and creates its command:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Navigation.ReactiveUI/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Navigation.ReactiveUI/README.md
 SelectTab = Tabs.CreateSelectCommand(); // ReactiveCommand<int, NavigationOutcome>
 
 Tabs.WhenSelectedIndexChanged()    // int, -1 without regions, on the commit turn
@@ -723,11 +723,11 @@ Tabs.WhenSelectedIndexChanged()    // int, -1 without regions, on the commit tur
 In Runic Views, a get-only `NavigationSelection` property is state, not a
 content slot: the frontend receives its `SelectedIndex`, typed
 `number | null`, and each tab's region stays a content slot. A selection with a
-public setter is `RUNICBRIDGE008`. The frontend selects through the command and
+public setter is `RAXBRIDGE008`. The frontend selects through the command and
 shows the slot at the selected index:
 
 <!-- prettier-ignore -->
-```tsx docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```tsx docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 function CustomersPage({ view, state }: { view: CustomersPageClient; state: CustomersPageState }) {
   const tabs = [state.list, state.reports];
   return (
@@ -746,19 +746,19 @@ see [document tabs](#document-tabs). In WPF,
 `NavigationSelector.Selection` binds a `TabControl` to the selection; see
 [incremental WPF adoption](../migrations/wpf-incremental.md#2-share-navigation-retain-native-mvvm).
 The
-[Runic.Navigation guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Navigation/README.md#selecting-among-sibling-regions)
+[RunicArtifex.Navigation guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Navigation/README.md#selecting-among-sibling-regions)
 lists every rule.
 
 ## With CommunityToolkit.Mvvm
 
 The navigator is the same; only the commands differ. A Toolkit app registers
-`AddRunicNavigation()`, which also provides the model context, creates regions
+`AddRaxNavigation()`, which also provides the model context, creates regions
 the same way, and binds `[RelayCommand]` availability to region state. Region
 changes arrive as `PropertyChanged` inside model turns, so a handler can
 refresh `CanExecute` directly:
 
 ```csharp docs-test=source:examples/notes-view-first/ViewModels.cs
-public WorkspaceNavigation(RunicNavigator navigator, HomeViewModel home)
+public WorkspaceNavigation(RaxNavigator navigator, HomeViewModel home)
 {
     Main = navigator.CreateRegion<IMainViewModel>(this, NavigationTarget.Borrow<IMainViewModel>(home));
     Dialog = navigator.CreateRegion<IDialogViewModel>(this);
@@ -795,7 +795,7 @@ Toolkit pages implement `INavigationAware` instead of the adapter's
 `WhenNavigatedTo`, and use `GuardClose` the same way. A `[RelayCommand]`
 closes a kept Window with `RequestCloseAsync`:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 [RelayCommand]
 private async Task CloseEditorAsync()
 {
@@ -807,14 +807,14 @@ private async Task CloseEditorAsync()
 
 [Tabs that keep their own pages](#tabs-that-keep-their-own-pages) have a fixed
 set of tabs in a web View. Since SDK `0.16.0`, mark a get-only
-`NavigationSelection` with `[RunicRegionCollection(typeof(TContent))]` when
+`NavigationSelection` with `[RaxRegionCollection(typeof(TContent))]` when
 the ViewModel opens tabs at run time, such as documents that each keep their
 own back stack. The ViewModel adds a region with `Add`:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
-public sealed partial class EditorWindowViewModel(RunicNavigator navigator) : ObservableObject
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
+public sealed partial class EditorWindowViewModel(RaxNavigator navigator) : ObservableObject
 {
-    [RunicRegionCollection(typeof(IDocumentPage))]
+    [RaxRegionCollection(typeof(IDocumentPage))]
     public NavigationSelection Documents { get; } = navigator.CreateSelection(this, []);
 
     [RelayCommand]
@@ -831,7 +831,7 @@ The page receives `{ regions, selected }`, where each region is `{ key, content 
 and the generated client selects and closes tabs by key:
 
 <!-- prettier-ignore -->
-```ts docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```ts docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 readonly documents: RegionCollection<DocumentPageReference | DocumentInfoPageReference>;
 // { regions: readonly { key: string; content: R | null }[]; selected: number | null }
 selectDocuments(key: string): Promise<RegionOutcome>;
@@ -854,8 +854,8 @@ closeDocuments(key: string): Promise<RegionOutcome>;
   first one that refuses are closed, and the Window stays open. To decide for
   every tab at once, own the tabs and the selection by a page entry in a
   region slot: the clear of that slot asks every tab in one transition.
-- `RUNICBRIDGE070` reports the attribute on another property type, with a
-  setter or with a content type without a View; `RUNICBRIDGE071` reports a
+- `RAXBRIDGE070` reports the attribute on another property type, with a
+  setter or with a content type without a View; `RAXBRIDGE071` reports a
   generated method that collides with another client member.
 - A page and a host that don't both list `region-collections/1` keep the
   `0.15` behaviour.
@@ -866,7 +866,7 @@ its DOM; `mode: "selected"` unmounts them. `panelProps(entry)` adds tab-panel
 attributes, and `regionEntries()` lists the tabs for a tab bar:
 
 <!-- prettier-ignore -->
-```tsx docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```tsx docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 <nav>
   {regionEntries(state.documents).map(tab => (
     <span key={tab.key}>
@@ -884,7 +884,7 @@ region and outputs the `NavigationOutcome` of `RemoveAsync`. In a test,
 `state.Regions(...)` reads the tabs, and `SelectRegionAsync` and
 `CloseRegionAsync` send the page's requests:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Testing/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Testing/README.md
 var tabs = (await host.Root.SnapshotAsync()).Regions(vm => vm.Documents);
 // tabs.Keys, tabs.Regions[i].Content (a PageReference or null), tabs.SelectedIndex
 var closed = await host.Root.CloseRegionAsync(vm => vm.Documents, tabs.Keys[0]);
@@ -903,11 +903,11 @@ lists every rule.
 Since SDK `0.16.0`, a route map names pages with paths such as
 `customers/42/invoices/7`. With it, the navigator saves a Window's navigation,
 rebuilds it after a restart and opens deep links. Register the routes with the
-Window's services; every `AddRunicNavigationRoutes` call adds to one map, so a
+Window's services; every `AddRaxNavigationRoutes` call adds to one map, so a
 feature can register its own:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Navigation/README.md
-services.AddRunicNavigationRoutes(routes => routes
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Navigation/README.md
+services.AddRaxNavigationRoutes(routes => routes
     .Map<CustomerListViewModel>("customers")                       // Create<T>()
     .Map<CustomerViewModel, int>("customers/{id:int}")              // Create<T, int>(id)
     .Map<InvoiceViewModel, InvoiceRef>("customers/{id:int}/invoices/{invoice:int}",
@@ -925,7 +925,7 @@ route, the regions and selections below them, and the selected tabs.
 `NavigationPath.ToJson` and `FromJson` store it wherever the application keeps
 its state:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Navigation/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Navigation/README.md
 // When the window closes: next to the window placement, in the application's own store.
 File.WriteAllText(statePath, navigator.GetPath().ToJson());
 
@@ -945,7 +945,7 @@ foreach (var issue in result.Issues) logger.LogInformation("Not restored: {Locat
   path that another version wrote.
 - Document tabs are restored by position: `NavigationSelectionOptions.RestoreRegion`
   creates each missing tab. A tab that nothing could be restored into is
-  discarded; `RunicNavigator.DiscardRegionAsync` does the same for a tab the
+  discarded; `RaxNavigator.DiscardRegionAsync` does the same for a tab the
   application created and then didn't add.
 
 `region.OpenRouteAsync(route, mode)` opens a route path from a link, a
@@ -955,7 +955,7 @@ notification or a second launch, and returns `null` when no route matches.
 `NavigationRouteLinks.TryGetRoute` reads the route of a `myapp://…` or an
 `https` link of the application's hosts:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Navigation/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Navigation/README.md
 async Task OpenLinksAsync(IEnumerable<Uri> links)
 {
     foreach (var link in links)
@@ -970,8 +970,8 @@ The [document tabs example](https://github.com/Runic-Artifex/runic-sdk/tree/v0.2
 reopens its tabs after a restart and opens `document-tabs://` links. A restart
 test saves with `SavePath()` and restores with `RestorePathAsync(saved)`:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Testing/README.md
-var restore = await restarted.ServiceProvider.GetRequiredService<RunicNavigator>().RestorePathAsync(saved);
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Testing/README.md
+var restore = await restarted.ServiceProvider.GetRequiredService<RaxNavigator>().RestorePathAsync(saved);
 await Assert.That(restore.IsExact).IsTrue(); // otherwise restore.Result.Issues says what was left out
 ```
 
@@ -984,22 +984,22 @@ for the matching and restore rules.
 Since SDK `0.16.0`, a web View page can go back in its Window and keep its URL
 in step with the Window's navigation, on Runic Desktop and CS-WebUI alike.
 `installBackNavigation()` makes the mouse's Back button, Alt+Left, Cmd+[ on
-macOS and the Browser Back key run `RunicNavigator.BackAsync()`. That goes
+macOS and the Browser Back key run `RaxNavigator.BackAsync()`. That goes
 back in the innermost presented region that can, such as the selected tab or
 an open dialog, through its departure guards; `navigateBack()` does the same
 from code. For the URL, choose the Window's path region and give its pages
 routes:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
-public ShellViewModel(RunicNavigator navigator)
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
+public ShellViewModel(RaxNavigator navigator)
 {
     Main = navigator.CreateRegion<IPage>(this, NavigationTarget.Create<CustomerListViewModel>());
-    _path = RunicPresentation.SyncNavigationPath(Main); // uses the registered INavigationRouteMap
+    _path = RaxPresentation.SyncNavigationPath(Main); // uses the registered INavigationRouteMap
 }
 ```
 
 <!-- prettier-ignore -->
-```ts docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```ts docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 import { installBackNavigation, installNavigationPath } from "@runic-artifex/views";
 installNavigationPath(); // #/customers/42 follows Main; Back, Forward and the address bar open their paths
 ```
@@ -1026,12 +1026,12 @@ tests, `NavigateBackAsync()` sends the Window's Back,
 `OpenNavigationPathAsync(path)` acts as the browser's Back, Forward or address
 bar, and `NavigationPathPushes` lists what the page was told:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Testing/README.md
-using var path = RunicPresentation.SyncNavigationPath(shell.Main);
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Testing/README.md
+using var path = RaxPresentation.SyncNavigationPath(shell.Main);
 var refused = await host.OpenNavigationPathAsync("home");   // a browser Back that a dirty editor refuses
 await Assert.That(refused.Outcome?.Rejection).IsEqualTo(NavigationRejection.Guard);
 await Assert.That(refused.Path).IsEqualTo("editors/a");     // the URL the page puts back
-await Assert.That(host.NavigationPathPushes[^1]).IsEqualTo(new RunicNavigationPathPush("editors/a", "push"));
+await Assert.That(host.NavigationPathPushes[^1]).IsEqualTo(new RaxNavigationPathPush("editors/a", "push"));
 ```
 
 See
@@ -1043,11 +1043,11 @@ and [the window's Back](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/
 Since SDK `0.17.0`, ViewModels that publish the same members can share one
 generated client, so one web component renders all of them, such as read-only
 result pages with a table and an action each. Declare the members on an
-interface, mark it `[RunicSharedClient]`, and implement it in each ViewModel:
+interface, mark it `[RaxSharedClient]`, and implement it in each ViewModel:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 /// <summary>A read-only result page with one action per element.</summary>
-[RunicSharedClient]
+[RaxSharedClient]
 public interface IResultPage
 {
     /// <summary>The table the page shows.</summary>
@@ -1065,7 +1065,7 @@ implementing ViewModel's page reference extends the shared one, so a component
 written against the shared types takes any of them without a cast, and
 `registryEntries` from `@runic-artifex/views` registers it for every kind:
 
-```tsx docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```tsx docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 function ResultPage({ page }: { readonly page: ResultPagePageReference }) {
   const { state, client } = useView(page); // a ResultPageClient
   return <ResultTableView table={state?.page} onAction={id => void client?.runAction(id)} />;
@@ -1076,7 +1076,7 @@ const pages = { ...registryEntries(resultPageKinds, ResultPage), settings: Setti
 ```
 
 - A content slot or `NavigationRegion` typed as the interface presents any of
-  the implementing ViewModels, and `RunicWindowTestHost`'s
+  the implementing ViewModels, and `RaxWindowTestHost`'s
   `View<IResultPage>(vm => vm.Main)` drives whichever one it presents.
 - The shared client has the interface's properties: state, setters, commands
   with their operations, query collections and region collections, and
@@ -1085,10 +1085,10 @@ const pages = { ...registryEntries(resultPageKinds, ResultPage), settings: Setti
   ViewModel's own client.
 - Only the TypeScript types change. The wire contract and the contract
   fingerprint stay the same, and a ViewModel that implements no
-  `[RunicSharedClient]` interface generates what it did before.
+  `[RaxSharedClient]` interface generates what it did before.
 - Every implementing ViewModel must publish each member alike, with the same
   nullability, wire name, type and command input, or the build fails with
-  `RUNICBRIDGE036`.
+  `RAXBRIDGE036`.
 
 See
 [Shared clients](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#shared-clients)
@@ -1097,22 +1097,22 @@ in the Views README for the generated types and the matching rules.
 ## Commands scoped to their page
 
 A wizard's Next, clicked twice before the second page arrived, must not skip a
-page. Since SDK `0.15.0`, mark such a command `[RunicPresentationScoped]`, on
+page. Since SDK `0.15.0`, mark such a command `[RaxPresentationScoped]`, on
 the command property or on its CommunityToolkit `[RelayCommand]` method, and
 renew the presentation where the command changes the page:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 public sealed partial class SetupViewModel : ObservableObject
 {
     [ObservableProperty]
     public partial int Step { get; private set; } = 1;
 
     [RelayCommand]
-    [RunicPresentationScoped]
+    [RaxPresentationScoped]
     private void Next()
     {
         Step++;
-        RunicPresentation.Renew(this);
+        RaxPresentation.Renew(this);
     }
 }
 ```
@@ -1127,13 +1127,13 @@ card; see [debugging](debugging.md#the-dock).
 
 - An epoch also begins with a route's first state, so a new page in a
   navigation region, or content presented again, needs no `Renew`. Call
-  `RunicPresentation.Renew(viewModel)` where the page changes without a new
+  `RaxPresentation.Renew(viewModel)` where the page changes without a new
   presentation, such as Next and Back, or after a cancelled dialog returned to
   its page. It renews every route that presents the ViewModel, in every
   window, and publishes a full state, also when nothing changed.
 - The generated client lists the commands in `scopedCommands`, and adding or
   removing the attribute changes the View's contract fingerprint. On any other
-  member the attribute is warning `RUNICBRIDGE034`. Setters, checked writes
+  member the attribute is warning `RAXBRIDGE034`. Setters, checked writes
   and operation starts are not scoped.
 - The feature is `presentation-epoch/1`, negotiated in `hello`: with a page or
   host of SDK `0.14`, scoped commands run as plain commands. It replaces a
@@ -1144,14 +1144,14 @@ In page tests, `mock.renew()` renews a mock's route as `Renew` does; see
 
 ## Wait until the page shows a state
 
-Since SDK `0.15.0`, `RunicPresentation.WaitForPresentedAsync(viewModel,
+Since SDK `0.15.0`, `RaxPresentation.WaitForPresentedAsync(viewModel,
 timeout)` completes with `true` once a page rendered the ViewModel's state
 including every change made before the call, for example before a result page
 is captured or a Window closes after showing a summary:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 Page = result;
-if (!await RunicPresentation.WaitForPresentedAsync(result, TimeSpan.FromSeconds(2)))
+if (!await RaxPresentation.WaitForPresentedAsync(result, TimeSpan.FromSeconds(2)))
     logger.LogDebug("No page showed the result in time.");
 ```
 
@@ -1167,7 +1167,7 @@ exited therefore says that the application closed it. `CloseAsync(timeout)`
 also waits, within its timeout and at most 5 seconds, until each page
 acknowledged the close:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 var closed = await window.CloseAsync(TimeSpan.FromSeconds(10));
 if (!closed.PagesAcknowledged) logger.LogInformation("A page did not confirm the close.");
 ```
@@ -1185,10 +1185,10 @@ token with an acknowledgement command of your own. See
   that commands, regions and guards run on.
 - [Operations and cancellation](operations-and-cancellation.md) covers
   long-running commands.
-- The [Runic.Navigation guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Navigation/README.md)
+- The [RunicArtifex.Navigation guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Navigation/README.md)
   documents transitions, entry state, results and testing with a real
   navigator.
-- Since SDK `0.11.0`, `RunicTestNavigationEntry.CreateAsync` in
-  [Runic.Application.Testing](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Testing/README.md)
+- Since SDK `0.11.0`, `RaxTestNavigationEntry.CreateAsync` in
+  [RunicArtifex.Application.Testing](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Testing/README.md)
   unit-tests a page that takes its `NavigationEntryContext`, such as a confirm
   dialog, without a Window.

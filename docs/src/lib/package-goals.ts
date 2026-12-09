@@ -27,12 +27,12 @@ export const packageGoals: readonly PackageGoal[] = [
       'The creator asks for a frontend, package manager, host and ViewModel library, then runs the template. The generated project references every package it needs.',
     packages: [
       {
-        name: 'Runic.Create',
+        name: 'RunicArtifex.Create',
         note: 'Guided creator; runs without installing.',
       },
       {
-        name: 'Runic.Application.Templates',
-        note: 'The runic-app template, for dotnet new.',
+        name: 'RunicArtifex.Application.Templates',
+        note: 'The rax-app template, for dotnet new.',
       },
     ],
     guide: { route: '/getting-started', label: 'Getting started' },
@@ -44,24 +44,24 @@ export const packageGoals: readonly PackageGoal[] = [
       'Reference one host adapter in the .NET project and the shared runtime plus your framework binding in the frontend.',
     packages: [
       {
-        name: 'Runic.Application.Views.CsWebUi',
+        name: 'RunicArtifex.Application.Views.CsWebUi',
         note: 'Host adapter for a browser or WebView window, or:',
       },
       {
-        name: 'Runic.Application.Views.Desktop',
+        name: 'RunicArtifex.Application.Views.Desktop',
         note: 'Host adapter for Runic Desktop native windows, with:',
       },
       {
-        name: 'Runic.Desktop.NativeServer',
-        note: 'Serves Runic Desktop pages without ASP.NET Core; Runic.Desktop.Kestrel instead for an app that uses ASP.NET Core.',
+        name: 'RunicArtifex.Desktop.NativeServer',
+        note: 'Serves Runic Desktop pages without ASP.NET Core; RunicArtifex.Desktop.Kestrel instead for an app that uses ASP.NET Core.',
       },
       {
-        name: 'Runic.Application.Views.ReactiveUI',
+        name: 'RunicArtifex.Application.Views.ReactiveUI',
         note: 'Only for ReactiveUI ViewModels.',
       },
       {
-        name: 'dotnet-runic',
-        note: 'dotnet runic dev and doctor.',
+        name: 'RunicArtifex.Tool',
+        note: 'dotnet rax dev and doctor.',
       },
       {
         name: '@runic-artifex/views',
@@ -84,11 +84,11 @@ export const packageGoals: readonly PackageGoal[] = [
       'Keep native Views and existing ViewModels while adopting the shared navigation engine, WPF hosts and idiomatic MVVM commands.',
     packages: [
       {
-        name: 'Runic.Navigation.Wpf',
-        note: 'Native hosts and dispatcher context; includes Runic.Navigation.',
+        name: 'RunicArtifex.Navigation.Wpf',
+        note: 'Native hosts and dispatcher context; includes RunicArtifex.Navigation.',
       },
       {
-        name: 'Runic.Navigation.ReactiveUI',
+        name: 'RunicArtifex.Navigation.ReactiveUI',
         note: 'Only for ReactiveUI observable and command helpers; choose the .Reactive flavor for System.Reactive.',
       },
     ],
@@ -104,7 +104,7 @@ export const packageGoals: readonly PackageGoal[] = [
       'Embed a web presentation in the existing WPF shell and retain the same application-owned model, services and navigation entry.',
     packages: [
       {
-        name: 'Runic.Application.Views.Wpf',
+        name: 'RunicArtifex.Application.Views.Wpf',
         note: 'Child WebView2 host; includes the Desktop bridge.',
       },
       {
@@ -124,7 +124,7 @@ export const packageGoals: readonly PackageGoal[] = [
       'Drive the real ViewModels and generated Bridges without a browser or native window. Frontend tests use the mock Bridge in @runic-artifex/views.',
     packages: [
       {
-        name: 'Runic.Application.Testing',
+        name: 'RunicArtifex.Application.Testing',
         note: 'In the .NET test project.',
       },
     ],
@@ -139,14 +139,14 @@ export const packageGoals: readonly PackageGoal[] = [
     summary:
       'Runic Desktop hosts embedded WebViews in native windows; the platform packages add file dialogs, notifications, appearance and inhibition.',
     packages: [
-      { name: 'Runic.Desktop', note: 'Native windows and embedded WebViews.' },
+      { name: 'RunicArtifex.Desktop', note: 'Native windows and embedded WebViews.' },
       {
-        name: 'Runic.Desktop.NativeServer',
-        note: 'Serves the pages of its windows without ASP.NET Core; or Runic.Desktop.Kestrel.',
+        name: 'RunicArtifex.Desktop.NativeServer',
+        note: 'Serves the pages of its windows without ASP.NET Core; or RunicArtifex.Desktop.Kestrel.',
       },
       {
-        name: 'Runic.Platform',
-        note: 'Platform service contracts; add the Runic.Platform.* adapter for each operating system.',
+        name: 'RunicArtifex.Platform',
+        note: 'Platform service contracts; add the RunicArtifex.Platform.* adapter for each operating system.',
       },
     ],
     guide: {
@@ -161,15 +161,15 @@ export const packageGoals: readonly PackageGoal[] = [
       'Pack a frontend build into the executable and serve it from ASP.NET Core or a Runic Desktop window.',
     packages: [
       {
-        name: 'Runic.Assets',
+        name: 'RunicArtifex.Assets',
         note: 'Archive, manifest and build integration.',
       },
       {
-        name: 'Runic.Assets.AspNetCore',
+        name: 'RunicArtifex.Assets.AspNetCore',
         note: 'Serve from ASP.NET Core, or:',
       },
       {
-        name: 'Runic.Assets.Desktop',
+        name: 'RunicArtifex.Assets.Desktop',
         note: 'Serve in a Runic Desktop window.',
       },
     ],

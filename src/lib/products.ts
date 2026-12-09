@@ -22,67 +22,67 @@ const docs = 'https://docs.runic-artifex.eu/products';
 export const productGroups: ProductGroup[] = [
   {
     name: 'Runic SDK',
-    repository: `${github}/runic-sdk`,
+    repository: `${github}/sdk`,
     summary: 'Released together, usable apart.',
     products: [
       {
-        slug: 'runic-application',
+        slug: 'rax-application',
         name: 'Runic Application',
         mark: 'application',
         description:
           'Declare Windows, Views and navigation over your .NET ViewModels. The build generates a typed TypeScript client for each View, and your frontend framework renders it.',
-        docs: `${docs}/runic-application/`,
-        source: `${github}/runic-sdk/tree/main/packages/dotnet/Runic.Application.Views`,
+        docs: `${docs}/rax-application/`,
+        source: `${github}/sdk/tree/main/packages/dotnet/RunicArtifex.Application.Views`,
       },
       {
-        slug: 'runic-desktop',
+        slug: 'rax-desktop',
         name: 'Runic Desktop',
         mark: 'desktop',
         description:
           'Open the frontend in a native window through WebView2, WKWebView or WebKitGTK, with file dialogs, notifications and other desktop services.',
-        docs: `${docs}/runic-desktop/`,
-        source: `${github}/runic-sdk/tree/main/packages/dotnet/Runic.Desktop`,
+        docs: `${docs}/rax-desktop/`,
+        source: `${github}/sdk/tree/main/packages/dotnet/RunicArtifex.Desktop`,
       },
       {
-        slug: 'runic-assets',
+        slug: 'rax-assets',
         name: 'Runic Assets',
         mark: 'assets',
         description:
           'Package static files into one validated manifest, then serve it embedded, from a development source or from a server.',
-        docs: `${docs}/runic-assets/`,
-        source: `${github}/runic-sdk/tree/main/packages/dotnet/Runic.Assets`,
+        docs: `${docs}/rax-assets/`,
+        source: `${github}/sdk/tree/main/packages/dotnet/RunicArtifex.Assets`,
       },
     ],
   },
   {
     name: 'Runic Translations',
-    repository: `${github}/runic-translations-sdk`,
+    repository: `${github}/translations`,
     summary: 'Its own repository and release cycle.',
     products: [
       {
-        slug: 'runic-translations',
+        slug: 'rax-translations',
         name: 'Runic Translations',
         mark: 'translations',
         description:
           'Write messages in MessageFormat 2 and call them through generated, typed C# and TypeScript APIs. A desktop editor is included.',
-        docs: `${docs}/runic-translations/`,
-        source: `${github}/runic-translations-sdk/tree/main/packages/dotnet/Runic.Translations`,
+        docs: `${docs}/rax-translations/`,
+        source: `${github}/translations/tree/main/packages/dotnet/RunicArtifex.Translations`,
       },
     ],
   },
   {
     name: 'Runic Command Line',
-    repository: `${github}/runic-cli-sdk`,
+    repository: `${github}/command-line`,
     summary: 'Its own repository and release cycle.',
     products: [
       {
-        slug: 'runic-command-line',
+        slug: 'rax-command-line',
         name: 'Runic Command Line',
         mark: 'command-line',
         description:
           'Turn typed C# methods into a NativeAOT command-line application with help, validation and shell completion.',
-        docs: `${docs}/runic-command-line/`,
-        source: `${github}/runic-cli-sdk/tree/main/packages/dotnet/Runic.CommandLine`,
+        docs: `${docs}/rax-command-line/`,
+        source: `${github}/command-line/tree/main/packages/dotnet/RunicArtifex.CommandLine`,
       },
     ],
   },

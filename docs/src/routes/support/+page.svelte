@@ -35,7 +35,7 @@
     <p class="lede">
       Support for each Window host and runtime identifier (RID). Runtime
       identifiers that are not listed are unsupported. Run
-      <code>dotnet runic doctor --rid &lt;rid&gt;</code> to check a project
+      <code>dotnet rax doctor --rid &lt;rid&gt;</code> to check a project
       against the same data. What Runic promises from 1.0 is in the
       <a href={resolve('/support/policy')}>versioning and support policy</a>.
     </p>
@@ -129,11 +129,11 @@
           })}>host selection guide</a
         >. The matrix comes from
         <a
-          href="https://github.com/Runic-Artifex/runic-sdk/blob/main/eng/support.json"
+          href="https://github.com/Runic-Artifex/sdk/blob/main/eng/support.json"
           rel="external">eng/support.json</a
         >
         in the SDK, which also generates the SDK README table and the data that
-        <code>dotnet runic doctor</code> reads.
+        <code>dotnet rax doctor</code> reads.
       </p>
     </DocSection>
   </div>

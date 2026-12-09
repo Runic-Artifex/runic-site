@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Report vulnerabilities privately through
-[GitHub private vulnerability reporting](https://github.com/Runic-Artifex/runic-site/security/advisories/new)
+[GitHub private vulnerability reporting](https://github.com/Runic-Artifex/site/security/advisories/new)
 (**Security** > **Report a vulnerability**). Do not open a public issue, pull
 request or discussion for an unfixed vulnerability.
 
@@ -23,10 +23,10 @@ both built from `main`.
 This repository covers the two static sites, their build scripts and the
 published Translations schema mirror under `runic-artifex.eu/schemas/`. Report
 vulnerabilities in the Runic packages and tools to their own repositories:
-[runic-sdk](https://github.com/Runic-Artifex/runic-sdk/security),
-[runic-cli-sdk](https://github.com/Runic-Artifex/runic-cli-sdk/security) and
-[runic-translations-sdk](https://github.com/Runic-Artifex/runic-translations-sdk/security).
-The schemas themselves are owned by runic-translations-sdk.
+[rax-sdk](https://github.com/Runic-Artifex/sdk/security),
+[rax-cli-sdk](https://github.com/Runic-Artifex/command-line/security) and
+[rax-translations-sdk](https://github.com/Runic-Artifex/translations/security).
+The schemas themselves are owned by rax-translations-sdk.
 
 The required `verify` workflow runs `bun audit --audit-level=high` for the
 marketing site on every pull request and push to `main`. The documentation

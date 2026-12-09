@@ -20,7 +20,7 @@
         root.classList.add('js');
         try {
           const modes = ['system', 'light', 'dark'];
-          const storedMode = localStorage.getItem('runic-docs.theme-mode');
+          const storedMode = localStorage.getItem('rax-docs.theme-mode');
           const mode = modes.includes(storedMode) ? storedMode : 'system';
           const dark =
             mode === 'dark' ||

@@ -56,7 +56,7 @@ route are at least 8 ms apart, and the last change is always published.
 Since SDK `0.15.0`, two more features are negotiated the same way.
 `presentation-epoch/1` numbers each presentation of a route: `open` and
 `snapshot` replies and `state` pushes carry its `epoch`, a command marked
-`[RunicPresentationScoped]` carries the epoch of the state the page showed,
+`[RaxPresentationScoped]` carries the epoch of the state the page showed,
 and .NET answers a command from an earlier epoch `superseded` without running
 it. `presented/1` adds a `present` push, which asks the page to report once it
 painted a state, and a `closing` push, which tells the page that the
@@ -110,9 +110,9 @@ composition and [Notes examples](https://github.com/Runic-Artifex/runic-sdk/blob
 nested content, routing, and multiple Views over a ViewModel.
 
 Navigation and model execution ownership are supplied by
-[`Runic.Navigation`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Navigation/README.md),
+[`RunicArtifex.Navigation`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Navigation/README.md),
 which can also serve native WPF Views without a web runtime. The model context
-and registry types use the `Runic.Navigation` namespace. A native and web
+and registry types use the `RunicArtifex.Navigation` namespace. A native and web
 presentation of the same model must share its context; presentation disposal
 does not authorize disposing an application-owned model or its services. See
 [incremental WPF migration](../migrations/wpf-incremental.md).

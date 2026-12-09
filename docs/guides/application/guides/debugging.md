@@ -2,7 +2,7 @@
 
 A Runic application has two halves to debug: the .NET Window with its
 ViewModels, and the page that renders them in a web engine. This guide shows
-how to debug both under `dotnet runic dev`, from your IDE's .NET debugger to
+how to debug both under `dotnet rax dev`, from your IDE's .NET debugger to
 the browser's developer tools, and how the development tools of SDK `0.24.0`
 connect a click in the page to the C# that runs for it.
 
@@ -37,12 +37,12 @@ Everything here is for development and costs nothing in production; see
 
 ## The .NET debugger in your IDE
 
-`dotnet runic dev` builds the application, starts the frontend's development
+`dotnet rax dev` builds the application, starts the frontend's development
 server, and runs the Window under `dotnet watch`, which restarts it after a C#
 edit. A debugger attached to that Window ends at each restart. To debug C#, let
 the IDE start the Window instead:
 
-1. Run `dotnet runic dev --no-window`. It serves only the frontend and prints
+1. Run `dotnet rax dev --no-window`. It serves only the frontend and prints
    `[dev] Ready` when the page can load.
 2. Start the Window with the IDE's debugger (F5) from a launch profile with
    `DOTNET_ENVIRONMENT=Development`.
@@ -61,7 +61,7 @@ template.
 
 ### Visual Studio
 
-Projects from `dotnet new runic-app` have `Properties/launchSettings.json`.
+Projects from `dotnet new rax-app` have `Properties/launchSettings.json`.
 Visual Studio lists its profiles next to the Start button:
 
 - **`<Project>`** starts the Window with `DOTNET_ENVIRONMENT=Development`: the
@@ -74,21 +74,21 @@ Visual Studio lists its profiles next to the Start button:
   ([CS-WebUI pages in a JavaScript debugger](#cs-webui-pages-in-a-javascript-debugger)).
 
 **Runic DevKit for Visual Studio** (Visual Studio 2026 on Windows x64, without
-the Marketplace Preview label since runic-editors 0.23.0; see its
+the Marketplace Preview label since rax-editors 0.23.0; see its
 [README](https://github.com/Runic-Artifex/runic-editors/blob/v0.24.0/visualstudio/README.md))
-adds the `dotnet runic dev` loop to Visual Studio. Install it from the Visual
+adds the `dotnet rax dev` loop to Visual Studio. Install it from the Visual
 Studio Marketplace: in **Extensions → Manage Extensions**, search for **Runic
 DevKit**, or open
 [runic-artifex.runic-devkit-vs](https://marketplace.visualstudio.com/items?itemName=runic-artifex.runic-devkit-vs),
 and restart Visual Studio. `runic-devkit-vs.vsix` is also on the
-[runic-editors 0.24.0 release](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.24.0).
+[rax-editors 0.24.0 release](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.24.0).
 Its commands
 are in **Tools → Runic** and in the Runic tool window (**View → Other Windows →
 Runic**):
 
 - **Debug the Window** debugs the C# code and the page in one session, with
   breakpoints in `Frontend/src` and in your ViewModels. It starts
-  `dotnet runic dev --no-window` if it does not run yet, waits for
+  `dotnet rax dev --no-window` if it does not run yet, waits for
   `[dev] Ready`, builds the project, and starts the Window under the .NET
   debugger with the session file's `window.environment` and a DevTools Protocol
   port: a free loopback port for WebView2 (Runic Desktop), 9225 for CS-WebUI.
@@ -111,28 +111,28 @@ Runic**):
   the page keeps running, and its breakpoints still stop it. To pause the
   page's JavaScript, use a page breakpoint or `debugger;`.
 - **F5 asks first.** When F5 or Ctrl+F5 starts a Runic project and no
-  `dotnet runic dev --no-window` runs for it, a message asks whether to start
+  `dotnet rax dev --no-window` runs for it, a message asks whether to start
   it. F5 runs a launch profile, so it debugs only the .NET code: use Debug the
   Window for page breakpoints.
-- **The dev session.** Start dotnet runic dev, Start dotnet runic dev
-  --no-window and Stop dotnet runic dev run `dev` with its output in the
+- **The dev session.** Start dotnet rax dev, Start dotnet rax dev
+  --no-window and Stop dotnet rax dev run `dev` with its output in the
   **Runic SDK** Output pane and its diagnostics in the Error List. The tool
   window's Dev Session section shows each project's `dev` state, server, pages,
   debug endpoints and generated clients; its ViewModels section opens the C#
-  members, and Run dotnet runic doctor puts failing checks into the Error List.
+  members, and Run dotnet rax doctor puts failing checks into the Error List.
   When DevKit starts `dev` with its own Window, it passes `--debug-endpoint` to
-  `dotnet-runic` 0.22 and later, so a CS-WebUI Window opens its port; a `dev`
-  that you start in a terminal opens none. With `dotnet-runic` 0.23, a
+  `RunicArtifex.Tool` 0.22 and later, so a CS-WebUI Window opens its port; a `dev`
+  that you start in a terminal opens none. With `RunicArtifex.Tool` 0.23, a
   frontend module that Vite cannot compile is an Error List row at its file and
   line, removed once the modules compile again
   ([frontend errors](#frontend-errors-in-the-error-list)).
-- **Stopping `dev`.** With `dotnet-runic` 0.22, Stop dotnet runic dev asks `dev`
+- **Stopping `dev`.** With `RunicArtifex.Tool` 0.22, Stop dotnet rax dev asks `dev`
   to stop on its standard input ([below](#the-ide-contract)), so the session
   file says `stopped` and the development pages leave `www/`; after 10 seconds
   it ends the process tree; since 0.23 its job also holds the processes `dev`
   started before the job was assigned, so none is left running. When a `dev`
   was killed, DevKit touches its
-  project's `obj/runic/dev-stopped` once, so the next F5 builds and puts the
+  project's `obj/rax/dev-stopped` once, so the next F5 builds and puts the
   production frontend back.
 
 Page breakpoints need:
@@ -145,7 +145,7 @@ Page breakpoints need:
   solution.
 - A Visual Studio that does not run as administrator: WebView2 ignores the port
   in an elevated process.
-- `@runic-artifex/vite-plugin-runic` 0.22 or later, whose development source
+- `@runic-artifex/vite-plugin-rax` 0.22 or later, whose development source
   maps have absolute `sources`
   ([below](#the-development-servers-source-maps)). With an older plugin,
   breakpoints in `.tsx`, `.vue` and `.svelte` files stay unbound.
@@ -174,7 +174,7 @@ the Window after about 20 seconds. Delete that profile, the entry with
 `Properties/launchSettings.json`, keep `<Project>`, and use Debug the Window
 instead.
 
-Without the extension, run `dotnet runic dev --no-window` in the Developer
+Without the extension, run `dotnet rax dev --no-window` in the Developer
 PowerShell and press F5 for the .NET code. For the page, start the Window with
 a DevTools Protocol port and use Debug > Attach to Process with the connection
 type above
@@ -182,45 +182,45 @@ type above
 Without `dev`, F5 builds the production frontend and the Window shows that.
 Since 0.22, F5 also builds again after a frontend-only edit and after `dev`
 stops: the Runic Views build targets give Visual Studio's fast up-to-date check
-the frontend's files and `obj/runic/dev-stopped`. See the template README's
+the frontend's files and `obj/rax/dev-stopped`. See the template README's
 [Debug it in your IDE](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/tools/Runic.Application.Templates/content/runic-app/README.md#debug-it-in-your-ide).
 
 ### Rider
 
 Rider lists the same launch profiles next to its Run button. Run
-`dotnet runic dev --no-window` in Rider's terminal, or add it to the run
+`dotnet rax dev --no-window` in Rider's terminal, or add it to the run
 configuration's "Before launch" list as an external tool, and debug the
 `<Project>` profile. Without `dev`, the Window shows the production frontend.
 
 ### VS Code
 
-`dotnet new runic-app --editor vscode` adds `.vscode/` with tasks and
+`dotnet new rax-app --editor vscode` adds `.vscode/` with tasks and
 configurations for the C# extension (`ms-dotnettools.csharp`; C# Dev Kit is
 not needed):
 
 | Configuration                             | What it does                                                                                                                                                                                               |
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Window`                                  | Runs the `runic: dev --no-window` task until `[dev] Ready`, builds, and starts the Window under the debugger.                                                                                              |
-| `Attach to the Window (dotnet runic dev)` | Runs the `runic: dev` task and attaches to the Window process.                                                                                                                                             |
+| `Window`                                  | Runs the `rax: dev --no-window` task until `[dev] Ready`, builds, and starts the Window under the debugger.                                                                                              |
+| `Attach to the Window (dotnet rax dev)` | Runs the `rax: dev` task and attaches to the Window process.                                                                                                                                             |
 | `Window + WebView2 (Windows)`             | Runic Desktop on Windows: the Window with WebView2's endpoint on port 9222, and VS Code's JavaScript debugger attached to the page, so breakpoints in `Frontend/src` stop too.                             |
-| `Window + WebKitGTK (Linux)`              | Runic Desktop on Linux (since 0.21): the same with WebKitGTK, through `dotnet runic dev`'s CDP adapter on port 9222.                                                                                       |
-| `Attach to the page (JavaScript)`         | VS Code's JavaScript debugger on port 9222 alone: the Window that `dotnet runic dev` started on Linux, or a WebView2 Window started with the port on Windows.                                              |
-| `Window in Chrome`                        | Every OS (since 0.21): runs `dotnet runic dev --browser` and opens the Window's page in Chrome under VS Code's JavaScript debugger ([the page in Chrome](#the-page-in-chrome-dotnet-runic-dev---browser)). |
+| `Window + WebKitGTK (Linux)`              | Runic Desktop on Linux (since 0.21): the same with WebKitGTK, through `dotnet rax dev`'s CDP adapter on port 9222.                                                                                       |
+| `Attach to the page (JavaScript)`         | VS Code's JavaScript debugger on port 9222 alone: the Window that `dotnet rax dev` started on Linux, or a WebView2 Window started with the port on Windows.                                              |
+| `Window in Chrome`                        | Every OS (since 0.21): runs `dotnet rax dev --browser` and opens the Window's page in Chrome under VS Code's JavaScript debugger ([the page in Chrome](#the-page-in-chrome-dotnet-rax-dev---browser)). |
 
-The tasks put `dev`'s failures (`RAPPDEV` codes), build errors and, since
-0.23, the frontend's compile errors (`RUNICP008`) in the Problems panel. Since
+The tasks put `dev`'s failures (`RAXDEV` codes), build errors and, since
+0.23, the frontend's compile errors (`RAXVITE008`) in the Problems panel. Since
 0.23 their `$msCompile` pattern skips the `[host] `, `[app] ` or `[vite] `
 label in front of a rebuild's errors, so VS Code opens the file; an existing
 project copies the `problemMatcher` from a new one. VS Code builds from other vendors, such as VSCodium, cannot run
 Microsoft's .NET debugger; use netcoredbg there.
 
 **Runic DevKit for VS Code** (`runic-artifex.runic-devkit`, from
-[runic-editors](https://github.com/Runic-Artifex/runic-editors/blob/v0.24.0/vscode/README.md))
-adds a Dev Session view that follows `dotnet runic dev`, F5 of the Window
+[rax-editors](https://github.com/Runic-Artifex/runic-editors/blob/v0.24.0/vscode/README.md))
+adds a Dev Session view that follows `dotnet rax dev`, F5 of the Window
 without a `launch.json`, doctor results, and a ViewModels tree that opens the
 C# members. Install it from the VS Code Marketplace
 ([runic-artifex.runic-devkit](https://marketplace.visualstudio.com/items?itemName=runic-artifex.runic-devkit),
-since runic-editors 0.22.0, without the Preview label since 0.23.0); the template's
+since rax-editors 0.22.0, without the Preview label since 0.23.0); the template's
 `.vscode/extensions.json` names it:
 
 ```sh docs-test=skip:sdk-guide-excerpt
@@ -228,13 +228,13 @@ code --install-extension runic-artifex.runic-devkit
 ```
 
 `runic-devkit.vsix` is also on the
-[runic-editors 0.24.0 release](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.24.0);
+[rax-editors 0.24.0 release](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.24.0);
 VSCodium, Cursor and other editors that use Open VSX install it from there,
-since Runic DevKit is not on Open VSX. With `dotnet-runic` 0.22, its `dev` task passes
-`--debug-endpoint` to a `dev` with its Window, and **Stop dotnet runic dev**
+since Runic DevKit is not on Open VSX. With `RunicArtifex.Tool` 0.22, its `dev` task passes
+`--debug-endpoint` to a `dev` with its Window, and **Stop dotnet rax dev**
 asks `dev` to stop on its standard input. Since 0.23, a forced stop off
 Windows signals the whole process group of the `dotnet` launcher, so `dev`,
-its frontend server and its Window end too, and with `dotnet-runic` 0.23 the
+its frontend server and its Window end too, and with `RunicArtifex.Tool` 0.23 the
 frontend's compile errors are problems at their file and line.
 
 Until 0.21 the extension was **Runic** (`runic-artifex.runic`, `runic.vsix`).
@@ -246,7 +246,7 @@ language server for the same files. See
 
 ### Launch profiles and arguments for Debug builds
 
-Since 0.24, `dotnet runic dev` starts the Window with the first `Project`
+Since 0.24, `dotnet rax dev` starts the Window with the first `Project`
 profile of `Properties/launchSettings.json`, as `dotnet run` and the IDEs do,
 so `dev` and F5 run the same command line. `--launch-profile <name>` picks
 another profile and `--no-launch-profile` runs without one, as 0.23 did.
@@ -258,14 +258,14 @@ Put an argument that only Debug builds take, such as `/mock`, in MSBuild's
 `commandLineArgs`: a profile has no configuration condition, so
 `dotnet run -c Release` would pass it too. When both are set, `dotnet run`
 drops the profile's arguments while Visual Studio passes both. `dev` now
-passes both, the project's first, and warns with `RAPPDEV1020`; the
-`launch-arguments` check of `dotnet runic doctor` lists what each surface
+passes both, the project's first, and warns with `RAXDEV1020`; the
+`launch-arguments` check of `dotnet rax doctor` lists what each surface
 passes. See
 [Arguments for Debug builds](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/debugging.md#arguments-for-debug-builds).
 
 ### The IDE contract
 
-IDE tasks and extensions read `dotnet runic dev` through stable lines and a
+IDE tasks and extensions read `dotnet rax dev` through stable lines and a
 session file, described in the
 [IDE contract](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/tools/dotnet-runic/README.md#ide-contract):
 
@@ -274,13 +274,13 @@ session file, described in the
   and `[dev] Reloading` prefixes that the template's tasks wait on, and with
   `--browser` `[dev] Browser: Window serves at <url>` (since 0.23 the session's
   address with its one-time code). A failure is one line in MSBuild's form,
-  `<project> : error RAPPDEV1007: <message>`, which `$msCompile` matches.
+  `<project> : error RAXDEV1007: <message>`, which `$msCompile` matches.
 - **Stopping `dev`.** Ctrl+C or SIGINT/SIGTERM stops the frontend and the
   Window, marks the session file `"stopped"`, deletes `dev-frontend` and
-  `dev-pages/`, and touches `obj/runic/dev-stopped`, which Visual Studio's fast
+  `dev-pages/`, and touches `obj/rax/dev-stopped`, which Visual Studio's fast
   up-to-date check reads, so the next F5 builds the production frontend again.
   An IDE that can't send Ctrl+C, such as Visual Studio on Windows, sets
-  `RUNIC_DEV_STOP_ON_INPUT=1` and redirects `dev`'s standard input (since
+  `RAX_DEV_STOP_ON_INPUT=1` and redirects `dev`'s standard input (since
   0.22): `dev` then stops the same way at a line `stop` or at the end of the
   input. The processes `dev` starts get an input of their own, and without the
   variable `dev` doesn't read its input. A `dev` killed by force does none of
@@ -292,8 +292,8 @@ session file, described in the
   `DOTNET_CLI_ENABLEAOT=0` to make it). Since 0.23, `dev` on Windows runs the
   frontend's development server in a kill-on-close Job object, so it no longer
   keeps running, with its port and `dev`'s output pipes, after `dev` stops.
-- **Session file:** `obj/runic/dev-session.json`
-  (`runic.application.tool.dev-session/1`), rewritten on each change. `state`
+- **Session file:** `obj/rax/dev-session.json`
+  (`rax.application.tool.dev-session/1`), rewritten on each change. `state`
   is `starting`, `ready` or `stopped`. A `dev` that was killed leaves its last
   state, so a reader trusts `starting` and `ready` only while a process with
   `processId` runs and started at `processStartedAt` (to within a second). The
@@ -306,11 +306,11 @@ session file, described in the
   `reason`), `browser` (with `--browser`: since 0.23 `url` is a pattern,
   `http://*.localhost:9224/`, which a browser cannot open, and `codeFile` names
   the page that opens the session's address; see
-  [the page in Chrome](#the-page-in-chrome-dotnet-runic-dev---browser)),
+  [the page in Chrome](#the-page-in-chrome-dotnet-rax-dev---browser)),
   `devtoolsExtension` and `devtoolsExtensionId` (the
   [Runic DevTools extension](#the-runic-devtools-extension)), and `sourceMap`,
   the Bridge source map that the page's tools read (format
-  `runic.views.bridge-sources/1` since 0.21). Since 0.24, `dependencies`
+  `rax.views.bridge-sources/1` since 0.21). Since 0.24, `dependencies`
   lists the library and workspace packages that the page imports, with their
   build and watch commands and their `state`.
   See the
@@ -318,26 +318,26 @@ session file, described in the
 
 ### Frontend errors in the Error List
 
-Since 0.23, under `dotnet runic dev`, a frontend module that Vite cannot
+Since 0.23, under `dotnet rax dev`, a frontend module that Vite cannot
 compile (a TSX syntax error, an import that does not resolve) is also one line
 per error in MSBuild's form, with the file's absolute path and its 1-based
 position:
 
 ```text docs-test=skip:sdk-release-notes-excerpt
-[vite] /path/to/App/Frontend/src/App.tsx(29,50): error RUNICP008: [vite:oxc] [PARSE_ERROR] Expected corresponding JSX closing tag for 'p'.
+[vite] /path/to/App/Frontend/src/App.tsx(29,50): error RAXVITE008: [vite:oxc] [PARSE_ERROR] Expected corresponding JSX closing tag for 'p'.
 ```
 
 VS Code's `$msCompile`, the template's `.vscode/tasks.json`, Visual Studio's
 Error List and Runic DevKit (since 0.23) read it like a build error.
 `[vite] [runic] Frontend errors cleared` follows once the modules compile
 again, so an IDE can remove the rows. There is no type check. See
-[`RUNICP008`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/diagnostics.md#runicp008).
+[`RAXVITE008`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/diagnostics.md#runicp008).
 
 ## The browser's developer tools per engine
 
 A Runic Desktop window has the browser's developer tools in the window (F12,
 Inspect Element, Safari's Web Inspector) only when `DOTNET_ENVIRONMENT` (or
-else `ASPNETCORE_ENVIRONMENT`) is `Development`, which `dotnet runic dev` and
+else `ASPNETCORE_ENVIRONMENT`) is `Development`, which `dotnet rax dev` and
 the template's launch profiles set. `DesktopWebContentPolicy.DevTools`
 overrides it per window; see
 [links, new windows, downloads and developer tools](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Desktop/README.md#links-new-windows-downloads-and-developer-tools).
@@ -362,7 +362,7 @@ are not changed. To debug a release build's page that way, run it with
 | ----------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | WebView2          | Windows                                                            | F12, Ctrl+Shift+I, Inspect from the page's context menu, Open DevTools in the window's system menu (Alt+Space), the template's View ▸ Developer Tools, or `DesktopWindow.OpenDevToolsAsync()` | A DevTools Protocol endpoint on request (below); DevTools extensions in Development (below)                                            |
 | WKWebView         | macOS 13.3 and later                                               | Safari ▸ Develop ▸ your Mac ▸ the window's page (turn on "Show features for web developers" in Safari's Advanced settings)                                                                    | Safari's Web Inspector only; no DevTools Protocol endpoint                                                                             |
-| WebKitGTK         | Linux (GTK 3 and GTK 4)                                            | Inspect Element from the page's context menu (WebKit's Web Inspector, docked or detached), the template's View ▸ Developer Tools, or `DesktopWindow.OpenDevToolsAsync()`                      | A DevTools Protocol endpoint for JavaScript debuggers under `dotnet runic dev` (below), and WebKit's remote inspector                  |
+| WebKitGTK         | Linux (GTK 3 and GTK 4)                                            | Inspect Element from the page's context menu (WebKit's Web Inspector, docked or detached), the template's View ▸ Developer Tools, or `DesktopWindow.OpenDevToolsAsync()`                      | A DevTools Protocol endpoint for JavaScript debuggers under `dotnet rax dev` (below), and WebKit's remote inspector                  |
 | Installed browser | CS-WebUI's default, and Runic Desktop's fallback without a WebView | The browser's own F12                                                                                                                                                                         | The browser's own rules: Runic's policy does not apply; a Chromium browser's DevTools Protocol endpoint on request (since 0.22, below) |
 
 - **WebView2 endpoint.** WebView2 opens a Chrome DevTools Protocol endpoint
@@ -371,7 +371,7 @@ are not changed. To debug a release build's page that way, run it with
   template's `Window + WebView2 (Windows)` VS Code configuration sets it, Runic
   DevKit's Debug the Window in Visual Studio adds it with a free port, or pass
   it with
-  `dotnet runic dev -e WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9222`.
+  `dotnet rax dev -e WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9222`.
   `dev` then lists `http://127.0.0.1:9222/` under `debugEndpoints` in the
   session file. VS Code's JavaScript debugger (`msedge` with `useWebView`),
   Visual Studio's, `edge://inspect` and agents attach to it.
@@ -387,13 +387,13 @@ are not changed. To debug a release build's page that way, run it with
   Inspector on WebKitGTK. It returns `false` where the developer tools are
   off, as in production, and on WKWebView and installed browsers.
 - **A menu item for the developer tools** (since 0.23). A menu bar item whose
-  command id is `DesktopMenuItem.OpenDevToolsCommandId` (`runic.devtools.open`)
+  command id is `DesktopMenuItem.OpenDevToolsCommandId` (`rax.devtools.open`)
   opens the key window's developer tools: WebView2's DevTools window on
   Windows, WebKit's Web Inspector on Linux. It is enabled only in Development,
   in a window whose developer tools are on, and disabled on macOS (WKWebView
   opens its Web Inspector only from Safari), in an installed browser, on
   CS-WebUI and in a custom window host; context menus and status icon menus
-  refuse it. The `runic-app` template declares it as View ▸ Developer Tools in
+  refuse it. The `rax-app` template declares it as View ▸ Developer Tools in
   Development, on Windows and Linux:
 
   ```csharp docs-test=template:Program.cs host=desktop
@@ -406,13 +406,13 @@ are not changed. To debug a release build's page that way, run it with
   window loads unpacked browser extensions, such as React Developer Tools,
   Vue.js devtools or the [Runic DevTools extension](#the-runic-devtools-extension),
   so their panels appear in its DevTools window and their hooks run in the
-  page. `dotnet runic dev` adds the Runic DevTools extension itself
+  page. `dotnet rax dev` adds the Runic DevTools extension itself
   (`--no-devtools-extension` leaves it out). List other extension folders (each holds a `manifest.json`) in
   `DesktopHostOptions.DevToolsExtensions`, or for one session in
-  `RUNIC_DESKTOP_DEVTOOLS_EXTENSIONS`, separated by `;`:
+  `RAX_DESKTOP_DEVTOOLS_EXTENSIONS`, separated by `;`:
 
   ```powershell docs-test=skip:sdk-guide-excerpt
-  dotnet runic dev -e RUNIC_DESKTOP_DEVTOOLS_EXTENSIONS="C:\Tools\react-devtools-extension;C:\Tools\vue-devtools"
+  dotnet rax dev -e RAX_DESKTOP_DEVTOOLS_EXTENSIONS="C:\Tools\react-devtools-extension;C:\Tools\vue-devtools"
   ```
 
   Outside Development the list is ignored and WebView2's extensions stay off,
@@ -429,7 +429,7 @@ are not changed. To debug a release build's page that way, run it with
   macOS before 13.3 decides that itself.
 - **WebKitGTK.** `DevTools` controls WebKit's developer extras on both GTK
   hosts (and their side panels), so Inspect Element and the Web Inspector work
-  in the window under `dotnet runic dev`. Since 0.21, `dev` also opens the page
+  in the window under `dotnet rax dev`. Since 0.21, `dev` also opens the page
   to JavaScript debuggers on port 9222 through WebKit's remote inspector; see
   [on Linux: the CDP adapter](#on-linux-the-cdp-adapter). A
   `WEBKIT_INSPECTOR_SERVER` or `WEBKIT_INSPECTOR_HTTP_SERVER` you set yourself,
@@ -442,17 +442,17 @@ are not changed. To debug a release build's page that way, run it with
   inspector accepts connections with any website's `Origin` and `Host`, so
   while the port is open, any web page you visit can drive the Window's page
   and, through it, the Bridge. `dev` warns about such a variable of your own,
-  and `dotnet runic dev --webkit-inspector` refuses these releases.
+  and `dotnet rax dev --webkit-inspector` refuses these releases.
 
 **For agents.** Where a DevTools Protocol endpoint is open (WebView2 above, or
 a Chromium browser started with remote debugging),
 `chrome-devtools-mcp --browser-url=http://127.0.0.1:9222` or Playwright's
 `connectOverCDP` attaches to the Window's page. In the page,
-`globalThis[Symbol.for("runic.vite.inspect")].describe(element)` returns Runic
+`globalThis[Symbol.for("rax.vite.inspect")].describe(element)` returns Runic
 Inspect's overview as data (see [Runic Inspect](#runic-inspect)). On Linux,
 `dev`'s endpoint translates what JavaScript debuggers use, not the page
 automation these tools drive, so they are not supported there; on macOS there
-is no endpoint. With [`--browser`](#the-page-in-chrome-dotnet-runic-dev---browser)
+is no endpoint. With [`--browser`](#the-page-in-chrome-dotnet-rax-dev---browser)
 the page runs in a Chromium browser on every OS.
 
 ## JavaScript debuggers in your IDE
@@ -463,13 +463,13 @@ source maps when its JavaScript debugger reaches the page:
 | OS      | Route                                                                                                           | VS Code configuration                                                                                                                 |
 | ------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | Windows | WebView2's DevTools Protocol endpoint on port 9222 ([above](#the-browsers-developer-tools-per-engine))          | `Window + WebView2 (Windows)`, `Attach to the page (JavaScript)`; in Visual Studio, Runic DevKit's [Debug the Window](#visual-studio) |
-| Linux   | `dotnet runic dev`'s CDP adapter for WebKitGTK on port 9222 (since 0.21, out of preview since 0.23)             | `Window + WebKitGTK (Linux)`, `Attach to the page (JavaScript)`                                                                       |
+| Linux   | `dotnet rax dev`'s CDP adapter for WebKitGTK on port 9222 (since 0.21, out of preview since 0.23)             | `Window + WebKitGTK (Linux)`, `Attach to the page (JavaScript)`                                                                       |
 | Any     | A CS-WebUI Window's Chrome or Edge on its DevTools Protocol endpoint (since 0.23)                               | An `attach` configuration of your own ([below](#cs-webui-pages-in-a-javascript-debugger))                                             |
-| Any     | The Window's page in Chrome or Edge with `dotnet runic dev --browser` (since 0.21); the only IDE route on macOS | `Window in Chrome`                                                                                                                    |
+| Any     | The Window's page in Chrome or Edge with `dotnet rax dev --browser` (since 0.21); the only IDE route on macOS | `Window in Chrome`                                                                                                                    |
 
 ### On Linux: the CDP adapter
 
-Since 0.21, `dotnet runic dev` on Linux serves the Window's WebKitGTK pages to
+Since 0.21, `dotnet rax dev` on Linux serves the Window's WebKitGTK pages to
 JavaScript debuggers on port 9222, as WebView2 does on Windows. It starts the
 Window with WebKit's remote inspector server (`WEBKIT_INSPECTOR_SERVER`) on a
 loopback port and translates between the Chrome DevTools Protocol and the
@@ -480,7 +480,7 @@ directory): breakpoints, stepping, conditions, logpoints, exceptions, the
 console, the page's variables and hover, also in code that runs while the page
 loads, after a reload or an HMR update, and across a Window restart under
 `dotnet watch`. `Window + WebKitGTK (Linux)` starts the Window under the .NET
-debugger with `dotnet runic dev --no-window` and attaches it too. It works on
+debugger with `dotnet rax dev --no-window` and attaches it too. It works on
 GTK 3 (WebKitGTK 4.1) and GTK 4 (WebKitGTK 6.0), X11 and Wayland.
 
 Since 0.23 the adapter is no longer a preview: its CI job, VS Code's
@@ -488,7 +488,7 @@ JavaScript debugger through the adapter on GTK 3 and GTK 4, ran through 0.22.
 Checked by hand: the template's `Window + WebKitGTK (Linux)` in VS Code (a C#
 breakpoint, then a `Frontend/src` breakpoint), C# Dev Kit's `"type": "dotnet"`
 configuration on the launch profile, Visual Studio's F5 on the launch profile
-with `dotnet runic dev --no-window`, and Runic DevKit's Debug the Window and
+with `dotnet rax dev --no-window`, and Runic DevKit's Debug the Window and
 Attach to the Page. The adapter listens on 127.0.0.1 and, since 0.23, on
 `[::1]` too, with the same rules.
 
@@ -507,7 +507,7 @@ no debugger is attached.
   a JavaScript attach configuration on 9222, such as the template's
   `Attach to the page (JavaScript)`, which would debug the other program's
   page. Under `--no-window`, whose IDE compound attaches to 9222, `dev` stops
-  with `RAPPDEV1017` and names what holds the port, often another `dev`
+  with `RAXDEV1017` and names what holds the port, often another `dev`
   session.
 - **No answer after attaching** (0.22). When the Window's page does not answer
   the debugger's first command within 5 seconds, as once right after WebKit's
@@ -532,15 +532,15 @@ no debugger is attached.
   a frame, and the Elements, Network and other panels of a Chrome DevTools
   window on this endpoint. Rider's JavaScript debugger speaks the same
   protocol, but Runic does not test it.
-- **Reporting a problem.** `RUNIC_DEV_CDP_TRACE=<file>` writes the adapter's
+- **Reporting a problem.** `RAX_DEV_CDP_TRACE=<file>` writes the adapter's
   traffic, which contains the page's data, to a file only you can read. Script
   sources and other strings longer than 4096 characters keep only their first
-  200 characters unless `RUNIC_DEV_CDP_TRACE_SOURCES=1`, which keeps them
+  200 characters unless `RAX_DEV_CDP_TRACE_SOURCES=1`, which keeps them
   whole: on a page with about 4,000 modules, such a trace reached 723 MB in
   five minutes. The trace never shrinks or rotates; delete it when you are
   done.
 
-See the dotnet-runic README's
+See the RunicArtifex.Tool README's
 [Debug the page's JavaScript on Linux](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/tools/dotnet-runic/README.md#debug-the-pages-javascript-on-linux).
 
 ### Who can reach the Linux endpoints
@@ -565,17 +565,17 @@ and, through it, the Bridge:
 `--no-debug-endpoint`**, which opens neither. See the
 [security guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/security.md#development-server).
 
-### The page in Chrome (`dotnet runic dev --browser`)
+### The page in Chrome (`dotnet rax dev --browser`)
 
-Since 0.21, `dotnet runic dev --browser` serves the Window without a native
-window (its serve-only mode, `RUNIC_APPLICATION_SERVE_ONLY=1`), and your IDE's
+Since 0.21, `dotnet rax dev --browser` serves the Window without a native
+window (its serve-only mode, `RAX_APPLICATION_SERVE_ONLY=1`), and your IDE's
 JavaScript debugger opens its page in Chrome or Edge at a stable address where
 `dev` serves the Window's pages (the Window's own address changes with every
 start and carries its credential). This works the same on Windows, Linux and
 macOS, so it is the
 IDE route to breakpoints in `Frontend/src` on macOS, where WKWebView has no
 DevTools Protocol endpoint. The template's `Window in Chrome` configuration
-(`--editor vscode`) runs it with a `runic: dev --browser` task: breakpoints
+(`--editor vscode`) runs it with a `rax: dev --browser` task: breakpoints
 through the development server's source maps, stepping, conditions, logpoints,
 exceptions, the console, reloads and HMR. Other IDEs open the same address from
 their own JavaScript debug configuration, such as Rider's "JavaScript Debug".
@@ -592,7 +592,7 @@ stays the same across its Window restarts:
   address moves to a port free on both, and the `[dev] Browser:` line says so.
 - **One browser, by a one-time code.** The `[dev] Browser:` lines print the
   address with the current code (`http://<label>.localhost:9224/?code=…`), and
-  `dev` writes `obj/runic/dev-browser.html`, a page only you can read, which
+  `dev` writes `obj/rax/dev-browser.html`, a page only you can read, which
   opens it with the newest code. The code admits one browser with a cookie and
   is then replaced; opening the page in another browser ends the first one's
   admission and closes its connections.
@@ -600,7 +600,7 @@ stays the same across its Window restarts:
   them, so `dev` prints the label only in its `[dev] Browser:` lines and the
   code page; the session file has `*` in its place.
 - **Launch configurations.** The template's `Window in Chrome` opens the code
-  page (`"file": "${workspaceFolder}/obj/runic/dev-browser.html"`), so it also
+  page (`"file": "${workspaceFolder}/obj/rax/dev-browser.html"`), so it also
   follows a moved port. A configuration generated before 0.23 opens
   `"url": "http://127.0.0.1:9224/"`, which now answers 403: replace that line
   with the `"file"` line, or open the address that `[dev] Browser:` prints. A
@@ -633,16 +633,16 @@ stays the same across its Window restarts:
 - **Limits.** `--browser` cannot be combined with `--no-window` or
   `--webkit-inspector`, and opens no `debugEndpoints`: the debugger owns the
   browser it launched. Without a free loopback port it fails with
-  `RAPPDEV1016`.
+  `RAXDEV1016`.
 
-See the dotnet-runic README's
+See the RunicArtifex.Tool README's
 [Debug the page in Chrome](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/tools/dotnet-runic/README.md#debug-the-page-in-chrome---browser).
 
 ### The development server's source maps
 
 Breakpoints in `Frontend/src` bind through the source maps that the frontend's
 development server sends with each module. Since 0.22, `runic()`
-(`@runic-artifex/vite-plugin-runic`) makes their `sources` absolute file
+(`@runic-artifex/vite-plugin-rax`) makes their `sources` absolute file
 paths, such as `/home/me/App/Frontend/src/App.tsx` or
 `C:/Users/me/App/Frontend/src/App.tsx`, where Vite 8 writes paths relative to
 each module. A JavaScript debugger then finds your files without a web root.
@@ -674,7 +674,7 @@ hold:
 
 - the Window runs in **Development**. On Runic Desktop, the window's
   `WebContent` policy must also not set `DevTools = false`;
-- **`RUNIC_WEBUI_REMOTE_DEBUGGING_PORT`** asks for it: `0` for a free port, or
+- **`RAX_WEBUI_REMOTE_DEBUGGING_PORT`** asks for it: `0` for a free port, or
   a fixed one;
 - the window is a **browser window**: CS-WebUI's default presentation, not
   `UseWebView`, a `ShowWindow` window or serve-only mode, and on Runic Desktop
@@ -689,7 +689,7 @@ hold:
   apply while it is on.
 
 **CS-WebUI runs the browser in a profile of the run's own** (since 0.23):
-a new `runic-cswebui-devtools-*` directory in the user's temporary folder (mode
+a new `rax-cswebui-devtools-*` directory in the user's temporary folder (mode
 0700 on Linux and macOS), instead of WebUI's shared and persistent
 `.WebUI/WebUI<Browser>Profile`. The Window deletes it when that browser exits,
 so other applications do not join the browser that holds the port, and its
@@ -699,19 +699,19 @@ page. A `WebUiWindow.SetProfile` in `ConfigureWindow` replaces the run's
 profile.
 
 Any local process can attach to the endpoint, so it opens only when you or your
-IDE ask for it: a terminal `dotnet runic dev` opens none. It also exists only in
+IDE ask for it: a terminal `dotnet rax dev` opens none. It also exists only in
 untrimmed builds: a trimmed or NativeAOT publish turns the
-`Runic.Desktop.WebUiRemoteDebugging` feature switch off, so the trimmer removes
+`RunicArtifex.Desktop.WebUiRemoteDebugging` feature switch off, so the trimmer removes
 the endpoint and its HTTP client, and such a build opens no endpoint even in
 Development.
 
 | Start                                                                                                       | Port             | Where to find it                                                                                                               |
 | ----------------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `dotnet runic dev` in a terminal                                                                            | None             | `[dev] Debugging:` says how to ask for one                                                                                     |
-| `dotnet runic dev --debug-endpoint` (for an IDE to pass when it starts `dev`)                               | A free one (`0`) | `[dev] Debugging:` and the session file's `debugEndpoints` (`"engine": "chromium"`), while the browser runs                    |
-| `dotnet runic dev --no-window`, then the IDE starts the Window with the session file's `window.environment` | 9225             | `debugEndpoints`, for the session; if something holds 9225, `dev` warns and lists it under `unavailableDebugEndpoints` instead |
+| `dotnet rax dev` in a terminal                                                                            | None             | `[dev] Debugging:` says how to ask for one                                                                                     |
+| `dotnet rax dev --debug-endpoint` (for an IDE to pass when it starts `dev`)                               | A free one (`0`) | `[dev] Debugging:` and the session file's `debugEndpoints` (`"engine": "chromium"`), while the browser runs                    |
+| `dotnet rax dev --no-window`, then the IDE starts the Window with the session file's `window.environment` | 9225             | `debugEndpoints`, for the session; if something holds 9225, `dev` warns and lists it under `unavailableDebugEndpoints` instead |
 | The template's `<Project> (CS-WebUI script debugging)` profile                                              | 9225             | The profile, and the Window's warning if it had to use another port                                                            |
-| `dotnet runic dev -e RUNIC_WEBUI_REMOTE_DEBUGGING_PORT=<port>`                                              | Yours            | `[dev] Debugging:` and `debugEndpoints` once the Window confirms it                                                            |
+| `dotnet rax dev -e RAX_WEBUI_REMOTE_DEBUGGING_PORT=<port>`                                              | Yours            | `[dev] Debugging:` and `debugEndpoints` once the Window confirms it                                                            |
 
 A fixed port is reported only once `/json/version` answers on 127.0.0.1 and,
 on Linux, no other user listens there; on CS-WebUI the browser process that
@@ -724,7 +724,7 @@ sets no port either.
 port 9225 and attaches to it, and Attach to the Page (JavaScript) attaches to a
 Window that already runs with the port ([Visual Studio](#visual-studio)).
 Without the extension, start the Window with the `(CS-WebUI script debugging)`
-profile or with `dotnet runic dev --debug-endpoint`, then use Debug > Attach to
+profile or with `dotnet rax dev --debug-endpoint`, then use Debug > Attach to
 Process with the connection type "JavaScript and TypeScript (Chrome
 DevTools/V8 Inspector)", the endpoint as the connection target, and the
 "JavaScript and TypeScript" code type.
@@ -748,17 +748,17 @@ The gate is the environment, not the build: a Release build started in
 Development with the variable opens the port too. The variable is inherited by
 the processes the application starts, and a browser whose Window process died
 keeps the endpoint open until you close that browser window. **On a shared
-machine, run `dotnet runic dev --no-debug-endpoint`.** See
+machine, run `dotnet rax dev --no-debug-endpoint`.** See
 [CS-WebUI pages in a JavaScript debugger](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/debugging.md#cs-webui-pages-in-a-javascript-debugger)
 and the
 [security guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/security.md#development-server).
 
 ## The dock
 
-Under `dotnet runic dev`, a page built with Vite shows the dock, the Vite
+Under `dotnet rax dev`, a page built with Vite shows the dock, the Vite
 DevTools dock: a small bar at the edge of the window, when
 `Frontend/vite.config.ts` registers `DevTools()`. Since SDK `0.20.0`,
-`dotnet new runic-app` registers it for React, Vue, Svelte, SvelteKit, and
+`dotnet new rax-app` registers it for React, Vue, Svelte, SvelteKit, and
 Angular with `--angular-build vite`; the Angular CLI runs no Vite plugins and
 has no dock. To turn it off, delete the `DevTools(),` line.
 
@@ -793,19 +793,19 @@ same Development-only fallback forwards a `GET` or `HEAD` that neither `www/`
 nor the application's `Resources` answer, such as a file of Vite's
 `publicDir` or `<img src="brand/logo.svg">`, to the development server instead
 of answering 404 (CS-WebUI redirects it). It does not forward the server's own
-endpoints (`/__runic/`, `/__open-in-editor`, `/@fs/`, other first segments
+endpoints (`/__rax/`, `/__open-in-editor`, `/@fs/`, other first segments
 starting with `__` or `@`), and a trimmed or NativeAOT publish removes it
-(`Runic.Application.DevelopmentServerForwarding`). A Window that an IDE starts
-under `dotnet runic dev --no-window` does not get the server's address yet, so
+(`RunicArtifex.Application.DevelopmentServerForwarding`). A Window that an IDE starts
+under `dotnet rax dev --no-window` does not get the server's address yet, so
 it still answers 404 for these paths.
 
 The first time a page opens the dock, it asks for the **one-time code** that
-Vite DevTools prints in the `dotnet runic dev` output. Keep that check on: it
+Vite DevTools prints in the `dotnet rax dev` output. Keep that check on: it
 keeps other pages of this machine out of the dock. See
 [Bridge call timeline in the dock](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/vite-plugin-runic/README.md#bridge-call-timeline-in-the-dock).
 
 The handlers and locations come from the **development source map** that each
-build writes, `obj/<Configuration>/<TargetFramework>/runic-bridge/sources.json`,
+build writes, `obj/<Configuration>/<TargetFramework>/rax-bridge/sources.json`,
 from the assembly's portable PDB; `dev` passes its path to the development
 server. The generated clients link into it too: Go to Definition on
 `client.increment()` in a tsserver-based editor opens the C# handler. See
@@ -827,25 +827,25 @@ overview shows:
   values;
 - its recent **Bridge calls**;
 - **texts** from the ViewModel (text references) and the **messages** of
-  `m.*()` calls it shows, with catalog, key, locale, and `.rmf2` file and line.
+  `m.*()` calls it shows, with catalog, key, locale, and `.ramf2` file and line.
   **Edit** changes a message's text in every locale in place, without a reload
-  (`@runic-artifex/vite-plugin-runic-translations` 0.12 or later).
+  (`@runic-artifex/vite-plugin-rax-translations` 0.12 or later).
 
 Runic Inspect is plain DOM, so it works in every engine: WebView2, WKWebView,
-WebKitGTK and an installed browser. Under `dotnet runic dev`, where the
+WebKitGTK and an installed browser. Under `dotnet rax dev`, where the
 window's document is the .NET host's page, it asks the Vite server for the
 source map, the handler analysis, message sources, and opening, over the
 development client's HMR connection, with the same access rules as the HTTP
-endpoints. Under the Angular CLI, `runicDevSessionProxy()` answers the source
+endpoints. Under the Angular CLI, `raxDevSessionProxy()` answers the source
 map, handler analysis and open requests over HTTP.
 
 **What opens in the editor.** Only a location in a file the source map lists
-(your C#), a frontend file that Vite serves to the page, or the `.rmf2`/`.mf2`
+(your C#), a frontend file that Vite serves to the page, or the `.ramf2`/`.mf2`
 source that Runic Translations names for a message. Nothing else, unlike
 Vite's `/__open-in-editor`.
 
 **From another machine.** Runic Inspect's data is loopback-only by default.
-`runic({ allow })` or `RUNIC_DEV_ALLOW` (addresses, CIDR networks such as a
+`runic({ allow })` or `RAX_DEV_ALLOW` (addresses, CIDR networks such as a
 Tailscale network, host names) lets other machines read the source map,
 handler analysis and development state and edit translations; prefer addresses
 and networks over host names, which are only as trustworthy as the resolver.
@@ -854,11 +854,11 @@ editor on the development machine: such a page shows locations without links.
 
 **Who else can reach the development server** (since 0.21):
 
-- `/__runic/state` and `/__runic/diagnostics` answer only loopback and the
-  allowed machines, as the source map does, and `/__runic/state` refuses pages
+- `/__rax/state` and `/__rax/diagnostics` answer only loopback and the
+  allowed machines, as the source map does, and `/__rax/state` refuses pages
   of another origin. Runic's HMR events are ignored from other clients, and the
   development state is sent only to admitted ones. A tool that read
-  `/__runic/state` from another machine needs that machine in the allow list.
+  `/__rax/state` from another machine needs that machine in the allow list.
 - With `server.allowedHosts: true`, where Vite answers any host name, Runic's
   endpoints and HMR connections check `Host` themselves: IP addresses,
   `localhost` and the allowed host names. Runic Translations' in-page editing
@@ -878,7 +878,7 @@ and
 
 ## The Runic DevTools extension
 
-Since 0.21, `dotnet-runic` ships an unpacked Chrome DevTools extension
+Since 0.21, `RunicArtifex.Tool` ships an unpacked Chrome DevTools extension
 (Manifest V3) that shows Runic Inspect's data inside the browser's own
 developer tools. It has no Chrome Web Store listing; you load it from the
 tool's folder.
@@ -893,24 +893,24 @@ tool's folder.
   selected element (`$0`) as Runic Inspect does: its component, ViewModels,
   bound members, commands with their C# handlers, recent calls and texts.
 
-`dotnet runic dev` prints `[dev] DevTools extension: <folder>` when the page
+`dotnet rax dev` prints `[dev] DevTools extension: <folder>` when the page
 has a development server, and the session file has the folder as
 `devtoolsExtension`. It is the `devtools-extension` folder beside the tool, and
 it changes with the tool's version.
 
-- **In the Window on Windows**, `dotnet runic dev` loads it by default: in
+- **In the Window on Windows**, `dotnet rax dev` loads it by default: in
   Development it appends the folder to the Window's
-  [`RUNIC_DESKTOP_DEVTOOLS_EXTENSIONS`](#the-browsers-developer-tools-per-engine),
+  [`RAX_DESKTOP_DEVTOOLS_EXTENSIONS`](#the-browsers-developer-tools-per-engine),
   after any folders you list there, unless it is listed already. Open the
   Window's DevTools (F12, or **Open DevTools** in its system menu) and choose
-  the **Runic** panel. `dotnet runic dev --no-devtools-extension` leaves it
+  the **Runic** panel. `dotnet rax dev --no-devtools-extension` leaves it
   out; with `--no-window`, the session file's `window.environment` carries the
   variable for your IDE's launch. Outside Development `dev` sets nothing and the
   host ignores the list.
 - **In Chrome or Edge**, open `chrome://extensions` (`edge://extensions`), turn
   on **Developer mode**, choose **Load unpacked** and select that folder, then
   reopen the page's developer tools. After a tool update, load the new folder
-  and remove the old entry. `dotnet runic dev --browser` prints the folder and
+  and remove the old entry. `dotnet rax dev --browser` prints the folder and
   this hint: load it once in the Chrome window that the IDE's launch opens,
   which keeps its profile between launches. Branded Chrome ignores
   `--load-extension`, so the template's `Window in Chrome` configuration passes
@@ -925,7 +925,7 @@ session file has it as `devtoolsExtensionId`. It is not signed or published,
 and its version is the tool's. It needs no permissions besides DevTools and
 sends nothing anywhere: it reads the page through Runic Inspect's `snapshot()`
 and `describe($0)`, which exist only under the development client, so it shows
-data only where Runic Inspect runs (vite-plugin-runic 0.21 or later), and on a
+data only where Runic Inspect runs (vite-plugin-rax 0.21 or later), and on a
 production build its panes say so. See
 [the Runic DevTools extension](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/debugging.md#the-runic-devtools-extension).
 
@@ -979,21 +979,21 @@ The [tracing guide](tracing.md) covers these in full:
 
 - **Performance panel.** In a Chromium engine (WebView2, Chrome, Edge), record
   with "Show custom tracks" on. The **Runic** track group has a **Bridge
-  calls** track and, under `dotnet runic dev`, a **C# handlers** track with the
+  calls** track and, under `dotnet rax dev`, a **C# handlers** track with the
   handler's duration measured in .NET. Other engines list the same calls in the
   dock without the tracks.
 - **Async stacks.** A breakpoint after a reply, such as in a state subscriber,
   shows a `Runic command EditorViewModel.save` async stack segment back to the
   click that made the call (Chromium).
 - **One trace from the page to .NET.** With `OTEL_EXPORTER_OTLP_ENDPOINT` set
-  in the shell that runs `dotnet runic dev`, the page's span for a call, the
-  `runic.bridge.*` span, and the ViewModel's own spans form one trace in a
+  in the shell that runs `dotnet rax dev`, the page's span for a call, the
+  `rax.bridge.*` span, and the ViewModel's own spans form one trace in a
   local OTLP viewer such as the Aspire dashboard. `dev` starts no container or
   viewer: start the one you want yourself.
 
 ## Bridge errors while you type
 
-Since SDK `0.20.0`, `Runic.Application.Views` ships Roslyn analyzers for the
+Since SDK `0.20.0`, `RunicArtifex.Application.Views` ships Roslyn analyzers for the
 Bridge rules that the source alone shows, so Visual Studio, Rider, and VS
 Code's C# extension report them as you type, with the generator's ID, message
 and help link, instead of only after a build. Code fixes rename a command (or
@@ -1003,7 +1003,7 @@ The generator still checks everything at build time. See
 and [troubleshooting](../../troubleshooting.md) for which product owns a
 diagnostic ID.
 
-With `TreatWarningsAsErrors`, `RUNICBRIDGE` warnings fail the build like other
+With `TreatWarningsAsErrors`, `RAXBRIDGE` warnings fail the build like other
 warnings. Keep one a warning with `WarningsNotAsErrors`, hide it with `NoWarn`,
 or fix the declaration.
 
@@ -1034,19 +1034,19 @@ None of this ships:
   handler timing, and failures carry no exception detail. Since 0.21 no host
   opens a remote debugging endpoint that the environment asks for: see
   [the browser's developer tools per engine](#the-browsers-developer-tools-per-engine).
-  The Linux CDP adapter and `--browser` exist only in `dotnet runic dev`.
+  The Linux CDP adapter and `--browser` exist only in `dotnet rax dev`.
   Do not ship with `DOTNET_ENVIRONMENT=Development`; see the
   [security guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/security.md#release-builds)
   and [shipping](../../desktop/shipping.md).
 - Since 0.22 a trimmed or NativeAOT publish turns off three development-only
   feature switches, so the trimmer removes their code:
-  `Runic.Application.DevelopmentServerForwarding` (the development server
-  fallback of [the dock](#the-dock)), `Runic.Desktop.WebUiRemoteDebugging`
+  `RunicArtifex.Application.DevelopmentServerForwarding` (the development server
+  fallback of [the dock](#the-dock)), `RunicArtifex.Desktop.WebUiRemoteDebugging`
   (the installed-browser endpoint, on both hosts since 0.23) and
-  `Runic.Application.Views.Desktop.DevelopmentAssets` (`dev`'s live frontend
+  `RunicArtifex.Application.Views.Desktop.DevelopmentAssets` (`dev`'s live frontend
   directory). Only the publish turns them off: a project that sets
   `PublishAot` or `PublishTrimmed` keeps them in `dotnet build`, `dotnet run`,
-  `dotnet runic dev` and IDE debugging.
+  `dotnet rax dev` and IDE debugging.
 
 ## Troubleshooting
 
@@ -1054,22 +1054,22 @@ None of this ships:
   elevated, and `dev` printed a `[dev] Debugging:` hint; the session file lists
   the endpoint under `unavailableDebugEndpoints`. Run both without elevation.
   Without that hint, check that `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS` reaches
-  the Window: set it in the launch profile, with `dotnet runic dev -e`, or in
+  the Window: set it in the launch profile, with `dotnet rax dev -e`, or in
   the environment `dev` runs in.
 - **Windows Defender Firewall asks about `node.exe` or `bun.exe` on the first
   `dev`.** Vite 8 checks that the port is free by listening on it briefly on
   all interfaces before it binds the `127.0.0.1` that `dev` passes. Nothing is
   served on that short listen. Cancel or deny the prompt: the development
   server stays on loopback.
-- **`RAPPDEV1004: Could not start 'npm ci'` on Windows.** Fixed in 0.22:
-  `dotnet runic` finds programs through `PATH` and `PATHEXT` and starts batch
+- **`RAXDEV1004: Could not start 'npm ci'` on Windows.** Fixed in 0.22:
+  `dotnet rax` finds programs through `PATH` and `PATHEXT` and starts batch
   files such as `npm.cmd` through `cmd.exe`. Update the tool.
 - **F12 does nothing.** The Window does not run in Development: start it with
-  `dotnet runic dev` or a launch profile that sets
+  `dotnet rax dev` or a launch profile that sets
   `DOTNET_ENVIRONMENT=Development`. On macOS, use Safari's Develop menu
   instead, and on Linux Inspect Element from the page's context menu.
 - **The breakpoint never binds, or the debugger detaches.** `dotnet watch`
-  restarted the Window after a C# edit. Use `dotnet runic dev --no-window` and
+  restarted the Window after a C# edit. Use `dotnet rax dev --no-window` and
   F5. On Linux, VS Code's JavaScript debugger stays attached across the
   restart; with `--browser`, open the address again.
 - **No JavaScript debugger endpoint on Linux.** `dev` printed no
@@ -1081,43 +1081,43 @@ None of this ships:
   another program had 9222, and `dev` took another. `dev` names that program
   when it is yours and warns when `.vscode/launch.json` attaches to 9222: set
   the configuration's `port` to the one `dev` names, or stop the other program
-  and restart `dev`. Under `--no-window`, `dev` stops with `RAPPDEV1017`
+  and restart `dev`. Under `--no-window`, `dev` stops with `RAXDEV1017`
   instead.
 - **The JavaScript debugger attaches on Linux but nothing loads.** `dev`
   printed `[dev] Debugging: the Window's page did not answer …`. Close WebKit's
   Web Inspector (Inspect Element) and any `inspector://` page, then attach
-  again. To report it, run `dev` with `RUNIC_DEV_CDP_TRACE=<file>`.
+  again. To report it, run `dev` with `RAX_DEV_CDP_TRACE=<file>`.
 - **Breakpoints in `.tsx`, `.vue` or `.svelte` files stay hollow in Visual
-  Studio.** Update `@runic-artifex/vite-plugin-runic` to 0.22, and check that
+  Studio.** Update `@runic-artifex/vite-plugin-rax` to 0.22, and check that
   the Window loads the page from the development server (start
   `dev --no-window` first).
 - **"Could not read source map" for `inspect-frameworks.js`.** Update
-  `@runic-artifex/vite-plugin-runic` to 0.21: a doc comment in 0.20's file read
+  `@runic-artifex/vite-plugin-rax` to 0.21: a doc comment in 0.20's file read
   as a source map comment.
 - **The Runic DevTools panel is empty or says the page has no Runic Inspect.**
   The page is a production build, runs `runic({ inspect: false })`, or uses
-  vite-plugin-runic older than 0.21. Reopen developer tools after loading the
+  vite-plugin-rax older than 0.21. Reopen developer tools after loading the
   extension.
 - **Console shows closures instead of Views.** Turn on **Enable custom
   formatters** in DevTools' settings and reopen DevTools.
-- **F5 shows the production page.** `dotnet runic dev --no-window` was not
+- **F5 shows the production page.** `dotnet rax dev --no-window` was not
   running when the IDE built. Start it first and wait for `[dev] Ready`.
 - **`Window in Chrome` gets 403.** The launch configuration predates 0.23 and
   opens `http://127.0.0.1:9224/`. Replace its `"url"` line with
-  `"file": "${workspaceFolder}/obj/runic/dev-browser.html"`
-  ([the page in Chrome](#the-page-in-chrome-dotnet-runic-dev---browser)). In
+  `"file": "${workspaceFolder}/obj/rax/dev-browser.html"`
+  ([the page in Chrome](#the-page-in-chrome-dotnet-rax-dev---browser)). In
   another browser, the address answers 403 until you open the code page there.
 - **No `[dev] Debugging:` line for a CS-WebUI Window with 0.22.** Fixed in
   0.23 (#1221): the CS-WebUI host now opens the endpoint
   ([CS-WebUI pages](#cs-webui-pages-in-a-javascript-debugger)).
 - **The Vite server keeps running on Windows after `dev` stops.** Fixed in
-  0.23 (#1163): update `dotnet-runic`.
-- **`obj/runic/dev-session.json` stays `starting` on Windows.** Fixed in 0.22:
+  0.23 (#1163): update `RunicArtifex.Tool`.
+- **`obj/rax/dev-session.json` stays `starting` on Windows.** Fixed in 0.22:
   `dev` retries replacing the session file and the frontend marker while
   another process holds them open, and otherwise warns and writes them again on
   its next change or heartbeat.
 - **The dock asks for a code.** Enter the one-time code that Vite DevTools
-  printed in the `dotnet runic dev` output.
+  printed in the `dotnet rax dev` output.
 - **No dock.** The Vite configuration does not register `DevTools()`, or the
   frontend runs on the Angular CLI.
 - **No C# handler in the dock, or Runic Inspect shows no C# location.** The

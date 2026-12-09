@@ -1,9 +1,9 @@
 # Desktop preferences, notifications, file handoff, and clipboard
 
-`Runic.Platform` defines typed, host-independent contracts. Select an OS provider
-explicitly: `WindowsPlatformProvider` from `Runic.Platform.Windows`,
-`MacOSPlatformProvider` from `Runic.Platform.MacOS`, or, on Linux,
-`PortalApplication` from `Runic.Platform.Linux.Portal`. These provider packages
+`RunicArtifex.Platform` defines typed, host-independent contracts. Select an OS provider
+explicitly: `WindowsPlatformProvider` from `RunicArtifex.Platform.Windows`,
+`MacOSPlatformProvider` from `RunicArtifex.Platform.MacOS`, or, on Linux,
+`PortalApplication` from `RunicArtifex.Platform.Linux.Portal`. These provider packages
 do not discover the operating system provider or add a generic
 application-host registration layer.
 
@@ -15,7 +15,7 @@ create them. For an embedded Runic Desktop window, each opened Window's `Host`
 is a `DesktopBridgeWindow<TViewModel>` that exposes `NativeOwner`, and
 `new DesktopNativeOwner(desktopWindow)` creates one for a `DesktopWindow` opened
 without Views. Pass it to `DesktopPlatformServices.ForWindow(owner)` in
-`Runic.Application.Views.Desktop`, for example
+`RunicArtifex.Application.Views.Desktop`, for example
 `DesktopPlatformServices.ForWindow(workspace.NativeOwner)`, where `workspace` is
 the opened bridge window, to get that window's services. The owner runs provider callbacks on
 the window's native thread and becomes unavailable when that window closes or is
@@ -25,23 +25,23 @@ native handle. Do not retain native handles beyond the callback or send native
 handles and leases to the browser. Before SDK `0.9.0`, the providers had
 owner-scoped factories such as `LinuxPlatformProvider.CreateFileDialogs(owner)`.
 
-In a Runic Application Views app, `services.AddRunicPlatformServices()` does
+In a Runic Application Views app, `services.AddRaxPlatformServices()` does
 this for you, as the template does. It registers `IFileDialogs`,
 `ITextClipboard`, `IDesktopFileLauncher` and `IWindowPlatformServices` per
 Window; a ViewModel takes them in its constructor, and they bind to the
 Window's native owner when it opens, with the provider for the running platform
 and backend. Until then, on CS-WebUI, which has no native owner, and in a
-`RunicDesktopHost` run with `RUNIC_APPLICATION_SERVE_ONLY=1` or
-`RunicDesktopHostOptions.ServeOnly`, which opens no window, they report
+`RaxDesktopHost` run with `RAX_APPLICATION_SERVE_ONLY=1` or
+`RaxDesktopHostOptions.ServeOnly`, which opens no window, they report
 `OwnerUnavailable`; the application's own services work without a window (see
 [without a window](#without-a-window)). It also registers `IDesktopSettings` once for
 the application, created from the provider for the running platform; see
 [App settings and desktop preferences](application/samples/settings.md).
 An application that targets `net10.0-windows`, such as a WPF application, gets
-an assembly of `Runic.Application.Views.Desktop` that references only
-`Runic.Platform.Windows`, so it doesn't ship the Linux and macOS providers.
+an assembly of `RunicArtifex.Application.Views.Desktop` that references only
+`RunicArtifex.Platform.Windows`, so it doesn't ship the Linux and macOS providers.
 
-Since SDK `0.11.0`, `AddRunicPlatformServices()` also registers the window
+Since SDK `0.11.0`, `AddRaxPlatformServices()` also registers the window
 services `IDesktopClipboard`, `IDesktopMonitors` and `IDesktopMessageBoxes`,
 and the application services for network status, global shortcuts and file
 bookmarks, plus open registration when you pass an application ID; see
@@ -51,10 +51,10 @@ unavailable ones. `DesktopServiceStatus.Get(service)` tells whether an
 application-scoped service can be used at all, for example to decide whether to
 offer a feature; the result of each request still reports what happened.
 
-`AddRunicPlatformServices()` also registers one `IDesktopNotifications` for the
+`AddRaxPlatformServices()` also registers one `IDesktopNotifications` for the
 application, so a ViewModel takes it in its constructor without an
 `OperatingSystem` branch. Pass the application ID, as in
-`services.AddRunicPlatformServices("org.example.Notes")`: on Windows the
+`services.AddRaxPlatformServices("org.example.Notes")`: on Windows the
 AppUserModelID your installer registers with the shell, on Linux the
 reverse-DNS ID of the installed desktop entry (`org.example.Notes` for
 `org.example.Notes.desktop`); macOS uses the bundle identifier. Since
@@ -67,8 +67,8 @@ development, and Windows requests return `Unavailable(ProviderNotConfigured)`,
 as do requests through CS-WebUI's registration. Portal diagnostics of these
 notifications are logged as event 2003. To compose the service yourself, call
 `DesktopPlatformServices.CreateNotifications(applicationId)`. Notifications through
-`AddRunicPlatformServices()` are new in SDK `0.7.0-preview.8`; see the
-[Runic.Application.Views.Desktop README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views.Desktop/README.md).
+`AddRaxPlatformServices()` are new in SDK `0.7.0-preview.8`; see the
+[RunicArtifex.Application.Views.Desktop README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views.Desktop/README.md).
 
 Since SDK `0.11.0`, `DesktopNotificationActivation.IsTrusted` is `true` when
 the provider matched the activation to a notification the application showed.
@@ -95,8 +95,8 @@ Since SDK `0.12.0`, a save lease writes as often as the application saves, and
 document leases keep working on an opened file; see [documents](#documents).
 
 Linux file dialogs use XDG portals, parented to the window by the host with the
-window's GTK version: `Runic.Platform.Linux` serves GTK 3 windows and
-`Runic.Platform.Linux.Gtk4` GTK 4 windows, and a GTK 4 process never loads
+window's GTK version: `RunicArtifex.Platform.Linux` serves GTK 3 windows and
+`RunicArtifex.Platform.Linux.Gtk4` GTK 4 windows, and a GTK 4 process never loads
 GTK 3. Windows notifications require shell registration for the chosen
 AppUserModelID. macOS notifications use the application bundle identity.
 
@@ -109,17 +109,17 @@ and native verification status.
 ## Without a window
 
 Since SDK `0.14.0`, the application has platform services of its own that need
-no window: `IApplicationPlatformServices` in `Runic.Platform`. Its
+no window: `IApplicationPlatformServices` in `RunicArtifex.Platform`. Its
 `FileLauncher` opens URIs and files, reveals files and offers the application
 chooser, and its `MessageBoxes` show message boxes, before the first window
 opens, while every window is closed, behind a status icon and for Windows served
-to a browser. `AddRunicPlatformServices()` registers it as the one instance of
+to a browser. `AddRaxPlatformServices()` registers it as the one instance of
 `DesktopPlatformServices.ForApplication()`; CS-WebUI registers
 `ApplicationPlatformServices.Unavailable(ProviderNotConfigured)`. A service
 without a window of its own, such as a help link handler or a background
 download, takes it in its constructor:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Platform/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Platform/README.md
 public sealed class Downloads(IApplicationPlatformServices platform)
 {
     public ValueTask<PlatformResult<PlatformUnit>> ShowAsync(string file) =>
@@ -132,7 +132,7 @@ calls `ForApplication()` directly. A box without a window asks for
 `OwnerPolicy.PreferOwner`; with the default `RequireOwner` it reports
 `OwnerUnavailable`:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Platform/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Platform/README.md
 var platform = DesktopPlatformServices.ForApplication();   // or IApplicationPlatformServices from the container
 await platform.MessageBoxes.ShowAsync(new DesktopMessageBox("The settings cannot be read.")
 {
@@ -169,26 +169,26 @@ dialogs also take a title (`OpenFileOptions.Title`, `OpenDirectoryOptions.Title`
 and `SaveFileOptions.Title`); macOS, whose panels show no title, shows it as the
 panel's message:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Platform/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Platform/README.md
 var options = new OpenFileOptions(OwnerPolicy.PreferOwner) { Title = "Import backup", Filters = [backups] };
 if (await files.OpenFileAsync(options) is PickerResult<IReadFileLease>.Selected(var backup))
     await using (backup) { /* restore */ }
 ```
 
 An application that serves its Windows to a browser on purpose, such as for a
-`--browser` command, sets `RunicDesktopHostOptions.ServeOnly = true` (since SDK
-`0.14.0`), the same mode as `RUNIC_APPLICATION_SERVE_ONLY=1` without an
-environment variable that child processes inherit. `RunicDesktopHost.Run`
+`--browser` command, sets `RaxDesktopHostOptions.ServeOnly = true` (since SDK
+`0.14.0`), the same mode as `RAX_APPLICATION_SERVE_ONLY=1` without an
+environment variable that child processes inherit. `RaxDesktopHost.Run`
 then starts no window toolkit loop, since SDK `0.15.0` also on macOS, where
 the process then has no Dock icon and gets no open-document or open-URL
 events. The application's launcher opens the served page:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views.Desktop/README.md
-return RunicDesktopHost.Run(provider, new DesktopHostOptions().WithGtk4(),
-    new RunicDesktopHostOptions { ServeOnly = true }, async host =>
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views.Desktop/README.md
+return RaxDesktopHost.Run(provider, new DesktopHostOptions().WithGtk4(),
+    new RaxDesktopHostOptions { ServeOnly = true }, async host =>
 {
     await using var window = await host.OpenWindowAsync<MainWindow>();
-    await DesktopPlatformServices.ForApplication().FileLauncher.LaunchUriAsync(RunicDesktopHost.GetSurface(window)!.Url);
+    await DesktopPlatformServices.ForApplication().FileLauncher.LaunchUriAsync(RaxDesktopHost.GetSurface(window)!.Url);
     await window.WaitForCloseAsync();
     return 0;
 });
@@ -266,11 +266,11 @@ and
 
 ### Recent documents
 
-Since SDK `0.16.0`, `IDesktopRecentDocuments` (Runic.Platform) lists a
+Since SDK `0.16.0`, `IDesktopRecentDocuments` (RunicArtifex.Platform) lists a
 document where the desktop offers it for reopening: `AddAsync(path)` after
 open and Save As, and `ClearAsync()` for a Clear Recent command, each with its
 outcome as a `PlatformResult`. Runic Windows get it from
-`AddRunicPlatformServices()`; CS-WebUI and serve-only Runic Desktop report
+`AddRaxPlatformServices()`; CS-WebUI and serve-only Runic Desktop report
 `Unavailable`.
 
 - macOS: Open Recent and the Dock.
@@ -287,7 +287,7 @@ do not want there.
 
 ## Status icon, single instance and login startup
 
-`AddRunicPlatformServices(id)` also registers `IDesktopStatusIcon` and
+`AddRaxPlatformServices(id)` also registers `IDesktopStatusIcon` and
 `IDesktopLoginStartup`, and `ApplicationInstance.ClaimAsync` makes the first
 launch the primary instance. Since SDK `0.8.0-preview.1`, the status icon,
 login startup and `DesktopPlatformServices.PresentAsync` work on Linux, Windows and
@@ -296,19 +296,19 @@ macOS. The
 starts without a window, shows the icon with a menu, and brings its Window
 forward when the application is launched again. Since SDK `0.10.0`, status
 icon menus and the Runic Desktop menu bar share one menu model in
-`Runic.Platform`: `DesktopMenuEntry` is the open base (keep a default arm when
+`RunicArtifex.Platform`: `DesktopMenuEntry` is the open base (keep a default arm when
 you switch over it), `DesktopMenuItem(Title, CommandId)` the command item,
 `DesktopMenu` a submenu and `DesktopMenuSeparator` a separator; an activation
 reports `CommandId`. Command ids are 1–64 ASCII letters, digits, `.`, `_` or
-`-`, and ids starting with `runic.` are reserved. Since SDK `0.14.0`, the
-`Runic.Platform` analyzer warns with `RUNICPLAT001` when the two strings of
+`-`, and ids starting with `rax.` are reserved. Since SDK `0.14.0`, the
+`RunicArtifex.Platform` analyzer warns with `RAXPLAT001` when the two strings of
 `new DesktopMenuItem(title, commandId)` look swapped, such as
 `new DesktopMenuItem("file.new", "New Window")`, a call converted from the
 older `DesktopMenuCommand(id, label)` order; its code fix swaps them and names
-both arguments. The `Runic.Platform` analyzers run while you type and in a
-build in every project that uses `Runic.Platform`, also one that gets it only
-through another package, such as `Runic.Desktop` or a Views host adapter; see
-[`RUNICPLAT001`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/diagnostics.md#runicplat001). Since SDK `0.8.0-preview.2`, a
+both arguments. The `RunicArtifex.Platform` analyzers run while you type and in a
+build in every project that uses `RunicArtifex.Platform`, also one that gets it only
+through another package, such as `RunicArtifex.Desktop` or a Views host adapter; see
+[`RAXPLAT001`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/diagnostics.md#runicplat001). Since SDK `0.8.0-preview.2`, a
 termination signal (Ctrl+C, SIGTERM from `systemctl --user stop` or a logout,
 SIGHUP) ends a windowless application instead of leaving it running until
 SIGKILL. To shut down in order, as the example does, set
@@ -317,7 +317,7 @@ application loop when `ShutdownRequested` is cancelled; without it, a signal
 that arrives while no window is open ends the process at once. Since SDK
 `0.12.0` this also applies to quitting on macOS; see
 [quitting on macOS](#quitting-reopening-and-the-dock-menu-on-macos). See
-[Runic.Desktop](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Desktop/README.md).
+[RunicArtifex.Desktop](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Desktop/README.md).
 The provider READMEs describe
 each platform:
 [Windows](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Platform.Windows/README.md#status-icon-and-window-presentation)
@@ -418,7 +418,7 @@ where the bar is, and `TryExecuteMenuItemAsync(item)` runs an item through the
 same command path as the bar. On macOS the shared application menu bar keeps
 the declared menus with `Page` and `None` too (`menu-bar-page-native`). In a
 Runic Application Views app, the Window's root ViewModel runs the items through
-`IRunicMenuCommandSource`; see
+`IRaxMenuCommandSource`; see
 [menu bar commands](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#menu-bar-commands).
 
 On Linux a GTK window moves its bar into the desktop's global menu, on X11
@@ -441,7 +441,7 @@ and return the chosen `DesktopMenuItem`, or `null`, on macOS, Windows, GTK 3,
 GTK 4 and WPF. The page asks through an ordinary command from its
 `contextmenu` handler.
 
-For `Page`, and for CS-WebUI windows (`RunicCsWebUiHostOptions.MenuBar`),
+For `Page`, and for CS-WebUI windows (`RaxCsWebUiHostOptions.MenuBar`),
 `createMenuBarController()` from `@runic-artifex/views` follows the window's
 declared bar as headless state for the application's own menubar component;
 `useMenuBar` (React, Vue, Svelte) and `injectMenuBar` (Angular) wrap it. Runic
@@ -452,9 +452,9 @@ ships no menubar component; see
 
 Since SDK `0.16.0`, the mark of an item declared with `IsChecked` follows the
 command target, so a check or radio item no longer needs a new bar from
-`SetMenuBar`. A Window's root ViewModel implements `IRunicMenuCheckedSource`:
+`SetMenuBar`. A Window's root ViewModel implements `IRaxMenuCheckedSource`:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 public bool? IsMenuItemChecked(string commandId, string? commandParameter) => commandId switch
 {
     "view.wrap" => WordWrap,
@@ -465,8 +465,8 @@ public bool? IsMenuItemChecked(string commandId, string? commandParameter) => co
 
 The host reads it when the Window opens, after `SetMenuBar` and after the root
 ViewModel raises `PropertyChanged`. When a mark depends on a child ViewModel or
-on state outside the ViewModels, call `RunicMenu.Refresh(rootViewModel)` or
-`RunicMenu.RefreshAll()`. `null` leaves the item to the application's commands
+on state outside the ViewModels, call `RaxMenu.Refresh(rootViewModel)` or
+`RaxMenu.RefreshAll()`. `null` leaves the item to the application's commands
 and then to its declaration. Without Views, a custom
 `IDesktopMenuCommandTarget` overrides `IsChecked(item)`, a default method that
 returns `null`. The key window's target answers first, so the mark follows the
@@ -552,10 +552,10 @@ has the per-platform details.
   On Wayland the position is still ignored and reported as `null`.
 - **Drops onto the side panel** (since SDK `0.23.0`). Files dropped on the
   side panel reach the same API as the page's, in the same queue:
-  `IRunicFileDropTarget` on the Window's root ViewModel and
-  `DesktopWindow.FilesDropped`, with `RunicFileDrop.InSidePanel` and
+  `IRaxFileDropTarget` on the Window's root ViewModel and
+  `DesktopWindow.FilesDropped`, with `RaxFileDrop.InSidePanel` and
   `DesktopFileDropEventArgs.InSidePanel` set. The window sets the flag from
-  the view that received the drop, so unlike the `data-runic-drop-target`
+  the view that received the drop, so unlike the `data-rax-drop-target`
   label it can be trusted. The page's rules apply, on WebView2, WKWebView and
   WebKitGTK; see
   [dropped files on the panel](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/side-panel.md#dropped-files-on-the-panel).
@@ -578,13 +578,13 @@ has the per-platform details.
 
 ## Power and session events
 
-Since SDK `0.16.0`, `IDesktopPowerEvents` (Runic.Platform) reports sleep and
+Since SDK `0.16.0`, `IDesktopPowerEvents` (RunicArtifex.Platform) reports sleep and
 wake (`Suspending`, `Resumed`), session lock (`Locked`, `Unlocked`), and
 on-battery and low-power changes (`StateChanged`). `ReadAsync` returns the
 current `DesktopPowerState` (`IsOnBattery`, `IsLowPower`, `IsLocked`, each
 `null` when the platform does not say), and `WatchAsync` reports the changes:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Platform/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Platform/README.md
 await foreach (var result in power.WatchAsync(cancellationToken))
 {
     if (result is not PlatformResult<DesktopPowerEvent>.Success(var change)) continue;
@@ -600,7 +600,7 @@ await foreach (var result in power.WatchAsync(cancellationToken))
   what must not be lost as it changes.
 - A Flatpak needs `--system-talk-name` for `org.freedesktop.login1`,
   `org.freedesktop.UPower` and `org.freedesktop.UPower.PowerProfiles`.
-- Runic Windows get it from `AddRunicPlatformServices()`
+- Runic Windows get it from `AddRaxPlatformServices()`
   (`DesktopPlatformServices.CreatePowerEvents()`); CS-WebUI and serve-only Runic
   Desktop report `Unavailable`.
 
@@ -616,7 +616,7 @@ HTML `spellcheck` attribute selects: text areas, text inputs and
 windows now turn on WebKitGTK's checker. The languages belong to the
 application, because WebKitGTK and macOS check spelling per process:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Desktop/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Desktop/README.md
 var options = new DesktopHostOptions { SpellCheckingLanguages = ["de-CH", "en"] };
 // Later, when the open document's language changes:
 await host.SetSpellCheckingLanguagesAsync(["fr-CA"]);
@@ -646,13 +646,13 @@ Linux windows before `0.13.0`. An element with its own `spellcheck="true"` is
 still checked. Editors such as ProseMirror that replace text nodes around a
 checked word can lose WebKitGTK's mark; see
 [spell checking](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Desktop/README.md#spell-checking)
-in the `Runic.Desktop` README.
+in the `RunicArtifex.Desktop` README.
 
-### The application's own checker (Runic.Spelling, preview)
+### The application's own checker (RunicArtifex.Spelling, preview)
 
 The webview's checker cannot check one field in German and another in English.
-Since SDK `0.23.0` the preview package `Runic.Spelling` (`0.23.0-preview.1`,
-outside the 1.0 promise like `Runic.Application.Views.CsWebUi`) checks each
+Since SDK `0.23.0` the preview package `RunicArtifex.Spelling` (`0.23.0-preview.1`,
+outside the 1.0 promise like `RunicArtifex.Application.Views.CsWebUi`) checks each
 text in the language it is written in, with Hunspell dictionaries, and the
 application draws the marks itself. Turn the webview's checker off where the
 application checks (`spellcheck="false"` on the field, or
@@ -676,7 +676,7 @@ if (dictionaries.Find("de-CH") is { } dictionary)
   (`SpellingUserWords`, a word list all Runic applications share, readable by
   the user alone) count as spelled right.
 - English (`en_US`, `en_GB`) ships in the package and is copied into the
-  application as `dictionaries/` (`RunicSpellingBundledDictionaries=false`
+  application as `dictionaries/` (`RaxSpellingBundledDictionaries=false`
   leaves it out). The computer's Hunspell dictionaries are used too, including
   a Nix build's `spellingDictionaries`.
 - Other languages download only when the user asks:
@@ -690,20 +690,20 @@ if (dictionaries.Find("de-CH") is { } dictionary)
 See
 [spell checking in an application](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/spelling.md)
 and the
-[Runic.Spelling README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Spelling/README.md).
+[RunicArtifex.Spelling README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Spelling/README.md).
 
 ## Control a Window from its ViewModel
 
-Since SDK `0.16.0`, `IRunicWindowPresentation`, registered per Window by
-`AddRunicWindowService()`, lets a ViewModel bring its Window to the front,
+Since SDK `0.16.0`, `IRaxWindowPresentation`, registered per Window by
+`AddRaxWindowService()`, lets a ViewModel bring its Window to the front,
 minimize it, hide it to a status icon and show it again, make it full-screen,
 mark its document edited (macOS) and switch it between light and dark, without
 naming the host. It reports whether the Window is active, minimized and
 visible, with `ActivityChanged` and `PropertyChanged` raised in the Window's
 model turns, so a ViewModel can poll less while the user works elsewhere:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
-public InboxViewModel(IRunicWindowPresentation window)
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
+public InboxViewModel(IRaxWindowPresentation window)
 {
     _window = window;
     window.ActivityChanged += (_, e) => PollInterval = e.Activity.IsActive ? TimeSpan.FromSeconds(5) : TimeSpan.FromMinutes(1);
@@ -712,7 +712,7 @@ public InboxViewModel(IRunicWindowPresentation window)
 
 ReactiveUI uses `WhenAnyValue` or `ObserveActivity()`, which needs no
 System.Reactive. Code outside the scope, such as a status icon's handler, uses
-`IRunicWindow.Presentation`.
+`IRaxWindow.Presentation`.
 
 - `Features` says what the host can do. A request the host cannot do returns
   `Unavailable` instead of throwing. A host that cannot report activity counts
@@ -779,7 +779,7 @@ SDK `0.12.0` changes and adds these window features:
 - **Light and dark.** `DesktopWindowOptions.ColorScheme` and
   `DesktopWindowHostOptions.ColorScheme` (`DesktopColorScheme`) force an
   embedded window light or dark on macOS and Windows (WebView2 runtime 114 or
-  later, also in the WPF `RunicWebView`); the page's `prefers-color-scheme`
+  later, also in the WPF `RaxWebView`); the page's `prefers-color-scheme`
   follows. GTK windows ignore it, and `Validate` warns with
   `color-scheme-unsupported`.
 - **Documents.** `DesktopWindow.SetRepresentedFileAsync` and
@@ -796,7 +796,7 @@ SDK `0.12.0` changes and adds these window features:
   sandboxed application that allows downloads adds
   `com.apple.security.files.downloads.read-write` to its entitlements.
 
-See the Runic.Desktop README:
+See the RunicArtifex.Desktop README:
 [title bar and drag regions](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Desktop/README.md#title-bar-and-drag-regions-on-macos),
 [light and dark windows](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Desktop/README.md#light-and-dark-windows),
 [coordinates](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Desktop/README.md#coordinates)
@@ -806,25 +806,25 @@ and
 ## Privileged actions
 
 `IDesktopPrivilegedActions` runs a step that the application declared at build
-time as a `RunicPrivilegedAction` item, a fixed program with bounded arguments,
+time as a `RaxPrivilegedAction` item, a fixed program with bounded arguments,
 as the administrator after the platform's authorization prompt. It is new in
 SDK `0.8.0-preview.1`. Start with the
 [contract](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Platform/README.md#privileged-actions),
 then follow the provider for each platform:
 [Polkit on Linux](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Platform.Linux.Polkit/README.md)
-(`Runic.Platform.Linux.Polkit`),
+(`RunicArtifex.Platform.Linux.Polkit`),
 [UAC on Windows](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Platform.Windows.Elevation/README.md)
-(`Runic.Platform.Windows.Elevation`) and
+(`RunicArtifex.Platform.Windows.Elevation`) and
 [a launch daemon on macOS](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Platform.MacOS/README.md#privileged-actions).
-Since SDK `0.8.0-preview.4`, `RunicPrivilegedCommand` items declare commands of
+Since SDK `0.8.0-preview.4`, `RaxPrivilegedCommand` items declare commands of
 one action, which share its authorization, with an argument pattern per
 position:
 
-```xml docs-test=readme:packages/dotnet/Runic.Platform/README.md
-<RunicPrivilegedCommand Include="activate" Action="org.example.app.system"
+```xml docs-test=readme:packages/dotnet/RunicArtifex.Platform/README.md
+<RaxPrivilegedCommand Include="activate" Action="org.example.app.system"
                         Arguments="switch|boot;/nix/store/[a-z0-9]{32}-nixos-system-[A-Za-z0-9._+-]+" />
-<RunicPrivilegedCommand Include="rollback" Action="org.example.app.system" />
-<RunicPrivilegedCommand Include="gc" Action="org.example.app.system"
+<RaxPrivilegedCommand Include="rollback" Action="org.example.app.system" />
+<RaxPrivilegedCommand Include="gc" Action="org.example.app.system"
                         Arguments="[1-9][0-9]{0,2}" MinimumArguments="0" />
 ```
 
@@ -837,7 +837,7 @@ installs the Polkit policy with the application.
 
 ## Windows administration
 
-`Runic.Platform.Administration.Windows` administers Windows machines without a
+`RunicArtifex.Platform.Administration.Windows` administers Windows machines without a
 window, a Runic host or dependency injection: construct a capability client,
 such as `WindowsServiceClient`, `WindowsProcessClient` or
 `WindowsFirewallClient`, and call it. It needs Windows x64. Since SDK
@@ -882,15 +882,15 @@ lists every client, its scope and the rights it needs.
 
 ## Watching files
 
-`RunicPathWatcher` in `Runic.Application.Views` watches files, symbolic links,
+`RaxPathWatcher` in `RunicArtifex.Application.Views` watches files, symbolic links,
 directory entries and a Git checkout's `HEAD`, and calls back in a turn of the
 model context, so a ViewModel refreshes when they change. It is new in SDK
 `0.8.0-preview.1`; see
 [Watching files](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#watching-files)
 and, for tests on a fake clock,
-[`RunicPathWatchTester`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Testing/README.md#file-watchers).
+[`RaxPathWatchTester`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Testing/README.md#file-watchers).
 
-Since SDK `0.8.0-preview.4`, `RunicWatchTarget.Files(path, pattern)` also
+Since SDK `0.8.0-preview.4`, `RaxWatchTarget.Files(path, pattern)` also
 reports writes to and replacement of each matching entry, which `Directory`
 does not.
 

@@ -9,7 +9,7 @@ import { digestInputs } from '../scripts/source-inputs.mjs';
 const snapshotRoot = fileURLToPath(new URL('../sources/sdk/', import.meta.url));
 
 test('creator and inventory snapshot matches its pinned SDK source', async () => {
-  assert.equal(source.repository, 'Runic-Artifex/runic-sdk');
+  assert.equal(source.repository, 'Runic-Artifex/sdk');
   assert.match(source.revision, /^[0-9a-f]{40}$/);
   assert.equal(
     source.archiveUrl,

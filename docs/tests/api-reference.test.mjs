@@ -102,12 +102,12 @@ test('API inputs and rendered pages stay within their size budgets', () => {
   const inputs =
     files(apiRoot).reduce((total, file) => total + statSync(file).size, 0) +
     statSync(join(docsRoot, 'sources/api-inputs.json')).size;
-  // 4.5 MiB since 0.23.0 added Runic.Spelling (preview), which with the
+  // 4.5 MiB since 0.23.0 added RunicArtifex.Spelling (preview), which with the
   // interaction lifetime needs about 4.29 MiB (0.22.0 needed about 4.24 MiB);
   // 4.25 MiB since 0.19.0 added the side panel, the close drain, window
   // placement, per-window services and the hosted region appearance, which
   // need about 4.16 MiB; 4 MiB since 0.17.0 added the application locale, Runic's own text
-  // (Runic.Application.Views.Translations and @runic-artifex/views-translations),
+  // (RunicArtifex.Application.Views.Translations and @runic-artifex/views-translations),
   // appearance, shared clients and hosted application windows, which need
   // about 3.85 MiB; 3.75 MiB since 0.16.0 added view requests, window management, forms,
   // query collections, blobs, region collections, navigation paths and the
@@ -118,13 +118,13 @@ test('API inputs and rendered pages stay within their size budgets', () => {
   // __data.json payloads that client-side navigation loads. 288 KiB per page
   // since 0.24.0, whose @runic-artifex/views package page with the codegen
   // entry, command handles, interaction controllers and field members needs
-  // about 275 KiB; 272 KiB since 0.23.0, whose Runic.Desktop.DesktopWindow page with the developer
+  // about 275 KiB; 272 KiB since 0.23.0, whose RunicArtifex.Desktop.DesktopWindow page with the developer
   // tools command, side panel drops and window icon needs about 257 KiB;
-  // 256 KiB (Runic.Desktop.DesktopWindow needs about 249 KiB at 0.19.0) since 0.18.0, whose @runic-artifex/views package page with the hosted
+  // 256 KiB (RunicArtifex.Desktop.DesktopWindow needs about 249 KiB at 0.19.0) since 0.18.0, whose @runic-artifex/views package page with the hosted
   // regions, component and instance APIs needs about 241 KiB; 224 KiB
   // since npm exports have pages of their own and package pages list the
   // first sentence of each summary: the @runic-artifex/views package page
-  // needs about 197 KiB, Runic.Desktop.DesktopWindow about 168 KiB; 416 KiB
+  // needs about 197 KiB, RunicArtifex.Desktop.DesktopWindow about 168 KiB; 416 KiB
   // since 0.16.0, whose @runic-artifex/views page with every function and
   // type alias inline needed about 392 KiB, 272 KiB since 0.14.0 and 224 KiB
   // since 0.13.0.
@@ -184,12 +184,12 @@ test('every package and type has its page', () => {
   }
   assert.ok(pages > 1000, `only ${pages} type pages`);
   assert.equal(apiPackageSlug('@runic-artifex/views'), 'runic-artifex-views');
-  assert.equal(apiPackageSlug('Runic.Assets'), 'Runic.Assets');
+  assert.equal(apiPackageSlug('RunicArtifex.Assets'), 'RunicArtifex.Assets');
   const catalog = readFileSync(
     join(docsRoot, 'build/packages/index.html'),
     'utf8',
   );
-  assert.ok(catalog.includes('href="../api/Runic.Assets"'));
+  assert.ok(catalog.includes('href="../api/RunicArtifex.Assets"'));
 });
 
 test('search indexes one entry per API type within the index budget', () => {
@@ -286,7 +286,7 @@ test('renders documentation with links for crefs and escapes text', () => {
     learnUrl('T:System.Collections.Generic.List`1'),
     'https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1',
   );
-  assert.equal(learnUrl('T:Runic.Assets.AssetPath'), null);
+  assert.equal(learnUrl('T:RunicArtifex.Assets.AssetPath'), null);
   assert.equal(
     shortName('M:Demo.Widget.#ctor(System.String)'),
     'Widget.constructor',
@@ -417,11 +417,11 @@ test('signatures reference only public types of the reference packages', () => {
 
 test('signatures carry nullable reference annotations', () => {
   // Since 0.19.0 the Bridge descriptors are no longer generic over the
-  // ViewModel (runic-sdk#901), so the constraint is checked on a query
+  // ViewModel (sdk#901), so the constraint is checked on a query
   // collection instead.
-  const descriptor = models['dotnet/Runic.Application.Views.json'].types.find(
+  const descriptor = models['dotnet/RunicArtifex.Application.Views.json'].types.find(
     (type) =>
-      type.id === 'T:Runic.Application.Views.Generated.CommandDescriptor',
+      type.id === 'T:RunicArtifex.Application.Views.Generated.CommandDescriptor',
   );
   const text = (parts) =>
     parts.map((part) => (typeof part === 'string' ? part : part[0])).join('');
@@ -430,12 +430,12 @@ test('signatures carry nullable reference annotations', () => {
     text(execute.signature),
     'public Func<object, CancellationToken, object?, Task>? ExecuteAsync { get; init; }',
   );
-  const collection = models['dotnet/Runic.Application.Views.json'].types.find(
-    (type) => type.id === 'T:Runic.Application.Views.RunicQueryCollection`2',
+  const collection = models['dotnet/RunicArtifex.Application.Views.json'].types.find(
+    (type) => type.id === 'T:RunicArtifex.Application.Views.RaxQueryCollection`2',
   );
   assert.equal(
     text(collection.signature),
-    'public sealed class RunicQueryCollection<TRow, TKey> : INotifyPropertyChanged, IDisposable where TKey : notnull',
+    'public sealed class RaxQueryCollection<TRow, TKey> : INotifyPropertyChanged, IDisposable where TKey : notnull',
   );
 });
 

@@ -56,7 +56,7 @@ test('maps guide files to site paths', () => {
 
 test('maps GitHub guide source URLs to site paths, keeping anchors', () => {
   const github =
-    'https://github.com/Runic-Artifex/runic-site/blob/main/docs/guides';
+    'https://github.com/Runic-Artifex/site/blob/main/docs/guides';
   assert.equal(
     siteHrefForGitHubGuide(
       `${github}/application/tutorial/README.md#5-render-the-views`,
@@ -69,13 +69,13 @@ test('maps GitHub guide source URLs to site paths, keeping anchors', () => {
   );
   assert.equal(
     siteHrefForGitHubGuide(
-      'https://github.com/Runic-Artifex/runic-site/tree/main/docs/guides/assets',
+      'https://github.com/Runic-Artifex/site/tree/main/docs/guides/assets',
     ),
     '/guides/assets/',
   );
   assert.equal(
     siteHrefForGitHubGuide(
-      'https://github.com/Runic-Artifex/runic-sdk/blob/main/README.md',
+      'https://github.com/Runic-Artifex/sdk/blob/main/README.md',
     ),
     null,
   );
@@ -140,7 +140,7 @@ test('resolves guide links to site routes and other files to GitHub', () => {
       known,
       docsFileExists,
     ),
-    'https://github.com/Runic-Artifex/runic-site/blob/main/docs/tests/guide-snippets.test.mjs',
+    'https://github.com/Runic-Artifex/site/blob/main/docs/tests/guide-snippets.test.mjs',
   );
   assert.equal(
     resolveGuideLink('c.md', 'https://example.com/x.md', known, docsFileExists),
@@ -149,7 +149,7 @@ test('resolves guide links to site routes and other files to GitHub', () => {
   assert.equal(
     resolveGuideLink(
       'c.md',
-      'https://github.com/Runic-Artifex/runic-site/blob/main/docs/guides/a/b.md#y',
+      'https://github.com/Runic-Artifex/site/blob/main/docs/guides/a/b.md#y',
       known,
       docsFileExists,
     ),
@@ -201,11 +201,11 @@ test('links to other docs files fail when the file does not exist', () => {
   const known = new Set(['a.md']);
   assert.equal(
     resolveGuideLink('a.md', '../README.md#develop', known, docsFileExists),
-    'https://github.com/Runic-Artifex/runic-site/blob/main/docs/README.md#develop',
+    'https://github.com/Runic-Artifex/site/blob/main/docs/README.md#develop',
   );
   assert.equal(
     resolveGuideLink('a.md', '../plans/', known, docsFileExists),
-    'https://github.com/Runic-Artifex/runic-site/blob/main/docs/plans/',
+    'https://github.com/Runic-Artifex/site/blob/main/docs/plans/',
   );
   for (const href of ['../tests/missing.test.mjs', 'image.png', '../nowhere/'])
     assert.throws(

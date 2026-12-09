@@ -1,5 +1,5 @@
 {
-  "package": "Runic.ApiExtractor.Fixture",
+  "package": "RunicArtifex.ApiExtractor.Fixture",
   "version": "1.0.0",
   "framework": "net10.0",
   "frameworks": [
@@ -10,8 +10,8 @@
   ],
   "types": [
     {
-      "id": "T:Runic.ApiExtractor.Fixture.CommandDescriptor`1",
-      "namespace": "Runic.ApiExtractor.Fixture",
+      "id": "T:RunicArtifex.ApiExtractor.Fixture.CommandDescriptor`1",
+      "namespace": "RunicArtifex.ApiExtractor.Fixture",
       "name": "CommandDescriptor<T>",
       "kind": "record",
       "interfaces": [
@@ -26,7 +26,7 @@
         "<",
         [
           "CommandDescriptor",
-          "T:Runic.ApiExtractor.Fixture.CommandDescriptor`1"
+          "T:RunicArtifex.ApiExtractor.Fixture.CommandDescriptor`1"
         ],
         "<T>> where T : class"
       ],
@@ -63,7 +63,7 @@
       },
       "members": [
         {
-          "id": "M:Runic.ApiExtractor.Fixture.CommandDescriptor`1.#ctor(System.String,System.Func{`0,System.Threading.CancellationToken,System.Object,System.Threading.Tasks.Task})",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.CommandDescriptor`1.#ctor(System.String,System.Func{`0,System.Threading.CancellationToken,System.Object,System.Threading.Tasks.Task})",
           "kind": "constructor",
           "name": "CommandDescriptor",
           "signature": [
@@ -117,7 +117,7 @@
           }
         },
         {
-          "id": "P:Runic.ApiExtractor.Fixture.CommandDescriptor`1.ExecuteAsync",
+          "id": "P:RunicArtifex.ApiExtractor.Fixture.CommandDescriptor`1.ExecuteAsync",
           "kind": "property",
           "name": "ExecuteAsync",
           "signature": [
@@ -145,7 +145,7 @@
           }
         },
         {
-          "id": "P:Runic.ApiExtractor.Fixture.CommandDescriptor`1.Name",
+          "id": "P:RunicArtifex.ApiExtractor.Fixture.CommandDescriptor`1.Name",
           "kind": "property",
           "name": "Name",
           "signature": [
@@ -160,8 +160,8 @@
       ]
     },
     {
-      "id": "T:Runic.ApiExtractor.Fixture.ISource`1",
-      "namespace": "Runic.ApiExtractor.Fixture",
+      "id": "T:RunicArtifex.ApiExtractor.Fixture.ISource`1",
+      "namespace": "RunicArtifex.ApiExtractor.Fixture",
       "name": "ISource<T>",
       "kind": "interface",
       "signature": [
@@ -174,7 +174,7 @@
       },
       "members": [
         {
-          "id": "M:Runic.ApiExtractor.Fixture.ISource`1.Read",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.ISource`1.Read",
           "kind": "method",
           "name": "Read",
           "signature": [
@@ -189,8 +189,8 @@
       ]
     },
     {
-      "id": "T:Runic.ApiExtractor.Fixture.Locator`1",
-      "namespace": "Runic.ApiExtractor.Fixture",
+      "id": "T:RunicArtifex.ApiExtractor.Fixture.Locator`1",
+      "namespace": "RunicArtifex.ApiExtractor.Fixture",
       "name": "Locator<T>",
       "kind": "delegate",
       "signature": [
@@ -203,8 +203,8 @@
       }
     },
     {
-      "id": "T:Runic.ApiExtractor.Fixture.Outer`1",
-      "namespace": "Runic.ApiExtractor.Fixture",
+      "id": "T:RunicArtifex.ApiExtractor.Fixture.Outer`1",
+      "namespace": "RunicArtifex.ApiExtractor.Fixture",
       "name": "Outer<T>",
       "kind": "class",
       "signature": [
@@ -225,7 +225,7 @@
       },
       "members": [
         {
-          "id": "M:Runic.ApiExtractor.Fixture.Outer`1.#ctor",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.Outer`1.#ctor",
           "kind": "constructor",
           "name": "Outer",
           "signature": [
@@ -235,11 +235,11 @@
       ]
     },
     {
-      "id": "T:Runic.ApiExtractor.Fixture.Outer`1.ISource`1",
-      "namespace": "Runic.ApiExtractor.Fixture",
+      "id": "T:RunicArtifex.ApiExtractor.Fixture.Outer`1.ISource`1",
+      "namespace": "RunicArtifex.ApiExtractor.Fixture",
       "name": "Outer<T>.ISource<V>",
       "kind": "interface",
-      "declaringType": "T:Runic.ApiExtractor.Fixture.Outer`1",
+      "declaringType": "T:RunicArtifex.ApiExtractor.Fixture.Outer`1",
       "signature": [
         "public interface Outer<T>.ISource<out V>"
       ],
@@ -258,11 +258,11 @@
       }
     },
     {
-      "id": "T:Runic.ApiExtractor.Fixture.Outer`1.Inner`1",
-      "namespace": "Runic.ApiExtractor.Fixture",
+      "id": "T:RunicArtifex.ApiExtractor.Fixture.Outer`1.Inner`1",
+      "namespace": "RunicArtifex.ApiExtractor.Fixture",
       "name": "Outer<T>.Inner<U>",
       "kind": "class",
-      "declaringType": "T:Runic.ApiExtractor.Fixture.Outer`1",
+      "declaringType": "T:RunicArtifex.ApiExtractor.Fixture.Outer`1",
       "signature": [
         "public class Outer<T>.Inner<U>"
       ],
@@ -281,7 +281,7 @@
       },
       "members": [
         {
-          "id": "M:Runic.ApiExtractor.Fixture.Outer`1.Inner`1.#ctor",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.Outer`1.Inner`1.#ctor",
           "kind": "constructor",
           "name": "Inner",
           "signature": [
@@ -291,11 +291,11 @@
       ]
     },
     {
-      "id": "T:Runic.ApiExtractor.Fixture.Outer`1.Leaf",
-      "namespace": "Runic.ApiExtractor.Fixture",
+      "id": "T:RunicArtifex.ApiExtractor.Fixture.Outer`1.Leaf",
+      "namespace": "RunicArtifex.ApiExtractor.Fixture",
       "name": "Outer<T>.Leaf",
       "kind": "class",
-      "declaringType": "T:Runic.ApiExtractor.Fixture.Outer`1",
+      "declaringType": "T:RunicArtifex.ApiExtractor.Fixture.Outer`1",
       "signature": [
         "public class Outer<T>.Leaf"
       ],
@@ -306,7 +306,7 @@
       },
       "members": [
         {
-          "id": "M:Runic.ApiExtractor.Fixture.Outer`1.Leaf.#ctor",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.Outer`1.Leaf.#ctor",
           "kind": "constructor",
           "name": "Leaf",
           "signature": [
@@ -316,8 +316,8 @@
       ]
     },
     {
-      "id": "T:Runic.ApiExtractor.Fixture.Shapes",
-      "namespace": "Runic.ApiExtractor.Fixture",
+      "id": "T:RunicArtifex.ApiExtractor.Fixture.Shapes",
+      "namespace": "RunicArtifex.ApiExtractor.Fixture",
       "name": "Shapes",
       "kind": "class",
       "signature": [
@@ -330,7 +330,7 @@
       },
       "members": [
         {
-          "id": "M:Runic.ApiExtractor.Fixture.Shapes.#ctor",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.Shapes.#ctor",
           "kind": "constructor",
           "name": "Shapes",
           "signature": [
@@ -338,7 +338,7 @@
           ]
         },
         {
-          "id": "F:Runic.ApiExtractor.Fixture.Shapes.Native",
+          "id": "F:RunicArtifex.ApiExtractor.Fixture.Shapes.Native",
           "kind": "field",
           "name": "Native",
           "signature": [
@@ -351,7 +351,7 @@
           }
         },
         {
-          "id": "P:Runic.ApiExtractor.Fixture.Shapes.Slot",
+          "id": "P:RunicArtifex.ApiExtractor.Fixture.Shapes.Slot",
           "kind": "property",
           "name": "Slot",
           "signature": [
@@ -364,7 +364,7 @@
           }
         },
         {
-          "id": "P:Runic.ApiExtractor.Fixture.Shapes.Text",
+          "id": "P:RunicArtifex.ApiExtractor.Fixture.Shapes.Text",
           "kind": "property",
           "name": "Text",
           "signature": [
@@ -377,7 +377,7 @@
           }
         },
         {
-          "id": "M:Runic.ApiExtractor.Fixture.Shapes.AfterPointer(,System.String)",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.Shapes.AfterPointer(,System.String)",
           "kind": "method",
           "name": "AfterPointer",
           "signature": [
@@ -390,7 +390,7 @@
           }
         },
         {
-          "id": "M:Runic.ApiExtractor.Fixture.Shapes.ByRefPointer()",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.Shapes.ByRefPointer()",
           "kind": "method",
           "name": "ByRefPointer",
           "signature": [
@@ -403,7 +403,7 @@
           }
         },
         {
-          "id": "M:Runic.ApiExtractor.Fixture.Shapes.Long",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.Shapes.Long",
           "kind": "method",
           "name": "Long",
           "signature": [
@@ -416,39 +416,39 @@
           }
         },
         {
-          "id": "M:Runic.ApiExtractor.Fixture.Shapes.Nested(Runic.ApiExtractor.Fixture.Outer{System.Int32}.Leaf,Runic.ApiExtractor.Fixture.Outer{System.Object}.Inner{System.String}[])",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.Shapes.Nested(RunicArtifex.ApiExtractor.Fixture.Outer{System.Int32}.Leaf,RunicArtifex.ApiExtractor.Fixture.Outer{System.Object}.Inner{System.String}[])",
           "kind": "method",
           "name": "Nested",
           "signature": [
             "public ",
             [
               "Outer",
-              "T:Runic.ApiExtractor.Fixture.Outer`1"
+              "T:RunicArtifex.ApiExtractor.Fixture.Outer`1"
             ],
             "<string?>.",
             [
               "Inner",
-              "T:Runic.ApiExtractor.Fixture.Outer`1.Inner`1"
+              "T:RunicArtifex.ApiExtractor.Fixture.Outer`1.Inner`1"
             ],
             "<object>? Nested(",
             [
               "Outer",
-              "T:Runic.ApiExtractor.Fixture.Outer`1"
+              "T:RunicArtifex.ApiExtractor.Fixture.Outer`1"
             ],
             "<int>.",
             [
               "Leaf",
-              "T:Runic.ApiExtractor.Fixture.Outer`1.Leaf"
+              "T:RunicArtifex.ApiExtractor.Fixture.Outer`1.Leaf"
             ],
             " leaf, ",
             [
               "Outer",
-              "T:Runic.ApiExtractor.Fixture.Outer`1"
+              "T:RunicArtifex.ApiExtractor.Fixture.Outer`1"
             ],
             "<object?>.",
             [
               "Inner",
-              "T:Runic.ApiExtractor.Fixture.Outer`1.Inner`1"
+              "T:RunicArtifex.ApiExtractor.Fixture.Outer`1.Inner`1"
             ],
             "<string>[] all)"
           ],
@@ -459,7 +459,7 @@
           }
         },
         {
-          "id": "M:Runic.ApiExtractor.Fixture.Shapes.NestedTuple",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.Shapes.NestedTuple",
           "kind": "method",
           "name": "NestedTuple",
           "signature": [
@@ -477,7 +477,7 @@
           }
         },
         {
-          "id": "M:Runic.ApiExtractor.Fixture.Shapes.Peek(System.Int32@,System.Int32@)",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.Shapes.Peek(System.Int32@,System.Int32@)",
           "kind": "method",
           "name": "Peek",
           "signature": [
@@ -490,7 +490,7 @@
           }
         },
         {
-          "id": "M:Runic.ApiExtractor.Fixture.Shapes.PeekVirtual(System.Int32@)",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.Shapes.PeekVirtual(System.Int32@)",
           "kind": "method",
           "name": "PeekVirtual",
           "signature": [
@@ -503,7 +503,7 @@
           }
         },
         {
-          "id": "M:Runic.ApiExtractor.Fixture.Shapes.ReadOnlyPointer()",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.Shapes.ReadOnlyPointer()",
           "kind": "method",
           "name": "ReadOnlyPointer",
           "signature": [
@@ -516,7 +516,7 @@
           }
         },
         {
-          "id": "M:Runic.ApiExtractor.Fixture.Shapes.Ref",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.Shapes.Ref",
           "kind": "method",
           "name": "Ref",
           "signature": [
@@ -529,7 +529,7 @@
           }
         },
         {
-          "id": "M:Runic.ApiExtractor.Fixture.Shapes.RefReadOnly",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.Shapes.RefReadOnly",
           "kind": "method",
           "name": "RefReadOnly",
           "signature": [
@@ -542,7 +542,7 @@
           }
         },
         {
-          "id": "M:Runic.ApiExtractor.Fixture.Shapes.Unnamed",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.Shapes.Unnamed",
           "kind": "method",
           "name": "Unnamed",
           "signature": [
@@ -557,8 +557,8 @@
       ]
     },
     {
-      "id": "T:Runic.ApiExtractor.Fixture.StartMode",
-      "namespace": "Runic.ApiExtractor.Fixture",
+      "id": "T:RunicArtifex.ApiExtractor.Fixture.StartMode",
+      "namespace": "RunicArtifex.ApiExtractor.Fixture",
       "name": "StartMode",
       "kind": "enum",
       "signature": [
@@ -568,14 +568,14 @@
         "summary": [
           "Selects how a ",
           {
-            "see": "T:Runic.ApiExtractor.Fixture.Widget"
+            "see": "T:RunicArtifex.ApiExtractor.Fixture.Widget"
           },
           " starts."
         ]
       },
       "members": [
         {
-          "id": "F:Runic.ApiExtractor.Fixture.StartMode.Immediate",
+          "id": "F:RunicArtifex.ApiExtractor.Fixture.StartMode.Immediate",
           "kind": "value",
           "name": "Immediate",
           "signature": [
@@ -588,7 +588,7 @@
           }
         },
         {
-          "id": "F:Runic.ApiExtractor.Fixture.StartMode.Deferred",
+          "id": "F:RunicArtifex.ApiExtractor.Fixture.StartMode.Deferred",
           "kind": "value",
           "name": "Deferred",
           "signature": [
@@ -603,8 +603,8 @@
       ]
     },
     {
-      "id": "T:Runic.ApiExtractor.Fixture.Widget",
-      "namespace": "Runic.ApiExtractor.Fixture",
+      "id": "T:RunicArtifex.ApiExtractor.Fixture.Widget",
+      "namespace": "RunicArtifex.ApiExtractor.Fixture",
       "name": "Widget",
       "kind": "class",
       "interfaces": [
@@ -630,14 +630,14 @@
         "remarks": [
           "See ",
           {
-            "see": "M:Runic.ApiExtractor.Fixture.Widget.StartAsync(Runic.ApiExtractor.Fixture.StartMode,System.String,System.Threading.CancellationToken)"
+            "see": "M:RunicArtifex.ApiExtractor.Fixture.Widget.StartAsync(RunicArtifex.ApiExtractor.Fixture.StartMode,System.String,System.Threading.CancellationToken)"
           },
           "."
         ]
       },
       "members": [
         {
-          "id": "M:Runic.ApiExtractor.Fixture.Widget.#ctor(System.String)",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.Widget.#ctor(System.String)",
           "kind": "constructor",
           "name": "Widget",
           "signature": [
@@ -659,7 +659,7 @@
           }
         },
         {
-          "id": "F:Runic.ApiExtractor.Fixture.Widget.DefaultName",
+          "id": "F:RunicArtifex.ApiExtractor.Fixture.Widget.DefaultName",
           "kind": "field",
           "name": "DefaultName",
           "signature": [
@@ -672,7 +672,7 @@
           }
         },
         {
-          "id": "P:Runic.ApiExtractor.Fixture.Widget.Aliases",
+          "id": "P:RunicArtifex.ApiExtractor.Fixture.Widget.Aliases",
           "kind": "property",
           "name": "Aliases",
           "signature": [
@@ -685,7 +685,7 @@
           }
         },
         {
-          "id": "P:Runic.ApiExtractor.Fixture.Widget.Item(System.Int32)",
+          "id": "P:RunicArtifex.ApiExtractor.Fixture.Widget.Item(System.Int32)",
           "kind": "indexer",
           "name": "this[]",
           "signature": [
@@ -706,7 +706,7 @@
           }
         },
         {
-          "id": "P:Runic.ApiExtractor.Fixture.Widget.Labels",
+          "id": "P:RunicArtifex.ApiExtractor.Fixture.Widget.Labels",
           "kind": "property",
           "name": "Labels",
           "signature": [
@@ -724,7 +724,7 @@
           }
         },
         {
-          "id": "P:Runic.ApiExtractor.Fixture.Widget.Name",
+          "id": "P:RunicArtifex.ApiExtractor.Fixture.Widget.Name",
           "kind": "property",
           "name": "Name",
           "signature": [
@@ -737,7 +737,7 @@
           }
         },
         {
-          "id": "P:Runic.ApiExtractor.Fixture.Widget.Summary",
+          "id": "P:RunicArtifex.ApiExtractor.Fixture.Widget.Summary",
           "kind": "property",
           "name": "Summary",
           "signature": [
@@ -750,7 +750,7 @@
           }
         },
         {
-          "id": "M:Runic.ApiExtractor.Fixture.Widget.Convert``1(System.Func{Runic.ApiExtractor.Fixture.Widget,``0})",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.Widget.Convert``1(System.Func{RunicArtifex.ApiExtractor.Fixture.Widget,``0})",
           "kind": "method",
           "name": "Convert",
           "signature": [
@@ -762,7 +762,7 @@
             "<",
             [
               "Widget",
-              "T:Runic.ApiExtractor.Fixture.Widget"
+              "T:RunicArtifex.ApiExtractor.Fixture.Widget"
             ],
             ", TResult> convert) where TResult : class?, new()"
           ],
@@ -773,7 +773,7 @@
           }
         },
         {
-          "id": "M:Runic.ApiExtractor.Fixture.Widget.Dispose",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.Widget.Dispose",
           "kind": "method",
           "name": "Dispose",
           "signature": [
@@ -784,7 +784,7 @@
           }
         },
         {
-          "id": "M:Runic.ApiExtractor.Fixture.Widget.Echo``1(``0)",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.Widget.Echo``1(``0)",
           "kind": "method",
           "name": "Echo",
           "signature": [
@@ -797,7 +797,7 @@
           }
         },
         {
-          "id": "M:Runic.ApiExtractor.Fixture.Widget.Find``1(System.Func{``0,System.Boolean},``0[])",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.Widget.Find``1(System.Func{``0,System.Boolean},``0[])",
           "kind": "method",
           "name": "Find",
           "signature": [
@@ -823,7 +823,7 @@
           }
         },
         {
-          "id": "M:Runic.ApiExtractor.Fixture.Widget.OnPropertyChanged(System.String)",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.Widget.OnPropertyChanged(System.String)",
           "kind": "method",
           "name": "OnPropertyChanged",
           "signature": [
@@ -833,14 +833,14 @@
             "summary": [
               "Raises ",
               {
-                "see": "E:Runic.ApiExtractor.Fixture.Widget.PropertyChanged"
+                "see": "E:RunicArtifex.ApiExtractor.Fixture.Widget.PropertyChanged"
               },
               "."
             ]
           }
         },
         {
-          "id": "M:Runic.ApiExtractor.Fixture.Widget.StartAsync(Runic.ApiExtractor.Fixture.StartMode,System.String,System.Threading.CancellationToken)",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.Widget.StartAsync(RunicArtifex.ApiExtractor.Fixture.StartMode,System.String,System.Threading.CancellationToken)",
           "kind": "method",
           "name": "StartAsync",
           "signature": [
@@ -852,7 +852,7 @@
             "<string?> StartAsync(",
             [
               "StartMode",
-              "T:Runic.ApiExtractor.Fixture.StartMode"
+              "T:RunicArtifex.ApiExtractor.Fixture.StartMode"
             ],
             " mode = StartMode.Deferred, string? reason = null, ",
             [
@@ -899,7 +899,7 @@
           }
         },
         {
-          "id": "M:Runic.ApiExtractor.Fixture.Widget.ToString",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.Widget.ToString",
           "kind": "method",
           "name": "ToString",
           "signature": [
@@ -910,7 +910,7 @@
           }
         },
         {
-          "id": "E:Runic.ApiExtractor.Fixture.Widget.PropertyChanged",
+          "id": "E:RunicArtifex.ApiExtractor.Fixture.Widget.PropertyChanged",
           "kind": "event",
           "name": "PropertyChanged",
           "signature": [
@@ -926,24 +926,24 @@
           }
         },
         {
-          "id": "M:Runic.ApiExtractor.Fixture.Widget.op_Addition(Runic.ApiExtractor.Fixture.Widget,Runic.ApiExtractor.Fixture.Widget)",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.Widget.op_Addition(RunicArtifex.ApiExtractor.Fixture.Widget,RunicArtifex.ApiExtractor.Fixture.Widget)",
           "kind": "operator",
           "name": "operator +",
           "signature": [
             "public static ",
             [
               "Widget",
-              "T:Runic.ApiExtractor.Fixture.Widget"
+              "T:RunicArtifex.ApiExtractor.Fixture.Widget"
             ],
             " operator +(",
             [
               "Widget",
-              "T:Runic.ApiExtractor.Fixture.Widget"
+              "T:RunicArtifex.ApiExtractor.Fixture.Widget"
             ],
             " left, ",
             [
               "Widget",
-              "T:Runic.ApiExtractor.Fixture.Widget"
+              "T:RunicArtifex.ApiExtractor.Fixture.Widget"
             ],
             " right)"
           ],
@@ -956,8 +956,8 @@
       ]
     },
     {
-      "id": "T:Runic.ApiExtractor.Fixture.WidgetCallback`1",
-      "namespace": "Runic.ApiExtractor.Fixture",
+      "id": "T:RunicArtifex.ApiExtractor.Fixture.WidgetCallback`1",
+      "namespace": "RunicArtifex.ApiExtractor.Fixture",
       "name": "WidgetCallback<T>",
       "kind": "delegate",
       "signature": [
@@ -970,8 +970,8 @@
       }
     },
     {
-      "id": "T:Runic.ApiExtractor.Fixture.WidgetExtensions",
-      "namespace": "Runic.ApiExtractor.Fixture",
+      "id": "T:RunicArtifex.ApiExtractor.Fixture.WidgetExtensions",
+      "namespace": "RunicArtifex.ApiExtractor.Fixture",
       "name": "WidgetExtensions",
       "kind": "class",
       "signature": [
@@ -981,26 +981,26 @@
         "summary": [
           "Extensions for ",
           {
-            "see": "T:Runic.ApiExtractor.Fixture.Widget"
+            "see": "T:RunicArtifex.ApiExtractor.Fixture.Widget"
           },
           "."
         ]
       },
       "members": [
         {
-          "id": "M:Runic.ApiExtractor.Fixture.WidgetExtensions.Named(Runic.ApiExtractor.Fixture.Widget,System.String)",
+          "id": "M:RunicArtifex.ApiExtractor.Fixture.WidgetExtensions.Named(RunicArtifex.ApiExtractor.Fixture.Widget,System.String)",
           "kind": "method",
           "name": "Named",
           "signature": [
             "public static ",
             [
               "Widget",
-              "T:Runic.ApiExtractor.Fixture.Widget"
+              "T:RunicArtifex.ApiExtractor.Fixture.Widget"
             ],
             " Named(this ",
             [
               "Widget",
-              "T:Runic.ApiExtractor.Fixture.Widget"
+              "T:RunicArtifex.ApiExtractor.Fixture.Widget"
             ],
             " widget, string name)"
           ],

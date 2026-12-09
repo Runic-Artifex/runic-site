@@ -8,14 +8,14 @@ This is the only supported Linux desktop runner.
 ## Prepare once
 
 The host needs the active managed-nspawn helpers and BTF-enabled systemd described
-in [the container configuration](https://github.com/Runic-Artifex/runic-sdk/blob/main/nixos/portal-container/README.md).
+in [the container configuration](https://github.com/Runic-Artifex/sdk/blob/main/nixos/portal-container/README.md).
 Prepare one small base directory, in a parent owned by the invoking user:
 
 ```sh docs-test=skip:sdk-repository-workflow
-mkdir -p /tmp/runic-desktop-base
-sudo install -d -o root -g root -m 0755 /tmp/runic-desktop-base/root \
-  /tmp/runic-desktop-base/root/usr /tmp/runic-desktop-base/root/usr/bin
-sudo systemd-dissect --shift /tmp/runic-desktop-base/root foreign
+mkdir -p /tmp/rax-desktop-base
+sudo install -d -o root -g root -m 0755 /tmp/rax-desktop-base/root \
+  /tmp/rax-desktop-base/root/usr /tmp/rax-desktop-base/root/usr/bin
+sudo systemd-dissect --shift /tmp/rax-desktop-base/root foreign
 ```
 
 This is a one-time privileged filesystem preparation, not a per-desktop or
@@ -28,9 +28,9 @@ results have been copied out. Do not use a real system root as this base.
 Build the chosen desktop and locked Flatpak preparation tools from the SDK root:
 
 ```sh docs-test=skip:sdk-repository-workflow
-nix build .#nixosConfigurations.runic-headless-gnome.config.system.build.toplevel \
+nix build .#nixosConfigurations.runic-artifex-headless-gnome.config.system.build.toplevel \
   --out-link artifacts/container-gnome
-nix build .#nixosConfigurations.runic-headless-kde.config.system.build.toplevel \
+nix build .#nixosConfigurations.runic-artifex-headless-kde.config.system.build.toplevel \
   --out-link artifacts/container-kde
 nix build .#desktop-flatpak-tools --out-link artifacts/desktop-flatpak-tools
 ```
@@ -42,9 +42,9 @@ it does not install anything into the host user's normal Flatpak installation.
 ```sh docs-test=skip:sdk-repository-workflow
 PATH="$PWD/artifacts/desktop-flatpak-tools/bin:$PATH" \
   bash nixos/portal-container/prepare-runtime.sh "$PWD/.cache/container-flatpak" \
-  > /tmp/runic-runtime-path
+  > /tmp/rax-runtime-path
 nix-store --add-root "$PWD/artifacts/container-runtime" --indirect \
-  --realise "$(cat /tmp/runic-runtime-path)"
+  --realise "$(cat /tmp/rax-runtime-path)"
 ```
 
 The runtime is shared read-only between test desktops. The nested Flatpak receives
@@ -60,15 +60,15 @@ small directory, then freeze that directory as the test input:
 
 ```sh docs-test=skip:sdk-repository-workflow
 mkdir -p .cache/container-inputs
-cp tests/native/Runic.Desktop.Gtk4.Smoke/flatpak/install.sh \
+cp tests/native/RunicArtifex.Desktop.Gtk4.Smoke/flatpak/install.sh \
   .cache/container-inputs/install-flatpak.sh
-cp artifacts/gtk4-flatpak/Runic.Desktop.Gtk4.Smoke \
-  .cache/container-inputs/Runic.Desktop.Gtk4.Smoke.flatpak
+cp artifacts/gtk4-flatpak/RunicArtifex.Desktop.Gtk4.Smoke \
+  .cache/container-inputs/RunicArtifex.Desktop.Gtk4.Smoke.flatpak
 # For the native mode, also copy its ordinary NativeAOT publish:
-cp artifacts/gtk4-usability-aot/Runic.Desktop.Gtk4.Smoke .cache/container-inputs/
-nix store add-path .cache/container-inputs > /tmp/runic-input-path
+cp artifacts/gtk4-usability-aot/RunicArtifex.Desktop.Gtk4.Smoke .cache/container-inputs/
+nix store add-path .cache/container-inputs > /tmp/rax-input-path
 nix-store --add-root "$PWD/artifacts/container-inputs" --indirect \
-  --realise "$(cat /tmp/runic-input-path)"
+  --realise "$(cat /tmp/rax-input-path)"
 ```
 
 Omit `--flatpak` for the native suite. Recreate
@@ -80,7 +80,7 @@ SDK caches and build outputs out of Nix source snapshots.
 ```sh docs-test=skip:sdk-repository-workflow
 python3 -B nixos/portal-container/run.py \
   --desktop gnome --system artifacts/container-gnome \
-  --root /tmp/runic-desktop-base/root \
+  --root /tmp/rax-desktop-base/root \
   --inputs artifacts/container-inputs --runtime artifacts/container-runtime \
   --output artifacts/container-results/gnome-1 --flatpak --orca --keyboard --scaling --notifications
 ```
@@ -125,7 +125,7 @@ checksum-pinned English model from the SDK root, outside the normal SDK shell:
 nix build .#vm-whisper --out-link artifacts/vm-whisper
 nix build .#vm-whisper-model --out-link artifacts/vm-whisper-model
 
-direnv exec . python3 -B tests/native/Runic.Desktop.Gtk4.Smoke/transcribe-speech.py \
+direnv exec . python3 -B tests/native/RunicArtifex.Desktop.Gtk4.Smoke/transcribe-speech.py \
   artifacts/container-results/gnome-1/results --model artifacts/vm-whisper-model \
   --whisper artifacts/vm-whisper/bin/whisper-cli \
   --output artifacts/container-results/gnome-1/transcripts
@@ -146,7 +146,7 @@ The audio checks have focused negative tests:
 
 ```sh docs-test=skip:sdk-repository-workflow
 direnv exec . python3 -B -m unittest discover \
-  -s tests/native/Runic.Desktop.Gtk4.Smoke -p test_speech_audio.py
+  -s tests/native/RunicArtifex.Desktop.Gtk4.Smoke -p test_speech_audio.py
 ```
 
 ## Compositor input and notifications
@@ -207,7 +207,7 @@ coordinates using the measured WebView/client-buffer ratio, accounting for
 both fractional Xwayland scale and integer GTK scale.
 
 For a standalone Plasma/Xorg session, build
-`nix build .#nixosConfigurations.runic-headless-kde-xorg.config.system.build.toplevel -o artifacts/container-kde-xorg`
+`nix build .#nixosConfigurations.runic-artifex-headless-kde-xorg.config.system.build.toplevel -o artifacts/container-kde-xorg`
 and pass `--system artifacts/container-kde-xorg --desktop kde --session xorg` to
 the same runner. The existing `--keyboard --scaling --orca --flatpak --notifications`
 options apply. The Xorg server uses a dummy software display inside the managed

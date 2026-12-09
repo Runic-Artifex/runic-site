@@ -12,7 +12,7 @@ names the window. This guide covers where the engines differ.
 SDK CI opens one page on each host and reads and changes it through the
 platform API from a separate process, as a screen reader does; on macOS
 VoiceOver itself runs and its speech is checked. See the
-[Runic.Desktop README](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Desktop/README.md#accessibility)
+[RunicArtifex.Desktop README](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Desktop/README.md#accessibility)
 for the details.
 
 | Page                                         | WebKitGTK (Orca)    | WebView2 (Narrator, NVDA) | WKWebView (VoiceOver)                              |
@@ -31,7 +31,7 @@ for the details.
 
 A message that appears without moving focus, such as "Saved" or an error, is
 an `aria-live` region or `role="status"` on the web. WebKitGTK sends no event
-for it, so Orca stays silent ([runic-sdk #318](https://github.com/Runic-Artifex/runic-sdk/issues/318)).
+for it, so Orca stays silent ([rax-sdk #318](https://github.com/Runic-Artifex/sdk/issues/318)).
 Ask the screen reader from the backend instead; every embedded window offers it:
 
 ```csharp docs-test=skip:illustrative-fragment
@@ -48,7 +48,7 @@ region for that case only.
 
 Since SDK `0.11.0`, a WebView2 window speaks `AnnounceAsync` through a hidden
 live region in the page while the page has the keyboard focus, so NVDA says
-it; otherwise it sends a UI Automation notification. A WPF `RunicWebView`
+it; otherwise it sends a UI Automation notification. A WPF `RaxWebView`
 does the same, and `WpfPlatformServices.ForWindow` announces through UI
 Automation instead of reporting `Unavailable`. The ViewModel's
 `IWindowPlatformServices` has `AnnounceAsync(message, priority)` with
@@ -66,7 +66,7 @@ screen readers; see [menus](../desktop-services.md#menus).
   styles) is not a list for Orca. Add `role="list"`.
 - A list item whose only content is a button can crash the page when Orca
   focuses the button
-  ([runic-sdk #342](https://github.com/Runic-Artifex/runic-sdk/issues/342)).
+  ([rax-sdk #342](https://github.com/Runic-Artifex/sdk/issues/342)).
   Give such items `display: contents` and `aria-setsize`/`aria-posinset`:
 
   ```html docs-test=skip:illustrative-fragment
@@ -85,7 +85,7 @@ screen readers; see [menus](../desktop-services.md#menus).
   the content.
 - With GTK 4, start Orca before the application: a page whose web process
   started before the screen reader reports no value, selection or focus changes
-  ([runic-sdk #395](https://github.com/Runic-Artifex/runic-sdk/issues/395)).
+  ([rax-sdk #395](https://github.com/Runic-Artifex/sdk/issues/395)).
 
 ## Range and spin controls
 
@@ -152,4 +152,4 @@ Use `<button>` and `<a href>` rather than clickable `div`s, and `<dialog>` with
 `showModal()` for modal dialogs, which keeps focus inside and closes with
 Escape. Runic Desktop keeps Tab inside the page on WebKitGTK and provides the
 browser's zoom keys on every host; see
-[Keyboard and zoom in embedded windows](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Desktop/README.md#keyboard-and-zoom-in-embedded-windows).
+[Keyboard and zoom in embedded windows](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Desktop/README.md#keyboard-and-zoom-in-embedded-windows).

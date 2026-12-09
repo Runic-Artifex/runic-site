@@ -1,7 +1,7 @@
 <script lang="ts">
   // The site carries no release versions; --prerelease resolves the latest
   // preview of the creator, which then prints its exact version.
-  let { command = 'dnx Runic.Create --prerelease' }: { command?: string } =
+  let { command = 'dnx RunicArtifex.Create --prerelease' }: { command?: string } =
     $props();
 
   let copied = $state(false);

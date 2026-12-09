@@ -6,7 +6,7 @@ nothing, [create a project](getting-started/README.md) instead; the steps below
 reproduce what the template sets up. Replace `<VERSION>` with the current
 release from the [package catalog](https://docs.runic-artifex.eu/packages/) and
 keep Application SDK packages on that version;
-`Runic.Application.Views.CsWebUi` is still a prerelease, `0.17.0-preview.1`,
+`RunicArtifex.Application.Views.CsWebUi` is still a prerelease, `0.17.0-preview.1`,
 and needs CsWebUi 2.5.0-beta.4.9 or later.
 Runic Translations and Runic Command Line have independent release versions.
 
@@ -24,29 +24,29 @@ window and is supported on a best-effort basis
 (see [choosing a host and MVVM library](choosing.md)):
 
 ```sh docs-test=commands
-dotnet add package Runic.Application.Views.Desktop --version <VERSION>
-dotnet add package Runic.Desktop.NativeServer --version <VERSION>
+dotnet add package RunicArtifex.Application.Views.Desktop --version <VERSION>
+dotnet add package RunicArtifex.Desktop.NativeServer --version <VERSION>
 # or, for a browser window:
-dotnet add package Runic.Application.Views.CsWebUi --version <VERSION>
+dotnet add package RunicArtifex.Application.Views.CsWebUi --version <VERSION>
 ```
 
 Since SDK `0.15.0`, a Runic Desktop application also references the server
-that serves its pages: `Runic.Desktop.NativeServer`, which needs no ASP.NET
-Core and which the template uses, or `Runic.Desktop.Kestrel` for an
+that serves its pages: `RunicArtifex.Desktop.NativeServer`, which needs no ASP.NET
+Core and which the template uses, or `RunicArtifex.Desktop.Kestrel` for an
 application that uses ASP.NET Core itself. Without either the build fails with
-`RUNICDESK004`; see
+`RAXDESK004`; see
 [the presentation server](../desktop/host-selection.md#presentation-server).
 
 Add the ReactiveUI adapter, which brings ReactiveUI 26, and the dependency
 injection container at the version the template uses:
 
 ```sh docs-test=commands
-dotnet add package Runic.Application.Views.ReactiveUI --version <VERSION>
+dotnet add package RunicArtifex.Application.Views.ReactiveUI --version <VERSION>
 dotnet add package Microsoft.Extensions.DependencyInjection --version 10.0.14
 ```
 
 For CommunityToolkit.Mvvm ViewModels, add `CommunityToolkit.Mvvm` instead of
-`Runic.Application.Views.ReactiveUI`:
+`RunicArtifex.Application.Views.ReactiveUI`:
 
 ```sh docs-test=commands
 dotnet add package CommunityToolkit.Mvvm --version 8.4.2
@@ -56,18 +56,18 @@ dotnet add package CommunityToolkit.Mvvm --version 8.4.2
 
 The host adapter brings the build targets. They expect the frontend in a
 `Frontend` folder next to the project file; set
-`RunicApplicationFrontendDirectory` if yours lives elsewhere. Opt in to
-`dotnet runic dev` and `dotnet runic doctor` in the project file:
+`RaxApplicationFrontendDirectory` if yours lives elsewhere. Opt in to
+`dotnet rax dev` and `dotnet rax doctor` in the project file:
 
-```xml docs-test=template:RunicWindowApp.csproj
-<RunicApplicationFrontendWindowProject>true</RunicApplicationFrontendWindowProject>
+```xml docs-test=template:RaxWindowApp.csproj
+<RaxApplicationFrontendWindowProject>true</RaxApplicationFrontendWindowProject>
 ```
 
-Install the project-local `dotnet runic` tool:
+Install the project-local `dotnet rax` tool:
 
 ```sh docs-test=commands
 dotnet new tool-manifest
-dotnet tool install --local dotnet-runic --version <VERSION>
+dotnet tool install --local RunicArtifex.Tool --version <VERSION>
 ```
 
 ## 3. Declare a Window and its Views
@@ -77,19 +77,19 @@ least one property or command. Declare the Window over the root ViewModel and a
 View for each ViewModel the Window presents:
 
 ```csharp docs-test=template:Views.cs
-public sealed partial class WorkspaceWindow : RunicWindow<WorkspaceViewModel>;
+public sealed partial class WorkspaceWindow : RaxWindow<WorkspaceViewModel>;
 
-public sealed partial class WelcomeView : ReactiveRunicView<WelcomeViewModel>;
-public sealed partial class CounterView : ReactiveRunicView<CounterViewModel>;
+public sealed partial class WelcomeView : ReactiveRaxView<WelcomeViewModel>;
+public sealed partial class CounterView : ReactiveRaxView<CounterViewModel>;
 ```
 
-With CommunityToolkit.Mvvm, the Views are `RunicView<TViewModel>`. A Window
+With CommunityToolkit.Mvvm, the Views are `RaxView<TViewModel>`. A Window
 with a single ViewModel needs no Views.
 
-Since SDK `0.11.0`, the `runic-view` item template from
-`Runic.Application.Templates` writes a View and its ViewModel into a project
-that references a Runic host or `Runic.Application.Views`:
-`dotnet new runic-view --name Settings` adds `SettingsView.cs` and
+Since SDK `0.11.0`, the `rax-view` item template from
+`RunicArtifex.Application.Templates` writes a View and its ViewModel into a project
+that references a Runic host or `RunicArtifex.Application.Views`:
+`dotnet new rax-view --name Settings` adds `SettingsView.cs` and
 `SettingsViewModel.cs`. `--window` declares a Window instead,
 `--view-models toolkit` uses CommunityToolkit.Mvvm, and `--namespace` sets the
 namespace (by default the project's `RootNamespace` once it has been
@@ -98,29 +98,29 @@ restored). Register the new ViewModel yourself.
 ## 4. Register and open the Window
 
 Register each ViewModel with the lifetime your application needs; the Window's
-root ViewModel must be scoped. `AddRunicViews()` is generated for your project,
-and `AddRunicPlatformServices()` gives ViewModels the Window's file dialogs
+root ViewModel must be scoped. `AddRaxViews()` is generated for your project,
+and `AddRaxPlatformServices()` gives ViewModels the Window's file dialogs
 and clipboard:
 
 ```csharp docs-test=template:WorkspaceServices.cs
 public static IServiceCollection AddWorkspace(this IServiceCollection services)
 {
-    services.AddRunicReactiveModelContext();
+    services.AddRaxReactiveModelContext();
     services.AddScoped<WorkspaceViewModel>();
     services.AddScoped<WelcomeViewModel>();
     services.AddScoped<CounterViewModel>();
     // Generated by the build: the Window and View Bridges and the View locator.
-    services.AddRunicViews();
+    services.AddRaxViews();
     // ...
-    services.AddRunicPlatformServices();
+    services.AddRaxPlatformServices();
     return services;
 }
 ```
 
-With ReactiveUI, `AddRunicReactiveModelContext()` runs the commands'
+With ReactiveUI, `AddRaxReactiveModelContext()` runs the commands'
 notifications on the Window's model context; leave it out with
 CommunityToolkit.Mvvm. Then run the application on the host, and open the
-Window in its body. `RunicDesktopHost.Run` starts the event loop the platform
+Window in its body. `RaxDesktopHost.Run` starts the event loop the platform
 needs, so call it before any `await`:
 
 ```csharp docs-test=template:Program.cs
@@ -130,21 +130,21 @@ await using var provider = new ServiceCollection().AddWorkspace().BuildServicePr
     ValidateOnBuild = true
 });
 ...
-return RunicDesktopHost.Run(provider, options, hostOptions, RunAsync);
+return RaxDesktopHost.Run(provider, options, hostOptions, RunAsync);
 ...
-static async Task<int> RunAsync(IRunicWindowHost host)
+static async Task<int> RunAsync(IRaxWindowHost host)
 {
-    await using var window = await host.OpenWindowAsync<WorkspaceWindow>(new RunicWindowOptions { Width = 1000, Height = 700 });
+    await using var window = await host.OpenWindowAsync<WorkspaceWindow>(new RaxWindowOptions { Width = 1000, Height = 700 });
     await window.WaitForCloseAsync();
     return 0;
 }
 ```
 
 The Window serves the built frontend from the `www` folder next to the
-executable. With CS-WebUI, call `RunicCsWebUiHost.Run(provider, RunAsync)`
+executable. With CS-WebUI, call `RaxCsWebUiHost.Run(provider, RunAsync)`
 instead; the body is the same. The template's `hostOptions` set
-`RunicDesktopHostOptions.ContentSecurityPolicy` outside `Development`; pass
-`RunicDesktopHost.Run(provider, options, RunAsync)` to send no policy. Since SDK
+`RaxDesktopHostOptions.ContentSecurityPolicy` outside `Development`; pass
+`RaxDesktopHost.Run(provider, options, RunAsync)` to send no policy. Since SDK
 `0.11.0` the Views Bridge works without `'unsafe-eval'`, so remove it from your
 pages' policy unless another dependency evaluates strings. The
 [tutorial](tutorial/README.md#4-register-and-open-the-window) walks through the
@@ -162,24 +162,24 @@ npm install --save-exact @runic-artifex/react@<VERSION>
 
 Use `@runic-artifex/vue`, `@runic-artifex/svelte` or `@runic-artifex/angular`
 for those frameworks, or only `@runic-artifex/views` for plain TypeScript. A
-SvelteKit app adds `@runic-artifex/sveltekit`, whose `runicAdapter()`
+SvelteKit app adds `@runic-artifex/sveltekit`, whose `raxAdapter()`
 prerenders the pages, next to `@runic-artifex/svelte`. Add
-`@runic-artifex/vite-plugin-runic` as a development dependency for Runic
-diagnostics and for `dotnet runic dev`'s session check, which confirms that the
+`@runic-artifex/vite-plugin-rax` as a development dependency for Runic
+diagnostics and for `dotnet rax dev`'s session check, which confirms that the
 development server on its port is the one it started. Since SDK `0.11.0`,
 `runic()` in a Vite configuration needs the plugin from the same release, and
-an Angular project puts `runicDevSessionProxy()` in the serve target's
+an Angular project puts `raxDevSessionProxy()` in the serve target's
 `proxyConfig`. Without them, an older project is not checked. Since SDK
 `0.14.0`, a SvelteKit configuration adds `runic({ html: false })` next to
-`sveltekit()` and imports `@runic-artifex/vite-plugin-runic/client` from
+`sveltekit()` and imports `@runic-artifex/vite-plugin-rax/client` from
 `src/hooks.client.ts`, which also brings the development timeline and the
-`stale-input` warning; `runicDevSession()`, which SDK `0.11.0` used there, is
+`stale-input` warning; `raxDevSession()`, which SDK `0.11.0` used there, is
 removed in SDK `0.15.0`, and a configuration that still imports it fails to
 load. An Angular project loads the same client from `main.ts` behind
 `ngDevMode`. Since SDK `0.15.0`, the client also reports each open View's
 state, which the dock (the Vite DevTools dock) shows on a **Views** card with the route,
 revision and presentation epoch, and lists commands that .NET answered
-`superseded` on a **Superseded commands** card. Both are in `/__runic/state`
+`superseded` on a **Superseded commands** card. Both are in `/__rax/state`
 too (`views` and the timeline), for the Angular CLI. The production build
 replaces the client with an empty module.
 
@@ -189,23 +189,23 @@ host-neutral Views client:
 <!-- prettier-ignore -->
 ```html docs-test=template:frontends/react/index.html
 <script src="webui.js"></script>
-<!-- The host copies its Views client to runic-views.js, so one build runs on every host. -->
-<script src="runic-views.js"></script>
+<!-- The host copies its Views client to rax-views.js, so one build runs on every host. -->
+<script src="rax-views.js"></script>
 ```
 
 Since SDK `0.7.0-preview.9`, both host packages copy their Views client to
-`runic-views.js`, so one frontend build runs on Runic Desktop and CS-WebUI,
+`rax-views.js`, so one frontend build runs on Runic Desktop and CS-WebUI,
 and the Vite configuration is `runic()` with `base: "./"` on every host. A
-project that references both host packages sets `RunicApplicationHost` to
+project that references both host packages sets `RaxApplicationHost` to
 `desktop` or `cswebui`. Before `0.7.0-preview.9`, pages loaded
-`runic-desktop-views.js` with Runic Desktop and used `runic({ desktop: true })`,
-which also loads the Desktop bootstrap, or loaded `runic-cswebui.js` with
+`rax-desktop-views.js` with Runic Desktop and used `runic({ desktop: true })`,
+which also loads the Desktop bootstrap, or loaded `rax-cswebui.js` with
 CS-WebUI. SDK `0.22.0` deprecated those host-named copies, and `0.23.0`
 removed them: a page that still loads one gets a 404 for it and no Bridge, so
-its Views never connect, and the build reports warning `RUNICBRIDGE019` naming
-the page. Load `runic-views.js` instead. A copy of your own under the old name
+its Views never connect, and the build reports warning `RAXBRIDGE019` naming
+the page. Load `rax-views.js` instead. A copy of your own under the old name
 is served as before but not updated by the build; rename it to
-`runic-views.js`. Since SDK
+`rax-views.js`. Since SDK
 `0.11.0`, update a copy of the script that you keep outside `www/`, because an
 older script receives no state.
 
@@ -215,33 +215,33 @@ to the executable. Add `Frontend/src/generated` to `.gitignore`. Build the
 frontend with relative asset URLs (Vite's `base: "./"`) so the `www` folder can
 move. The [tutorial](tutorial/README.md#5-render-the-views) shows how the
 generated clients are used from components. Since SDK `0.11.0`,
-`<RunicApplicationFrontendDelivery>Embedded</RunicApplicationFrontendDelivery>`
+`<RaxApplicationFrontendDelivery>Embedded</RaxApplicationFrontendDelivery>`
 packs the frontend into the application assembly instead of `www`, for Runic
 Desktop and WPF hosts, and since SDK `0.15.0` for CS-WebUI, which serves it
 from the assembly without extracting it; before, CS-WebUI kept `www` and
-warned with `RUNICBRIDGE030`.
-`RunicApplicationFrontendPackageManager` takes `npm`, `pnpm` or `bun`; another
-value warns with `RUNICBRIDGE029`.
+warned with `RAXBRIDGE030`.
+`RaxApplicationFrontendPackageManager` takes `npm`, `pnpm` or `bun`; another
+value warns with `RAXBRIDGE029`.
 
 To add a Window to an existing web app, for example a frontend in a monorepo
 that reuses the app's components, styles and translations, see
 [Adding a Window to an existing web app](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#adding-a-window-to-an-existing-web-app)
 in the Views README. It covers Vite `resolve.alias` and
 `resolve.dedupe`, matching TypeScript `paths`, Tailwind `@source`, and the
-`RunicApplicationFrontendInput` items that make `dotnet build` rebuild the
+`RaxApplicationFrontendInput` items that make `dotnet build` rebuild the
 frontend when shared sources outside its folder change.
 
 ## 6. Run it
 
 ```sh docs-test=commands
 dotnet tool restore
-dotnet runic dev
+dotnet rax dev
 ```
 
-`dotnet runic doctor` reports a missing opt-in, package or frontend lock file.
+`dotnet rax doctor` reports a missing opt-in, package or frontend lock file.
 Since SDK `0.11.0` it also warns when the installed `@runic-artifex/views`
-does not match the restored `Runic.Application.Views` (`views-package-versions`)
+does not match the restored `RunicArtifex.Application.Views` (`views-package-versions`)
 and when the project's `ApplicationId` is not a valid reverse-DNS name
 (`application-id`). Node.js 24 is the certified version; Node.js 26 passes
-with a warning. `dotnet runic dev` takes `--launch-profile`, `--no-build`,
+with a warning. `dotnet rax dev` takes `--launch-profile`, `--no-build`,
 `-e`/`--environment NAME=VALUE` and `-v`/`--verbosity`.

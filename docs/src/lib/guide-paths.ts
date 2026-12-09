@@ -3,9 +3,9 @@
 
 /** Where guide sources and other docs files live on GitHub. */
 export const docsSourceUrl =
-  'https://github.com/Runic-Artifex/runic-site/blob/main/docs/';
+  'https://github.com/Runic-Artifex/site/blob/main/docs/';
 const githubGuidesPattern =
-  /^https:\/\/github\.com\/Runic-Artifex\/runic-site\/(?:blob|tree)\/main\/docs\/guides\/([^?#]*)(#.*)?$/;
+  /^https:\/\/github\.com\/Runic-Artifex\/site\/(?:blob|tree)\/main\/docs\/guides\/([^?#]*)(#.*)?$/;
 
 /** Maps `a/README.md` to `a` and `a/b.md` to `a/b`. */
 export function guidePath(file: string): string {

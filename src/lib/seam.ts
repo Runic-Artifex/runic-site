@@ -78,7 +78,7 @@ export const viewModels: readonly Snippet[] = [
       [null, '}'],
       [null, ''],
       [null, 'public sealed partial class CounterView'],
-      [null, '    : ReactiveRunicView<CounterViewModel>;'],
+      [null, '    : ReactiveRaxView<CounterViewModel>;'],
     ],
   },
   {
@@ -104,7 +104,7 @@ export const viewModels: readonly Snippet[] = [
       [null, '}'],
       [null, ''],
       [null, 'public sealed partial class CounterView'],
-      [null, '    : RunicView<CounterViewModel>;'],
+      [null, '    : RaxView<CounterViewModel>;'],
     ],
   },
 ];

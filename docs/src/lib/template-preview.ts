@@ -1,23 +1,23 @@
-// Renders selected runic-app template files in the browser. The template
+// Renders selected rax-app template files in the browser. The template
 // engine's conditional lines and name replacement are reproduced for the
-// preview; `dotnet new runic-app` remains the authority for generated files.
-import angularApp from '../../sources/sdk/tools/Runic.Application.Templates/content/runic-app/frontends/angular/src/app/app.ts?raw';
-import angularIndex from '../../sources/sdk/tools/Runic.Application.Templates/content/runic-app/frontends/angular/src/index.html?raw';
-import reactApp from '../../sources/sdk/tools/Runic.Application.Templates/content/runic-app/frontends/react/src/App.tsx?raw';
-import reactIndex from '../../sources/sdk/tools/Runic.Application.Templates/content/runic-app/frontends/react/index.html?raw';
-import svelteApp from '../../sources/sdk/tools/Runic.Application.Templates/content/runic-app/frontends/svelte/src/App.svelte?raw';
-import svelteIndex from '../../sources/sdk/tools/Runic.Application.Templates/content/runic-app/frontends/svelte/index.html?raw';
-import sveltekitIndex from '../../sources/sdk/tools/Runic.Application.Templates/content/runic-app/frontends/sveltekit/src/app.html?raw';
-import sveltekitPage from '../../sources/sdk/tools/Runic.Application.Templates/content/runic-app/frontends/sveltekit/src/routes/+page.svelte?raw';
-import vueApp from '../../sources/sdk/tools/Runic.Application.Templates/content/runic-app/frontends/vue/src/App.vue?raw';
-import vueIndex from '../../sources/sdk/tools/Runic.Application.Templates/content/runic-app/frontends/vue/index.html?raw';
-import program from '../../sources/sdk/tools/Runic.Application.Templates/content/runic-app/Program.cs?raw';
-import project from '../../sources/sdk/tools/Runic.Application.Templates/content/runic-app/RunicWindowApp.csproj?raw';
-import views from '../../sources/sdk/tools/Runic.Application.Templates/content/runic-app/Views.cs?raw';
-import services from '../../sources/sdk/tools/Runic.Application.Templates/content/runic-app/WorkspaceServices.cs?raw';
-import viewModels from '../../sources/sdk/tools/Runic.Application.Templates/content/runic-app/WorkspaceViewModel.cs?raw';
-import flake from '../../sources/sdk/tools/Runic.Application.Templates/content/runic-app/flake.nix?raw';
-import windowTests from '../../sources/sdk/tools/Runic.Application.Templates/content/runic-app/RunicWindowApp.Tests/WorkspaceWindowTests.cs?raw';
+// preview; `dotnet new rax-app` remains the authority for generated files.
+import angularApp from '../../sources/sdk/tools/RunicArtifex.Application.Templates/content/rax-app/frontends/angular/src/app/app.ts?raw';
+import angularIndex from '../../sources/sdk/tools/RunicArtifex.Application.Templates/content/rax-app/frontends/angular/src/index.html?raw';
+import reactApp from '../../sources/sdk/tools/RunicArtifex.Application.Templates/content/rax-app/frontends/react/src/App.tsx?raw';
+import reactIndex from '../../sources/sdk/tools/RunicArtifex.Application.Templates/content/rax-app/frontends/react/index.html?raw';
+import svelteApp from '../../sources/sdk/tools/RunicArtifex.Application.Templates/content/rax-app/frontends/svelte/src/App.svelte?raw';
+import svelteIndex from '../../sources/sdk/tools/RunicArtifex.Application.Templates/content/rax-app/frontends/svelte/index.html?raw';
+import sveltekitIndex from '../../sources/sdk/tools/RunicArtifex.Application.Templates/content/rax-app/frontends/sveltekit/src/app.html?raw';
+import sveltekitPage from '../../sources/sdk/tools/RunicArtifex.Application.Templates/content/rax-app/frontends/sveltekit/src/routes/+page.svelte?raw';
+import vueApp from '../../sources/sdk/tools/RunicArtifex.Application.Templates/content/rax-app/frontends/vue/src/App.vue?raw';
+import vueIndex from '../../sources/sdk/tools/RunicArtifex.Application.Templates/content/rax-app/frontends/vue/index.html?raw';
+import program from '../../sources/sdk/tools/RunicArtifex.Application.Templates/content/rax-app/Program.cs?raw';
+import project from '../../sources/sdk/tools/RunicArtifex.Application.Templates/content/rax-app/RaxWindowApp.csproj?raw';
+import views from '../../sources/sdk/tools/RunicArtifex.Application.Templates/content/rax-app/Views.cs?raw';
+import services from '../../sources/sdk/tools/RunicArtifex.Application.Templates/content/rax-app/WorkspaceServices.cs?raw';
+import viewModels from '../../sources/sdk/tools/RunicArtifex.Application.Templates/content/rax-app/WorkspaceViewModel.cs?raw';
+import flake from '../../sources/sdk/tools/RunicArtifex.Application.Templates/content/rax-app/flake.nix?raw';
+import windowTests from '../../sources/sdk/tools/RunicArtifex.Application.Templates/content/rax-app/RaxWindowApp.Tests/WorkspaceWindowTests.cs?raw';
 import {
   templateReplacements,
   templateSourceName,
@@ -71,8 +71,8 @@ export function previewFiles(
       (text, [token, value]) => text.replaceAll(token, value),
       renderTemplate(content, symbols)
         .replaceAll(templateSourceName, name)
-        .replaceAll('__RUNIC_NUGET_VERSION__', version)
-        .replaceAll('__RUNIC_CSWEBUI_NUGET_VERSION__', csWebUiVersion),
+        .replaceAll('__RAX_NUGET_VERSION__', version)
+        .replaceAll('__RAX_CSWEBUI_NUGET_VERSION__', csWebUiVersion),
     );
   return [
     { path: 'Program.cs', language: 'csharp', content: render(program) },

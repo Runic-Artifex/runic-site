@@ -60,7 +60,7 @@ function releaseMetadata(releaseProduct: ReleaseProductId): ReleaseMetadata {
 
 export const products: Product[] = [
   {
-    slug: 'runic-flow',
+    slug: 'rax-flow',
     guides: [
       {
         href: '/guides/application/',
@@ -79,14 +79,14 @@ export const products: Product[] = [
     versionState: 'unassigned',
     availability: 'archived',
     source:
-      'https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Application.Views/README.md',
+      'https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md',
     bestFor: ['Understanding an older Runic integration before migrating'],
     boundaries: [
       'No current SDK package or forwarding package is published under the Runic Flow name',
     ],
   },
   {
-    slug: 'runic-application',
+    slug: 'rax-application',
     guides: [
       {
         href: '/guides/application/',
@@ -128,7 +128,7 @@ export const products: Product[] = [
       'svelte',
     ],
     source:
-      'https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/dotnet/Runic.Application.Views',
+      'https://github.com/Runic-Artifex/sdk/tree/main/packages/dotnet/RunicArtifex.Application.Views',
     bestFor: [
       'Composing typed Windows and Views over .NET ViewModels',
       'Using generated TypeScript clients from React, Vue, Svelte, Angular, or plain TypeScript',
@@ -141,7 +141,7 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: 'runic-desktop',
+    slug: 'rax-desktop',
     guides: [
       {
         href: '/guides/desktop/host-selection/',
@@ -165,10 +165,10 @@ export const products: Product[] = [
     description:
       'Runic Desktop hosts browser and embedded-WebView presentations. Linux applications explicitly choose GTK3/WebKitGTK 4.1 or the optional GTK4/WebKitGTK 6 adapter. Windows NativeAOT embeds the WebView2 loader; the Edge WebView2 Runtime remains a prerequisite. Platform adapters add file dialogs, notifications, appearance settings, application handoff and inhibition.',
     ...releaseMetadata('desktop'),
-    // Runic.Spelling (preview) checks spelling beside the Desktop platform checkers.
+    // RunicArtifex.Spelling (preview) checks spelling beside the Desktop platform checkers.
     includedReleaseProducts: ['spelling'],
     source:
-      'https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/dotnet/Runic.Desktop',
+      'https://github.com/Runic-Artifex/sdk/tree/main/packages/dotnet/RunicArtifex.Desktop',
     bestFor: [
       'Native-window presentation for C# application backends',
       'TypeScript+Effect frontends using the shared Desktop contract',
@@ -214,14 +214,14 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: 'runic-assets',
+    slug: 'rax-assets',
     guides: [
       {
         href: '/guides/assets/',
         label: 'Embed and serve assets',
       },
       {
-        href: 'https://github.com/Runic-Artifex/runic-sdk/tree/main/specs/assets',
+        href: 'https://github.com/Runic-Artifex/sdk/tree/main/specs/assets',
         label: 'Asset specifications',
       },
     ],
@@ -235,7 +235,7 @@ export const products: Product[] = [
       'Runic Assets lets one validated asset manifest travel through embedded, development, browser, and server hosts. Safe paths, immutable manifests, portable standard-ZIP archives, development sources, and host adapters stay separate from the transport-neutral core.',
     ...releaseMetadata('assets'),
     source:
-      'https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/dotnet/Runic.Assets',
+      'https://github.com/Runic-Artifex/sdk/tree/main/packages/dotnet/RunicArtifex.Assets',
     bestFor: [
       'Sharing static assets across hosts',
       'Deterministic embedded and development sources',
@@ -248,54 +248,54 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: 'runic-translations',
+    slug: 'rax-translations',
     guides: [
       {
         href: '/guides/translations/',
         label: 'Get started with Translations',
       },
       {
-        href: 'https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/docs/guides/translations/quickstart-dotnet.md',
+        href: 'https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/quickstart-dotnet.md',
         label: '.NET quickstart',
       },
       {
-        href: 'https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/docs/guides/translations/quickstart-vite.md',
+        href: 'https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/quickstart-vite.md',
         label: 'Vite and TypeScript quickstart',
       },
       {
-        href: 'https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/docs/guides/translations/quickstart-sveltekit.md',
+        href: 'https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/quickstart-sveltekit.md',
         label: 'SvelteKit quickstart',
       },
       {
-        href: 'https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/docs/guides/translations/rmf2.md#document-messages',
+        href: 'https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/ramf2.md#document-messages',
         label: 'Document messages',
       },
       {
-        href: 'https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/docs/guides/translations/libraries.md',
+        href: 'https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/libraries.md',
         label: 'Ship translations in a library',
       },
       {
-        href: 'https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/docs/guides/translations/composition.md',
+        href: 'https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/composition.md',
         label: 'Compose library and application catalogs',
       },
       {
-        href: 'https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/docs/guides/translations/translators.md',
+        href: 'https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/translators.md',
         label: 'Work with translators and translation tools',
       },
       {
-        href: 'https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/docs/guides/translations/migrate-resx.md',
+        href: 'https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/migrate-resx.md',
         label: 'Migrate from .resx',
       },
       {
-        href: 'https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/docs/guides/translations/migrate-i18next.md',
+        href: 'https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/migrate-i18next.md',
         label: 'Migrate from i18next',
       },
       {
-        href: 'https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/docs/guides/translations/runic-views.md',
+        href: 'https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/rax-views.md',
         label: 'Translate a Runic Views app (Runic SDK 0.17 or later)',
       },
       {
-        href: 'https://github.com/Runic-Artifex/runic-translations-sdk/tree/main/docs/guides/translations',
+        href: 'https://github.com/Runic-Artifex/translations/tree/main/docs/guides/translations',
         label: 'Translations guides',
       },
     ],
@@ -306,14 +306,14 @@ export const products: Product[] = [
     summary:
       'Turn a conventional MessageFormat 2 project into typed C# and tree-shakable TypeScript APIs.',
     description:
-      'Runic Translations discovers one translations/runic.json project with locale-scoped MessageFormat 2 files. Its deterministic compiler generates identifier-safe message calls, locale metadata, request-local SSR support, typed C# and tree-shakable ESM while keeping its runtime ABI portable and NativeAOT-ready.',
+      'Runic Translations discovers one translations/rax.json project with locale-scoped MessageFormat 2 files. Its deterministic compiler generates identifier-safe message calls, locale metadata, request-local SSR support, typed C# and tree-shakable ESM while keeping its runtime ABI portable and NativeAOT-ready.',
     releaseProduct: null,
     version: '0.16.0',
     versionState: 'published',
     availability: 'independent',
     releaseNotes:
       'https://github.com/Runic-Artifex/runic-translations-sdk/releases/tag/v0.16.0',
-    source: 'https://github.com/Runic-Artifex/runic-translations-sdk',
+    source: 'https://github.com/Runic-Artifex/translations',
     bestFor: [
       'Deterministic localization builds',
       'MessageFormat 2 authoring with generated m.message_id() calls',
@@ -323,8 +323,8 @@ export const products: Product[] = [
     ],
     boundaries: [
       'Independent of every UI framework',
-      'The canonical protocol identifier is runic.translations/1',
-      'The canonical .NET package family is Runic.Translations.*',
+      'The canonical protocol identifier is rax.translations/1',
+      'The canonical .NET package family is RunicArtifex.Translations.*',
       'The desktop authoring experience and its releases belong to Runic Translations Editor',
     ],
     related: {
@@ -333,10 +333,10 @@ export const products: Product[] = [
     },
   },
   {
-    slug: 'runic-translations-editor',
+    slug: 'rax-translations-editor',
     guides: [
       {
-        href: 'https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/apps/translations-editor/README.md',
+        href: 'https://github.com/Runic-Artifex/translations/blob/main/apps/translations-editor/README.md',
         label: 'Editor development and usage',
       },
     ],
@@ -347,14 +347,14 @@ export const products: Product[] = [
     summary:
       'Create, translate, review, and validate Runic Translations workspaces in a focused desktop editor.',
     description:
-      'Runic Translations Editor opens the same runic.json and MessageFormat 2 files as the compiler. It gives translators a focused workspace for natural text, variables, variants, workflow status, and validation without defining a second authoring format.',
+      'Runic Translations Editor opens the same rax.json and MessageFormat 2 files as the compiler. It gives translators a focused workspace for natural text, variables, variants, workflow status, and validation without defining a second authoring format.',
     releaseProduct: null,
     version: null,
     versionState: 'unassigned',
     availability: 'independent',
     transitioning: true,
     source:
-      'https://github.com/Runic-Artifex/runic-translations-sdk/tree/main/apps/translations-editor',
+      'https://github.com/Runic-Artifex/translations/tree/main/apps/translations-editor',
     bestFor: [
       'Translating and reviewing MessageFormat 2 projects visually',
       'Managing locales, message structure, variables, and plural variants',
@@ -372,7 +372,7 @@ export const products: Product[] = [
     },
   },
   {
-    slug: 'runic-command-line',
+    slug: 'rax-command-line',
     guides: [
       {
         href: '/guides/command-line/',
@@ -394,14 +394,14 @@ export const products: Product[] = [
     summary:
       'Build reflection-free NativeAOT command applications with parser-neutral contracts and predictable human and machine output.',
     description:
-      'Runic Command Line generates NativeAOT-ready commands from ordinary typed C# methods. Help, validation, completion, environment fallbacks and shared options work in standalone tools and hosted Runic applications. Add Runic.CommandLine.Spectre for styled help, progress and prompts; machine output remains structured and predictable.',
+      'Runic Command Line generates NativeAOT-ready commands from ordinary typed C# methods. Help, validation, completion, environment fallbacks and shared options work in standalone tools and hosted Runic applications. Add RunicArtifex.CommandLine.Spectre for styled help, progress and prompts; machine output remains structured and predictable.',
     releaseProduct: null,
     version: '0.15.0',
     versionState: 'published',
     availability: 'independent',
     releaseNotes:
       'https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.15.0/eng/release/notes/0.15.0.md',
-    source: 'https://github.com/Runic-Artifex/runic-cli-sdk',
+    source: 'https://github.com/Runic-Artifex/command-line',
     bestFor: [
       'NativeAOT command applications',
       'Deterministic machine and human output',

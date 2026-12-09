@@ -3,10 +3,10 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
-const siteOrigin = process.env.RUNIC_SITE_ORIGIN ?? 'https://runic-artifex.eu';
+const siteOrigin = process.env.RAX_SITE_ORIGIN ?? 'https://runic-artifex.eu';
 
 if (new URL(siteOrigin).origin !== siteOrigin) {
-  throw new Error('RUNIC_SITE_ORIGIN must be an absolute URL origin');
+  throw new Error('RAX_SITE_ORIGIN must be an absolute URL origin');
 }
 
 export default defineConfig({

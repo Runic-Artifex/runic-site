@@ -4,7 +4,7 @@ Use `DesktopWindowOptions.ConfirmCloseAsync` when closing a native window can di
 application state. The application owns the decision and its UI; Desktop owns native
 interception and window lifetime. No viewmodel or CommunityToolkit adapter is involved.
 
-In a Runic Application Views app, set `GuardClose` on the `RunicWindow<T>`
+In a Runic Application Views app, set `GuardClose` on the `RaxWindow<T>`
 instead, so the departure guards of its navigation regions decide; see
 [Guard the Window close](../application/guides/pages-and-navigation.md#guard-the-window-close).
 A Window that has both asks its own guard first, then `ConfirmCloseAsync`.
@@ -85,10 +85,10 @@ completes `WaitForCloseAsync` and surface disposal.
 Since SDK `0.16.0`, a window can belong to another. `DesktopWindowOptions.Owner`
 and `Modality = DesktopWindowModality.Window` open a window that the owner owns
 and that blocks the owner until it closes, as a dialog does. Runic Windows use
-`RunicWindowOptions.Owner` and `Modality`; see
+`RaxWindowOptions.Owner` and `Modality`; see
 [Owned and window-modal Windows](../application/samples/cross-window.md#owned-and-window-modal-windows)
 and the
-[Runic.Desktop README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Desktop/README.md#owned-and-window-modal-windows).
+[RunicArtifex.Desktop README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Desktop/README.md#owned-and-window-modal-windows).
 
 - A close that the owner's `ConfirmCloseAsync` or `GuardClose` decides (the
   user's, or `RequestCloseAsync`) and a quit first ask the windows it owns,
@@ -104,12 +104,12 @@ and the
   button and which Esc does not close: its page needs a Cancel button.
 
 To test a Window's close decision, open it headless with
-`RunicWindowTestHost.CreateWindowAsync<TWindow>(services)`.
+`RaxWindowTestHost.CreateWindowAsync<TWindow>(services)`.
 `RequestUserCloseAsync()` closes it as the user does and returns whether its
 guard let it close:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Testing/README.md
-await using var shell = await RunicWindowTestHost.CreateWindowAsync<ShellWindow>(services);
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Testing/README.md
+await using var shell = await RaxWindowTestHost.CreateWindowAsync<ShellWindow>(services);
 
 // A guarded editor keeps unsaved changes.
 (await shell.Root<ShellViewModel>().ExecuteAsync(vm => vm.OpenDocumentCommand, "\"notes.md\"")).ThrowIfFailed();
@@ -162,11 +162,11 @@ mode currently targets Windows/Linux; browser mode remains available on macOS.
 ### CS-WebUI (preview)
 
 Since SDK `0.23.0` (with CsWebUi `2.5.0-beta.4.10`), a Window with
-`GuardClose` in a `UseWebView` window of `Runic.Application.Views.CsWebUi` on
+`GuardClose` in a `UseWebView` window of `RunicArtifex.Application.Views.CsWebUi` on
 Windows (WebView2) or Linux (WebKitGTK) stays open while its `CanCloseAsync`
 decides the close button, Alt+F4 or the window manager's close, as on Runic
 Desktop, and `RequestCloseAsync` asks the same guard. A close drain
-(`RunicWindowOptions.CloseDrain`, or `RunicCsWebUiHostOptions.CloseDrain` for
+(`RaxWindowOptions.CloseDrain`, or `RaxCsWebUiHostOptions.CloseDrain` for
 every Window) keeps such a window open, with its page connected and receiving
 `closing` with `draining: true`, until the Window's work has ended. Serve-only
 mode drains too, on both hosts: the end of serving is the Window's close.
@@ -179,11 +179,11 @@ window open: a guarded Window opens unguarded and logs
 
 ## Verification
 
-The `Runic.Desktop.Tests` managed suite covers confirmation policy, shared
+The `RunicArtifex.Desktop.Tests` managed suite covers confirmation policy, shared
 requests, cancellation, forced shutdown, stale window references, surface reuse,
 custom-host opt-in and unsupported browser policies.
 
-`Runic.Desktop.WebViewSmoke` sends actual native close requests: `WM_CLOSE`,
+`RunicArtifex.Desktop.WebViewSmoke` sends actual native close requests: `WM_CLOSE`,
 `gtk_window_close` scheduled on the GTK thread, or AppKit `performClose:` on the main
 thread. It checks bridge responsiveness during the pending decision, veto, retry and
 approved destruction. Root CI runs this smoke on Linux x64, Windows x64 and macOS Apple Silicon. Local execution evidence is retained with the native smoke outputs;
@@ -210,4 +210,4 @@ window. For an embedded Desktop window you open yourself, create them with
 lifetime and disposes services while the native event loop remains active. On macOS use
 `DesktopEventLoop.Run(Func<Task>)` when composing asynchronous cleanup around
 Desktop directly so AppKit stays on its main thread until disposal completes.
-Applications built on Views get the same from `RunicDesktopHost.Run`.
+Applications built on Views get the same from `RaxDesktopHost.Run`.

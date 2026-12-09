@@ -109,7 +109,7 @@ The CommunityToolkit Notes example creates the region next to the main page
 region. It starts empty:
 
 ```csharp docs-test=source:examples/notes-view-first/ViewModels.cs
-public WorkspaceNavigation(RunicNavigator navigator, HomeViewModel home)
+public WorkspaceNavigation(RaxNavigator navigator, HomeViewModel home)
 {
     Main = navigator.CreateRegion<IMainViewModel>(this, NavigationTarget.Borrow<IMainViewModel>(home));
     Dialog = navigator.CreateRegion<IDialogViewModel>(this);
@@ -203,13 +203,13 @@ Since SDK `0.16.0`, a ViewModel can ask its page for a presentation action that
 needs no answer: focus a field, scroll a row into view, show a toast. Declare a
 get-only `ViewRequest<T>` property and call `Raise(input)`; nothing waits for
 the page. It works in both MVVM flavors. From the
-[Runic.Application.Views README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#asking-the-page-view-requests-and-questions):
+[RunicArtifex.Application.Views README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#asking-the-page-view-requests-and-questions):
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 public ViewRequest<FocusTarget> Focus { get; } = new(ViewRequestDelivery.NextMounted);
 ```
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 [RelayCommand]
 private void AddItem()
 {
@@ -224,7 +224,7 @@ registers one handler with `handle((input, { signal }) => …)`, which returns
 the function that removes it:
 
 <!-- prettier-ignore -->
-```ts docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```ts docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 const stopFocus = editor.requests.focus.handle(({ field }) => document.getElementById(field)?.focus());
 ```
 
@@ -240,27 +240,27 @@ const stopFocus = editor.requests.focus.handle(({ field }) => document.getElemen
   every connection.
 - A `ViewRequest` or `ViewQuestion` member that is not a get-only property is
   the generator error
-  [`RUNICBRIDGE035`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/diagnostics.md#runicbridge035).
+  [`RAXBRIDGE035`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/diagnostics.md#runicbridge035).
 - A page of `0.15` receives no requests; it keeps working.
 
 ### How long the page has to answer
 
 A page has two minutes to answer an interaction; then the handler's `signal`
-aborts and `Handle` throws `RunicInteractionTimeoutException`, also while a
+aborts and `Handle` throws `RaxInteractionTimeoutException`, also while a
 person is still reading a modal question. Since SDK `0.23.0` the property sets
-its own lifetime with `[RunicInteractionTimeout]`, in milliseconds up to 24
+its own lifetime with `[RaxInteractionTimeout]`, in milliseconds up to 24
 hours, or `Timeout.Infinite` for none:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views.ReactiveUI/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views.ReactiveUI/README.md
 // A modal question waits for its answer, however long the person takes.
-[RunicInteractionTimeout(Timeout.Infinite)]
+[RaxInteractionTimeout(Timeout.Infinite)]
 public Interaction<ConfirmationRequest, bool> ConfirmAction { get; } = new();
 ```
 
 A question without a deadline still ends when the command that asked is
 cancelled, its page unmounts or disconnects, or the Window closes, with
-`RunicInteractionCancelledException`. A value out of range is the generator
-error `RUNICBRIDGE073`, and the attribute on a view question `RUNICBRIDGE074`;
+`RaxInteractionCancelledException`. A value out of range is the generator
+error `RAXBRIDGE073`, and the attribute on a view question `RAXBRIDGE074`;
 `ViewQuestion` takes `Timeout.InfiniteTimeSpan` in its constructor instead. A
 page built with `@runic-artifex/views` before 0.23 still aborts its handler
 after ten minutes, so rebuild the frontend with 0.23 for longer questions. See
@@ -273,11 +273,11 @@ It is the flavor-neutral counterpart of a ReactiveUI `Interaction`, so a
 CommunityToolkit.Mvvm ViewModel can ask the page without a dialog region. The
 constructor takes an optional .NET fallback, which answers when no page can:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 public ViewQuestion<DiscardRequest, bool> ConfirmDiscard { get; } = new((_, _) => ValueTask.FromResult(false));
 ```
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
 [RelayCommand]
 private async Task DiscardAsync(CancellationToken token)
 {
@@ -295,7 +295,7 @@ when the command is cancelled, the deadline passes or the window closes. The
 generated mock's `interactions.<name>.request(input)` drives it in tests; see
 [Interactions as state](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/views/README.md#interactions-as-state). `AskAsync` asks the page in the same
 scopes as an interaction. Without a page that answers and without a fallback,
-it throws `RunicInteractionUnhandledException`. The page's cancellation, a
+it throws `RaxInteractionUnhandledException`. The page's cancellation, a
 timeout (two minutes by default; `Timeout.InfiniteTimeSpan` for none since
 `0.23.0`) and the caller's token end it as they end an interaction.
 
@@ -309,18 +309,18 @@ Since `0.16.0`:
   Window's page when exactly one presentation handles the question.
 - A timer, a notification's activation or other work that no page started
   enters the Window's scope itself, with
-  `RunicInteractionInvocation.EnterWindow(viewModel)`, or `TryEnterWindow`,
+  `RaxInteractionInvocation.EnterWindow(viewModel)`, or `TryEnterWindow`,
   which returns whether it entered:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
-using (RunicInteractionInvocation.EnterWindow(viewModel))
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
+using (RaxInteractionInvocation.EnterWindow(viewModel))
     if (await ConfirmReload.AskAsync(path)) await ReloadAsync();
 ```
 
 **A page's command identity ends with the command.** Work that a command
 starts and that outlives it, such as a timer, `Task.Run` or a background loop,
 no longer acts for that page: its questions and requests follow the rules
-outside a command, and `RunicInteractionInvocation.Current` is `null` there.
+outside a command, and `RaxInteractionInvocation.Current` is `null` there.
 An awaited command keeps its page until its task completes, and a CommunityToolkit
 `IAsyncRelayCommand` run by an in-page menu click does too. An async
 ReactiveCommand run by an in-page menu click must ask its page before its first
@@ -328,11 +328,11 @@ ReactiveCommand run by an in-page menu click must ask its page before its first
 
 ### Test questions and requests
 
-`RunicViewDriver.MountPresentation()` or `MountPresentationAsync()` acts as the
+`RaxViewDriver.MountPresentation()` or `MountPresentationAsync()` acts as the
 page: `Handle(vm => vm.Question, answer)` answers questions and interactions,
 and `TakeViewRequests()` returns the requests it received:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Testing/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Testing/README.md
 using var page = await host.Root.MountPresentationAsync();
 page.Handle(vm => vm.ConfirmDiscard, request => request.Title == "Draft");           // a ViewQuestion<,>
 page.Handle<DiscardNoteRequest, bool>(vm => vm.ConfirmLeave, request => true);        // a ReactiveUI Interaction<,>
@@ -364,7 +364,7 @@ calls the View's request handler; see
   WPF windows show a native message box since SDK `0.11.0`:
   `IWindowPlatformServices.MessageBoxes` (`IDesktopMessageBoxes`). Keep
   ordinary prompts in the page; see the
-  [Runic.Platform README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Platform/README.md#message-boxes).
+  [RunicArtifex.Platform README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Platform/README.md#message-boxes).
 
 ## Next steps
 

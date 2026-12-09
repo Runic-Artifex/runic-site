@@ -18,7 +18,7 @@
   </p>
   <p>
     Maintainers use the <a
-      href="https://github.com/Runic-Artifex/runic-sdk/blob/main/eng/release/README.md"
+      href="https://github.com/Runic-Artifex/sdk/blob/main/eng/release/README.md"
       >SDK release guide</a
     >. The former readiness checklist is retired.
   </p>

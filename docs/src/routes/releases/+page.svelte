@@ -34,7 +34,7 @@
     <DocSection title={`Runic SDK ${currentRelease.version}`}>
       <p>
         SDK libraries, tools and templates are published together from the
-        runic-sdk repository. Copy exact installation commands from the <a
+        rax-sdk repository. Copy exact installation commands from the <a
           href={resolve('/packages')}>package catalog</a
         >, or
         <a href={resolve('/getting-started')}>create your first app</a>.
@@ -42,7 +42,7 @@
       <p>
         <a href={currentRelease.url} rel="external">Read the release notes</a>
         for changes, migration steps and known issues.
-        <a href="https://github.com/Runic-Artifex/runic-sdk/releases"
+        <a href="https://github.com/Runic-Artifex/sdk/releases"
           >All releases</a
         > remain available on GitHub.
       </p>
@@ -59,9 +59,9 @@
       <ul>
         <li>
           <a
-            href="https://github.com/Runic-Artifex/runic-sdk/security/advisories/GHSA-vhx5-crr3-7pv5"
+            href="https://github.com/Runic-Artifex/sdk/security/advisories/GHSA-vhx5-crr3-7pv5"
             rel="external">GHSA-vhx5-crr3-7pv5</a
-          >: <code>Runic.Application.Views.CsWebUi</code> 0.16.0-preview.1 and earlier,
+          >: <code>RunicArtifex.Application.Views.CsWebUi</code> 0.16.0-preview.1 and earlier,
           including the blob and upload endpoint on Linux and macOS. Fixed in 0.17.0-preview.1.
         </li>
         <li>
@@ -73,7 +73,7 @@
           <a
             href="https://github.com/Runic-Artifex/cs-webui/releases/tag/v2.5.0-beta.4.9"
             rel="external">CS-WebUI 2.5.0-beta.4.9</a
-          >, which <code>Runic.Application.Views.CsWebUi</code> 0.17.0-preview.1 requires.
+          >, which <code>RunicArtifex.Application.Views.CsWebUi</code> 0.17.0-preview.1 requires.
         </li>
       </ul>
       <p>

@@ -2,7 +2,7 @@
 
 A desktop UI framework runs ViewModel code on its UI thread. Runic has no UI
 thread in .NET: the frontend runs in a WebView or a browser. Instead, each
-Window's ViewModels belong to its **model context**, an `IRunicModelContext`
+Window's ViewModels belong to its **model context**, an `IRaxModelContext`
 that runs their changes one at a time, in short units of work called
 **turns**. The Bridge reads state, applies property writes from the frontend
 and starts commands in turns, so ViewModels need no locks. This guide explains
@@ -17,7 +17,7 @@ host:
 
 > **Set ViewModel state directly in a command, also after `await`. Leave the
 > model context only for work that doesn't touch ViewModel state, and commit
-> its result with `IRunicModelContext.InvokeAsync`.**
+> its result with `IRaxModelContext.InvokeAsync`.**
 
 A command body that the Bridge starts runs in a turn, and every `await` in it
 resumes in a later turn of the same context, as code on a UI thread resumes on
@@ -35,8 +35,8 @@ internal async Task SaveAsync(CancellationToken token)
     // resumes in that context, so the body reads and sets state directly.
     var title = Title;
     var body = Body;
-    if (string.IsNullOrWhiteSpace(title)) throw new RunicFailureException(new TitleRequired());
-    if (title.Length > MaximumTitleLength) throw new RunicFailureException(new TitleTooLong(MaximumTitleLength));
+    if (string.IsNullOrWhiteSpace(title)) throw new RaxFailureException(new TitleRequired());
+    if (title.Length > MaximumTitleLength) throw new RaxFailureException(new TitleTooLong(MaximumTitleLength));
     await Task.Delay(120, token);
     (_savedTitle, _savedBody) = (title, body);
     this.RaisePropertyChanged(nameof(IsDirty));
@@ -47,7 +47,7 @@ internal async Task SaveAsync(CancellationToken token)
 With CommunityToolkit.Mvvm, a `[RelayCommand]` method does the same:
 
 ```csharp docs-test=source:examples/notes-view-first/ViewModels.cs
-[RelayCommand, RunicFailure(typeof(SaveFailure))]
+[RelayCommand, RaxFailure(typeof(SaveFailure))]
 private async Task SaveAsync(CancellationToken token)
 {
     // ...
@@ -62,18 +62,18 @@ private async Task SaveAsync(CancellationToken token)
 ```
 
 With ReactiveUI, register the model context with
-`AddRunicReactiveModelContext()`, as the template does. It also makes every
+`AddRaxReactiveModelContext()`, as the template does. It also makes every
 `ReactiveCommand` deliver its results and `IsExecuting` on the Window's model
 context, so commands need no scheduler argument:
 
 ```csharp docs-test=template:WorkspaceServices.cs
-services.AddRunicReactiveModelContext();
+services.AddRaxReactiveModelContext();
 ```
 
 A scheduler that the application or UI platform set, such as WPF's dispatcher
 or a test scheduler, is kept. To opt out, set
 `RxSchedulers.MainThreadScheduler`, or call `WithMainThreadScheduler` on
-ReactiveUI's builder, before `AddRunicReactiveModelContext()`, or replace it
+ReactiveUI's builder, before `AddRaxReactiveModelContext()`, or replace it
 afterwards. The [ReactiveUI reference](../reference/reactiveui.md) describes
 the scheduler in full.
 
@@ -116,7 +116,7 @@ finally
   outside any turn. The command still finishes, but nothing presents its later
   writes.
 - Navigation hooks, such as departure guards and initialize hooks, are not
-  commands. Since SDK `0.14.0`, `RunicModelContext` runs each in the model
+  commands. Since SDK `0.14.0`, `RaxModelContext` runs each in the model
   context, starting in a turn of its own, as WPF's `DispatcherModelContext`
   does; before, they ran on the thread pool outside turns. A hook sets state
   directly and must not block. `INavigationAware` and `WhenNavigatedTo`
@@ -125,18 +125,18 @@ finally
 
 ## Injecting the model context
 
-ViewModels that commit work take `IRunicModelContext` in their constructor.
+ViewModels that commit work take `IRaxModelContext` in their constructor.
 The hosts give each Window the context registered in its DI scope, and create
 one of their own when none is registered:
 
-- With ReactiveUI, `AddRunicReactiveModelContext()` registers a scoped
-  `RunicModelContext`.
-- With navigation, `AddRunicNavigation()` registers one too.
+- With ReactiveUI, `AddRaxReactiveModelContext()` registers a scoped
+  `RaxModelContext`.
+- With navigation, `AddRaxNavigation()` registers one too.
 - A CommunityToolkit.Mvvm app without navigation registers it itself, with
-  `services.AddScoped<IRunicModelContext, RunicModelContext>()` from the
-  `Runic.Navigation` namespace, before its ViewModels.
+  `services.AddScoped<IRaxModelContext, RaxModelContext>()` from the
+  `RunicArtifex.Navigation` namespace, before its ViewModels.
 
-`AddRunicReactiveModelContext()` and `AddRunicNavigation()` use `TryAdd`, so
+`AddRaxReactiveModelContext()` and `AddRaxNavigation()` use `TryAdd`, so
 together they register one context per Window scope, and they keep one you
 registered before them.
 
@@ -152,11 +152,11 @@ task pool, which Runic logs as a warning (Views event 1043).
 | ---------------------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Create a command                         | `ReactiveCommand.CreateFromTask(SaveAsync)`     | Same                                                                   | Same, without a scheduler argument                                                                                                                              |
 | Set state after `await` in a command     | Directly                                        | Directly                                                               | Directly                                                                                                                                                        |
-| Install the main-thread scheduler        | `UseReactiveUI()`, which calls `WithAvalonia()` | `UseReactiveUI(dispatcher)`, which calls `WithMaui()`                  | `AddRunicReactiveModelContext()`; with `RxAppBuilder`, also `WithRunicModelContext()` (new in 0.7.0-preview.8, see the [reference](../reference/reactiveui.md)) |
-| Commit from a timer or service callback  | `Dispatcher.UIThread.InvokeAsync(...)`          | `MainThread.InvokeOnMainThreadAsync(...)` or an injected `IDispatcher` | An injected `IRunicModelContext` and its `InvokeAsync(...)`                                                                                                     |
+| Install the main-thread scheduler        | `UseReactiveUI()`, which calls `WithAvalonia()` | `UseReactiveUI(dispatcher)`, which calls `WithMaui()`                  | `AddRaxReactiveModelContext()`; with `RxAppBuilder`, also `WithRaxModelContext()` (new in 0.7.0-preview.8, see the [reference](../reference/reactiveui.md)) |
+| Commit from a timer or service callback  | `Dispatcher.UIThread.InvokeAsync(...)`          | `MainThread.InvokeOnMainThreadAsync(...)` or an injected `IDispatcher` | An injected `IRaxModelContext` and its `InvokeAsync(...)`                                                                                                     |
 | Check that code runs on the right thread | `Dispatcher.UIThread.CheckAccess()`             | `MainThread.IsMainThread`                                              | `context.IsExecuting`                                                                                                                                           |
 | Observe a background source              | `.ObserveOn(RxSchedulers.MainThreadScheduler)`  | Same                                                                   | `.ObserveOn(scheduler)` with an `ISequencer` (an `IScheduler` in the System.Reactive flavor) injected in the constructor                                        |
-| Use a deterministic scheduler in tests   | Set `RxSchedulers.MainThreadScheduler`          | Same                                                                   | Same, before `AddRunicReactiveModelContext()`                                                                                                                   |
+| Use a deterministic scheduler in tests   | Set `RxSchedulers.MainThreadScheduler`          | Same                                                                   | Same, before `AddRaxReactiveModelContext()`                                                                                                                   |
 
 The background-source row is the one habit that gives a different result.
 After a timer, a background `SourceCache` edit or a service event,
@@ -173,14 +173,14 @@ example in its constructor before the Window binds it, the work goes to
 injected scheduler for a source that replays when the constructor subscribes.
 
 <!-- prettier-ignore -->
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views.ReactiveUI/README.md
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views.ReactiveUI/README.md
 public ClockViewModel(IClock clock) =>
     clock.Ticks.ObserveOn(ReactiveSchedulers.For(this)).Subscribe(time => Now = time);
 ```
 
 ## Translations in ViewModels
 
-[Runic Translations](https://github.com/Runic-Artifex/runic-translations-sdk)
+[Runic Translations](https://github.com/Runic-Artifex/translations)
 generates a typed text class, such as `AppText`, from your catalog. Each of
 its members reads the active locale when it is read, so a ViewModel property
 that returns translated text is always current. The ViewModel only needs to
@@ -203,10 +203,10 @@ ViewModel therefore raises its change notification in a turn with `TryPost`:
 public sealed class WelcomeViewModel : ReactiveObject, IDisposable
 {
     private readonly ITranslationManager _translations;
-    private readonly IRunicModelContext _context;
+    private readonly IRaxModelContext _context;
     private readonly AppText _text;
 
-    public WelcomeViewModel(ITranslationManager translations, AppText text, IRunicModelContext context)
+    public WelcomeViewModel(ITranslationManager translations, AppText text, IRaxModelContext context)
     {
         _translations = translations;
         _text = text;

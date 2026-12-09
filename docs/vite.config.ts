@@ -5,11 +5,11 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
 const siteOrigin =
-  process.env.RUNIC_SITE_ORIGIN ?? 'https://docs.runic-artifex.eu';
-const buildOutput = process.env.RUNIC_DOCS_BUILD_OUTPUT ?? 'build';
+  process.env.RAX_SITE_ORIGIN ?? 'https://docs.runic-artifex.eu';
+const buildOutput = process.env.RAX_DOCS_BUILD_OUTPUT ?? 'build';
 
 if (new URL(siteOrigin).origin !== siteOrigin) {
-  throw new Error('RUNIC_SITE_ORIGIN must be an absolute URL origin');
+  throw new Error('RAX_SITE_ORIGIN must be an absolute URL origin');
 }
 
 export default defineConfig({

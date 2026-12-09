@@ -43,12 +43,12 @@
   </ul>
   <p class="product-list__more">
     Runic Flow is retired; its <a
-      href={resolve('/products/[slug]', { slug: 'runic-flow' })}>archive page</a
+      href={resolve('/products/[slug]', { slug: 'rax-flow' })}>archive page</a
     >
     explains how to move to Runic Application. The
     <a
       href={resolve('/products/[slug]', {
-        slug: 'runic-translations-editor',
+        slug: 'rax-translations-editor',
       })}>Translations Editor</a
     > is a source-only application built on Runic Translations.
   </p>

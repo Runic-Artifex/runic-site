@@ -3,7 +3,7 @@
 When a change in one Window must show in the others, put the shared data in a
 singleton service. Each Window's ViewModel subscribes to it and applies changes
 on its own model context. A ViewModel can also open another Window, with
-`IRunicWindowService`.
+`IRaxWindowService`.
 
 ## Each Window has its own scope
 
@@ -16,7 +16,7 @@ The DynamicData example registers its row store this way. The store is a
 singleton; the ViewModel is scoped, so each Window gets its own:
 
 ```csharp docs-test=source:examples/dynamicdata/Program.cs
-services.AddRunicReactiveModelContext();
+services.AddRaxReactiveModelContext();
 services.AddSingleton<RowStore>();
 services.AddScoped<RowsViewModel>();
 ```
@@ -30,7 +30,7 @@ starts in the application's language, see
 [The application's language](../guides/languages.md):
 
 ```csharp docs-test=source:examples/multi-window/Program.cs
-return RunicDesktopHost.Run(provider, async host =>
+return RaxDesktopHost.Run(provider, async host =>
 {
     // The theme is the application's: every Window shows it, the page's prefers-color-scheme follows, and a new choice
     // switches the open Windows at once. "system" (NoPreference) follows the desktop.
@@ -38,10 +38,10 @@ return RunicDesktopHost.Run(provider, async host =>
     await host.Desktop.SetColorSchemeAsync(settings.Load().ColorScheme);
     settings.Saved += (_, saved) => _ = host.Desktop.SetColorSchemeAsync(saved.ColorScheme).AsTask();
     // ...
-    await provider.StartLanguageAsync(Environment.GetEnvironmentVariable("RUNIC_LOCALE"));
+    await provider.StartLanguageAsync(Environment.GetEnvironmentVariable("RAX_LOCALE"));
     SetMenuBar();
-    // The first Window. Its ViewModel opens more with IRunicWindowService; the application ends when this one closes.
-    await using var window = await host.OpenWindowAsync<ProjectWindow>(new RunicWindowOptions { Width = 640, Height = 420 });
+    // The first Window. Its ViewModel opens more with IRaxWindowService; the application ends when this one closes.
+    await using var window = await host.OpenWindowAsync<ProjectWindow>(new RaxWindowOptions { Width = 640, Height = 420 });
     await window.WaitForCloseAsync();
     return 0;
 });
@@ -51,14 +51,14 @@ return RunicDesktopHost.Run(provider, async host =>
 
 The host is passed only to that callback; it isn't registered in the
 container. To open Windows from a command or a service, register
-`IRunicWindowService` with `AddRunicWindowService()`. It is new in SDK
+`IRaxWindowService` with `AddRaxWindowService()`. It is new in SDK
 `0.7.0-preview.7`, as is the
 [multi-window example](https://github.com/Runic-Artifex/runic-sdk/tree/v0.24.0/examples/multi-window).
 
 ```csharp docs-test=source:examples/multi-window/ProjectServices.cs
-// IRunicWindowService, which ProjectViewModel uses to open more Windows, find open documents and ask for an account.
-// It also registers IRunicApplicationLocale, the application's language.
-services.AddRunicWindowService();
+// IRaxWindowService, which ProjectViewModel uses to open more Windows, find open documents and ask for an account.
+// It also registers IRaxApplicationLocale, the application's language.
+services.AddRaxWindowService();
 ```
 
 A ViewModel takes it in its constructor and opens a Window from a command:
@@ -88,26 +88,26 @@ NewWindowCommand = ReactiveCommand.CreateFromTask(async token =>
 - Since SDK `0.14.0`, a Window can get input of its own:
   `OpenWindowAsync<TWindow, TParameter>(parameter, options)`, on the service
   and on the host, hands the value to the new Window's scope, where its
-  ViewModel takes `IRunicWindowParameter<TParameter>` in its constructor. Each
+  ViewModel takes `IRaxWindowParameter<TParameter>` in its constructor. Each
   Window gets its own, also when several open at once, which replaces a
   hand-off through a shared service guarded by a semaphore.
-  `AddRunicWindowService()` registers it; without it the open fails with
+  `AddRaxWindowService()` registers it; without it the open fails with
   `window-parameter-not-registered`. A test that builds such a ViewModel passes
-  `new RunicWindowParameter<TParameter>(value)`:
+  `new RaxWindowParameter<TParameter>(value)`:
 
-  ```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
+  ```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
   await windows.OpenWindowAsync<PartWindow, PartRequest>(new PartRequest(world, WindowedPart.Atlas));
 
-  public sealed class PartViewModel(IRunicWindowParameter<PartRequest> request) : ReactiveObject
+  public sealed class PartViewModel(IRaxWindowParameter<PartRequest> request) : ReactiveObject
   {
       public WorldViewModel World { get; } = request.Value.World;
   }
   ```
 
-- Since SDK `0.14.0`, code that holds only the host-neutral `IRunicWindowHost`
+- Since SDK `0.14.0`, code that holds only the host-neutral `IRaxWindowHost`
   opens a Window for a launch with its activation context,
   `host.OpenWindowAsync<TWindow>(options, activation)`, instead of casting to
-  `RunicDesktopHost`; hosts other than Runic Desktop ignore the context.
+  `RaxDesktopHost`; hosts other than Runic Desktop ignore the context.
 
 In a test, register a fake after the application's services. The example's
 fake records the requested Window types and opens nothing; the parameter
@@ -115,17 +115,17 @@ overload, and the members added in SDK `0.16.0` below, have default
 implementations that throw `NotSupportedException`, so a fake or an
 implementation of your own overrides them only when the application uses them.
 Since `0.16.0` a test can also open real Windows headless with
-`RunicWindowTestHost.CreateWindowAsync<TWindow>(services)`; see
+`RaxWindowTestHost.CreateWindowAsync<TWindow>(services)`; see
 [Real Windows in tests](../guides/frontend-testing.md#real-windows-in-tests).
 
 ```csharp docs-test=source:examples/multi-window/Tests/ProjectWindowTests.cs
 // The window service's test double: it records the requested Window and opens nothing.
-private sealed class RecordingWindowService : IRunicWindowService
+private sealed class RecordingWindowService : IRaxWindowService
 {
     public List<Type> Opened { get; } = [];
 
-    public ValueTask<TWindow> OpenWindowAsync<TWindow>(RunicWindowOptions? options = null, CancellationToken cancellationToken = default)
-        where TWindow : class, IRunicWindow, new()
+    public ValueTask<TWindow> OpenWindowAsync<TWindow>(RaxWindowOptions? options = null, CancellationToken cancellationToken = default)
+        where TWindow : class, IRaxWindow, new()
     {
         Opened.Add(typeof(TWindow));
         return ValueTask.FromResult(new TWindow());
@@ -135,7 +135,7 @@ private sealed class RecordingWindowService : IRunicWindowService
 
 ## Find or open a Window
 
-Since SDK `0.16.0`, `IRunicWindowService` also manages the open Windows.
+Since SDK `0.16.0`, `IRaxWindowService` also manages the open Windows.
 `FindOrOpenAsync<TWindow, TParameter>(key, parameter)` brings the `TWindow`
 with that key to the front, or opens a new one with the key and parameter. So
 "open this document" focuses the document's Window when it is open already,
@@ -147,7 +147,7 @@ Window by its path:
 OpenDocumentCommand = ReactiveCommand.CreateFromTask<string>(async (path, token) =>
 {
     await windows.FindOrOpenAsync<DocumentWindow, DocumentRequest>(path, new DocumentRequest(path),
-        new RunicWindowOptions { StartPage = "document.html", Width = 480, Height = 320 }, cancellationToken: token);
+        new RaxWindowOptions { StartPage = "document.html", Width = 480, Height = 320 }, cancellationToken: token);
 });
 ```
 
@@ -176,25 +176,25 @@ account chooser is a dialog over the Window that opens it:
 ChooseAccountCommand = ReactiveCommand.CreateFromTask(async token =>
 {
     var chosen = await windows.OpenForResultAsync<AccountWindow, AccountRequest, string>(new AccountRequest(Account),
-        new RunicWindowOptions
+        new RaxWindowOptions
         {
             StartPage = "account.html",
             Width = 360,
             Height = 280,
             Owner = window.Window,
-            Modality = RunicWindowModality.Window,
+            Modality = RaxWindowModality.Window,
         }, token);
     if (chosen.TryGetValue(out var account)) Account = account;
 });
 ```
 
-The dialog's ViewModel takes `IRunicWindowResult<TResult>` and calls
+The dialog's ViewModel takes `IRaxWindowResult<TResult>` and calls
 `CompleteAsync(value)`, which sets the result and closes the Window without
 asking its close guard. In CommunityToolkit.Mvvm form, from the
-Runic.Application.Views README:
+RunicArtifex.Application.Views README:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
-public sealed partial class AccountViewModel(IRunicWindowResult<string> result) : ObservableObject
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
+public sealed partial class AccountViewModel(IRaxWindowResult<string> result) : ObservableObject
 {
     [RelayCommand]
     private async Task ChooseAsync(string account) => await result.CompleteAsync(account);
@@ -208,15 +208,15 @@ public sealed partial class AccountViewModel(IRunicWindowResult<string> result) 
 - The example's
   [AccountWindow.cs](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/examples/multi-window/AccountWindow.cs)
   also has a Cancel command, which closes the Window with
-  `IRunicWindowContext.RequestCloseAsync`.
+  `IRaxWindowContext.RequestCloseAsync`.
 
 ## Owned and window-modal Windows
 
-Since SDK `0.16.0`, `RunicWindowOptions.Owner` names the open Window that a
-new Window belongs to, and `Modality = RunicWindowModality.Window` makes the
+Since SDK `0.16.0`, `RaxWindowOptions.Owner` names the open Window that a
+new Window belongs to, and `Modality = RaxWindowModality.Window` makes the
 owner take no input until the new Window closes. A window-modal Window needs an
 owner; the application's other Windows stay usable. A ViewModel names its own
-Window with `IRunicWindowContext.Window`, as the account chooser above does.
+Window with `IRaxWindowContext.Window`, as the account chooser above does.
 
 - **Windows:** the owner's `HWND` owns the window, which stays above it and has
   no taskbar button. A window-modal one disables its owner with `EnableWindow`.
@@ -234,7 +234,7 @@ Window with `IRunicWindowContext.Window`, as the account chooser above does.
 An owned Window hides and shows with its owner, and closes when its owner
 closes. A guarded owner asks its owned Windows before it closes; see
 [Owned Windows](../../desktop/window-close-lifecycle.md#owned-windows). The
-[Runic.Application.Views README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#owned-and-window-modal-windows)
+[RunicArtifex.Application.Views README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#owned-and-window-modal-windows)
 has the full platform table.
 
 ## The threading rule across Windows
@@ -274,7 +274,7 @@ public sealed class ProjectService
 }
 ```
 
-Each Window's ViewModel takes the service and its own `IRunicModelContext`.
+Each Window's ViewModel takes the service and its own `IRaxModelContext`.
 Its event handler posts the change into a turn with `TryPost`; it reads the
 current title inside the turn, so the last rename always wins. Unsubscribe
 when the Window's scope disposes the ViewModel, because the singleton outlives
@@ -282,8 +282,8 @@ it:
 
 ```csharp docs-test=source:examples/multi-window/ProjectViewModel.cs
 public ProjectViewModel(ProjectService project, SettingsStore settings, IDesktopSettings desktop,
-    IRunicWindowService windows, IRunicWindowContext window, IRunicModelContext context,
-    IRunicApplicationLocale application, IRunicWindowLocale locale, TranslationContext translations)
+    IRaxWindowService windows, IRaxWindowContext window, IRaxModelContext context,
+    IRaxApplicationLocale application, IRaxWindowLocale locale, TranslationContext translations)
 {
     _project = project;
     _context = context;
@@ -314,7 +314,7 @@ services.AddSingleton<ProjectService>();
 services.AddSingleton(new SettingsStore(SettingsStore.DefaultPath));
 // Once per Window: each Window's scope has its own model context and ViewModel. ReactiveUI commands
 // deliver their notifications on the model context of the Window that runs them.
-services.AddRunicReactiveModelContext();
+services.AddRaxReactiveModelContext();
 // ...
 services.AddScoped<ProjectViewModel>();
 ```
@@ -328,7 +328,7 @@ turn of its context:
 (await _first.Root.ExecuteAsync(vm => vm.RenameCommand, "\"Atlas\"")).ThrowIfFailed();
 
 // The rename posted a turn to the second Window's model context; a turn after it sees the new title.
-await _secondScope.ServiceProvider.GetRequiredService<IRunicModelContext>().InvokeAsync(static () => { });
+await _secondScope.ServiceProvider.GetRequiredService<IRaxModelContext>().InvokeAsync(static () => { });
 await Assert.That(_second.Root.Snapshot().Read(vm => vm.Title)).IsEqualTo("Atlas");
 ```
 
@@ -347,7 +347,7 @@ posting. `ReactiveSchedulers.For` turns the Window's context into a
 sequencer:
 
 ```csharp docs-test=source:examples/dynamicdata/RowsViewModel.cs
-public RowsViewModel(RowStore store, IRunicModelContext context)
+public RowsViewModel(RowStore store, IRaxModelContext context)
     : this(store, ReactiveSchedulers.For(context), 30)
 {
 }
@@ -370,11 +370,11 @@ this binding.
 
 A Window's page can be open more than once: a CS-WebUI window with WebUI's
 `MultiClient` configuration is shared by every browser that reaches it, and a
-page gets a new connection when it reloads. `IRunicConnections`, new in
-`0.16.0` and registered per Window by `AddRunicWindowService()`, shows a
+page gets a new connection when it reloads. `IRaxConnections`, new in
+`0.16.0` and registered per Window by `AddRaxWindowService()`, shows a
 ViewModel these connections:
 
-- `Current` lists them, each a `RunicConnection(ConnectionKey, ClientKey)`.
+- `Current` lists them, each a `RaxConnection(ConnectionKey, ClientKey)`.
   Compare and store the keys, but don't parse them or show them to users.
 - `Connected` and `Disconnected` are raised in a turn of the Window's model
   context, so a handler may change state. A handler that throws is logged as
@@ -382,12 +382,12 @@ ViewModel these connections:
 - `Caller` is the connection whose command, operation or in-page menu click
   runs now. It is `null` elsewhere, such as in a native menu-bar command.
 - `WhenChanged()` gives ReactiveUI an observable of the list.
-- `RunicConnectionState<T>` keeps a value per connection, such as a draft, and
+- `RaxConnectionState<T>` keeps a value per connection, such as a draft, and
   drops it when the page disconnects:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views/README.md
-// In a ViewModel whose primary constructor takes IRunicConnections connections:
-private readonly RunicConnectionState<Draft> _drafts = new(connections, _ => new Draft());
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views/README.md
+// In a ViewModel whose primary constructor takes IRaxConnections connections:
+private readonly RaxConnectionState<Draft> _drafts = new(connections, _ => new Draft());
 
 [RelayCommand]
 private void Type(string text)
@@ -400,10 +400,10 @@ The keys come from the transport, never from the page, are never reused within
 a Window, and cannot be set by application code. They tell pages apart; they
 are not user identity, so a `MultiClient` window still needs your own sign-in.
 A Runic Desktop window has one page connection, and a new one after each
-reload. A WPF `RunicViewHost` has no Window scope and reports none.
+reload. A WPF `RaxViewHost` has no Window scope and reports none.
 
 In a test, `host.Root.ForConnection("bob-tab", clientKey: "bob")` drives the
-Window as a second page, `RunicViewDriver.Connection` is a driver's
+Window as a second page, `RaxViewDriver.Connection` is a driver's
 connection, and `host.Connections` lists them; see
 [Several pages of one window](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Testing/README.md#several-pages-of-one-window).
 
@@ -412,16 +412,16 @@ another browser that connected right after a page left, could take over the
 closed page's connection, so a command still running for it could send its
 questions and pushes to the new page. Full protection needs a 0.16 page and a
 0.16 host: update the Runic NuGet and npm packages together, and replace any
-copy of `runic-cswebui.js` that the application keeps outside `www/`; see the
+copy of `rax-cswebui.js` that the application keeps outside `www/`; see the
 [release notes](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/eng/release/notes/0.16.0.md#security-connection-keys-on-cs-webui).
 
 **Security fix for CS-WebUI in `0.17.0`.** A CS-WebUI window's page server and
 its blob endpoint did not hold both loopback addresses that `localhost` names,
 so another process on the same computer could listen on the other one and
 receive or serve the window's page, blobs and uploads. Update to
-`Runic.Application.Views.CsWebUi` `0.17.0-preview.1`, which requires CsWebUi
+`RunicArtifex.Application.Views.CsWebUi` `0.17.0-preview.1`, which requires CsWebUi
 2.5.0-beta.4.9; applications need no code changes. See the advisories
-[GHSA-vhx5-crr3-7pv5](https://github.com/Runic-Artifex/runic-sdk/security/advisories/GHSA-vhx5-crr3-7pv5)
+[GHSA-vhx5-crr3-7pv5](https://github.com/Runic-Artifex/sdk/security/advisories/GHSA-vhx5-crr3-7pv5)
 and
 [GHSA-9p7m-x6rx-97qh](https://github.com/Runic-Artifex/cs-webui/security/advisories/GHSA-9p7m-x6rx-97qh),
 and the

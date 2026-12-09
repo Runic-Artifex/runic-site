@@ -2,7 +2,7 @@
 
 [Adopt Runic incrementally in WPF](wpf-incremental.md) and
 [Host Runic Views in a WPF app](wpf-hybrid.md) cover adoption, the project
-layout, `RunicViewHost` and close guards. This guide covers the view itself:
+layout, `RaxViewHost` and close guards. This guide covers the view itself:
 where each habit of a WPF view goes when the view becomes a web page that
 presents the same ViewModel.
 
@@ -26,14 +26,14 @@ the setter runs once, when the user leaves the box:
 ```
 
 Bind the member with `injectField` and `commit: "change"`, and wire the input
-with `[runicField]` from `@runic-artifex/angular/forms`:
+with `[raxField]` from `@runic-artifex/angular/forms`:
 
 <!-- prettier-ignore -->
 ```ts docs-test=skip:illustrative-fragment
 @Component({
   selector: 'editor-page',
-  imports: [RunicFieldDirective],
-  template: `<input [runicField]="title"> <input type="checkbox" [runicField]="pinned">`,
+  imports: [RaxFieldDirective],
+  template: `<input [raxField]="title"> <input type="checkbox" [raxField]="pinned">`,
 })
 export class EditorPage {
   readonly page = input.required<EditorPageReference>();
@@ -76,17 +76,17 @@ converter:
 <RadioButton Content="Large" IsChecked="{Binding Size, Converter={StaticResource EnumToBool}, ConverterParameter=Large}" />
 ```
 
-Bind one field and put `[runicField]` on each radio. The radio's `value` is
+Bind one field and put `[raxField]` on each radio. The radio's `value` is
 the enum member's name:
 
 <!-- prettier-ignore -->
 ```ts docs-test=skip:illustrative-fragment
 @Component({
   selector: 'editor-page',
-  imports: [RunicFieldDirective],
+  imports: [RaxFieldDirective],
   template: `
     @for (option of sizes; track option) {
-      <label><input type="radio" name="size" [value]="option" [runicField]="size"> {{ option }}</label>
+      <label><input type="radio" name="size" [value]="option" [raxField]="size"> {{ option }}</label>
     }`,
 })
 export class EditorPage {
@@ -108,7 +108,7 @@ What differs:
 React: spread `size.radioProps(option)` on each radio. Vue: `v-model` on each
 radio. Svelte: `{@attach size.attach}` on each radio. Without a framework,
 `bindField` takes the radios of a group together. Details:
-[`[runicField]` and Reactive Forms](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/angular/README.md#runicfield-and-reactive-forms)
+[`[raxField]` and Reactive Forms](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/angular/README.md#runicfield-and-reactive-forms)
 and [the field controller](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/views/README.md#fields).
 
 ## `INotifyDataErrorInfo` and `Validation.Errors`
@@ -126,7 +126,7 @@ holds its member's messages:
 
 <!-- prettier-ignore -->
 ```html docs-test=skip:illustrative-fragment
-<input [runicField]="title">
+<input [raxField]="title">
 @for (message of title.errors(); track message) { <p role="alert">{{ message }}</p> }
 ```
 
@@ -136,7 +136,7 @@ What differs:
   `titleErrors`, and `validation`, with every error's `path` and `message`,
   also for nested objects and list items. A lookup of messages by property
   name is not needed.
-- `[runicField]` sets `aria-invalid` while the member has errors.
+- `[raxField]` sets `aria-invalid` while the member has errors.
   `injectForm(...).valid()` is false while any of its fields has errors.
 - The Bridge runs no validation rules; it reports what the ViewModel's
   `GetErrors` returns. A ViewModel that uses ReactiveUI.Validation is read
@@ -254,20 +254,20 @@ and [Interactions as state](https://github.com/Runic-Artifex/runic-sdk/blob/v0.2
 
 A ported ViewModel still has the members its XAML bound to, some with WPF
 types, while the page may read one computed record. Explicit publication
-publishes only the members marked `[RunicInclude]`:
+publishes only the members marked `[RaxInclude]`:
 
 ```csharp docs-test=skip:illustrative-fragment
-[assembly: RunicPublication(RunicPublicationMode.Explicit)]
+[assembly: RaxPublication(RaxPublicationMode.Explicit)]
 
 public sealed partial class ImportResultViewModel : ObservableObject
 {
-    [RunicInclude] public ResultPage Page => BuildPage();
+    [RaxInclude] public ResultPage Page => BuildPage();
 
     // Kept for the native view and the tests; not published.
     public ICollectionView Imported { get; }
 
     [RelayCommand]
-    [property: RunicInclude]
+    [property: RaxInclude]
     private Task ExportAsync() => ...;
 }
 ```
@@ -275,12 +275,12 @@ public sealed partial class ImportResultViewModel : ObservableObject
 What differs:
 
 - The generator never inspects a member that is left out, so a WPF-typed
-  member needs no `[RunicIgnore]`, and a member added later stays on .NET until
+  member needs no `[RaxIgnore]`, and a member added later stays on .NET until
   someone marks it.
 - On a CommunityToolkit `[RelayCommand]` method or `[ObservableProperty]`
-  field, write `[property: RunicInclude]`.
-- `[RunicPublication]` on a class wins over the assembly's, so one ViewModel can
-  keep the default with `RunicPublicationMode.Implicit`.
+  field, write `[property: RaxInclude]`.
+- `[RaxPublication]` on a class wins over the assembly's, so one ViewModel can
+  keep the default with `RaxPublicationMode.Implicit`.
 - Changing the mode changes the generated contract. Rebuild the .NET
   application and the frontend together.
 
@@ -338,7 +338,7 @@ and .NET, about 700 lines of TypeScript and C#. Runic has both in the
 
 ```csharp docs-test=skip:illustrative-fragment
 Page = result;
-if (!await RunicPresentation.WaitForPresentedAsync(result, TimeSpan.FromSeconds(2)))
+if (!await RaxPresentation.WaitForPresentedAsync(result, TimeSpan.FromSeconds(2)))
     logger.LogDebug("No page showed the result in time.");
 ```
 
@@ -366,16 +366,16 @@ and
 
 In WPF the UI thread showed the next wizard page before it handled the next
 click, so a double-clicked Next advanced once. A web page sends both clicks
-before the next page arrives. Mark the command `[RunicPresentationScoped]` and
+before the next page arrives. Mark the command `[RaxPresentationScoped]` and
 renew the presentation when the page changes:
 
 ```csharp docs-test=skip:illustrative-fragment
 [RelayCommand]
-[RunicPresentationScoped]
+[RaxPresentationScoped]
 private void Next()
 {
     Step++;
-    RunicPresentation.Renew(this);
+    RaxPresentation.Renew(this);
 }
 ```
 
@@ -422,7 +422,7 @@ const pages = {
   orders: OrdersPage,
   settings: SettingsPage,
 } satisfies ViewRegistry<ShellState['main']>;
-// <runic-view-outlet [content]="shell.state()?.main" [registry]="pages" [missing]="missingView" />
+// <rax-view-outlet [content]="shell.state()?.main" [registry]="pages" [missing]="missingView" />
 // <ng-template #missingView let-page><p role="alert">{{ missingText(page.kind) }}</p></ng-template>
 ```
 
@@ -438,10 +438,10 @@ What differs:
 - A kind without a component renders an English alert in a development build;
   a production build renders nothing and reports it. The `missing` template
   replaces that alert.
-- A `NavigationRegion<object>` slot is error `RUNICBRIDGE008`. A ViewModel that
-  a slot admits but has no View is warning `RUNICBRIDGE013`.
+- A `NavigationRegion<object>` slot is error `RAXBRIDGE008`. A ViewModel that
+  a slot admits but has no View is warning `RAXBRIDGE013`.
 - ViewModels that publish the same members can share one component through a
-  `[RunicSharedClient]` interface and `registryEntries`.
+  `[RaxSharedClient]` interface and `registryEntries`.
 
 React, Vue and Svelte: `ViewOutlet` and their `ViewRegistry`. Details:
 [Content slots](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#content-slots),
@@ -525,67 +525,67 @@ A WPF solution can share a library of ViewModels and their XAML views between
 applications. To share their web clients too, the library declares the Views
 and generates their TypeScript into a frontend package that other frontends
 import. The assembly that declares a ViewModel's Views writes its TypeScript.
-`dotnet new runic-app -n MyApp --library MyApp.Core` creates the whole setup:
+`dotnet new rax-app -n MyApp --library MyApp.Core` creates the whole setup:
 the application, the library, the library's frontend package and a JavaScript
 workspace of both frontends.
 
 ```xml docs-test=skip:illustrative-project-setting
 <PropertyGroup>
-  <RunicApplicationFrontendClientLibrary>true</RunicApplicationFrontendClientLibrary>
-  <RunicApplicationFrontendDirectory>$(MSBuildProjectDirectory)/../shared-ui</RunicApplicationFrontendDirectory>
+  <RaxApplicationFrontendClientLibrary>true</RaxApplicationFrontendClientLibrary>
+  <RaxApplicationFrontendDirectory>$(MSBuildProjectDirectory)/../shared-ui</RaxApplicationFrontendDirectory>
 </PropertyGroup>
 ```
 
 ```csharp docs-test=skip:illustrative-fragment
 // In the library.
-public sealed partial class AboutDialogView : RunicView<AboutDialogViewModel>;
+public sealed partial class AboutDialogView : RaxView<AboutDialogViewModel>;
 ```
 
 ```ts docs-test=skip:illustrative-fragment
 // A component in the shared frontend package.
-import type { AboutDialogClient } from './generated/runic-clients.js';
+import type { AboutDialogClient } from './generated/rax-clients.js';
 ```
 
 What differs:
 
-- The generated directory gets `runic-clients.ts`, which exports every client,
-  shared client and named type and `runicClientContracts`, and `runic-mocks.ts`,
+- The generated directory gets `rax-clients.ts`, which exports every client,
+  shared client and named type and `raxClientContracts`, and `rax-mocks.ts`,
   which exports the mocks. The package exports them beside its components and
   lists `@runic-artifex/views` as a peer dependency.
 - A client library copies no frontend, and an application that references it
   does not copy the library's frontend to its web root. The library's build
   builds its package when the package has a `build` script, copies the
   `*.contract.d.ts` files and their maps into a compiled package's output, and
-  reports a missing export as `RUNICBRIDGE088`.
-- A client library without a View is `RUNICBRIDGE006`.
+  reports a missing export as `RAXBRIDGE088`.
+- A client library without a View is `RAXBRIDGE006`.
 - An application maps the library next to its project reference and deletes
-  its own Views of those ViewModels (`RUNICBRIDGE080` reports one it keeps):
+  its own Views of those ViewModels (`RAXBRIDGE080` reports one it keeps):
 
 ```xml docs-test=skip:illustrative-project-setting
 <ItemGroup>
   <ProjectReference Include="../SharedUi/SharedUi.csproj" />
-  <RunicApplicationFrontendClientModule Include="SharedUi" Specifier="@acme/shared-ui/generated" />
+  <RaxApplicationFrontendClientModule Include="SharedUi" Specifier="@acme/shared-ui/generated" />
 </ItemGroup>
 ```
 
 - The application still generates the C# Bridges of the library's ViewModels
-  and registers the library's Views in `AddRunicViews()`; register the
+  and registers the library's Views in `AddRaxViews()`; register the
   ViewModels yourself, as any ViewModel. It writes no client, contract or mock
   for them: its own modules import their page functions and page references
   from the specifier, and the copies an earlier build generated are deleted.
 - Install the package as a workspace dependency (`"@acme/shared-ui":
 "workspace:*"`) or a published version, and dedupe `@runic-artifex/views` in
   Vite (`resolve: { dedupe: ['@runic-artifex/views'] }`) so the page loads one
-  runtime. `dotnet runic doctor` checks both (`views-dedupe`,
+  runtime. `dotnet rax doctor` checks both (`views-dedupe`,
   `client-modules`). An edit to the package rebuilds the application's page.
 - A package generated from another build of the library fails the frontend's
-  type check with `TS2344` in `runic-client-modules.ts`, naming both contracts.
+  type check with `TS2344` in `rax-client-modules.ts`, naming both contracts.
   Rebuild the library and its package.
 - A library ViewModel can present only ViewModels of the same library, and a
-  shared client's implementers need one owner (`RUNICBRIDGE081`). A library
+  shared client's implementers need one owner (`RAXBRIDGE081`). A library
   that maps another library leaves the mapped modules out of its own barrel.
 - Mapping a client library has not been tried in a WPF application that hosts
-  Runic Views (`RunicViewHost`) yet.
+  Runic Views (`RaxViewHost`) yet.
 
 Details:
 [Share ViewModels and their clients through a library](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#share-viewmodels-and-their-clients-through-a-library),

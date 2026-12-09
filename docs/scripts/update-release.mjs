@@ -8,7 +8,7 @@ assert(
   version && /^\d+\.\d+\.\d+(?:-[\w.-]+)?$/.test(version) && !extra.length,
   'Usage: bun run docs:release <published-version>',
 );
-const repository = 'Runic-Artifex/runic-sdk';
+const repository = 'Runic-Artifex/sdk';
 const tag = `v${version}`;
 const gh = (args) => execFileSync('gh', args, { encoding: 'utf8' }).trim();
 const release = JSON.parse(
@@ -43,7 +43,7 @@ const packages = ['nuget', 'npm'].flatMap((ecosystem) =>
     const path =
       entry.path ?? entry.project.slice(0, entry.project.lastIndexOf('/'));
     // A package below a component path, such as the per-RID projects in
-    // packages/dotnet/Runic.Desktop.NativeServer.Static/<rid>, belongs to it.
+    // packages/dotnet/RunicArtifex.Desktop.NativeServer.Static/<rid>, belongs to it.
     const product =
       Object.entries(workspace.components).find(
         ([id, component]) =>
@@ -56,7 +56,7 @@ const packages = ['nuget', 'npm'].flatMap((ecosystem) =>
     return {
       identity: entry.name,
       // A package with a version of its own, such as the prerelease
-      // Runic.Application.Views.CsWebUi.
+      // RunicArtifex.Application.Views.CsWebUi.
       ...(entry.version && entry.version !== version
         ? { version: entry.version }
         : {}),
@@ -65,7 +65,7 @@ const packages = ['nuget', 'npm'].flatMap((ecosystem) =>
       installKind:
         ecosystem === 'npm'
           ? 'npm-package'
-          : entry.name === 'Runic.Create'
+          : entry.name === 'RunicArtifex.Create'
             ? 'dotnet-tool-exec'
             : entry.name.startsWith('dotnet-')
               ? 'dotnet-tool'

@@ -1,6 +1,6 @@
 # Choosing a host and MVVM library
 
-The [creator](https://docs.runic-artifex.eu/create/) and `dotnet new runic-app`
+The [creator](https://docs.runic-artifex.eu/create/) and `dotnet new rax-app`
 ask two questions that shape a project: which host opens the Window, and which
 library the ViewModels use. The defaults are Runic Desktop and ReactiveUI. Keep
 them unless one of the reasons below applies. Either way the Window
@@ -38,17 +38,17 @@ backend that is running, so a GTK 4 process never loads the GTK 3 provider:
 ```
 
 When the WebView runtime is missing, the template's Window falls back to an
-installed browser and writes the reason to standard error; `dotnet runic doctor`
+installed browser and writes the reason to standard error; `dotnet rax doctor`
 lists what a machine needs. `--host desktop` uses GTK 3 with WebKitGTK 4.1 on
 Linux. Adding `--linux-gtk 4` selects GTK 4.12 or newer with WebKitGTK 6.0 and
 xdg-desktop-portal file dialogs, and changes nothing on Windows and macOS.
 Since SDK `0.11.0`, a declared menu bar (`DesktopHostOptions.MenuBar`) also
 shows natively in Windows and GTK windows, and can move into the Linux global
 menu; `MenuBarPresentation = Page` or `None` keeps it out of the window.
-`RunicApplicationFrontendDelivery=Embedded` packs the frontend into the
+`RaxApplicationFrontendDelivery=Embedded` packs the frontend into the
 application assembly, so a single-file or NativeAOT executable carries it.
 Since SDK `0.15.0`, new projects serve the page from the native server,
-`Runic.Desktop.NativeServer`, so the application needs no ASP.NET Core;
+`RunicArtifex.Desktop.NativeServer`, so the application needs no ASP.NET Core;
 `--desktop-server kestrel` keeps ASP.NET Core Kestrel for an application that
 uses ASP.NET Core itself (see
 [the presentation server](../desktop/host-selection.md#presentation-server)).
@@ -70,14 +70,14 @@ runtime is smaller: in one
 application was 5.16 MiB with CS-WebUI and 10.42 MiB with Runic Desktop,
 excluding the browser.
 
-`Runic.Application.Views.CsWebUi` is a prerelease, `0.17.0-preview.1`, and
+`RunicArtifex.Application.Views.CsWebUi` is a prerelease, `0.17.0-preview.1`, and
 needs CsWebUi 2.5.0-beta.4.9 or later. Since SDK `0.11.0` it can declare a menu
-bar that the page renders (`RunicCsWebUiHostOptions.MenuBar`), and its Bridge
+bar that the page renders (`RaxCsWebUiHostOptions.MenuBar`), and its Bridge
 works under a policy without `'unsafe-eval'`. Since SDK `0.15.0` it serves
-an embedded frontend (`RunicApplicationFrontendDelivery=Embedded`) from the
+an embedded frontend (`RaxApplicationFrontendDelivery=Embedded`) from the
 assembly, as Runic Desktop does. Since SDK `0.16.0` a CS-WebUI window
 shared with WebUI's `MultiClient` reports its pages through
-`IRunicConnections`, files reach .NET as [uploads](samples/files.md#blobs-and-uploads),
+`IRaxConnections`, files reach .NET as [uploads](samples/files.md#blobs-and-uploads),
 which each window serves from a loopback endpoint of its own, and `0.16`
 pages and hosts carry a session in each request, so a page never acts for
 one that just left. Update any copy of the Views client that you keep
@@ -91,12 +91,12 @@ window reports and restores its placement
 |                                        | Runic Desktop                                                          | CS-WebUI                                                    |
 | -------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------- |
 | Window                                 | Native window with the embedded WebView; installed browser as fallback | Installed browser in app mode; platform WebView as fallback |
-| File dialogs, clipboard, file launcher | Native, through `AddRunicPlatformServices()`                           | Report `OwnerUnavailable`                                   |
+| File dialogs, clipboard, file launcher | Native, through `AddRaxPlatformServices()`                           | Report `OwnerUnavailable`                                   |
 | Linux runtime                          | GTK 3 and WebKitGTK 4.1, or GTK 4.12 and WebKitGTK 6.0                 | A Chromium-based browser, or GTK 3 and WebKitGTK 4.1        |
 | Menu bar                               | Native, in the Linux global menu, or rendered by the page              | Rendered by the page                                        |
 | Frontend                               | `www` folder, or in the assembly (`Embedded`)                          | `www` folder, or in the assembly (`Embedded`, since 0.15.0) |
-| .NET package                           | `Runic.Application.Views.Desktop`                                      | `Runic.Application.Views.CsWebUi`                           |
-| Host script in `index.html`            | `runic-views.js` (`runic-desktop-views.js` was removed in 0.23)        | `runic-views.js` (`runic-cswebui.js` was removed in 0.23)   |
+| .NET package                           | `RunicArtifex.Application.Views.Desktop`                                      | `RunicArtifex.Application.Views.CsWebUi`                           |
+| Host script in `index.html`            | `rax-views.js` (`rax-desktop-views.js` was removed in 0.23)        | `rax-views.js` (`rax-cswebui.js` was removed in 0.23)   |
 | Support                                | First-class                                                            | Best effort                                                 |
 
 ### Switching host later
@@ -105,9 +105,9 @@ The application body is the same on every host. It opens the Window and waits
 until it closes:
 
 ```csharp docs-test=template:Program.cs
-static async Task<int> RunAsync(IRunicWindowHost host)
+static async Task<int> RunAsync(IRaxWindowHost host)
 {
-    await using var window = await host.OpenWindowAsync<WorkspaceWindow>(new RunicWindowOptions { Width = 1000, Height = 700 });
+    await using var window = await host.OpenWindowAsync<WorkspaceWindow>(new RaxWindowOptions { Width = 1000, Height = 700 });
     await window.WaitForCloseAsync();
     return 0;
 }
@@ -117,25 +117,25 @@ Only the entry point names the host. Runic Desktop runs the body on the event
 loop the platform needs:
 
 ```csharp docs-test=template:Program.cs
-return RunicDesktopHost.Run(provider, options, hostOptions, RunAsync);
+return RaxDesktopHost.Run(provider, options, hostOptions, RunAsync);
 ```
 
 Since SDK `0.11.0`, the template's `hostOptions` send a
 Content-Security-Policy without `'unsafe-eval'` outside `Development`
-(`RunicDesktopHostOptions.ContentSecurityPolicy`).
+(`RaxDesktopHostOptions.ContentSecurityPolicy`).
 
 CS-WebUI runs the same body:
 
 ```csharp docs-test=template:Program.cs host=cswebui
-return RunicCsWebUiHost.Run(provider, RunAsync);
+return RaxCsWebUiHost.Run(provider, RunAsync);
 ```
 
 To switch, change that line and its `using`, the host package in the project
 file, and, before SDK `0.7.0-preview.9`, the host script in `index.html`.
-CS-WebUI takes no `RunicDesktopHostOptions`: give its page a policy with a
+CS-WebUI takes no `RaxDesktopHostOptions`: give its page a policy with a
 `<meta http-equiv="Content-Security-Policy">` element instead.
 Since `0.7.0-preview.9`, both hosts also provide their Views client as
-`runic-views.js`. A page that loads it, as the template does, names no host
+`rax-views.js`. A page that loads it, as the template does, names no host
 and needs no change. Generate a project with the other `--host` in the
 [creator](https://docs.runic-artifex.eu/create/) to compare the files.
 
@@ -145,7 +145,7 @@ and needs no change. Generate a project with the other `--host` in the
 
 ReactiveUI is Runic's primary MVVM path and the template default. Runic targets
 ReactiveUI 26 with its `ReactiveUI.Primitives` flavour, chosen for NativeAOT,
-through `Runic.Application.Views.ReactiveUI`. Commands are ordinary
+through `RunicArtifex.Application.Views.ReactiveUI`. Commands are ordinary
 `ReactiveCommand`s; the template's Counter page is one read-only property, two
 settable properties and one command:
 
@@ -172,18 +172,18 @@ public string Label
 public ReactiveCommand<RxVoid, RxVoid> IncrementCommand { get; }
 ```
 
-`AddRunicReactiveModelContext()` makes every command deliver its results on
+`AddRaxReactiveModelContext()` makes every command deliver its results on
 the Window's model context, so a command needs no scheduler argument:
 
 ```csharp docs-test=template:WorkspaceServices.cs
-services.AddRunicReactiveModelContext();
+services.AddRaxReactiveModelContext();
 services.AddScoped<WorkspaceViewModel>();
 ```
 
 If you know ReactiveUI from System.Reactive: `RxVoid` replaces `Unit`,
 `ISequencer` replaces `IScheduler`, and awaiting a command needs
 `using ReactiveUI.Primitives.Signals;`. Applications that must stay on
-System.Reactive use `Runic.Application.Views.ReactiveUI.Reactive` instead;
+System.Reactive use `RunicArtifex.Application.Views.ReactiveUI.Reactive` instead;
 never reference both flavours in one application. Navigation has a ReactiveUI
 adapter with observable region state, Back and result commands, and leave
 guards asked through an `Interaction`; see
@@ -214,12 +214,12 @@ private void Increment() => Count += Step;
 
 |                    | ReactiveUI                                 | CommunityToolkit.Mvvm                   |
 | ------------------ | ------------------------------------------ | --------------------------------------- |
-| .NET package       | `Runic.Application.Views.ReactiveUI`       | `CommunityToolkit.Mvvm`                 |
-| Window             | `RunicWindow<TViewModel>`                  | `RunicWindow<TViewModel>`               |
-| Views              | `ReactiveRunicView<TViewModel>`            | `RunicView<TViewModel>`                 |
+| .NET package       | `RunicArtifex.Application.Views.ReactiveUI`       | `CommunityToolkit.Mvvm`                 |
+| Window             | `RaxWindow<TViewModel>`                  | `RaxWindow<TViewModel>`               |
+| Views              | `ReactiveRaxView<TViewModel>`            | `RaxView<TViewModel>`                 |
 | Commands           | `ReactiveCommand.Create`, `CreateFromTask` | `[RelayCommand]`                        |
-| Model context      | `AddRunicReactiveModelContext()`           | Provided by the host                    |
-| Navigation helpers | `Runic.Navigation.ReactiveUI`              | Region properties and `PropertyChanged` |
+| Model context      | `AddRaxReactiveModelContext()`           | Provided by the host                    |
+| Navigation helpers | `RunicArtifex.Navigation.ReactiveUI`              | Region properties and `PropertyChanged` |
 
 In both, the C# setter's accessibility decides what the frontend may set: a
 public setter adds `set<Property>` to the generated client, and a private
@@ -231,19 +231,19 @@ context, so setting a property after `await` is correct in both; see
 
 The template references what each choice needs. For the defaults:
 
-```xml docs-test=template:RunicWindowApp.csproj
-<PackageReference Include="Runic.Application.Views.ReactiveUI" Version="<VERSION>" />
-<PackageReference Include="Runic.Application.Views.Desktop" Version="<VERSION>" />
-<!-- The server Runic Desktop serves the page from: the native server, without ASP.NET Core. Runic.Desktop.Kestrel
+```xml docs-test=template:RaxWindowApp.csproj
+<PackageReference Include="RunicArtifex.Application.Views.ReactiveUI" Version="<VERSION>" />
+<PackageReference Include="RunicArtifex.Application.Views.Desktop" Version="<VERSION>" />
+<!-- The server Runic Desktop serves the page from: the native server, without ASP.NET Core. RunicArtifex.Desktop.Kestrel
      replaces it for an application that uses ASP.NET Core itself. -->
-<PackageReference Include="Runic.Desktop.NativeServer" Version="<VERSION>" />
+<PackageReference Include="RunicArtifex.Desktop.NativeServer" Version="<VERSION>" />
 ```
 
-`--desktop-server kestrel` references `Runic.Desktop.Kestrel` instead of
-`Runic.Desktop.NativeServer`, `--linux-gtk 4` adds `Runic.Desktop.Gtk4`, `--host cswebui` references
-`Runic.Application.Views.CsWebUi` instead, and `--view-models toolkit`
+`--desktop-server kestrel` references `RunicArtifex.Desktop.Kestrel` instead of
+`RunicArtifex.Desktop.NativeServer`, `--linux-gtk 4` adds `RunicArtifex.Desktop.Gtk4`, `--host cswebui` references
+`RunicArtifex.Application.Views.CsWebUi` instead, and `--view-models toolkit`
 references `CommunityToolkit.Mvvm` instead of the ReactiveUI adapter. Each host
-package brings `Runic.Application.Views` and its build targets. The frontend
+package brings `RunicArtifex.Application.Views` and its build targets. The frontend
 installs `@runic-artifex/views` and the binding for its framework. To add Runic
 to a project you already have, follow
 [add Runic to an existing app](existing-app.md).

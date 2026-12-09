@@ -1,14 +1,14 @@
 # Host Runic Views in a WPF app
 
 Keep your WPF shell and present one page as a Runic web View with
-`RunicViewHost`. This guide covers the project layout, the page's scripts, the
+`RaxViewHost`. This guide covers the project layout, the page's scripts, the
 frontend build, close guards and startup.
 
 It builds on step 3 of [Adopt Runic incrementally in WPF](wpf-incremental.md).
-`RunicViewHost`, `GuardWindowClose` and the package-only project layouts below
-are new in SDK `0.7.0-preview.7`. With `0.7.0-preview.6`, compose `RunicWebView`,
+`RaxViewHost`, `GuardWindowClose` and the package-only project layouts below
+are new in SDK `0.7.0-preview.7`. With `0.7.0-preview.6`, compose `RaxWebView`,
 `DesktopHost` and `CreateWpfViewAsync` yourself. The WPF web adapter is stable
-since SDK `0.9.0`; its former experimental ID `RUNICWPF001` is retired, so
+since SDK `0.9.0`; its former experimental ID `RAXWPF001` is retired, so
 remove its suppressions.
 
 ## What stays in WPF
@@ -32,7 +32,7 @@ ViewModels. There are two layouts.
 ### Split: a WPF-free model project
 
 The ViewModels and the web View declaration live in a class library without
-WPF. It references `Runic.Application.Views`, which turns generation on, and it
+WPF. It references `RunicArtifex.Application.Views`, which turns generation on, and it
 builds the frontend:
 
 ```xml docs-test=source:tests/fixtures/application/wpf-bridge-consumer/Split/Model/SplitModel.csproj
@@ -40,21 +40,21 @@ builds the frontend:
   <OutputType>Library</OutputType>
   <TargetFramework>net10.0</TargetFramework>
   ...
-  <RunicApplicationFrontendCompositionType>SplitModel.RunicViewsComposition</RunicApplicationFrontendCompositionType>
-  <RunicApplicationFrontendDirectory>$(MSBuildProjectDirectory)/../Frontend</RunicApplicationFrontendDirectory>
+  <RaxApplicationFrontendCompositionType>SplitModel.RaxViewsComposition</RaxApplicationFrontendCompositionType>
+  <RaxApplicationFrontendDirectory>$(MSBuildProjectDirectory)/../Frontend</RaxApplicationFrontendDirectory>
   ...
 </PropertyGroup>
 <ItemGroup>
-  <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="$(RunicContainerVersion)" />
-  <PackageReference Include="Runic.Application.Views" Version="$(RunicPackageVersion)" />
+  <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="$(RaxContainerVersion)" />
+  <PackageReference Include="RunicArtifex.Application.Views" Version="$(RaxPackageVersion)" />
 </ItemGroup>
 ```
 
-The WPF application references `Runic.Application.Views.Wpf`, the model
+The WPF application references `RunicArtifex.Application.Views.Wpf`, the model
 project and, since SDK `0.15.0`, the server that serves the WebView's page:
-`Runic.Desktop.NativeServer`, which needs no ASP.NET Core, or
-`Runic.Desktop.Kestrel`, as this fixture does. Without either the build fails
-with `RUNICDESK004`. It needs no Runic properties: the package's build targets
+`RunicArtifex.Desktop.NativeServer`, which needs no ASP.NET Core, or
+`RunicArtifex.Desktop.Kestrel`, as this fixture does. Without either the build fails
+with `RAXDESK004`. It needs no Runic properties: the package's build targets
 copy the model project's built frontend, `Frontend/dist`, to the application's
 `www/` folder:
 
@@ -66,18 +66,18 @@ copy the model project's built frontend, `Frontend/dist`, to the application's
   ...
 </PropertyGroup>
 <ItemGroup>
-  <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="$(RunicContainerVersion)" />
-  <PackageReference Include="Runic.Application.Views.Wpf" Version="$(RunicPackageVersion)" />
+  <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="$(RaxContainerVersion)" />
+  <PackageReference Include="RunicArtifex.Application.Views.Wpf" Version="$(RaxPackageVersion)" />
   <!-- The presentation server (since 0.15). -->
-  <PackageReference Include="Runic.Desktop.Kestrel" Version="$(RunicPackageVersion)" />
+  <PackageReference Include="RunicArtifex.Desktop.Kestrel" Version="$(RaxPackageVersion)" />
   <ProjectReference Include="../Model/SplitModel.csproj" />
 </ItemGroup>
 ```
 
 The application declares no web View of its own, so its own generation is
 optional. The hybrid example turns it off with
-`RunicApplicationFrontendGenerationEnabled=false`. The application calls the
-model project's generated `AddRunicViews()`.
+`RaxApplicationFrontendGenerationEnabled=false`. The application calls the
+model project's generated `AddRaxViews()`.
 
 Use the split layout when the ViewModels should also run in tests, in another
 host or in a later Runic Window: a WPF-free project can't depend on WPF types
@@ -85,7 +85,7 @@ by accident.
 
 ### Single: one WPF project
 
-A single `UseWPF` project can reference only `Runic.Application.Views.Wpf`
+A single `UseWPF` project can reference only `RunicArtifex.Application.Views.Wpf`
 and, since SDK `0.15.0`, a server package.
 The adapter turns generation on, and the default `Frontend` folder next to the
 project receives the generated client:
@@ -98,10 +98,10 @@ project receives the generated client:
   ...
 </PropertyGroup>
 <ItemGroup>
-  <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="$(RunicContainerVersion)" />
-  <PackageReference Include="Runic.Application.Views.Wpf" Version="$(RunicPackageVersion)" />
+  <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="$(RaxContainerVersion)" />
+  <PackageReference Include="RunicArtifex.Application.Views.Wpf" Version="$(RaxPackageVersion)" />
   <!-- The presentation server (since 0.15). -->
-  <PackageReference Include="Runic.Desktop.Kestrel" Version="$(RunicPackageVersion)" />
+  <PackageReference Include="RunicArtifex.Desktop.Kestrel" Version="$(RaxPackageVersion)" />
 </ItemGroup>
 ```
 
@@ -109,12 +109,12 @@ WPF compiles XAML in a temporary `*_wpftmp` project first; that pass reuses
 the generated code instead of generating it again. The generator still skips
 ViewModels and Views that depend on WPF types, so keep the ViewModels a web
 View presents free of WPF types in this layout too. A project that declares
-Views but has no `Frontend` folder fails with `RUNICBRIDGE014`.
+Views but has no `Frontend` folder fails with `RAXBRIDGE014`.
 
 ### Where the Translations catalog goes
 
 With [Runic Translations](../../translations/README.md), the WPF project's
-build-time XAML checks (`RunicTranslationsXamlCatalog`, `TranslationsXamlCatalog`
+build-time XAML checks (`RaxTranslationsXamlCatalog`, `TranslationsXamlCatalog`
 before Translations `0.8.0`) need to see the catalog,
 and ViewModels that use the typed `AppText` class need to reference it. In the
 split layout these pull in different directions:
@@ -132,16 +132,16 @@ split layout these pull in different directions:
 
 ## Declare the web View
 
-A web View is a logical `RunicView<TViewModel>` for an existing ViewModel. The
+A web View is a logical `RaxView<TViewModel>` for an existing ViewModel. The
 hybrid example declares it next to its CommunityToolkit.Mvvm editor model:
 
 ```csharp docs-test=source:examples/wpf-hybrid-editor/Model/EditorViewModel.cs
-public sealed partial class EditorWebView : RunicView<EditorViewModel>;
+public sealed partial class EditorWebView : RaxView<EditorViewModel>;
 ```
 
 That is enough to generate the client and the Bridge. There is no Runic
 Window: the WPF window stays the window. Register the generated
-`AddRunicViews()` with the application's services, next to your own.
+`AddRaxViews()` with the application's services, next to your own.
 
 ## The page: `webui.js` first
 
@@ -149,16 +149,16 @@ The frontend's `index.html` loads two classic scripts before its module:
 
 ```html docs-test=source:examples/wpf-hybrid-editor/Frontend/index.html
 <script src="webui.js"></script>
-<script src="runic-views.js"></script>
+<script src="rax-views.js"></script>
 <script type="module" src="app.js"></script>
 ```
 
 - `webui.js` is served by the Runic Desktop surface that hosts the page. It
   connects the page to .NET; there is no file to copy.
-- `runic-views.js` is the Views client of the host. The
-  `Runic.Application.Views.Desktop` package, which the WPF adapter depends on,
+- `rax-views.js` is the Views client of the host. The
+  `RunicArtifex.Application.Views.Desktop` package, which the WPF adapter depends on,
   copies it to `www/` on build and publish. Before SDK `0.23.0` it also
-  copied it as `runic-desktop-views.js`, which 0.22 deprecated and 0.23
+  copied it as `rax-desktop-views.js`, which 0.22 deprecated and 0.23
   removed; a page that loads that name gets no Bridge. Since 0.23 an
   assertive announcement of `WpfPlatformServices.ForWindow` is also spoken
   right after a screen reader presses a button in the page.
@@ -180,35 +180,35 @@ On `dotnet build`, the project that generates the client:
 
 `dotnet publish` always copies the frontend. In the split layout, the WPF
 application copies the model project's `dist` to its own `www/`.
-`RunicViewHost` opens `www/index.html` next to the application by default; its
+`RaxViewHost` opens `www/index.html` next to the application by default; its
 `ContentRoot` and `StartPage` properties change that. Since SDK `0.11.0`,
-`<RunicApplicationFrontendDelivery>Embedded</RunicApplicationFrontendDelivery>`
+`<RaxApplicationFrontendDelivery>Embedded</RaxApplicationFrontendDelivery>`
 packs the frontend into the application assembly instead of `www/`, and a host
 without `ContentRoot` serves it from there. The
-[Runic.Application.Views build properties](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md)
+[RunicArtifex.Application.Views build properties](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md)
 change the frontend folder, the package manager and the build command.
 Since SDK `0.24.0`, a Linux CI job can build both projects with
 `EnableWindowsTargeting` and write their pages to a web bundle, from which the
 Windows job publishes without Node.js; see
 [Split CI across Linux and Windows runners](../guides/ci-mixed-runners.md#wpf-projects-on-linux).
 
-## Place a `RunicViewHost`
+## Place a `RaxViewHost`
 
-`RunicViewHost` is a WPF element that presents a model through its web View.
+`RaxViewHost` is a WPF element that presents a model through its web View.
 Its content is the fallback, shown with the same `DataContext` when the web
 View can't open, for example without the WebView2 Runtime. The package
 declares the XAML namespace `https://runic-artifex.eu/xaml/views`, with the
 prefix `rv`, so the markup doesn't name the assembly. It is new in SDK
 `0.7.0-preview.8`; with `0.7.0-preview.7`, use
-`clr-namespace:Runic.Application.Views.Wpf;assembly=Runic.Application.Views.Wpf`.
+`clr-namespace:RunicArtifex.Application.Views.Wpf;assembly=RunicArtifex.Application.Views.Wpf`.
 
-```xml docs-test=readme:packages/dotnet/Runic.Application.Views.Wpf/README.md
+```xml docs-test=readme:packages/dotnet/RunicArtifex.Application.Views.Wpf/README.md
 <UserControl xmlns:rv="https://runic-artifex.eu/xaml/views"
              xmlns:local="clr-namespace:MyApp">
-  <rv:RunicViewHost ViewModel="{Binding}">
+  <rv:RaxViewHost ViewModel="{Binding}">
     <!-- Shown with the same DataContext when the web View can't open. -->
     <local:NativeEditorView />
-  </rv:RunicViewHost>
+  </rv:RaxViewHost>
 </UserControl>
 ```
 
@@ -216,8 +216,8 @@ The host needs the application's services. `Services` is an inherited
 property, so set it once on the window, and every host inside, including one
 in a `DataTemplate`, receives it:
 
-```csharp docs-test=readme:packages/dotnet/Runic.Application.Views.Wpf/README.md
-RunicViewHost.SetServices(mainWindow, services);
+```csharp docs-test=readme:packages/dotnet/RunicArtifex.Application.Views.Wpf/README.md
+RaxViewHost.SetServices(mainWindow, services);
 ```
 
 The hybrid example creates the host in code instead, in a page View that
@@ -226,10 +226,10 @@ to the page's `DataContext` and passes the navigation's dispatcher model
 context, because WPF and the web View present the same model:
 
 ```csharp docs-test=source:examples/wpf-hybrid-editor/App/EditorView.xaml.cs
-var host = WebHost = new RunicViewHost { Services = _services, ModelContext = _context, Fallback = new NativeEditorView() };
-host.SetBinding(RunicViewHost.ViewModelProperty, new Binding());
+var host = WebHost = new RaxViewHost { Services = _services, ModelContext = _context, Fallback = new NativeEditorView() };
+host.SetBinding(RaxViewHost.ViewModelProperty, new Binding());
 // ...
-host.StateChanged += (_, _) => PresentationError.Text = host.State == RunicViewHostState.Failed
+host.StateChanged += (_, _) => PresentationError.Text = host.State == RaxViewHostState.Failed
     ? $"Web editor unavailable: {host.Error?.Message} You can keep editing natively or reload the web editor."
     : "";
 EditorHost.Content = host;
@@ -262,7 +262,7 @@ window. Since SDK `0.11.0` they also announce messages to the screen reader
 through UI Automation, show context menus and message boxes, drag files out,
 read and write clipboard formats beyond text, and set a badge and progress on
 the taskbar button. The
-[Runic.Application.Views.Wpf README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views.Wpf/README.md#platform-services-for-a-wpf-window)
+[RunicArtifex.Application.Views.Wpf README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views.Wpf/README.md#platform-services-for-a-wpf-window)
 describes each.
 
 ## Guard the window's close
@@ -293,7 +293,7 @@ that has entries. For one window-wide question, such as "Discard the unsaved
 changes in this window?", register a guard from
 `WindowCloseConfirmation.Create`, or wrap an existing guard with
 `WindowCloseConfirmation.OncePerClose`; both are new in SDK `0.11.0`. A close
-then asks it once, however many regions it clears. See the Runic.Navigation.Wpf
+then asks it once, however many regions it clears. See the RunicArtifex.Navigation.Wpf
 README,
 ["Asking once per window close"](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Navigation.Wpf/README.md#asking-once-per-window-close).
 
@@ -316,7 +316,7 @@ keeps, so a tab that was never selected isn't asked. Since SDK `0.12.0`, tabs
 that keep their own stacks avoid this: when a page owns the tab regions and
 selects among them with a `NavigationSelection` bound through
 `NavigationSelector.Selection`, closing the window retires the page and asks
-every page of every tab, whichever is selected. See the Runic.Navigation.Wpf
+every page of every tab, whichever is selected. See the RunicArtifex.Navigation.Wpf
 README,
 ["Tabs with their own stacks"](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Navigation.Wpf/README.md#tabs-with-their-own-stacks)
 and
@@ -365,7 +365,7 @@ Translations `0.6.0-preview.7` and later have `CreateManager`.
 `ServiceProvider.Dispose()` in `OnExit` starts the navigator's shutdown but
 doesn't wait for it. When owned cleanup must finish, dispose the provider
 asynchronously after `app.Run()` returns in a custom `Main`, as the
-[Runic.Navigation.Wpf guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Navigation.Wpf/README.md#disposal-at-exit)
+[RunicArtifex.Navigation.Wpf guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Navigation.Wpf/README.md#disposal-at-exit)
 shows. Never block the dispatcher on `DisposeAsync` while it runs.
 
 ## Limits
@@ -379,8 +379,8 @@ shows. Never block the dispatcher on `DisposeAsync` while it runs.
   tab stop, back out to the surrounding WPF controls.
 - There is no browser fallback: on a machine without WebView2 the host shows
   its fallback content.
-- Since SDK `0.11.0`, `Runic.Desktop`, which the WPF adapter brings, depends on
-  `Runic.Platform.Linux.DBus` and Tmds.DBus.Protocol on every OS, so the
+- Since SDK `0.11.0`, `RunicArtifex.Desktop`, which the WPF adapter brings, depends on
+  `RunicArtifex.Platform.Linux.DBus` and Tmds.DBus.Protocol on every OS, so the
   application ships those two managed assemblies, unused on Windows.
 
 ## Next steps
@@ -392,5 +392,5 @@ shows. Never block the dispatcher on `DisposeAsync` while it runs.
 - [Pages and navigation](../guides/pages-and-navigation.md) explains regions,
   guards and dialog results.
 - The
-  [Runic.Application.Views.Wpf README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views.Wpf/README.md)
-  lists every `RunicViewHost` property and the lower-level API.
+  [RunicArtifex.Application.Views.Wpf README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views.Wpf/README.md)
+  lists every `RaxViewHost` property and the lower-level API.

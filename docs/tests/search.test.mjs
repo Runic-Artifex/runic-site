@@ -99,19 +99,19 @@ const queries = {
     '/guides/desktop/host-selection/#presentation-server',
   ],
   'getting started': ['/guides/application/getting-started/'],
-  RunicNavigator: [
-    '/api/Runic.Navigation/Runic.Navigation.RunicNavigatorOptions/',
-    '/api/Runic.Navigation/Runic.Navigation.RunicNavigator/',
+  RaxNavigator: [
+    '/api/RunicArtifex.Navigation/RunicArtifex.Navigation.RaxNavigatorOptions/',
+    '/api/RunicArtifex.Navigation/RunicArtifex.Navigation.RaxNavigator/',
   ],
   ReactiveLeaveConfirmation: [
-    '/api/Runic.Navigation.ReactiveUI.Reactive/Runic.Navigation.ReactiveUI.Reactive.ReactiveLeaveConfirmation/',
-    '/api/Runic.Navigation.ReactiveUI/Runic.Navigation.ReactiveUI.ReactiveLeaveConfirmation/',
+    '/api/RunicArtifex.Navigation.ReactiveUI.Reactive/RunicArtifex.Navigation.ReactiveUI.Reactive.ReactiveLeaveConfirmation/',
+    '/api/RunicArtifex.Navigation.ReactiveUI/RunicArtifex.Navigation.ReactiveUI.ReactiveLeaveConfirmation/',
     '/guides/application/glossary/#navigation',
   ],
-  IRunicWindowService: [
-    '/api/Runic.Application.Views/Runic.Application.Views.IRunicWindowService/',
+  IRaxWindowService: [
+    '/api/RunicArtifex.Application.Views/RunicArtifex.Application.Views.IRaxWindowService/',
     '/guides/application/samples/cross-window/',
-    '/api/Runic.Application.Views/Runic.Application.Views.IRunicWindowParameter-1/',
+    '/api/RunicArtifex.Application.Views/RunicArtifex.Application.Views.IRaxWindowParameter-1/',
   ],
   DynamicData: ['/guides/application/guides/dynamicdata/'],
   MessageFormat: [
@@ -121,7 +121,7 @@ const queries = {
   ],
   'sleep inhibition': ['/guides/desktop/inhibition/'],
   'leave guard': [
-    '/api/Runic.Navigation/Runic.Navigation.LeaveConfirmation/',
+    '/api/RunicArtifex.Navigation/RunicArtifex.Navigation.LeaveConfirmation/',
     '/guides/application/guides/pages-and-navigation/#guard-against-leaving',
   ],
   'wpf migration': [
@@ -213,7 +213,7 @@ test('search finds words inside identifiers and marks excerpts', async () => {
   const { search, loaded } = siteSearch();
   const [first] = (await search.search('host selection')).results;
   assert.equal(first.entry.u, '/guides/desktop/host-selection/');
-  // `Navigator` is part of RunicNavigator in guide text.
+  // `Navigator` is part of RaxNavigator in guide text.
   assert.ok(
     (await search.search('navigator')).results.some((result) =>
       result.entry.u.startsWith('/guides/'),
@@ -229,8 +229,8 @@ test('search finds words inside identifiers and marks excerpts', async () => {
     results: [],
   });
   assert.deepEqual(await search.search('   '), { total: 0, results: [] });
-  assert.deepEqual(searchTerms('Runic.Assets  <VERSION> c#'), [
-    'runic.assets',
+  assert.deepEqual(searchTerms('RunicArtifex.Assets  <VERSION> c#'), [
+    'runicartifex.assets',
     'version',
     'c#',
   ]);

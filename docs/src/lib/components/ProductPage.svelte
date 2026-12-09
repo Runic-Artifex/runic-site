@@ -30,7 +30,7 @@
   let hasPublishedVersion = $derived(productVersion.state === 'published');
   let availabilityVersion = $derived(productVersion);
   let packageSectionTitle = $derived(
-    product.slug === 'runic-application'
+    product.slug === 'rax-application'
       ? 'Application and framework packages'
       : isApplication
         ? 'Source application'
@@ -46,7 +46,7 @@
           : product.transitioning
             ? 'Independent preview pending'
             : 'Independently released product'
-        : product.slug === 'runic-application'
+        : product.slug === 'rax-application'
           ? `Runic Application in SDK ${currentRelease.version}`
           : isApplication
             ? 'Source application'
@@ -75,7 +75,7 @@
     </div>
     <p class="lede">{product.description}</p>
     <div class="actions">
-      {#if product.slug === 'runic-application'}
+      {#if product.slug === 'rax-application'}
         <ActionLink href={resolve('/views')} variant="primary"
           >Explore Windows and Views</ActionLink
         >
@@ -104,7 +104,7 @@
           })}>Release status</ActionLink
         >
       {/if}
-      {#if product.slug !== 'runic-application' && !isArchived && hasPublishedVersion}
+      {#if product.slug !== 'rax-application' && !isArchived && hasPublishedVersion}
         <ActionLink href={product.source}>View source</ActionLink>
       {/if}
       {#if product.related}
@@ -148,7 +148,7 @@
               Runic Flow is no longer an active product. Start with
               <a
                 href={resolve('/products/[slug]', {
-                  slug: 'runic-application',
+                  slug: 'rax-application',
                 })}>Runic Application</a
               >
               for the current Window and View application model.
@@ -166,7 +166,7 @@
                 {product.name} is maintained separately. Runic Application provides
                 a separate adapter for application Windows and ViewModels.
               {/if}
-            {:else if product.slug === 'runic-application'}
+            {:else if product.slug === 'rax-application'}
               The published SDK catalog includes the current Window and View
               packages. Keep the runtime, host adapter, templates, and frontend
               packages on the same SDK version.

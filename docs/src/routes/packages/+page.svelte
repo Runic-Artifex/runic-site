@@ -39,11 +39,11 @@
         package commands from your project directory and npm commands from your
         frontend directory. Runic Translations and Runic Command Line have their
         own <a
-          href={resolve('/products/[slug]', { slug: 'runic-translations' })}
+          href={resolve('/products/[slug]', { slug: 'rax-translations' })}
           >Translations</a
         >
         and
-        <a href={resolve('/products/[slug]', { slug: 'runic-command-line' })}
+        <a href={resolve('/products/[slug]', { slug: 'rax-command-line' })}
           >Command Line</a
         > installation guides.
       </p>
@@ -85,7 +85,7 @@
           <li>
             <h3><a href={row.registryUrl} rel="external">{row.name}</a></h3>
             <span>{row.product} on {row.registry}</span>
-            {#if row.name === 'Runic.Platform.Administration.Windows'}
+            {#if row.name === 'RunicArtifex.Platform.Administration.Windows'}
               <span>
                 Supported on Windows x64 only. Its local, LDAP/AD, DNS and Group
                 Policy scenarios are accepted on disposable fixtures under

@@ -28,7 +28,7 @@ import { finishApiPackages } from './api-postprocess.mjs';
 const docsRoot = fileURLToPath(new URL('../', import.meta.url));
 const outputRoot = path.join(docsRoot, 'sources/api');
 const manifestPath = path.join(docsRoot, 'sources/api-inputs.json');
-const work = await mkdtemp(path.join(tmpdir(), 'runic-api-inputs-'));
+const work = await mkdtemp(path.join(tmpdir(), 'rax-api-inputs-'));
 
 async function fetchOk(url) {
   const response = await fetch(url);
@@ -521,7 +521,7 @@ try {
   const npm = await syncNpm(
     packages.filter((entry) => entry.ecosystem === 'npm'),
   );
-  // A package without a managed library, such as Runic.Desktop.NativeServer
+  // A package without a managed library, such as RunicArtifex.Desktop.NativeServer
   // and its static libraries, has no API and no reference page; the manifest
   // lists it.
   const withoutLibrary = nuget

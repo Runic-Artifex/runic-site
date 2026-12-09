@@ -1,11 +1,11 @@
 # Measure and tune a published application
 
-`dotnet runic size` publishes into a new directory, retains the publish log and
+`dotnet rax size` publishes into a new directory, retains the publish log and
 complete ZIP, and records a JSON inventory with hashes and byte counts. It never
 removes files based on its category guesses.
 
-```sh docs-test=readme:tools/dotnet-runic/README.md
-dotnet runic size --project path/to/App.csproj --runtime linux-x64 --report measurements/linux.json
+```sh docs-test=readme:tools/RunicArtifex.Tool/README.md
+dotnet rax size --project path/to/App.csproj --runtime linux-x64 --report measurements/linux.json
 ```
 
 `--runtime` is required. `--project` selects the project when the directory has
@@ -20,7 +20,7 @@ default. Use `--no-aot` for a managed comparison; since SDK `0.11.0`,
 to the evaluation and the publish, as `dotnet publish -p` does, and the report
 lists it in `effectiveProperties`; `--property OptimizationPreference=Speed`
 measures a speed-optimized build. The properties that have their own options
-are refused with `RAPPSIZE1006`. `-v`/`--verbosity` sets the publish's MSBuild
+are refused with `RAXSIZE1006`. `-v`/`--verbosity` sets the publish's MSBuild
 verbosity. It preserves your project's
 culture and diagnostic settings. Each report needs a new path so previous
 evidence is retained. `--format json` selects the command's JSON envelope;
@@ -30,7 +30,7 @@ A successful publish alone has verification status `not-run`. Supply a checker
 that exercises the actual published application to earn `passed`:
 
 ```sh docs-test=skip:illustrative-command
-dotnet runic size --runtime linux-x64 --report measurements/checked.json \
+dotnet rax size --runtime linux-x64 --report measurements/checked.json \
   --verify bun --verify-argument ./check-published-app.mjs
 ```
 
@@ -53,8 +53,8 @@ paths and command arguments: review it before sharing.
 ## The native server
 
 Since SDK `0.15.0`, the largest saving for a Runic Desktop application is its
-server: `Runic.Desktop.NativeServer`, which new projects use, replaces ASP.NET
-Core Kestrel (`Runic.Desktop.Kestrel`). For the SDK's first-window example on
+server: `RunicArtifex.Desktop.NativeServer`, which new projects use, replaces ASP.NET
+Core Kestrel (`RunicArtifex.Desktop.Kestrel`). For the SDK's first-window example on
 linux-x64, its NativeAOT executable is 9.97 instead of 12.96 MiB and serves its
 first page after about 13 instead of 21 ms, and a framework-dependent build
 needs no ASP.NET Core runtime. The
@@ -65,12 +65,12 @@ choice. The measurements below predate it and use Kestrel.
 
 ## Minimal Desktop hosting
 
-The minimal profile applies to `Runic.Desktop.Kestrel`; the native server
+The minimal profile applies to `RunicArtifex.Desktop.Kestrel`; the native server
 has no ASP.NET Core host to trim. Enable it for ordinary publishing with:
 
 ```xml docs-test=skip:illustrative-project-setting
 <PropertyGroup>
-  <RunicDesktopMinimalHost>true</RunicDesktopMinimalHost>
+  <RaxDesktopMinimalHost>true</RaxDesktopMinimalHost>
   <PublishAot>true</PublishAot>
   <OptimizationPreference>Size</OptimizationPreference>
 </PropertyGroup>
@@ -101,17 +101,17 @@ out where no Bridge uses them:
   other operating systems.
 - Development-only code sits behind feature switches that a trimmed or
   NativeAOT publish turns off: the development server fallback
-  (`Runic.Application.DevelopmentServerForwarding`), the CS-WebUI Window's
-  DevTools Protocol endpoint (`Runic.Desktop.WebUiRemoteDebugging`) and
-  `dotnet runic dev`'s live frontend directory
-  (`Runic.Application.Views.Desktop.DevelopmentAssets`). Only the publish turns
+  (`RunicArtifex.Application.DevelopmentServerForwarding`), the CS-WebUI Window's
+  DevTools Protocol endpoint (`RunicArtifex.Desktop.WebUiRemoteDebugging`) and
+  `dotnet rax dev`'s live frontend directory
+  (`RunicArtifex.Application.Views.Desktop.DevelopmentAssets`). Only the publish turns
   them off: builds and `dotnet run` keep them, also when the project sets
   `PublishAot`.
 - **Bridge blobs and uploads only where a Bridge uses them** (0.23). The
-  generated codecs of a member that holds a `RunicBlob` or takes a
-  `RunicUpload` mark their assembly. A trimmed or NativeAOT publish in which no
-  assembly is marked or names `RunicBlob` or `RunicUpload` in its metadata
-  turns the feature switch `Runic.Application.Views.Blobs` off: the producer
+  generated codecs of a member that holds a `RaxBlob` or takes a
+  `RaxUpload` mark their assembly. A trimmed or NativeAOT publish in which no
+  assembly is marked or names `RaxBlob` or `RaxUpload` in its metadata
+  turns the feature switch `RunicArtifex.Application.Views.Blobs` off: the producer
   no longer lists `blobs/1` or grants uploads, the CS-WebUI host starts no
   blob endpoint, Runic Desktop serves no blob exchange, and the trimmer removes
   the Window's blob store, its upload folder and the CS-WebUI loopback blob
@@ -120,10 +120,10 @@ out where no Bridge uses them:
   its Translations fixture 353 KB. Such an application's pages get no upload
   grant, and `client.upload` rejects with `unavailable`. Builds, `dotnet run`
   and untrimmed publishes keep `blobs/1`; set
-  `<RunicBridgeBlobs>true</RunicBridgeBlobs>` to keep it in every publish, for
-  example when only reflection reaches a `RunicBlob`. `RunicBridgeBlobs` and
-  `RunicDevelopmentOnlyViews` take `auto` or `true`; another value, such as
-  `false`, is warning `RUNICBRIDGE075` and counts as `auto`.
+  `<RaxBridgeBlobs>true</RaxBridgeBlobs>` to keep it in every publish, for
+  example when only reflection reaches a `RaxBlob`. `RaxBridgeBlobs` and
+  `RaxDevelopmentOnlyViews` take `auto` or `true`; another value, such as
+  `false`, is warning `RAXBRIDGE075` and counts as `auto`.
 - **No ICU before the first page** (fixed in 0.23). Since 0.22.0, the
   generated reader of the Bridges' descriptor tables parsed member ids with
   `int.Parse(…, CultureInfo.InvariantCulture)`, which loaded ICU on the first
@@ -149,31 +149,31 @@ out where no Bridge uses them:
 - **Runic Desktop** (0.22) no longer links the CS-WebUI endpoint, the macOS
   backend outside macOS, `HttpClient` for a hosted region's component
   manifest, or hosted mode in an application that never creates
-  `RunicGuestOptions`. On Linux the CS-WebUI endpoint and the manifest read
+  `RaxGuestOptions`. On Linux the CS-WebUI endpoint and the manifest read
   take about 2.8 MB off a Runic Desktop executable, and the size fixture's
-  Desktop host goes from 11.79 MB to 10.75 MB with the rest. `RunicDesktopServer=None` now turns the presentation server off, as
+  Desktop host goes from 11.79 MB to 10.75 MB with the rest. `RaxDesktopServer=None` now turns the presentation server off, as
   documented for an executable that opens no window, also when the project
-  references `Runic.Desktop.Kestrel` (−4.6 MB in that case): a window then
+  references `RunicArtifex.Desktop.Kestrel` (−4.6 MB in that case): a window then
   fails with `presentation-server-unavailable`, and build warning
-  [`RUNICDESK007`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/diagnostics.md#runicdesk007)
+  [`RAXDESK007`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/diagnostics.md#runicdesk007)
   reports `None` together with a referenced server package. An application
   whose pages declare no hosted regions can leave the region host out with
-  `<RunicDesktopRegionHost>false</RunicDesktopRegionHost>`.
-- **`Runic.Application.Views` and `Runic.Navigation`** avoid the LINQ operators
+  `<RaxDesktopRegionHost>false</RaxDesktopRegionHost>`.
+- **`RunicArtifex.Application.Views` and `RunicArtifex.Navigation`** avoid the LINQ operators
   and value-type generics that make the rest of an application's code larger:
   about 135 KB and another 150 KB off a CS-WebUI executable on Linux.
 - **The asset archive stores identical files once** (archive schema
-  `runic.assets.archive/2`): a fixture with two entries that share three fonts
+  `rax.assets.archive/2`): a fixture with two entries that share three fonts
   and a stylesheet goes from a 618,913-byte archive to 354,901 bytes. An
-  archive without duplicate content is written as before. Runic.Assets 0.21 and
+  archive without duplicate content is written as before. RunicArtifex.Assets 0.21 and
   earlier cannot read a schema-2 archive, so an application that embeds an
-  archive packed with 0.22 through `RunicAssetsEmbeddedArchive` needs 0.22 as
+  archive packed with 0.22 through `RaxAssetsEmbeddedArchive` needs 0.22 as
   well.
 - **Runic Translations 0.14** compresses each catalog's locale data, keeps its
   messages in one table and links no Hot Reload reflection in a trimmed
   publish; see [Translations](../translations/README.md#upgrading-to-0140).
 - **Runic Translations 0.15** embeds each locale as binary data and the
-  message table as DEFLATE data (RMF2 runtime ABI 5), so a NativeAOT
+  message table as DEFLATE data (RAMF2 runtime ABI 5), so a NativeAOT
   executable no longer links the JSON reader for generated data (about 34 KB)
   and grows by about 130 bytes per message instead of 198; see
   [Translations](../translations/README.md#upgrading-to-0151).
@@ -203,7 +203,7 @@ application, platform and .NET version:
 | ----------------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `StackTraceSupport=false`     | 574 KB                                          | Stack traces have no method names, only offsets: `Exception.ToString()`, logged exceptions and crash output no longer say where an error happened.                                                                                                                                                 |
 | `InvariantGlobalization=true` | 222 KB                                          | .NET's culture-aware APIs behave like the invariant culture, and `CultureInfo` for any other culture throws `CultureNotFoundException` (unless `PredefinedCulturesOnly` is `false`). Runic Translations' own formatting of numbers, dates, plurals and lists uses its CLDR data and is unaffected. |
-| `OptimizationPreference=Size` | 213 KB                                          | The compiler optimizes for size rather than speed, so hot code can run slower. `dotnet runic size` already publishes with it.                                                                                                                                                                      |
+| `OptimizationPreference=Size` | 213 KB                                          | The compiler optimizes for size rather than speed, so hot code can run slower. `dotnet rax size` already publishes with it.                                                                                                                                                                      |
 | `UseSystemResourceKeys=true`  | None measurable here; larger apps may save more | .NET's own exception messages become resource keys, such as `Arg_NullReferenceException`. The application's own messages and Runic's are unchanged.                                                                                                                                                |
 
 To see what takes the space inside the executable, publish with
@@ -218,31 +218,31 @@ two builds. See
 
 Since SDK `0.22.0`, a view that only development needs, such as a mock-control
 or diagnostics panel, can stay out of the published executable. Mark its
-ViewModel with `[RunicDevelopmentOnly]`, or mark single state properties and
+ViewModel with `[RaxDevelopmentOnly]`, or mark single state properties and
 commands of another ViewModel (on the command property or its `[RelayCommand]`
 method):
 
 ```csharp docs-test=skip:illustrative-fragment
-[RunicDevelopmentOnly]
+[RaxDevelopmentOnly]
 public sealed partial class MockControlsViewModel : ObservableObject { /* ... */ }
 
 public sealed partial class OrdersViewModel : ObservableObject
 {
-    [ObservableProperty, RunicDevelopmentOnly] public partial string Diagnostics { get; set; } = "";
+    [ObservableProperty, RaxDevelopmentOnly] public partial string Diagnostics { get; set; } = "";
 
-    [RelayCommand, RunicDevelopmentOnly] private void InjectFault() { /* ... */ }
+    [RelayCommand, RaxDevelopmentOnly] private void InjectFault() { /* ... */ }
 }
 ```
 
 Builds, `dotnet run`, the debugger and untrimmed publishes keep everything. A
 trimmed or NativeAOT publish turns the feature switch
-`Runic.Application.Views.DevelopmentOnlyViews` off, so the trimmer removes the
+`RunicArtifex.Application.Views.DevelopmentOnlyViews` off, so the trimmer removes the
 marked ViewModel's generated Bridge (about 15 KB per ViewModel) and the code of
 marked members:
 
 - Opening or presenting a marked ViewModel throws an
   `InvalidOperationException` that names it. Test
-  `RunicDevelopmentOnly.IsSupported` before presenting it, as your own
+  `RaxDevelopmentOnly.IsSupported` before presenting it, as your own
   development-only code can.
 - A marked property is absent from the state and cannot be set or written; a
   marked command and its `can…` and `is…Executing` state are absent too, and
@@ -251,10 +251,10 @@ marked members:
 The generated TypeScript is the same in every configuration and describes the
 marked members truthfully: optional state members, and commands documented as
 possibly unavailable. Marking a member changes the View's contract; marking a
-ViewModel does not. Set the MSBuild property `RunicDevelopmentOnlyViews` to
+ViewModel does not. Set the MSBuild property `RaxDevelopmentOnlyViews` to
 `true` to keep the marked code in every publish (`auto`, the default, removes it
-only from trimmed and NativeAOT publishes). `[RunicDevelopmentOnly]` on an
-interaction or view request has no effect and is warning `RUNICBRIDGE072`: mark
+only from trimmed and NativeAOT publishes). `[RaxDevelopmentOnly]` on an
+interaction or view request has no effect and is warning `RAXBRIDGE072`: mark
 its ViewModel. See
 [development-only views and members](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/packaging.md#development-only-views-and-members).
 
@@ -281,7 +281,7 @@ its ViewModel. See
   presentation mode your application uses.
 - Embedded frontend assets are included inside their executable or assembly.
   Since SDK `0.11.0`,
-  `<RunicApplicationFrontendDelivery>Embedded</RunicApplicationFrontendDelivery>`
+  `<RaxApplicationFrontendDelivery>Embedded</RaxApplicationFrontendDelivery>`
   packs the frontend into the application assembly without code, so a
   single-file or NativeAOT executable carries it and the publish folder has no
   `www`; measure both deliveries with `--property`, because the frontend's

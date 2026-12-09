@@ -15,7 +15,7 @@ import {
 } from '../src/lib/appearance.ts';
 
 const expectedThemeModes = ['system', 'light', 'dark'];
-const expectedAppearanceKey = 'runic-docs.theme-mode';
+const expectedAppearanceKey = 'rax-docs.theme-mode';
 
 function createStorage() {
   const values = new Map();
@@ -78,7 +78,7 @@ test('follows the system by default and guards stored modes', () => {
   assert.equal(readThemeMode(undefined), 'system');
 
   for (const mode of themeModes) assert.equal(isThemeMode(mode), true);
-  for (const invalid of [null, undefined, '', 'sepia', 'runic', 1, {}])
+  for (const invalid of [null, undefined, '', 'sepia', 'rax', 1, {}])
     assert.equal(isThemeMode(invalid), false);
 });
 
@@ -109,7 +109,7 @@ test('persists and applies every mode with the docs-only key', () => {
   );
   assert.equal(
     storage.writes.some(([key]) =>
-      /palette|runic-translations|translations-editor/.test(key),
+      /palette|rax-translations|translations-editor/.test(key),
     ),
     false,
   );
@@ -234,7 +234,7 @@ test('maps the shadcn theme names onto the rune tokens in one place', async () =
   for (const source of [css, appCss]) {
     assert.doesNotMatch(
       source,
-      /data-theme|--docs-accent|--runic-(?:gold|moss)/,
+      /data-theme|--docs-accent|--rax-(?:gold|moss)/,
     );
     assert.doesNotMatch(source, /oklch\(\d/);
     assert.doesNotMatch(source, /Newsreader|Geist|Inter Variable/);
