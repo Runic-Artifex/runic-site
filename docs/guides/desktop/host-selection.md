@@ -1,7 +1,7 @@
 # Choose a presentation host
 
 The `rax-app` template (and `dnx RunicArtifex.Create`, which runs it) asks for the
-host: `--host desktop`, the default, for Runic Desktop, or `--host cswebui` for
+host: `--host desktop`, the default, for Runic Artifex Desktop, or `--host cswebui` for
 a browser window. With `--host desktop`, `--linux-gtk 4` selects GTK 4 and
 WebKitGTK 6 on Linux instead of the default GTK 3 (`WithGtk4()` from
 [`RunicArtifex.Desktop.Gtk4`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Desktop.Gtk4/README.md));
@@ -16,7 +16,7 @@ hosts and their support levels. For a starter walkthrough, see
 and the [first Window example](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/examples/first-window/README.md).
 
 [`RunicArtifex.Application.Views.Desktop`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views.Desktop/README.md)
-connects generated Windows and Views to a Runic Desktop surface. It is the
+connects generated Windows and Views to a Runic Artifex Desktop surface. It is the
 default, first-class host: native windows with the embedded WebView, an
 installed browser as fallback, and per-window file dialogs, clipboard and file
 launcher through `AddRaxPlatformServices()`. The
@@ -59,13 +59,13 @@ Linux.
 
 ## Presentation server
 
-Runic Desktop serves each window's page from a loopback server. Since SDK
+Runic Artifex Desktop serves each window's page from a loopback server. Since SDK
 `0.15.0`, `RunicArtifex.Desktop` carries no server and no ASP.NET Core reference, and
 the executable references the server it uses:
 
 - `RunicArtifex.Desktop.NativeServer`, a native HTTP and WebSocket server written in
   Rust, which needs no ASP.NET Core. `dotnet new rax-app` and
-  `dnx RunicArtifex.Create` use it for new Runic Desktop projects, and it becomes the
+  `dnx RunicArtifex.Create` use it for new Runic Artifex Desktop projects, and it becomes the
   default Desktop server at 1.0. A framework-dependent application then needs
   only the .NET runtime, a self-contained one carries no
   `Microsoft.AspNetCore.*` files, and a NativeAOT executable links the server
@@ -95,12 +95,12 @@ instead:
 ```
 
 To switch later, replace one package with the other at the same version. A
-library that references Runic Desktop references neither; the executable
+library that references Runic Artifex Desktop references neither; the executable
 chooses. Without a server package, an executable fails to build with
 [`RAXDESK004`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#raxdesk004).
 The `RaxDesktopServer` property selects `Native` or `Kestrel` in a project
 that references both, for comparing them (`Native` unless set), and `None`
-declares an executable that opens no Runic Desktop window, such as a code
+declares an executable that opens no Runic Artifex Desktop window, such as a code
 generator. Since SDK `0.22.0`, `None` turns the presentation server off also
 when the project references a server package: a trimmed or NativeAOT build
 keeps neither server, a window fails with `presentation-server-unavailable`,
@@ -115,7 +115,7 @@ builds the native server from source.
 ## Fallback presentations
 
 A window opens in the embedded WebView unless it selects a browser.
-`EmbeddedThenBrowser`, Runic Desktop Views' default, falls back to one
+`EmbeddedThenBrowser`, Runic Artifex Desktop Views' default, falls back to one
 installed browser when the WebView cannot open. Since SDK `0.15.0`,
 `DesktopWindowOptions.Fallbacks` lists the presentations to try, in order:
 

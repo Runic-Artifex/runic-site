@@ -11,7 +11,7 @@ dotnet rax dev
 
 `dnx` ships with the .NET 10 SDK and runs the creator without installing it.
 The creator asks for the project name, frontend, package manager, Window host,
-Linux GTK version (for Runic Desktop) and ViewModel library, then whether to add
+Linux GTK version (for Runic Artifex Desktop) and ViewModel library, then whether to add
 a test project, a Nix flake or the packaging manifests, and whether to restore
 the NuGet packages. Since SDK `0.20.0` it also asks how to build an Angular
 frontend (for Angular only) and which editor files to add. Since SDK `0.10.0` it asks on standard error, so
@@ -54,14 +54,14 @@ projects write `packages.lock.json` on their first restore, which pins every
 NuGet package; commit it with the frontend's lock file. Outside `Development`
 they send a Content-Security-Policy without `'unsafe-eval'`.
 
-Since SDK `0.15.0`, a Runic Desktop project serves its page from the native
+Since SDK `0.15.0`, a Runic Artifex Desktop project serves its page from the native
 server, `RunicArtifex.Desktop.NativeServer`, so it needs only the .NET runtime, not
 ASP.NET Core, and its NativeAOT executable is about a quarter smaller.
 `--desktop-server kestrel` references `RunicArtifex.Desktop.Kestrel` instead, for an
 application that uses ASP.NET Core itself; see
 [host selection](../../desktop/host-selection.md#presentation-server).
 
-Runic Desktop, the default host, opens a native window with the embedded
+Runic Artifex Desktop, the default host, opens a native window with the embedded
 WebView and native file dialogs. CS-WebUI opens a browser window and is
 supported on a best-effort basis. ReactiveUI is the primary ViewModel library;
 CommunityToolkit.Mvvm has its own idiomatic path.
@@ -76,7 +76,7 @@ packer, `dotnet rax` and `RunicArtifex.Create`) roll forward to a newer major .N
 so a machine with only a newer .NET SDK, such as .NET 11, builds the app; .NET
 10 remains the tested runtime.
 
-Since SDK `0.14.0`, Runic is built with .NET SDK 10.0.403 (runtime 10.0.14)
+Since SDK `0.14.0`, Runic Artifex is built with .NET SDK 10.0.403 (runtime 10.0.14)
 for CVE-2026-111497 in the bundled Brotli decoder. Use .NET SDK 10.0.403 or later,
 Node.js 24.22.1 or 26.12.1, and Bun 1.4.4 or later, the template's default.
 Since SDK `0.14.0`, the build warns with `RAXBRIDGE033` when the .NET SDK or
@@ -104,7 +104,7 @@ are the same; Vite adds what the other frontends have:
 
 - with `--translations`, the Translations Vite plugin, so an edited message
   reaches the page under `dotnet rax dev` without a build;
-- the dock, the Vite DevTools dock with its Runic panel (see
+- the dock, the Vite DevTools dock with its Runic Artifex panel (see
   [debugging](../guides/debugging.md#the-dock));
 - the component build target, which an Angular guest of
   [trusted component mode](../../desktop/hosted-regions.md#show-a-guest-as-a-component)
@@ -128,9 +128,9 @@ Studio and Rider list its profiles next to their Start button, and
 `dotnet run` uses the first, which starts the Window in `Development`: the
 browser's developer tools on the page and detailed Bridge errors. Since SDK
 `0.22.0` a CS-WebUI project has a second profile, `(CS-WebUI script
-debugging)`, that opens its browser's DevTools Protocol port, and the Runic
+debugging)`, that opens its browser's DevTools Protocol port, and the Runic Artifex
 Desktop profile for WebView2 script debugging is gone: in Visual Studio, use
-Runic DevKit's Debug the Window. New projects also have a `.vsconfig` that
+Runic Artifex DevKit's Debug the Window. New projects also have a `.vsconfig` that
 names the Visual Studio components that debugging needs.
 `--editor vscode` adds `.vscode/` with tasks for `dotnet rax dev` and debug
 configurations for the C# extension. To debug C#, run
@@ -140,13 +140,13 @@ Window starts under the debugger and frontend edits still reach it. Since SDK
 Linux (`Window + WebKitGTK (Linux)`, out of preview since SDK `0.23.0`), as
 with WebView2 on Windows, and on every OS in Chrome (`Window in Chrome`,
 `dotnet rax dev --browser`, at an address of its own for each run since
-`0.23.0`). Since SDK `0.22.0`, Runic DevKit for Visual Studio debugs the C#
-code and the page in one session. Since SDK `0.23.0`, a Runic Desktop project
+`0.23.0`). Since SDK `0.22.0`, DevKit for Visual Studio debugs the C#
+code and the page in one session. Since SDK `0.23.0`, a Runic Artifex Desktop project
 opens the developer tools from View ▸ Developer Tools in Development on
 Windows and Linux, and frontend compile errors appear in the IDE's error
 list.
 [Debugging an application](../guides/debugging.md) covers each IDE, the
-browser's developer tools, the dock and Runic Inspect.
+browser's developer tools, the dock and Runic Artifex Inspect.
 
 ## Publish
 
@@ -171,7 +171,7 @@ operation lifetime.
 
 - [Windows and Views, step by step](../tutorial/README.md) walks through the
   generated project, then nested Views and tests.
-- [Add Runic to an existing app](../existing-app.md) when you already have a
+- [Add Runic Artifex to an existing app](../existing-app.md) when you already have a
   .NET project and a frontend. Its
   [third step](../existing-app.md#3-declare-a-window-and-its-views) shows the
   `rax-view` item template, which adds a View or a Window and its ViewModel

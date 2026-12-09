@@ -1,6 +1,6 @@
 # Split CI across Linux and Windows runners
 
-Since SDK `0.24.0`, a Runic application's CI can run its tests and all its web
+Since SDK `0.24.0`, a Runic Artifex application's CI can run its tests and all its web
 work on Linux runners and use a Windows runner only to package. A Linux job
 writes a **web bundle**: each project's built page, its generated TypeScript
 clients and its Views' fingerprints. The Windows job downloads it as an
@@ -9,7 +9,7 @@ build, and the publish stops when the bundle was built from other ViewModels.
 
 The
 [split CI example](https://github.com/Runic-Artifex/sdk/tree/v0.25.0/examples/split-ci)
-in the sdk repository is a complete repository with this setup: a Runic Desktop
+in the sdk repository is a complete repository with this setup: a Runic Artifex Desktop
 application, its headless tests, one workflow for GitHub Actions and Gitea
 Actions, and one for Forgejo Actions. The SDK's CI runs it against its packed
 packages on every package pull request. The workflow excerpts below are from
@@ -20,7 +20,7 @@ that example.
 This setup suits a team with many Linux runners and one or a few runners of its
 target OS, such as a self-hosted Gitea with four Linux runners and one Windows
 runner. When everything runs in one Windows job, every push waits for that
-runner. Most of a Runic application's build runs on any OS:
+runner. Most of a Runic Artifex application's build runs on any OS:
 
 | Runs on Linux                                                   | Needs the target OS                                         |
 | --------------------------------------------------------------- | ----------------------------------------------------------- |
@@ -227,7 +227,7 @@ same commit, or set RaxApplicationFrontendPrebuiltCheck=warning to publish anywa
 
 `RaxApplicationFrontendPrebuiltCheck=warning` turns `RAXBRIDGE094` and
 `RAXBRIDGE095` into warnings; no value skips the check. Write the bundle from
-the same commit, configuration and Runic release as the package.
+the same commit, configuration and Runic Artifex release as the package.
 `dotnet rax doctor --bundle web-bundle` checks a downloaded bundle offline,
 without Node.js: its format, its files and hashes, and an entry for the
 project.
@@ -259,7 +259,7 @@ A project of a Windows target framework, such as a WPF application or model
 project on `net10.0-windows`, restores and builds on Linux only with
 `EnableWindowsTargeting=true`. Without it the restore stops with
 `NETSDK1100`. The property must be set before the restore imports any
-package's build files, so a Runic package can't set it; put it in the
+package's build files, so a Runic Artifex package can't set it; put it in the
 application's own `Directory.Build.props`:
 
 ```xml docs-test=skip:split-ci-example
@@ -270,7 +270,7 @@ application's own `Directory.Build.props`:
 without it as its `windows-targeting` check. With the property, the Linux jobs
 build the application, test its `net10.0` ViewModels and write the bundle,
 with the model project's entry beside the application's
-([Host Runic Views in a WPF app](../migrations/wpf-hybrid.md#split-a-wpf-free-model-project)).
+([Host Runic Artifex Views in a WPF app](../migrations/wpf-hybrid.md#split-a-wpf-free-model-project)).
 The application runs only on Windows: WPF and WebView2 tests, the NativeAOT
 publish, MSIX packaging and signing need the Windows runner.
 
@@ -354,7 +354,7 @@ describes each code.
 
 ## Before 0.24
 
-Runic 0.23 can already publish a page built elsewhere, with nothing to check
+Runic Artifex 0.23 can already publish a page built elsewhere, with nothing to check
 it against. Upload the frontend's `dist` folder from the Linux job and, on
 Windows:
 

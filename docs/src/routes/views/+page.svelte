@@ -26,9 +26,9 @@
   <div class="page-head">
     <h1>Compose typed Windows and Views. Render with your frontend.</h1>
     <p class="lede">
-      Runic Application connects explicit .NET Window and View types to ordinary
-      TypeScript clients. The frontend owns its component tree; .NET owns
-      ViewModel scopes, logical View lifetimes, commands, and operations.
+      Runic Artifex Application connects explicit .NET Window and View types to
+      ordinary TypeScript clients. The frontend owns its component tree; .NET
+      owns ViewModel scopes, logical View lifetimes, commands, and operations.
     </p>
     <div class="actions">
       <ActionLink

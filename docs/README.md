@@ -1,7 +1,7 @@
-# Runic documentation portal
+# Runic Artifex documentation portal
 
 [docs.runic-artifex.eu](https://docs.runic-artifex.eu) is built from this directory
-in `site`. The portal serves all Runic products with separate product pages,
+in `site`. The portal serves all Runic Artifex products with separate product pages,
 installation status, guides and release history. Start with the
 [Application getting-started guide](guides/application/getting-started/README.md).
 
@@ -43,7 +43,7 @@ fragments, `https:` or `mailto:`; another scheme, or a link to a missing guide
 or file, fails the build. Guides are Markdown only; raw HTML is shown as text.
 
 Add each new guide to `src/lib/guide-navigation.ts`, which orders the guide
-sidebar; the build fails while a guide is missing from it. Runic Translations
+sidebar; the build fails while a guide is missing from it. Runic Artifex Translations
 consumer guides stay in their repository and appear in the sidebar as links.
 
 The build also writes a search index of every guide section, product summary
@@ -99,14 +99,14 @@ repository workflows; quickstart guides may not skip. The snapshot follows the
 published SDK release tag. Guides explicitly mark any additional development
 APIs as unreleased and link their owning revision.
 
-Runic Translations owns canonical schemas. Preserve the existing pin and content
+Translations owns canonical schemas. Preserve the existing pin and content
 digest in `sources/translations-schemas.json`. Synchronize a changed pin with:
 
 ```sh
 bun docs/scripts/sync-translations-schemas.mjs <schema-source-directory> <pinned-revision>
 ```
 
-The pin is Runic Translations 0.17.0, which ships `asset-manifest-v1`,
+The pin is Translations 0.17.0, which ships `asset-manifest-v1`,
 `capabilities-v1`, `capabilities-v2`, `external-pack-v5`, `interchange-review-v2`,
 `locale-artifact-v5`, `message-ast-v5`, `project-v1`, `review-sources-v1`,
 `translations-serve-v1`,

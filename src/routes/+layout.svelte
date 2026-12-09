@@ -57,10 +57,10 @@
         >, a .NET binding for WebUI, is a separate related project.
       </p>
       <p>
-        Runic Flow is retired; its <a
+        Runic Artifex Flow is retired; its <a
           rel="external"
           href={`${docs}/products/flow/`}>archive page</a
-        > explains how to move to Runic Application.
+        > explains how to move to Runic Artifex Application.
       </p>
     </div>
   </div>

@@ -73,7 +73,7 @@ NewWindowCommand = ReactiveCommand.CreateFromTask(async token =>
 
 - `OpenWindowAsync<TWindow>()` takes the same options and runs the same checks
   as the host's, and opens the Window in its own DI scope on the host that runs
-  the application, Runic Desktop or CS-WebUI.
+  the application, Runic Artifex Desktop or CS-WebUI.
 - The service is a singleton, so ViewModels of every Window and singleton
   services can take it. It works from the first Window's ViewModel
   constructor on; before any Window has opened it throws
@@ -107,7 +107,7 @@ NewWindowCommand = ReactiveCommand.CreateFromTask(async token =>
 - Since SDK `0.14.0`, code that holds only the host-neutral `IRaxWindowHost`
   opens a Window for a launch with its activation context,
   `host.OpenWindowAsync<TWindow>(options, activation)`, instead of casting to
-  `RaxDesktopHost`; hosts other than Runic Desktop ignore the context.
+  `RaxDesktopHost`; hosts other than Runic Artifex Desktop ignore the context.
 
 In a test, register a fake after the application's services. The example's
 fake records the requested Window types and opens nothing; the parameter
@@ -220,7 +220,7 @@ Window with `IRaxWindowContext.Window`, as the account chooser above does.
 
 - **Windows:** the owner's `HWND` owns the window, which stays above it and has
   no taskbar button. A window-modal one disables its owner with `EnableWindow`.
-  In WPF, `WpfPlatformServices.ForDesktopWindowOwner(window)` gives a Runic
+  In WPF, `WpfPlatformServices.ForDesktopWindowOwner(window)` gives a Runic Artifex
   Desktop window a WPF owner.
 - **macOS:** an owned window is a child window of the owner's `NSWindow`, and a
   window-modal one is a sheet. A sheet has no title-bar close button, and Esc
@@ -399,7 +399,7 @@ private void Type(string text)
 The keys come from the transport, never from the page, are never reused within
 a Window, and cannot be set by application code. They tell pages apart; they
 are not user identity, so a `MultiClient` window still needs your own sign-in.
-A Runic Desktop window has one page connection, and a new one after each
+A Runic Artifex Desktop window has one page connection, and a new one after each
 reload. A WPF `RaxViewHost` has no Window scope and reports none.
 
 In a test, `host.Root.ForConnection("bob-tab", clientKey: "bob")` drives the
@@ -411,7 +411,7 @@ connection, and `host.Connections` lists them; see
 another browser that connected right after a page left, could take over the
 closed page's connection, so a command still running for it could send its
 questions and pushes to the new page. Full protection needs a 0.16 page and a
-0.16 host: update the Runic NuGet and npm packages together, and replace any
+0.16 host: update the Runic Artifex NuGet and npm packages together, and replace any
 copy of `rax-cswebui.js` that the application keeps outside `www/`; see the
 [release notes](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/release/notes/0.16.0.md#security-connection-keys-on-cs-webui).
 

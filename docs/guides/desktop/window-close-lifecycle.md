@@ -4,7 +4,7 @@ Use `DesktopWindowOptions.ConfirmCloseAsync` when closing a native window can di
 application state. The application owns the decision and its UI; Desktop owns native
 interception and window lifetime. No viewmodel or CommunityToolkit adapter is involved.
 
-In a Runic Application Views app, set `GuardClose` on the `RaxWindow<T>`
+In a Runic Artifex Application Views app, set `GuardClose` on the `RaxWindow<T>`
 instead, so the departure guards of its navigation regions decide; see
 [Guard the Window close](../application/guides/pages-and-navigation.md#guard-the-window-close).
 A Window that has both asks its own guard first, then `ConfirmCloseAsync`.
@@ -84,7 +84,7 @@ completes `WaitForCloseAsync` and surface disposal.
 
 Since SDK `0.16.0`, a window can belong to another. `DesktopWindowOptions.Owner`
 and `Modality = DesktopWindowModality.Window` open a window that the owner owns
-and that blocks the owner until it closes, as a dialog does. Runic Windows use
+and that blocks the owner until it closes, as a dialog does. Runic Artifex Windows use
 `RaxWindowOptions.Owner` and `Modality`; see
 [Owned and window-modal Windows](../application/samples/cross-window.md#owned-and-window-modal-windows)
 and the
@@ -164,7 +164,7 @@ mode currently targets Windows/Linux; browser mode remains available on macOS.
 Since SDK `0.23.0` (with CsWebUi `2.5.0-beta.4.10`), a Window with
 `GuardClose` in a `UseWebView` window of `RunicArtifex.Application.Views.CsWebUi` on
 Windows (WebView2) or Linux (WebKitGTK) stays open while its `CanCloseAsync`
-decides the close button, Alt+F4 or the window manager's close, as on Runic
+decides the close button, Alt+F4 or the window manager's close, as on Runic Artifex
 Desktop, and `RequestCloseAsync` asks the same guard. A close drain
 (`RaxWindowOptions.CloseDrain`, or `RaxCsWebUiHostOptions.CloseDrain` for
 every Window) keeps such a window open, with its page connected and receiving
@@ -203,7 +203,7 @@ prevents invocation. Once a callback starts, its completion is observed even if
 the caller cancels. Never retain the handle beyond the owning presentation or send
 it to JavaScript.
 
-Runic's hosts create the native file dialogs, launchers and clipboard of each
+Runic Artifex's hosts create the native file dialogs, launchers and clipboard of each
 window. For an embedded Desktop window you open yourself, create them with
 `DesktopPlatformServices.ForWindow(new DesktopNativeOwner(window))` (see
 [platform services](../desktop-services.md)); the application owns the service

@@ -423,7 +423,7 @@ test('every template file renders cleanly for every host and ViewModel choice', 
           files['RaxWindowApp.csproj'].includes('RunicArtifex.Desktop.Gtk4'),
           gtk4,
         );
-        // Runic Desktop references the server it serves the page from.
+        // Runic Artifex Desktop references the server it serves the page from.
         assert.equal(
           files['RaxWindowApp.csproj'].includes(
             'Include="RunicArtifex.Desktop.NativeServer"',

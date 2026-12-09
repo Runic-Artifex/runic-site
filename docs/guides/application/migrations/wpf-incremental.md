@@ -1,6 +1,6 @@
-# Adopt Runic incrementally in WPF
+# Adopt Runic Artifex incrementally in WPF
 
-An existing WPF application can adopt Runic one capability or screen at a time.
+An existing WPF application can adopt Runic Artifex one capability or screen at a time.
 Keep the WPF shell, application services and ViewModels. This guide follows
 Application SDK `0.12.0` and independently versioned Translations
 `0.9.1`; use exact versions within each product family.
@@ -17,7 +17,7 @@ resource dictionaries. Optional `RaxTranslationsXamlCatalog` assertions enable
 build-time checks of static XAML declarations. Locale switching remains separate
 from the WPF culture and `FrameworkElement.Language` you configure.
 
-[Runic Command Line](../../command-line/README.md)
+[Runic Artifex Command Line](../../command-line/README.md)
 can supply a separate automation or maintenance tool using existing application
 services. It owns parsing and command output and has its own package version.
 Neither product requires Views, navigation, a web frontend or a shell migration.
@@ -152,7 +152,7 @@ View inside it as the fallback, and set the services once on the window with
 `RaxViewHost.SetServices`. The host opens after loading, serializes swaps,
 cancels an open on unload, disposes in order and shows the fallback when the
 web View can't open.
-[Host Runic Views in a WPF app](wpf-hybrid.md) walks through this step: the
+[Host Runic Artifex Views in a WPF app](wpf-hybrid.md) walks through this step: the
 one-project layout and the optional split into a WPF-free model project, the
 page's `webui.js` script, how the frontend reaches the output, window-close
 guards and why to start windows in code rather than with `StartupUri`.
@@ -189,7 +189,7 @@ screen.
 
 [Port a WPF view to a web page](wpf-views.md) maps the habits of a WPF view,
 such as `LostFocus` bindings, `Validation.Errors`, command bindings and a
-`DataTemplate` per ViewModel, to the Runic features that replace them on the
+`DataTemplate` per ViewModel, to the Runic Artifex features that replace them on the
 page.
 
 ## Limits

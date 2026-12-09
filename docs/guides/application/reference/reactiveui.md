@@ -1,6 +1,6 @@
 # ReactiveUI 26 support
 
-Runic supports **ReactiveUI 26.0.1**, Binding **9.1.0**, Primitives **9.0.0**,
+Runic Artifex supports **ReactiveUI 26.0.1**, Binding **9.1.0**, Primitives **9.0.0**,
 and SourceGenerators **4.2.0**. The default integration uses
 `ReactiveUI.Primitives`; applications using the System.Reactive distribution select
 `RunicArtifex.Application.Views.ReactiveUI.Reactive`. Select one flavor for an application,
@@ -15,26 +15,26 @@ property to set. Since SDK `0.10.0`, setting the removed
 mix of flavors that arrives through packages or projects fails with
 `RAXBRIDGE023`.
 
-ReactiveUI remains the .NET ViewModel API. Runic generates a typed bridge for
+ReactiveUI remains the .NET ViewModel API. Runic Artifex generates a typed bridge for
 selected public state, commands, interactions, and known view content. It does
 not turn arbitrary observables, methods, CLR object graphs, or ReactiveUI APIs
 into browser APIs.
 
 ## Supported contract surface
 
-| ReactiveUI feature                                               | Generated bridge behavior                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ReactiveObject`, `[Reactive]`, OAPH / `ToProperty`              | Public model state is observed through `INotifyPropertyChanged`. The generated property is exported after ReactiveUI's source generator has run; observables themselves are not serialized.                                                                                                                                                                                                                                                                |
-| `WhenAnyValue`, operators, validation                            | Use them normally in .NET. Export their resulting supported state. `INotifyDataErrorInfo` property errors and, since SDK `0.14.0`, a ReactiveUI.Validation `IValidatableViewModel` alone are published as `validation`.                                                                                                                                                                                                                                    |
-| `IReactiveCommand<TInput, TResult>`                              | Discovers interface, base, concrete, and combined command shapes independently of the command factory. Generated input/result codecs determine whether its values are bridgeable.                                                                                                                                                                                                                                                                          |
-| Plain `ICommand`                                                 | Add `[RaxCommandInput(typeof(TInput))]` to generate a typed argument. It remains synchronous fire-and-snapshot work: no retained result, operation handle, or invented cancellation contract.                                                                                                                                                                                                                                                              |
-| `CanExecute` and `IsExecuting`                                   | No-input commands publish `canX`; typed ReactiveUI commands also publish `isXExecuting`. Parameterized availability is checked from the decoded input at admission and execution time.                                                                                                                                                                                                                                                                     |
-| `Interaction<TInput, TOutput>` / `IInteraction<TInput, TOutput>` | A getter-only interaction property becomes a typed browser handler surface. Requests use a selected mounted endpoint and preserve normal ReactiveUI .NET-handler/unhandled fallback when no browser handler is eligible.                                                                                                                                                                                                                                   |
-| `IViewFor<T>`, locating views                                    | `ReactiveRaxView<T>` implements `IViewFor<T>`; Windows are `RaxWindow<T>` with every MVVM library. `ReactiveRaxViewLocator` adapts explicit ReactiveUI mappings and contracts.                                                                                                                                                                                                                                                                             |
-| `RoutingState`                                                   | Navigate with `RaxNavigator` regions and the `RunicArtifex.Navigation.ReactiveUI` adapter instead: Back commands, leave guards asked through an `Interaction`, results and owned pages ([Pages and navigation](../guides/pages-and-navigation.md#with-reactiveui)). An existing router can project its `RoutingState.CurrentViewModel` through a property of your own, without any guards. Runic does not generate URL history or an Avalonia routed host. |
-| `WhenActivated`                                                  | Every mounted Runic presentation holds an activation lease. A shared ViewModel remains active until its final presentation unmounts. Activation follows the View, not a navigation entry; per-visit work goes in the adapter's `entry.WhenNavigatedTo`.                                                                                                                                                                                                    |
-| `Bind`, `BindTo`, `BindCommand`, converters                      | These are still useful for .NET views. They do not bind DOM elements or frontend components; use the generated TypeScript client for that.                                                                                                                                                                                                                                                                                                                 |
-| Schedulers                                                       | `IRaxModelContext` owns short serialized model turns. `AddRaxReactiveModelContext()` installs a model-context main-thread scheduler, so commands need no scheduler argument, and supplies a context-backed `ISequencer` (an `IScheduler` in the System.Reactive flavor).                                                                                                                                                                                   |
+| ReactiveUI feature                                               | Generated bridge behavior                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ReactiveObject`, `[Reactive]`, OAPH / `ToProperty`              | Public model state is observed through `INotifyPropertyChanged`. The generated property is exported after ReactiveUI's source generator has run; observables themselves are not serialized.                                                                                                                                                                                                                                                                        |
+| `WhenAnyValue`, operators, validation                            | Use them normally in .NET. Export their resulting supported state. `INotifyDataErrorInfo` property errors and, since SDK `0.14.0`, a ReactiveUI.Validation `IValidatableViewModel` alone are published as `validation`.                                                                                                                                                                                                                                            |
+| `IReactiveCommand<TInput, TResult>`                              | Discovers interface, base, concrete, and combined command shapes independently of the command factory. Generated input/result codecs determine whether its values are bridgeable.                                                                                                                                                                                                                                                                                  |
+| Plain `ICommand`                                                 | Add `[RaxCommandInput(typeof(TInput))]` to generate a typed argument. It remains synchronous fire-and-snapshot work: no retained result, operation handle, or invented cancellation contract.                                                                                                                                                                                                                                                                      |
+| `CanExecute` and `IsExecuting`                                   | No-input commands publish `canX`; typed ReactiveUI commands also publish `isXExecuting`. Parameterized availability is checked from the decoded input at admission and execution time.                                                                                                                                                                                                                                                                             |
+| `Interaction<TInput, TOutput>` / `IInteraction<TInput, TOutput>` | A getter-only interaction property becomes a typed browser handler surface. Requests use a selected mounted endpoint and preserve normal ReactiveUI .NET-handler/unhandled fallback when no browser handler is eligible.                                                                                                                                                                                                                                           |
+| `IViewFor<T>`, locating views                                    | `ReactiveRaxView<T>` implements `IViewFor<T>`; Windows are `RaxWindow<T>` with every MVVM library. `ReactiveRaxViewLocator` adapts explicit ReactiveUI mappings and contracts.                                                                                                                                                                                                                                                                                     |
+| `RoutingState`                                                   | Navigate with `RaxNavigator` regions and the `RunicArtifex.Navigation.ReactiveUI` adapter instead: Back commands, leave guards asked through an `Interaction`, results and owned pages ([Pages and navigation](../guides/pages-and-navigation.md#with-reactiveui)). An existing router can project its `RoutingState.CurrentViewModel` through a property of your own, without any guards. Runic Artifex does not generate URL history or an Avalonia routed host. |
+| `WhenActivated`                                                  | Every mounted Runic Artifex presentation holds an activation lease. A shared ViewModel remains active until its final presentation unmounts. Activation follows the View, not a navigation entry; per-visit work goes in the adapter's `entry.WhenNavigatedTo`.                                                                                                                                                                                                    |
+| `Bind`, `BindTo`, `BindCommand`, converters                      | These are still useful for .NET views. They do not bind DOM elements or frontend components; use the generated TypeScript client for that.                                                                                                                                                                                                                                                                                                                         |
+| Schedulers                                                       | `IRaxModelContext` owns short serialized model turns. `AddRaxReactiveModelContext()` installs a model-context main-thread scheduler, so commands need no scheduler argument, and supplies a context-backed `ISequencer` (an `IScheduler` in the System.Reactive flavor).                                                                                                                                                                                           |
 
 Since SDK `0.12.0`, tabs that each keep their own stack replace a
 `RoutingState` per tab: a `NavigationSelection` chooses among a page's regions,
@@ -57,7 +57,7 @@ property, such as `this.ValidationRule(observable, message)`, publishes
 member too, and a nested DTO that derives from `ReactiveValidationObject` keeps
 `HasErrors` and `ValidationContext` out of its contract. An empty or blank
 message crosses as `Invalid value.`. The application references the
-ReactiveUI.Validation flavour it uses; Runic is tested against the stable
+ReactiveUI.Validation flavour it uses; Runic Artifex is tested against the stable
 `RunicArtifex.ReactiveUI.Validation` and `.Reactive` `9.0.0`. See
 [forms and validation](../guides/forms-and-validation.md).
 
@@ -159,7 +159,7 @@ The generated handle supplies its command member on status, wait, cancellation,
 and stream reads. Reusing a request ID cannot let a handle for one command read
 or cancel another command's operation, even where the command shapes match.
 
-Runic cancels the subscription for an individual command execution. Task work
+Runic Artifex cancels the subscription for an individual command execution. Task work
 must honor its cancellation token. Since SDK `0.7.0-preview.7`, while a
 generated Bridge presents the ViewModel, it observes each bridged command's
 `ThrownExceptions` and logs an unexpected exception
@@ -215,7 +215,7 @@ stop();
 `handle` accepts a synchronous or asynchronous output and returns a disposer.
 Replacing a handler, disposing it, or disposing the view aborts its
 `AbortSignal`. Requests are delivered by an authenticated pull route to one
-already-mounted handler; Runic never broadcasts interaction input in state.
+already-mounted handler; Runic Artifex never broadcasts interaction input in state.
 The selected endpoint unmounting, disconnecting, timing out, or cancellation
 ends that request. A user answer such as `false` is a normal output and differs
 from cancellation or handler failure.
@@ -243,7 +243,7 @@ The model context types are in `RunicArtifex.Navigation`; add
 `using RunicArtifex.Navigation;` when upgrading from a preview before preview.4.
 The navigation helpers are in `RunicArtifex.Navigation.ReactiveUI`, or
 `RunicArtifex.Navigation.ReactiveUI.Reactive` for the System.Reactive flavor. They can
-be installed independently for native MVVM, and a Runic Views app references
+be installed independently for native MVVM, and a Runic Artifex Views app references
 them next to `RunicArtifex.Application.Views.ReactiveUI`, which doesn't bring them.
 The scheduler helpers, `AddRaxReactiveModelContext()` and
 `ReactiveSchedulers`, are in `RunicArtifex.Application.Views.ReactiveUI`
@@ -304,11 +304,11 @@ RxAppBuilder.CreateReactiveUIBuilder().WithPlatformServices().WithRaxModelContex
 ```
 
 `WithRaxModelContext()` is new in SDK `0.7.0-preview.8`. In the same
-release, Runic Desktop, CS-WebUI and `RaxWindowTestHost.Create`
+release, Runic Artifex Desktop, CS-WebUI and `RaxWindowTestHost.Create`
 pass the application's `ILoggerFactory` to the scheduler when a window opens,
 so event 1043 reaches the application's logs. It is logged once per ViewModel
 type found on the call stack, named in its `Source` property. When a window
-opens while another scheduler is in effect, Runic logs `ReactiveSchedulerKept`
+opens while another scheduler is in effect, Runic Artifex logs `ReactiveSchedulerKept`
 (1090, Information) for one set before `AddRaxReactiveModelContext()`, or
 `ReactiveSchedulerReplaced` (1091, Warning) for one that replaced it, once per
 scheduler type. A UI dispatcher's scheduler, such as WPF's, is not logged.
@@ -366,7 +366,7 @@ turn; `ExecutionContext.SuppressFlow()` remains respected.
 
 [ReactiveUI.Avalonia 12.1.6](https://github.com/reactiveui/ReactiveUI.Avalonia/tree/v12.1.6/src/ReactiveUI.Avalonia)
 also targets ReactiveUI 26. It supplies Avalonia controls, property binding,
-visual-tree activation, routed hosts, and dispatcher integration. Runic's
+visual-tree activation, routed hosts, and dispatcher integration. Runic Artifex's
 equivalents are logical .NET presentations, acknowledged browser mounts,
 explicit content maps, generated frontend contracts, and a host-neutral model
 context. It intentionally does not add Avalonia as a dependency or copy its

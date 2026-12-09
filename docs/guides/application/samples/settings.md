@@ -6,13 +6,13 @@ preferences, such as dark mode.
 
 ## Two different things
 
-|                | App settings                        | `IDesktopSettings`                                                |
-| -------------- | ----------------------------------- | ----------------------------------------------------------------- |
-| Owner          | Your application                    | The operating system and the user's desktop                       |
-| Examples       | Recent files, window size, a theme  | Light or dark scheme, accent color, reduced motion                |
-| Read or write  | Both                                | Read only                                                         |
-| Where it lives | A file in the app's data folder     | Windows settings, macOS AppKit, xdg-desktop-portal                |
-| Runic API      | None needed: plain .NET file access | `RunicArtifex.Platform`, registered by `AddRaxPlatformServices()` |
+|                   | App settings                        | `IDesktopSettings`                                                |
+| ----------------- | ----------------------------------- | ----------------------------------------------------------------- |
+| Owner             | Your application                    | The operating system and the user's desktop                       |
+| Examples          | Recent files, window size, a theme  | Light or dark scheme, accent color, reduced motion                |
+| Read or write     | Both                                | Read only                                                         |
+| Where it lives    | A file in the app's data folder     | Windows settings, macOS AppKit, xdg-desktop-portal                |
+| Runic Artifex API | None needed: plain .NET file access | `RunicArtifex.Platform`, registered by `AddRaxPlatformServices()` |
 
 A setting such as "Theme: follow the system, light or dark" uses both: the app
 stores the user's choice, and when the choice is "follow the system", it reads
@@ -111,7 +111,7 @@ value that you handle, not an exception.
 
 Since SDK `0.12.0`, an application that offers its own light or dark setting
 passes it to the window as `DesktopWindowOptions.ColorScheme` (or
-`DesktopWindowHostOptions.ColorScheme`): Runic Desktop windows on macOS and
+`DesktopWindowHostOptions.ColorScheme`): Runic Artifex Desktop windows on macOS and
 Windows, and the WPF `RaxWebView`, then show that scheme, and the page's
 `prefers-color-scheme` follows. `NoPreference`, the default, follows the
 desktop; GTK windows ignore it. See
@@ -138,7 +138,7 @@ _services = new ServiceCollection()
     .BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true, ValidateOnBuild = true });
 ```
 
-With SDK `0.7.0-preview.6`, or outside a Runic Views app, create it from the
+With SDK `0.7.0-preview.6`, or outside a Runic Artifex Views app, create it from the
 platform provider yourself; you own it and dispose it at shutdown:
 
 | Platform | Factory                                                          |
@@ -242,7 +242,7 @@ desktop's contrast preference in three states (`NoPreference`, `More` and
 A page's CSS reads `prefers-contrast`, `forced-colors` and
 `prefers-reduced-motion`, but no engine gives script the desktop's text size,
 accent colour or contrast palette, and not every engine follows a change while
-the window is open. With the Views feature `appearance/1`, Runic Desktop pushes
+the window is open. With the Views feature `appearance/1`, Runic Artifex Desktop pushes
 the desktop's appearance to each window's pages and keeps it current. The
 page's appearance store combines the push with the engine's media queries:
 
@@ -279,7 +279,7 @@ in the Views npm README describes the store.
 
 Since SDK `0.16.0`, text that a ViewModel produces can follow the Window's
 language: give the member the type `RunicArtifex.Translations.TranslationReference`,
-and the page formats it with its Runic Translations runtime. Since SDK
+and the page formats it with its Runic Artifex Translations runtime. Since SDK
 `0.17.0`, the language is the application's. `IRaxApplicationLocale`, which
 `AddRaxWindowService()` registers, switches every Window at once, and the
 multi-window example saves the user's choice after a switch succeeded:
@@ -298,7 +298,7 @@ At the next start it passes the saved language to
 Window can still set a language of its own with `IRaxWindowLocale`; save its
 `OwnLocale`, which is `null` while the Window follows the application.
 [The application's language](../guides/languages.md) shows the whole setup,
-Runic's own text in English and German, and the tests.
+Runic Artifex's own text in English and German, and the tests.
 
 ## Next steps
 

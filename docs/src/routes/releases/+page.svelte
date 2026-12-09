@@ -57,12 +57,12 @@
     </DocSection>
     <DocSection title="Security advisories">
       <p>
-        Runic SDK 0.17.0 and CS-WebUI 2.5.0-beta.4.9 fix two local-process
-        issues of applications on the CS-WebUI host: another process on the same
-        computer that listened on the other loopback address of a window's port
-        could receive or serve the window's traffic. Runic Desktop and WPF
-        applications are not affected, and nothing is reachable from another
-        computer. Applications need no code changes.
+        Runic Artifex SDK 0.17.0 and CS-WebUI 2.5.0-beta.4.9 fix two
+        local-process issues of applications on the CS-WebUI host: another
+        process on the same computer that listened on the other loopback address
+        of a window's port could receive or serve the window's traffic. Runic
+        Artifex Desktop and WPF applications are not affected, and nothing is
+        reachable from another computer. Applications need no code changes.
       </p>
       <ul>
         <li>
@@ -87,7 +87,8 @@
         </li>
       </ul>
       <p>
-        Update every Runic package to 0.17.0 together. Applications that call
+        Update every Runic Artifex package to 0.17.0 together. Applications that
+        call
         <code>CsWebUi.Native</code>'s <code>Show</code>,
         <code>StartServer</code> or <code>GetUrl</code> themselves stay exposed
         until WebUI listens on both loopback addresses; use

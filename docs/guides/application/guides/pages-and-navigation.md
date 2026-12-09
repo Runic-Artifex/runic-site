@@ -598,7 +598,7 @@ sealed class GuardedWindow : RaxWindow<GuardedShellModel>
   question is cancelled and the guard's discard doesn't run. A .NET fallback
   handler answers only when no View is mounted, which includes a close during
   the page's first render, before its View has registered its handler.
-- Runic Desktop's embedded window asks. CS-WebUI and a browser window can't
+- Runic Artifex Desktop's embedded window asks. CS-WebUI and a browser window can't
   keep their window open: the Window opens unguarded and logs warning 1053
   `WindowCloseGuardUnavailable`, and a user close doesn't ask. Save drafts as
   the user edits where that matters. `RequestCloseAsync` still asks there.
@@ -624,7 +624,7 @@ reconnecting never changes the history.
 to keep (`true`) or rebuild (`false`) one entry's view while the entry is
 retained; the entry reports it as `NavigationEntry.RetainView`. It never
 changes the entry's lifetime. The WPF `NavigationHost` reads it in place of its
-`RetainViews`. Runic Views pages ignore it, because the frontend owns the DOM.
+`RetainViews`. Runic Artifex Views pages ignore it, because the frontend owns the DOM.
 
 ### Tabs that keep their own pages
 
@@ -720,7 +720,7 @@ Tabs.WhenSelectedIndexChanged()    // int, -1 without regions, on the commit tur
 `WhenIsBusyChanged()` complete the set. The command's output is the
 `NavigationOutcome`: a veto of the tab left is `Rejected` (`Guard`).
 
-In Runic Views, a get-only `NavigationSelection` property is state, not a
+In Runic Artifex Views, a get-only `NavigationSelection` property is state, not a
 content slot: the frontend receives its `SelectedIndex`, typed
 `number | null`, and each tab's region stays a content slot. A selection with a
 public setter is `RAXBRIDGE008`. The frontend selects through the command and
@@ -982,7 +982,7 @@ for the matching and restore rules.
 ## Back and the URL
 
 Since SDK `0.16.0`, a web View page can go back in its Window and keep its URL
-in step with the Window's navigation, on Runic Desktop and CS-WebUI alike.
+in step with the Window's navigation, on Runic Artifex Desktop and CS-WebUI alike.
 `installBackNavigation()` makes the mouse's Back button, Alt+Left, Cmd+[ on
 macOS and the Browser Back key run `RaxNavigator.BackAsync()`. That goes
 back in the innermost presented region that can, such as the selected tab or

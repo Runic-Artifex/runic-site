@@ -79,7 +79,7 @@ when the View unmounts. How the question travels:
   browser request, so cancelling the command aborts the handler.
 
 With no mounted browser handler, for example in a test or before the View
-mounts, Runic doesn't answer, and ReactiveUI uses its own handlers as usual.
+mounts, Runic Artifex doesn't answer, and ReactiveUI uses its own handlers as usual.
 Register a .NET handler with a safe default, so that a headless run declines
 instead of throwing an unhandled interaction exception:
 
@@ -360,7 +360,7 @@ calls the View's request handler; see
   holding the question, set by the command, and an answer command that the
   dialog calls. The SDK has no example of this.
 - Where the page cannot answer, such as before it loaded or for a close
-  confirmation that must follow the platform's button order, Runic Desktop and
+  confirmation that must follow the platform's button order, Runic Artifex Desktop and
   WPF windows show a native message box since SDK `0.11.0`:
   `IWindowPlatformServices.MessageBoxes` (`IDesktopMessageBoxes`). Keep
   ordinary prompts in the page; see the

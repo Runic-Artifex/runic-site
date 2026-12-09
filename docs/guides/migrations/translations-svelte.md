@@ -1,6 +1,6 @@
 # Migrating Svelte translation imports
 
-Runic Translations now owns its Svelte integrations independently of the SDK.
+Runic Artifex Translations now owns its Svelte integrations independently of the SDK.
 Use the published Translations `0.17.0` package family; its version does
 not need to match Application SDK `0.25.0`. Existing applications can
 keep their current SDK release while migrating localization. See the

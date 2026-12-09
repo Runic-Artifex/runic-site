@@ -1,6 +1,6 @@
-# Package a Runic application with Nix
+# Package a Runic Artifex application with Nix
 
-Since SDK `0.8.0-preview.1`, the Runic SDK's flake exports a builder for Runic
+Since SDK `0.8.0-preview.1`, the Runic Artifex SDK's flake exports a builder for Runic Artifex
 applications, a development shell, and NixOS and Home Manager modules that
 install them. This guide follows `0.12.0` and summarizes the SDK's
 [Nix packaging guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/nix/README.md),
@@ -92,7 +92,7 @@ packages.x86_64-linux.default = runic-artifex-sdk.lib.buildRunicArtifexApplicati
 
 The SDK guide's full example also installs a desktop entry and an icon.
 `overlays.default` adds `pkgs.buildRunicArtifexApplication` for package files that
-`callPackage` loads. Arguments of `buildDotnetModule` pass through; the Runic
+`callPackage` loads. Arguments of `buildDotnetModule` pass through; the Runic Artifex
 ones choose the host's run-time libraries (`host`: `desktop`, `desktop-gtk4`
 or `cswebui`), NativeAOT, desktop items and icons.
 
@@ -197,7 +197,7 @@ The frontend's packages are installed in a separate derivation from its
 `package.json` and lock file only: npm through `importNpmLock` (no hash needed)
 or `fetchNpmDeps`, pnpm through `fetchPnpmDeps`, and Bun through
 `bun install --frozen-lockfile` in a fixed-output derivation. The build passes
-them to the Runic MSBuild targets with
+them to the Runic Artifex MSBuild targets with
 `RaxApplicationFrontendNodeModulesDirectory`, so the frontend builds without
 installing.
 
@@ -234,7 +234,7 @@ frontend = {
 GTK, WebKitGTK and GLib are loaded with `dlopen`, so they are run-time
 dependencies, never bundled. The program in `bin` is a binary wrapper that sets
 their library paths, schemas and GIO modules. Run the application through it:
-the program behind it finds no WebKitGTK, and Runic Desktop then reports
+the program behind it finds no WebKitGTK, and Runic Artifex Desktop then reports
 `webkitgtk-runtime-missing` and opens a browser instead. The wrapper also sets
 `RAX_APPLICATION_EXECUTABLE`, so login startup writes the wrapper into the
 autostart entry.

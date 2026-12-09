@@ -1,6 +1,6 @@
 # Ship a Desktop application
 
-This guide takes a Runic Desktop application (`--host desktop`, with
+This guide takes a Runic Artifex Desktop application (`--host desktop`, with
 `--linux-gtk 3` or `4`) from `dotnet publish` to something you can hand to
 users on Windows, macOS and Linux. Since SDK `0.11.0`,
 `dotnet rax package <target>` publishes the application with NativeAOT and
@@ -9,7 +9,7 @@ packages it with the platform's own tools: an MSIX package on Windows, an
 on Linux. `dotnet rax package flathub` writes a manifest for a Flathub
 submission. `dotnet new rax-app --packaging` (or `--packaging` with
 `dnx RunicArtifex.Create`) copies the command's built-in manifests to `packaging/`,
-where you edit them. The guide says which steps Runic CI exercises, which ones
+where you edit them. The guide says which steps Runic Artifex CI exercises, which ones
 need signing credentials or accounts that CI does not have, and where the SDK
 does not help yet. The SDK's
 [packaging guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/packaging.md)
@@ -24,10 +24,10 @@ and an existing project keeps it unchanged. The command reads the manifests in
 with `RAXPKG1006`: replace the old manifests with those of a new
 `--packaging` project, or delete them to use the built-in ones.
 
-Each platform section ends with a **Checked with** note. "Runic CI" means the
+Each platform section ends with a **Checked with** note. "Runic Artifex CI" means the
 SDK's
 [CI workflow](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/.github/workflows/ci.yml):
-its `Native` jobs run test applications that use Runic Desktop, and its
+its `Native` jobs run test applications that use Runic Artifex Desktop, and its
 `Packaging` jobs run `dotnet rax package` for the
 [packaging probe](https://github.com/Runic-Artifex/sdk/tree/v0.25.0/tests/native/RunicArtifex.Packaging.Probe),
 a test application with the template's identity, on each platform, install the
@@ -37,7 +37,7 @@ gives it, and
 [`packaging-probe-check.mjs`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/ci/packaging-probe-check.mjs)
 checks that record. CI does not package the template application itself or
 retain the packages. "Not executed" means the step uses the platform vendor's
-documented tools and has not been run for Runic.
+documented tools and has not been run for Runic Artifex.
 
 ## Before you package
 
@@ -102,14 +102,14 @@ lower-cased assembly name by default), `PackageLicenseExpression` the rpm
 
 Since SDK `0.23.0` an application supplies one icon, `RaxPackageIcon` (by
 default the 512 px `icons/icon.png`, at least 256 px, 1024 px for the Mac App
-Store), and Runic derives the rest from it:
+Store), and Runic Artifex derives the rest from it:
 
 - **Windows executable.** When the project sets no `ApplicationIcon` or
   `Win32Resource`, the build writes
   `obj/<configuration>/<framework>/rax-icon/application.ico` (16 to 64 px as
   32-bit bitmaps, 256 px as PNG) and uses it as `ApplicationIcon`, the icon in
   Explorer and on the taskbar.
-- **Windows windows.** A Runic Desktop window without `IconFile` shows the
+- **Windows windows.** A Runic Artifex Desktop window without `IconFile` shows the
   application's icon, from the executable's icon resource or, under
   `dotnet app.dll`, from the application's assembly. An application with an
   `ApplicationIcon` keeps its own `.ico`, and its windows now show it instead
@@ -138,7 +138,7 @@ The template's `dotnet publish -c Release -r <rid>` produces a
 framework-dependent build: target machines then need the .NET runtime. Since
 SDK `0.15.0`, a project on the native server (`RunicArtifex.Desktop.NativeServer`,
 the template's default) needs nothing more; with `RunicArtifex.Desktop.Kestrel`, as
-every Runic Desktop application before `0.15.0`, they also need the ASP.NET
+every Runic Artifex Desktop application before `0.15.0`, they also need the ASP.NET
 Core runtime, because Kestrel serves the page from a loopback listener (see
 [the presentation server](host-selection.md#presentation-server)). For a
 distributable application, publish either self-contained or with NativeAOT:
@@ -154,8 +154,8 @@ requires, rebuild and republish them, including packages from
 `dotnet rax package`.
 
 Since SDK `0.15.0`, ReadyToRun works and is recommended for framework-dependent
-and self-contained publishes: it compiles the application's and Runic's code
-ahead of time, so less of the startup goes to the JIT. For the Runic Desktop
+and self-contained publishes: it compiles the application's and Runic Artifex's code
+ahead of time, so less of the startup goes to the JIT. For the Runic Artifex Desktop
 example on the native server, framework-dependent on linux-x64, the first page
 is served after about 115 instead of 170 ms, and the publish grows from 15 to
 25 MiB. It needs a runtime identifier and is not a default; set
@@ -183,7 +183,7 @@ one. Builds, `dotnet run`, the debugger, a publish without `-r`, trimmed and
 NativeAOT publishes, and so every `dotnet rax package` output, are unchanged,
 as are CS-WebUI applications, which carry no platform providers.
 
-Runic calls each provider only on its own operating system. Code of your own
+Runic Artifex calls each provider only on its own operating system. Code of your own
 that calls another operating system's `RunicArtifex.Platform` API from a method that
 also runs on this one, even behind `OperatingSystem.IsWindows()`, now throws
 `FileNotFoundException` in such a publish instead of reaching the check: .NET
@@ -196,7 +196,7 @@ to publish every operating system's assemblies as before.
 Without `-r`, `dotnet publish` writes a portable framework-dependent folder
 that carries every operating system's assemblies and the native libraries of
 every RID under `runtimes/`: 8.5 MB more than a `linux-x64` publish for the
-Runic Desktop template, and 1.6 MB more for CS-WebUI. Publish once per RID
+Runic Artifex Desktop template, and 1.6 MB more for CS-WebUI. Publish once per RID
 unless one folder must serve every OS.
 
 **Single-file.** Since SDK `0.22.0`,
@@ -208,7 +208,7 @@ the runtime identifier but kept `PublishSingleFile`.
 **What each mode costs.** The SDK's
 [size and cost of each publish mode](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/packaging.md#size-and-cost-of-each-publish-mode)
 measured the templates on 2026-11-18 on the 0.22 development line (.NET SDK
-10.0.403, Release, `linux-x64` unless noted): the Runic Desktop template with
+10.0.403, Release, `linux-x64` unless noted): the Runic Artifex Desktop template with
 its defaults (React, ReactiveUI, native server) and the CS-WebUI template. The
 sizes count every published file except PDBs, in MB of 1,000,000 bytes, and
 change with every release, with .NET and with your own code, so
@@ -233,7 +233,7 @@ template as well:
 | `--view-models toolkit`    |     8.6 | CommunityToolkit.Mvvm instead of the default ReactiveUI saves 2.1 MB on either host (CS-WebUI: 4.0 MB), almost all of it ReactiveUI's and Splat's assemblies.                                                        |
 
 NativeAOT gives one native executable per runtime identifier (RID); it is what
-`dotnet rax package` publishes and what Runic CI publishes on every platform.
+`dotnet rax package` publishes and what Runic Artifex CI publishes on every platform.
 It cannot cross operating systems, so publish and package on Windows for
 `win-*`, on macOS for `osx-*` and on Linux for `linux-*`; a CI matrix with one
 runner per OS is the usual setup. `dotnet rax package` refuses a target or
@@ -253,9 +253,9 @@ dotnet rax doctor --runtime win-x64 --aot --fail-on fail
 
 The `target-rid` check reads the
 [support matrix](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/support.json):
-for Runic Desktop every supported RID (`win-x64`, `win-arm64`, `osx-arm64`,
+for Runic Artifex Desktop every supported RID (`win-x64`, `win-arm64`, `osx-arm64`,
 `linux-x64`, `linux-arm64` and the musl RIDs) is CI-verified. Since SDK
-`0.12.0`, Runic supports macOS on Apple silicon only: `osx-x64` is
+`0.12.0`, Runic Artifex supports macOS on Apple silicon only: `osx-x64` is
 unsupported, so `--runtime osx-x64` fails `target-rid` (it was a warning),
 and `dotnet rax package` refuses it with `RAXPKG1004`. `target-presentation`
 names the WebView runtime each target needs. For size options such as
@@ -282,7 +282,7 @@ executable. Since SDK `0.11.0`, one property does that without code:
 ```
 
 The build then packs the frontend into the application assembly with
-[Runic Assets](../assets/README.md), the build and publish output have no
+[Runic Artifex Assets](../assets/README.md), the build and publish output have no
 `www`, and `RaxDesktopHost`, the WPF `RaxViewHost` and, since SDK
 `0.15.0`, `RaxCsWebUiHost` serve it, so a single-file or NativeAOT executable
 carries its frontend. Since SDK `0.15.0` the hosts read the archive's
@@ -328,7 +328,7 @@ dotnet rax package rpm        # rpm, on Linux with rpmbuild (also on Debian and 
 
 Without signing options, the MSIX, Flatpak, AppImage, deb and rpm are unsigned
 and the `.app` is signed ad hoc: enough to install and test the package on your
-own machine. Runic signs nothing for you; the platform sections below list what
+own machine. Runic Artifex signs nothing for you; the platform sections below list what
 each platform needs to ship it. A missing tool stops the command before it
 builds anything (`RAXPKG1002`, which names the package that provides it).
 `--project` (`-p`), `--configuration` (`-c`), `--runtime` (`-r`, the host's
@@ -361,7 +361,7 @@ WebView runtime, still go to standard error, which a terminal or a redirect
 the log starts empty at each start and keeps at most 256 KiB of diagnostics,
 without arguments or data.
 
-With NativeAOT on `win-x64` or `win-arm64`, Runic Desktop's build targets link
+With NativeAOT on `win-x64` or `win-arm64`, Runic Artifex Desktop's build targets link
 the WebView2 loader statically into the executable, so the publish folder
 contains no `WebView2Loader.dll`
 ([`RunicArtifex.Desktop.targets`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Desktop/buildTransitive/RunicArtifex.Desktop.targets)).
@@ -381,11 +381,11 @@ shows the whole pipeline, and how much of it a Linux runner can do alone.
 
 ### WebView2 runtime
 
-Runic Desktop uses the installed **evergreen** Microsoft Edge WebView2
+Runic Artifex Desktop uses the installed **evergreen** Microsoft Edge WebView2
 Runtime; Windows 11 includes it. When it is missing, `DesktopHost.Validate`
 and `dotnet rax doctor` report `webview2-runtime-missing`, and the
 template's `EmbeddedThenBrowser` policy opens an installed browser instead.
-Runic Desktop does not accept a fixed-version WebView2 runtime folder, so do
+Runic Artifex Desktop does not accept a fixed-version WebView2 runtime folder, so do
 not plan to bundle one. An installer for machines that may lack the runtime
 should run Microsoft's evergreen bootstrapper or standalone installer.
 
@@ -434,17 +434,17 @@ signing service; such a service signs the unsigned package with its own
 `signtool` options. The Microsoft Store signs packages itself. To try a package
 without a code-signing certificate, sign it with a self-signed certificate
 whose subject is the publisher and trust that certificate in
-`Cert:\LocalMachine\TrustedPeople` on the test machine only, as Runic CI does;
+`Cert:\LocalMachine\TrustedPeople` on the test machine only, as Runic Artifex CI does;
 the payload then reports `"signing": "test"`.
 
 ### Identity in a package, and without one
 
 In an MSIX package, Windows registers the AppUserModelID
-`<package family name>!App`. Since `0.8.0-preview.5`, Runic's notifications
+`<package family name>!App`. Since `0.8.0-preview.5`, Runic Artifex's notifications
 use it there and ignore the ID passed to `AddRaxPlatformServices(...)` or
 `CreateNotifications(...)`. Since SDK `0.11.0`, the manifest declares a
 `desktop:StartupTask` (`TaskId="LoginStartup"`, off until the application turns
-it on), and Runic's login startup drives it in the package; before, it reported
+it on), and Runic Artifex's login startup drives it in the package; before, it reported
 `Unavailable(BackendUnavailable)` there. A packaged application passes
 `DesktopPlatformServices.GetLaunch(args)` to `ApplicationInstance.ClaimAsync`,
 because its protocol and file activations do not arrive in `args`; see
@@ -484,7 +484,7 @@ signtool verify /pa /v MyApp.exe
 Use the `signtool` options your certificate provider documents instead of
 `/f` and `/p`.
 
-**Checked with**: Runic CI publishes `RunicArtifex.Desktop.WebViewSmoke` on
+**Checked with**: Runic Artifex CI publishes `RunicArtifex.Desktop.WebViewSmoke` on
 `windows-latest` with
 `dotnet publish -c Release -r win-x64 --self-contained true -p:PublishAot=true`,
 asserts that no `WebView2Loader.dll` was published, copies only the `.exe` into
@@ -508,14 +508,14 @@ menu shortcuts and the Microsoft Store were not executed.
 dotnet publish -c Release -r osx-arm64 -p:PublishAot=true -o publish/osx-arm64
 ```
 
-Since SDK `0.12.0`, Runic supports macOS 15 and later on Apple silicon
+Since SDK `0.12.0`, Runic Artifex supports macOS 15 and later on Apple silicon
 (`osx-arm64`) only; macOS 15 is the oldest version .NET 10 supports, and
-WKWebView is part of macOS. Intel Macs (`osx-x64`) are not a Runic target:
+WKWebView is part of macOS. Intel Macs (`osx-x64`) are not a Runic Artifex target:
 `dotnet rax package macos` refuses `--runtime osx-x64`, and the universal
 bundles that `--runtime osx-arm64,osx-x64` made with `lipo` in `0.11.0`, with
 `RAXPKG1004`. A plain `dotnet publish -r osx-x64` is not checked.
 
-Runic Desktop runs AppKit's own run loop (`[NSApp run]`) and makes the process
+Runic Artifex Desktop runs AppKit's own run loop (`[NSApp run]`) and makes the process
 a regular application, so an unbundled executable already gets a Dock icon and
 window. A bundle gives it an identity (bundle ID, name, version, icon), which
 signing, notarization, permissions, notifications and Launch Services rely on.
@@ -602,7 +602,7 @@ until the project sets a camera or microphone usage description: then it needs
 ship a bundle that cannot use the device. Add `{{ApplicationCategory}}` too
 when you set `RaxMacApplicationCategory`.
 
-Runic Desktop loads the page from `http://127.0.0.1:<port>`; the bundle
+Runic Artifex Desktop loads the page from `http://127.0.0.1:<port>`; the bundle
 declares no App Transport Security exceptions.
 
 Since SDK `0.17.0`, `RaxApplicationLocales` declares the languages the
@@ -613,7 +613,7 @@ language. The same property fills `{{Resources}}` in the MSIX manifest and
 `{{LocalizedEntries}}`, `{{LocalizedNames}}` and `{{LocalizedSummaries}}` in
 the Linux desktop entry and metainfo. An override in `packaging/` from before
 0.17 that lacks these fields fails with `RAXPKG1006` once the project sets the
-property; without it, nothing changes. With Runic Translations 0.15 or later,
+property; without it, nothing changes. With Runic Artifex Translations 0.15 or later,
 a project that does not set the property gets the languages of its
 `rax.json` (`baseLocale` first, then `locales`, without `pseudoLocales`);
 `RaxTranslationsFillApplicationLocales=false` turns that off. See
@@ -684,7 +684,7 @@ includes `com.apple.security.cs.allow-jit`. Prefer NativeAOT on macOS.
 
 Since SDK `0.12.0`, `--sandbox`, or `<RaxMacSandbox>true</RaxMacSandbox>`
 in the project, signs the bundle for the App Sandbox. Sandboxing stays opt-in.
-The command fills the entitlements Runic Desktop needs into `{{Entitlements}}`:
+The command fills the entitlements Runic Artifex Desktop needs into `{{Entitlements}}`:
 `com.apple.security.app-sandbox`, `network.server` and `network.client` for
 the loopback page server and the bridge's WebSocket,
 `files.user-selected.read-write` for files chosen in file dialogs, and
@@ -693,7 +693,7 @@ the loopback page server and the bridge's WebSocket,
 itself: one that lacks a required key, repeats a key or turns the sandbox off
 fails with `RAXPKG1006`. A window that sets
 `DesktopWebContentPolicy.AllowDownloads` also needs
-`com.apple.security.files.downloads.read-write` in the override; Runic does
+`com.apple.security.files.downloads.read-write` in the override; Runic Artifex does
 not add it. In the sandbox, privileged actions and volume management are not
 available, and a document cannot create sibling files such as lock files.
 
@@ -715,7 +715,7 @@ dotnet rax package macos --sandbox \
   --pkg --installer-sign "3rd Party Mac Developer Installer: Example Ltd (TEAMID)"
 ```
 
-Upload the `.pkg` with Apple's Transporter app; Runic uploads nothing. Outside
+Upload the `.pkg` with Apple's Transporter app; Runic Artifex uploads nothing. Outside
 the App Store, `--pkg` with a **Developer ID Installer** identity writes an
 installer package that `--notary-profile` notarizes and staples like the disk
 image. A `.pkg` without `--installer-sign` is unsigned and warns with
@@ -723,7 +723,7 @@ image. A `.pkg` without `--installer-sign` is unsigned and warns with
 [packaging guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/packaging.md#app-sandbox-and-the-mac-app-store)
 covers export compliance and the details.
 
-**Checked with**: Runic CI's `Packaging / macos` job runs
+**Checked with**: Runic Artifex CI's `Packaging / macos` job runs
 `dotnet rax package macos` for the probe on `macos-26` (`osx-arm64`),
 verifies the bundle with `codesign --verify --deep --strict`, checks that it
 and its nested code are signed `(adhoc,runtime)`, lints its `Info.plist` with
@@ -734,13 +734,13 @@ and `Contents/Resources/www` are in the bundle and `www` is not in
 record shows the bundle identifier and the content root
 `Contents/Resources/www`. The job also starts the probe with `dotnet run` and
 checks its development bundle's identifier, URL scheme, `Alternate` file type
-rank and ad-hoc signature, and packages a sandboxed Runic Desktop fixture
+rank and ad-hoc signature, and packages a sandboxed Runic Artifex Desktop fixture
 (`RaxMacSandbox`) with `--pkg`, ad-hoc signed and with an unsigned installer
 package: it checks the bundle's entitlements and application category, expands
 the `.pkg`, and runs the fixture in the sandbox to save and reopen a document
-outside its container. For changes that affect the native layer, Runic CI
+outside its container. For changes that affect the native layer, Runic Artifex CI
 also publishes `RunicArtifex.Platform.Runtime.Tests` (a NativeAOT application whose
-native window is a Runic Desktop WKWebView), signs it ad hoc with the sandbox
+native window is a Runic Artifex Desktop WKWebView), signs it ad hoc with the sandbox
 entitlements and retains it as the `platform-sandbox-osx-arm64-<run>` artifact
 for
 [manual permission tests](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/tests/native/platform-sandbox/README.md).
@@ -757,7 +757,7 @@ dotnet publish -c Release -r linux-x64 -p:PublishAot=true
 ```
 
 A NativeAOT executable links against the build machine's glibc, so publish on
-the oldest distribution you support. Runic Desktop does not link GTK or
+the oldest distribution you support. Runic Artifex Desktop does not link GTK or
 WebKitGTK at build time: it loads them by library name when the first window
 opens. Target machines need, from their distribution or a Flatpak runtime:
 
@@ -894,7 +894,7 @@ The project needs a NuGet lock file for the NativeAOT restore whose
 `RuntimeIdentifiers` list `linux-x64` and `linux-arm64`, and npm with its
 `package-lock.json` for the frontend. A missing commit or tag, lock file, hash
 or RID is `RAXPKG1007`. Generate the manifest again whenever a lock file
-changes, and submit it as Flathub's submission guide describes; Runic submits
+changes, and submit it as Flathub's submission guide describes; Runic Artifex submits
 nothing. The SDK's
 [packaging guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/packaging.md#flathub)
 lists the lock file settings and the review's expectations.
@@ -937,9 +937,9 @@ and its NixOS and Home Manager modules install it. Since SDK `0.12.0` it also
 installs the project's file types and URL schemes in the desktop entry, as the
 deb and rpm do. Since SDK `0.15.0` it builds the native server from source for
 an application on `RunicArtifex.Desktop.NativeServer`, which then runs on the .NET
-runtime without ASP.NET Core. See [Package a Runic application with Nix](nix-packaging.md).
+runtime without ASP.NET Core. See [Package a Runic Artifex application with Nix](nix-packaging.md).
 
-**Checked with**: Runic CI installs `libwebkit2gtk-4.1-0` and
+**Checked with**: Runic Artifex CI installs `libwebkit2gtk-4.1-0` and
 `libwebkitgtk-6.0-4` on `ubuntu-24.04`, publishes `RunicArtifex.Desktop.Gtk4.Smoke`
 with
 `dotnet publish -c Release -r linux-x64 --self-contained true -p:PublishAot=true`
@@ -955,7 +955,7 @@ with its URL. The `deb` job installs the package with its dependencies on
 Ubuntu and opens its URL through the registered handler, and the `rpm` job
 builds on Ubuntu and installs and opens the rpm in a Fedora container. The
 `flathub` job generates the manifest of a fixture, builds it offline with
-`--build`, installs the bundle and runs it. The probe opens no window. A Runic
+`--build`, installs the bundle and runs it. The probe opens no window. A Runic Artifex
 Desktop GTK 4 window with WebKit's nested sandbox in the same runtime is
 covered by the
 [Flatpak sandbox fixture](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/tests/native/RunicArtifex.Desktop.Gtk4.Smoke/flatpak/README.md),
@@ -1010,7 +1010,7 @@ The generated README's
 [Opened URLs and files](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/tools/RunicArtifex.Application.Templates/content/rax-app/README.md#opened-urls-and-files)
 section has the exact files each host serves. An application without a
 package, such as a ZIP, registers its schemes and file types itself with
-`IDesktopOpenRegistration`. Runic CI opens each package through a URL scheme
+`IDesktopOpenRegistration`. Runic Artifex CI opens each package through a URL scheme
 and the MSIX with two files at once; universal links, app URI handlers and
 D-Bus activation from a desktop are manual checks. Treat opened URLs and files
 as untrusted input.
@@ -1020,6 +1020,6 @@ as untrusted input.
 - Installer projects such as WiX or Inno Setup, and a Snap target (the
   packaging guide has a recipe).
 - Fixed-version WebView2 runtimes.
-- Intel Macs (`osx-x64`) and universal macOS bundles, which are not Runic
+- Intel Macs (`osx-x64`) and universal macOS bundles, which are not Runic Artifex
   targets since SDK `0.12.0`; an upload to App Store Connect.
 - Signed, notarized or retained packages from CI, and a Flathub submission.

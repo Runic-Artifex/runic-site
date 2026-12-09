@@ -2,29 +2,29 @@
 
 The [creator](https://docs.runic-artifex.eu/create/) and `dotnet new rax-app`
 ask two questions that shape a project: which host opens the Window, and which
-library the ViewModels use. The defaults are Runic Desktop and ReactiveUI. Keep
+library the ViewModels use. The defaults are Runic Artifex Desktop and ReactiveUI. Keep
 them unless one of the reasons below applies. Either way the Window
 declaration, the Views, the generated clients and the frontend are the same, and
 switching later changes a few lines.
 
-| Choice                   | Template option            | Choose it when                                                             |
-| ------------------------ | -------------------------- | -------------------------------------------------------------------------- |
-| Runic Desktop (default)  | `--host desktop`           | You are building a desktop app. It is the first-class host.                |
-| Runic Desktop with GTK 4 | `--linux-gtk 4`            | Your Linux users run GTK 4 and WebKitGTK 6.                                |
-| CS-WebUI                 | `--host cswebui`           | A browser window is enough and you want the smallest runtime.              |
-| ReactiveUI (default)     | `--view-models reactiveui` | You are starting fresh, or already use ReactiveUI. It is the primary path. |
-| CommunityToolkit.Mvvm    | `--view-models toolkit`    | Your team or existing ViewModels use CommunityToolkit.Mvvm.                |
+| Choice                           | Template option            | Choose it when                                                             |
+| -------------------------------- | -------------------------- | -------------------------------------------------------------------------- |
+| Runic Artifex Desktop (default)  | `--host desktop`           | You are building a desktop app. It is the first-class host.                |
+| Runic Artifex Desktop with GTK 4 | `--linux-gtk 4`            | Your Linux users run GTK 4 and WebKitGTK 6.                                |
+| CS-WebUI                         | `--host cswebui`           | A browser window is enough and you want the smallest runtime.              |
+| ReactiveUI (default)             | `--view-models reactiveui` | You are starting fresh, or already use ReactiveUI. It is the primary path. |
+| CommunityToolkit.Mvvm            | `--view-models toolkit`    | Your team or existing ViewModels use CommunityToolkit.Mvvm.                |
 
 Unfamiliar words, such as Window, View, Host or model context, are defined in
 the [glossary](glossary.md).
 
 ## Window host
 
-### Runic Desktop (default)
+### Runic Artifex Desktop (default)
 
-Runic Desktop opens each Window as a native window with the platform's embedded
+Runic Artifex Desktop opens each Window as a native window with the platform's embedded
 WebView: WebView2 on Windows, WKWebView on macOS and WebKitGTK on Linux. It is
-Runic's first-class host; Desktop features and fixes come first.
+Runic Artifex's first-class host; Desktop features and fixes come first.
 
 ViewModels get native file dialogs, the clipboard and the file launcher by
 taking `IFileDialogs`, `ITextClipboard` or `IWindowPlatformServices` in their
@@ -62,12 +62,12 @@ platform WebView when no browser is found. Chrome, Edge and other
 Chromium-based browsers work best; Firefox works without app mode.
 
 CS-WebUI is a supported second host on a best-effort basis. Where something
-cannot work well with it, Runic limits or diagnoses the capability instead of
-holding back Runic Desktop. A browser window has no native owner, so the
+cannot work well with it, Runic Artifex limits or diagnoses the capability instead of
+holding back Runic Artifex Desktop. A browser window has no native owner, so the
 platform services resolve but report `OwnerUnavailable`. In exchange its
 runtime is smaller: in one
 [Linux measurement](../desktop/size-and-tuning.md) the same NativeAOT
-application was 5.16 MiB with CS-WebUI and 10.42 MiB with Runic Desktop,
+application was 5.16 MiB with CS-WebUI and 10.42 MiB with Runic Artifex Desktop,
 excluding the browser.
 
 `RunicArtifex.Application.Views.CsWebUi` is a prerelease, `0.17.0-preview.1`, and
@@ -75,7 +75,7 @@ needs CsWebUi 2.5.0-beta.4.9 or later. Since SDK `0.11.0` it can declare a menu
 bar that the page renders (`RaxCsWebUiHostOptions.MenuBar`), and its Bridge
 works under a policy without `'unsafe-eval'`. Since SDK `0.15.0` it serves
 an embedded frontend (`RaxApplicationFrontendDelivery=Embedded`) from the
-assembly, as Runic Desktop does. Since SDK `0.16.0` a CS-WebUI window
+assembly, as Runic Artifex Desktop does. Since SDK `0.16.0` a CS-WebUI window
 shared with WebUI's `MultiClient` reports its pages through
 `IRaxConnections`, files reach .NET as [uploads](samples/files.md#blobs-and-uploads),
 which each window serves from a loopback endpoint of its own, and `0.16`
@@ -83,12 +83,12 @@ pages and hosts carry a session in each request, so a page never acts for
 one that just left. Update any copy of the Views client that you keep
 outside `www/`: an older script receives no state, and one before `0.16` is
 only partly protected. Since SDK `0.23.0` the CS-WebUI host catches up with
-Runic Desktop in a `UseWebView` window on Windows and Linux: a guarded Window
+Runic Artifex Desktop in a `UseWebView` window on Windows and Linux: a guarded Window
 keeps the window open while its guard decides, the close drain works, and the
 window reports and restores its placement
 ([closing a window](../desktop/window-close-lifecycle.md#cs-webui-preview)).
 
-|                                        | Runic Desktop                                                          | CS-WebUI                                                    |
+|                                        | Runic Artifex Desktop                                                  | CS-WebUI                                                    |
 | -------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------- |
 | Window                                 | Native window with the embedded WebView; installed browser as fallback | Installed browser in app mode; platform WebView as fallback |
 | File dialogs, clipboard, file launcher | Native, through `AddRaxPlatformServices()`                             | Report `OwnerUnavailable`                                   |
@@ -113,7 +113,7 @@ static async Task<int> RunAsync(IRaxWindowHost host)
 }
 ```
 
-Only the entry point names the host. Runic Desktop runs the body on the event
+Only the entry point names the host. Runic Artifex Desktop runs the body on the event
 loop the platform needs:
 
 ```csharp docs-test=template:Program.cs
@@ -143,7 +143,7 @@ and needs no change. Generate a project with the other `--host` in the
 
 ### ReactiveUI (default)
 
-ReactiveUI is Runic's primary MVVM path and the template default. Runic targets
+ReactiveUI is Runic Artifex's primary MVVM path and the template default. Runic Artifex targets
 ReactiveUI 26 with its `ReactiveUI.Primitives` flavour, chosen for NativeAOT,
 through `RunicArtifex.Application.Views.ReactiveUI`. Commands are ordinary
 `ReactiveCommand`s; the template's Counter page is one read-only property, two
@@ -192,7 +192,7 @@ guards asked through an `Interaction`; see
 ### CommunityToolkit.Mvvm
 
 CommunityToolkit.Mvvm is supported with its own idiomatic path: source-generated
-partial properties and relay commands, with no Runic adapter package. The same
+partial properties and relay commands, with no Runic Artifex adapter package. The same
 Counter page reads:
 
 ```csharp docs-test=template:WorkspaceViewModel.cs view-models=toolkit
@@ -244,9 +244,9 @@ The template references what each choice needs. For the defaults:
 `RunicArtifex.Application.Views.CsWebUi` instead, and `--view-models toolkit`
 references `CommunityToolkit.Mvvm` instead of the ReactiveUI adapter. Each host
 package brings `RunicArtifex.Application.Views` and its build targets. The frontend
-installs `@runic-artifex/views` and the binding for its framework. To add Runic
+installs `@runic-artifex/views` and the binding for its framework. To add Runic Artifex
 to a project you already have, follow
-[add Runic to an existing app](existing-app.md).
+[add Runic Artifex to an existing app](existing-app.md).
 
 ## Next steps
 

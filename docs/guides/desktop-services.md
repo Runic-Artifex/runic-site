@@ -10,8 +10,8 @@ application-host registration layer.
 Factories such as `WindowsPlatformProvider.CreateNotifications(...)` and
 `new PortalApplication(applicationId).CreateSettings()` return
 application-scoped services that the caller owns and disposes. Native file
-dialogs, file launchers, and the clipboard belong to a window, and Runic's hosts
-create them. For an embedded Runic Desktop window, each opened Window's `Host`
+dialogs, file launchers, and the clipboard belong to a window, and Runic Artifex's hosts
+create them. For an embedded Runic Artifex Desktop window, each opened Window's `Host`
 is a `DesktopBridgeWindow<TViewModel>` that exposes `NativeOwner`, and
 `new DesktopNativeOwner(desktopWindow)` creates one for a `DesktopWindow` opened
 without Views. Pass it to `DesktopPlatformServices.ForWindow(owner)` in
@@ -25,7 +25,7 @@ native handle. Do not retain native handles beyond the callback or send native
 handles and leases to the browser. Before SDK `0.9.0`, the providers had
 owner-scoped factories such as `LinuxPlatformProvider.CreateFileDialogs(owner)`.
 
-In a Runic Application Views app, `services.AddRaxPlatformServices()` does
+In a Runic Artifex Application Views app, `services.AddRaxPlatformServices()` does
 this for you, as the template does. It registers `IFileDialogs`,
 `ITextClipboard`, `IDesktopFileLauncher` and `IWindowPlatformServices` per
 Window; a ViewModel takes them in its constructor, and they bind to the
@@ -228,7 +228,7 @@ directories (`IDirectoryLeaseList`). File dialog filters take
 filter the user chose as `SelectedFilter`, and `ShowFilterChoice` adds the
 filter pop-up to a macOS panel.
 
-Runic's hosts use the provider matching the presentation backend; see the
+Runic Artifex's hosts use the provider matching the presentation backend; see the
 [Platform contract](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Platform/README.md).
 
 ## Documents
@@ -269,8 +269,8 @@ and
 Since SDK `0.16.0`, `IDesktopRecentDocuments` (RunicArtifex.Platform) lists a
 document where the desktop offers it for reopening: `AddAsync(path)` after
 open and Save As, and `ClearAsync()` for a Clear Recent command, each with its
-outcome as a `PlatformResult`. Runic Windows get it from
-`AddRaxPlatformServices()`; CS-WebUI and serve-only Runic Desktop report
+outcome as a `PlatformResult`. Runic Artifex Windows get it from
+`AddRaxPlatformServices()`; CS-WebUI and serve-only Runic Artifex Desktop report
 `Unavailable`.
 
 - macOS: Open Recent and the Dock.
@@ -295,7 +295,7 @@ macOS. The
 [status icon example](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/examples/status-icon/README.md)
 starts without a window, shows the icon with a menu, and brings its Window
 forward when the application is launched again. Since SDK `0.10.0`, status
-icon menus and the Runic Desktop menu bar share one menu model in
+icon menus and the Runic Artifex Desktop menu bar share one menu model in
 `RunicArtifex.Platform`: `DesktopMenuEntry` is the open base (keep a default arm when
 you switch over it), `DesktopMenuItem(Title, CommandId)` the command item,
 `DesktopMenu` a submenu and `DesktopMenuSeparator` a separator; an activation
@@ -323,7 +323,7 @@ each platform:
 [Windows](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Platform.Windows/README.md#status-icon-and-window-presentation)
 and
 [macOS](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Platform.MacOS/README.md#status-icon).
-On macOS, Runic Desktop also adds the standard application, Edit, View and
+On macOS, Runic Artifex Desktop also adds the standard application, Edit, View and
 Window menus unless the application supplies its own; see
 [keyboard and zoom in embedded windows](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Desktop/README.md#keyboard-and-zoom-in-embedded-windows).
 Since SDK `0.11.0`, `DesktopHostOptions.StandardMenuTitles`
@@ -356,13 +356,13 @@ but outlives a lost SSH session, which cancels `Disconnected` instead.
 
 ## Quitting, reopening and the Dock menu on macOS
 
-Since SDK `0.12.0`, Runic Desktop owns the AppKit application on macOS:
-`DesktopEventLoop.Run` creates `NSApp` with Runic's application delegate and
-runs `[NSApp run]` instead of polling, so Runic's main-thread work also runs
+Since SDK `0.12.0`, Runic Artifex Desktop owns the AppKit application on macOS:
+`DesktopEventLoop.Run` creates `NSApp` with Runic Artifex's application delegate and
+runs `[NSApp run]` instead of polling, so Runic Artifex's main-thread work also runs
 while a menu tracks or a modal panel is open. Every quit takes one path, also
 with no window open: Command and Q (`DesktopQuitSource.Menu`), Quit in the Dock
 or a script's quit event (`Dock`), and logging out, restarting or shutting down
-(`System`). Runic asks `DesktopHostOptions.ConfirmQuitAsync` first, then each
+(`System`). Runic Artifex asks `DesktopHostOptions.ConfirmQuitAsync` first, then each
 window's close guard in turn; when all agree, `host.ShutdownRequested` is
 cancelled and the remaining windows close. A refusal keeps the application
 running and cancels a logout. Before, the Dock, scripts and logout ended the
@@ -380,9 +380,9 @@ process from AppKit and skipped the close guards.
   commands run through `host.MenuCommands`.
 - An application that set `NSApp.delegate` itself passes its delegate as
   `MacOSDesktopOptions.ForwardingApplicationDelegate` instead, which receives
-  every message Runic's delegate doesn't handle.
+  every message Runic Artifex's delegate doesn't handle.
 - `MacOSPlatformProvider.CreateOpenRequests` works on any thread and after the
-  first window or status icon; Runic keeps up to 64 earlier open events.
+  first window or status icon; Runic Artifex keeps up to 64 earlier open events.
 - `DesktopEventLoop.InvokeOnMainThreadAsync` runs AppKit calls on the main
   thread while `DesktopEventLoop.Run` runs, for an application without a
   window, such as one behind a status icon. It throws
@@ -417,7 +417,7 @@ The host matches the items' shortcuts with all three. `MenuBarPlacement`
 where the bar is, and `TryExecuteMenuItemAsync(item)` runs an item through the
 same command path as the bar. On macOS the shared application menu bar keeps
 the declared menus with `Page` and `None` too (`menu-bar-page-native`). In a
-Runic Application Views app, the Window's root ViewModel runs the items through
+Runic Artifex Application Views app, the Window's root ViewModel runs the items through
 `IRaxMenuCommandSource`; see
 [menu bar commands](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/README.md#menu-bar-commands).
 
@@ -444,7 +444,7 @@ GTK 4 and WPF. The page asks through an ordinary command from its
 For `Page`, and for CS-WebUI windows (`RaxCsWebUiHostOptions.MenuBar`),
 `createMenuBarController()` from `@runic-artifex/views` follows the window's
 declared bar as headless state for the application's own menubar component;
-`useMenuBar` (React, Vue, Svelte) and `injectMenuBar` (Angular) wrap it. Runic
+`useMenuBar` (React, Vue, Svelte) and `injectMenuBar` (Angular) wrap it. Runic Artifex
 ships no menubar component; see
 [in-page menu bar](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/views/README.md#in-page-menu-bar).
 
@@ -600,8 +600,8 @@ await foreach (var result in power.WatchAsync(cancellationToken))
   what must not be lost as it changes.
 - A Flatpak needs `--system-talk-name` for `org.freedesktop.login1`,
   `org.freedesktop.UPower` and `org.freedesktop.UPower.PowerProfiles`.
-- Runic Windows get it from `AddRaxPlatformServices()`
-  (`DesktopPlatformServices.CreatePowerEvents()`); CS-WebUI and serve-only Runic
+- Runic Artifex Windows get it from `AddRaxPlatformServices()`
+  (`DesktopPlatformServices.CreatePowerEvents()`); CS-WebUI and serve-only Runic Artifex
   Desktop report `Unavailable`.
 
 See
@@ -673,7 +673,7 @@ if (dictionaries.Find("de-CH") is { } dictionary)
   names (a message's placeholders and markup, mentions, comments),
   addresses, numbers, abbreviations and single letters; `Suggest` offers
   corrections. The application's known words and the user's
-  (`SpellingUserWords`, a word list all Runic applications share, readable by
+  (`SpellingUserWords`, a word list all Runic Artifex applications share, readable by
   the user alone) count as spelled right.
 - English (`en_US`, `en_GB`) ships in the package and is copied into the
   application as `dictionaries/` (`RaxSpellingBundledDictionaries=false`
@@ -683,7 +683,7 @@ if (dictionaries.Find("de-CH") is { } dictionary)
   `SpellingDictionaries.GetAvailability(tag)` says whether a language is
   bundled, downloaded, on the system, downloadable (with its size) or
   unavailable, and `DownloadAsync` installs a dictionary of the pinned catalog
-  after checking every file's SHA-256, into a directory all Runic applications
+  after checking every file's SHA-256, into a directory all Runic Artifex applications
   of the user share. A downloaded dictionary whose files no longer match is
   offered for download again.
 
@@ -717,14 +717,14 @@ System.Reactive. Code outside the scope, such as a status icon's handler, uses
 - `Features` says what the host can do. A request the host cannot do returns
   `Unavailable` instead of throwing. A host that cannot report activity counts
   as active and visible; `Features.Activity` tells real from assumed.
-- Runic Desktop supports it with WebView2, WKWebView and WebKitGTK (GTK 3 and
+- Runic Artifex Desktop supports it with WebView2, WKWebView and WebKitGTK (GTK 3 and
   GTK 4); WPF through `WpfPlatformServices.ForWindowPresentation(window)`, one
   per window; CS-WebUI only `PresentAsync`, and `MinimizeAsync` with
   `UseWebView`.
 - A throwing handler is logged as event 1130 `WindowPresentationHandlerFailed`.
 
 Without Views, `DesktopWindow.Activity` and `ActivityChanged` report the same
-for a Runic Desktop window when its `Capabilities` include
+for a Runic Artifex Desktop window when its `Capabilities` include
 `DesktopWindowCapabilities.Activity`; a throwing handler is logged as event
 3040 `WindowActivityHandlerFailed`. A custom window host adds them with
 `IDesktopActivityWindowHost`. Since SDK `0.16.0`, `DesktopWindow.FocusAsync`
@@ -743,11 +743,11 @@ with `DesktopWindowCapabilities.PerWindowColorScheme` has its own. See
 for a settings page that switches it.
 
 `DesktopWindowOptions.Owner` and `Modality = DesktopWindowModality.Window`
-open a Runic Desktop window that belongs to another and blocks it until it
+open a Runic Artifex Desktop window that belongs to another and blocks it until it
 closes, also over a WPF window
 (`WpfPlatformServices.ForDesktopWindowOwner(window)`). A custom window host
 receives the owner's handle when it reports
-`DesktopWindowCapabilities.Ownership`. For Runic Windows, see
+`DesktopWindowCapabilities.Ownership`. For Runic Artifex Windows, see
 [Owned and window-modal Windows](application/samples/cross-window.md#owned-and-window-modal-windows).
 
 See
@@ -838,7 +838,7 @@ installs the Polkit policy with the application.
 ## Windows administration
 
 `RunicArtifex.Platform.Administration.Windows` administers Windows machines without a
-window, a Runic host or dependency injection: construct a capability client,
+window, a Runic Artifex host or dependency injection: construct a capability client,
 such as `WindowsServiceClient`, `WindowsProcessClient` or
 `WindowsFirewallClient`, and call it. It needs Windows x64. Since SDK
 `0.15.0` it adds:
@@ -905,7 +905,7 @@ and WKWebView also speak live regions, so send each message one way. See
 
 Since SDK `0.11.0`, `IWindowPlatformServices.AnnounceAsync(message,
 PlatformAnnouncementPriority)` (`Polite` or `Assertive`) is part of the window
-services, on Runic Desktop and WPF windows; WPF now returns `Success` instead
+services, on Runic Artifex Desktop and WPF windows; WPF now returns `Success` instead
 of `Unavailable`. On Windows, while the page has the keyboard focus, the
 announcement goes through a hidden live region in the page, so NVDA says it.
 Since SDK `0.23.0` it does so also right after a screen reader or another UI

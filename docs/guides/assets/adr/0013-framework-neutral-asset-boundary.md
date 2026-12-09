@@ -4,7 +4,7 @@
 - Date: 2026-07-28
 
 > **Update (SDK 0.10.0):** the "local Linux development" restriction on
-> `DevelopmentDirectoryAssetSource` below is superseded. Since Runic SDK
+> `DevelopmentDirectoryAssetSource` below is superseded. Since Runic Artifex SDK
 > 0.10.0 the source is stable and works on Linux, Windows and macOS. Linux and
 > macOS pin the root with a no-follow directory handle; Windows checks every
 > path component for a reparse point but does not pin the root. See the
@@ -57,14 +57,14 @@ Host-specific adapters depend on `RunicArtifex.Assets`; the core package never d
 on CS-WebUI, ASP.NET Core, Runic Toolkit, or another UI framework.
 
 The CS-WebUI adapter uses CS-WebUI's public, policy-free custom file-handler API.
-It constructs complete HTTP responses directly from the current Runic Assets
+It constructs complete HTTP responses directly from the current Runic Artifex Assets
 manifest and source; it does not project assets through CS-WebUI's virtual file
 system or ask CS-WebUI to infer media and cache policy. This preserves live
 development refresh and keeps native callback and buffer-lifetime mechanics
 inside CS-WebUI.
 
-Runic Assets also owns the incremental `dist` packer and embedded archive build
-target. The target emits the canonical metadata-bearing Runic Assets archive;
+Runic Artifex Assets also owns the incremental `dist` packer and embedded archive build
+target. The target emits the canonical metadata-bearing Runic Artifex Assets archive;
 CS-WebUI does not ship an overlapping Vite packer, virtual filesystem, or asset
 policy layer.
 
@@ -87,5 +87,5 @@ policy layer.
 ## External coordination
 
 CS-WebUI now lives in the Runic Artifex organization. Its integration is owned
-here so CS-WebUI remains independently useful while Runic Assets controls how
+here so CS-WebUI remains independently useful while Runic Artifex Assets controls how
 its transport-neutral contract maps to WebUI delivery.

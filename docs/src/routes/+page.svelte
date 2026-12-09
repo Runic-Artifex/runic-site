@@ -10,7 +10,7 @@
   const description =
     'Open-source .NET tools for desktop and browser UI, application hosting, assets, localization, and command-line applications.';
   const title =
-    'Runic SDK for .NET and TypeScript applications · Runic Artifex';
+    'Runic Artifex SDK for .NET and TypeScript applications · Runic Artifex';
   const createCommand = creatorCommands(
     currentRelease.version,
     'MyApp',
@@ -86,10 +86,11 @@
 
 <div class="shell">
   <div class="home-head">
-    <h1>Runic documentation</h1>
+    <h1>Runic Artifex documentation</h1>
     <p class="lede">
-      Guides and reference for building .NET applications with Runic: native
-      windows with a web frontend, assets, translations and command-line tools.
+      Guides and reference for building .NET applications with Runic Artifex:
+      native windows with a web frontend, assets, translations and command-line
+      tools.
     </p>
     <SearchForm
       id="home-search"
@@ -97,8 +98,9 @@
       placeholder="Search guides, products and API"
     />
     <p class="home-release">
-      Runic SDK <strong>{currentRelease.version}</strong> is published on NuGet
-      and npm. <a href={resolve('/releases')}>Read the release notes</a>
+      Runic Artifex SDK <strong>{currentRelease.version}</strong> is published
+      on NuGet and npm.
+      <a href={resolve('/releases')}>Read the release notes</a>
     </p>
   </div>
 
@@ -161,7 +163,7 @@
       </ul>
       <p class="home-more">
         <a href={resolve('/products')}>Compare all products</a>, including the
-        retired Runic Flow and the source-only Translations Editor.
+        retired Runic Artifex Flow and the source-only Translations Editor.
       </p>
     </div>
   </section>

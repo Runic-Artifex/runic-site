@@ -1,6 +1,6 @@
 # Troubleshooting and diagnostic IDs
 
-Runic tools and build steps report problems with a diagnostic ID, such as
+Runic Artifex tools and build steps report problems with a diagnostic ID, such as
 `RAXBRIDGE016` or `RAXTR0011`. The message says what is wrong, and most of them
 link to the entry for the ID at the release tag of the package that reported
 it. This page tells you which product owns an ID and where to start when
@@ -13,7 +13,7 @@ something fails without one.
 | `RAXBRIDGE`                              | The bridge code generator and the Views build targets, during `dotnet build`; since SDK `0.20.0` also the Views analyzers, while you type | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#bridge-code-generator)                 |
 | `RAXTOOL`, `RAXDEV`, `RAXSIZE`, `RAXPKG` | `dotnet rax` commands, such as `dev`, `doctor`, `size` and `package`                                                                      | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#dotnet-rax)                            |
 | `RAS`                                    | The asset packer and the RunicArtifex.Assets build targets                                                                                | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#asset-packer)                          |
-| `RAXDESK`                                | The Runic Desktop build targets                                                                                                           | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#runic-artifex-desktop-build)           |
+| `RAXDESK`                                | The Runic Artifex Desktop build targets                                                                                                   | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#runic-artifex-desktop-build)           |
 | `RAXCREATE`                              | `dnx RunicArtifex.Create`                                                                                                                 | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#runicartifexcreate)                    |
 | `RAXPA`, `RAXEL`                         | The privileged-action build targets of RunicArtifex.Platform and its platform packages                                                    | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#privileged-actions)                    |
 | `RAXPLAT`                                | The RunicArtifex.Platform analyzers, such as the swapped menu item strings of `RAXPLAT001`, while you type and in a build                 | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#runicartifexplatform-analyzers)        |
@@ -21,7 +21,7 @@ something fails without one.
 | `RAXDBUS`                                | The D-Bus source generator                                                                                                                | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#d-bus-source-generator)                |
 | `RAXVITE`                                | `@runic-artifex/vite-plugin-rax`                                                                                                          | [SDK diagnostics](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md#vite-plugin)                           |
 | `RUNICDESK1xx`, `RAXASSETS`              | Retired experimental-API IDs, such as the native server's `RAXDESK102` until SDK `0.15.0`; remove their suppressions                      | [Experimental APIs](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/experimental.md)                                    |
-| `RAXCLI`                                 | Runic Command Line and any tool built on it, including `dotnet rax`                                                                       | [Command Line diagnostics](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/docs/guides/command-line/diagnostics.md) |
+| `RAXCLI`                                 | Runic Artifex Command Line and any tool built on it, including `dotnet rax`                                                               | [Command Line diagnostics](https://github.com/Runic-Artifex/command-line/blob/v0.16.0/docs/guides/command-line/diagnostics.md) |
 | `RAXTR`                                  | The Translations compiler, in the build, the tool and the editors, and `rax-translations support`                                         | [Translations diagnostics](https://github.com/Runic-Artifex/translations/blob/v0.17.0/docs/guides/translations/diagnostics.md) |
 
 The links above are for SDK `0.25.0`, Command Line `0.16.0`
@@ -33,7 +33,7 @@ diagnostics list them.
 
 - **An app or its build fails.** Run `dotnet rax doctor` in the project
   folder. It checks the .NET SDK, the JavaScript runtime and package manager,
-  the lock file and that every Runic package belongs to one release. Add
+  the lock file and that every Runic Artifex package belongs to one release. Add
   `--runtime <rid>` on the machine that publishes to check a publish target too;
   see [shipping](desktop/shipping.md). Since SDK `0.11.0` it also warns, without
   failing, when the frontend's `@runic-artifex/views` is from another release
@@ -41,7 +41,7 @@ diagnostics list them.
   frontend packages) and when `ApplicationId` is not a reverse-DNS name that
   every package format accepts (`application-id`).
 - **A command-line tool reports `RAXCLI5000`.** The command failed
-  unexpectedly, and the exception is hidden. For a tool built on Runic Command
+  unexpectedly, and the exception is hidden. For a tool built on Runic Artifex Command
   Line, set `RAX_COMMANDLINE_DEBUG=1` and run it again to see the exception
   on stderr. `dotnet rax` always prints it.
 - **A translated description shows English.** Its `DescriptionKey` did not
@@ -64,7 +64,7 @@ diagnostics list them.
   D-Bus code does not carry out). Fix the cause, or accept the warning for the
   project. TypeScript projects need TypeScript 5.2 or later for the
   regenerated `.d.ts` files.
-- **Packaging for macOS fails after updating to SDK `0.12.0`.** Runic supports
+- **Packaging for macOS fails after updating to SDK `0.12.0`.** Runic Artifex supports
   macOS on Apple silicon only: `dotnet rax package` refuses `osx-x64` and a
   universal bundle (`--runtime osx-arm64,osx-x64`) with `RAXPKG1004`, and
   `dotnet rax doctor --runtime osx-x64` fails `target-rid`; publish for
@@ -89,7 +89,7 @@ diagnostics list them.
 - **A page's calls fail with a `protocol` diagnostic after updating to SDK
   `0.13.0`.** Views protocol 4 is a strict version: a cached `0.12` page and a
   `0.13` host, or a `0.13` page and a `0.12` host, do not connect, and .NET logs
-  `BridgeProtocolMismatch` (event 1018). Update every Runic NuGet and npm
+  `BridgeProtocolMismatch` (event 1018). Update every Runic Artifex NuGet and npm
   package to `0.13.0` together, rebuild so the generated clients, bridges and
   mocks are regenerated, replace copies of `rax-desktop-views.js` or
   `rax-cswebui.js` kept outside the web content, and reload open pages. An
@@ -97,7 +97,7 @@ diagnostics list them.
   See the
   [migration guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/migration-1.0.md#from-012-to-013).
 - **A script sees exit code 1 where it expected 2.** Since SDK `0.14.0` the
-  SDK tools run on Runic Command Line `0.11.0`: a failure on what a command
+  SDK tools run on Command Line `0.11.0`: a failure on what a command
   found, such as a missing project (`RAXDEV1002`), exits 1, and 2 means that
   the command line itself is wrong. See
   [exit codes and JSON output](#exit-codes-and-json-output).
@@ -130,7 +130,7 @@ diagnostics list them.
   types removed in 0.9 or 0.13 fail with an error that names their
   replacement; see the
   [migration guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/migration-1.0.md#removed-types).
-- **A Runic Desktop build fails with `RAXDESK004` after updating to SDK
+- **A Runic Artifex Desktop build fails with `RAXDESK004` after updating to SDK
   `0.15.0`.** `RunicArtifex.Desktop` no longer carries a presentation server or
   references ASP.NET Core. Add `RunicArtifex.Desktop.NativeServer` or, for an
   application that uses ASP.NET Core itself, `RunicArtifex.Desktop.Kestrel` to the
@@ -290,7 +290,7 @@ diagnostics list them.
   report `Unavailable`. See
   [power and session events](desktop-services.md#power-and-session-events).
 - **A serve-only test harness rejects a `RAX_APPLICATION_WINDOW=` line.**
-  Since SDK `0.16.0`, Runic Desktop and CS-WebUI follow each
+  Since SDK `0.16.0`, Runic Artifex Desktop and CS-WebUI follow each
   `RAX_APPLICATION_URL=` line with `RAX_APPLICATION_WINDOW=<url> <Window
 type>`. Accept it, or use `RaxServeOnlyApplication.Urls`; see
   [every Window in serve-only tests](application/guides/frontend-testing.md#every-window-in-serve-only-tests).
@@ -353,7 +353,7 @@ type>`. Accept it, or use `RaxServeOnlyApplication.Urls`; see
 ## Exit codes and JSON output
 
 Since SDK `0.10.0` the SDK tools (`dotnet rax`, `dnx RunicArtifex.Create` and the
-asset packer) run on Runic Command Line, `0.11.0` since SDK `0.14.0`, and share
+asset packer) run on Command Line, `0.11.0` since SDK `0.14.0`, and share
 its exit codes: 0 for
 success, 1 when the command failed or something it needs is unavailable, 2
 when the command line itself is wrong, 3 for internal or host failures and 130
@@ -401,7 +401,7 @@ machine with only a newer .NET SDK builds the application.
   [0.12.1 release notes](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/release/notes/0.12.1.md#what-to-update)
   the .NET, Node and Bun versions of the security patch.
 - [Debugging an application](application/guides/debugging.md) covers the
-  .NET debugger, the browser's developer tools, the dock and Runic Inspect,
+  .NET debugger, the browser's developer tools, the dock and Runic Artifex Inspect,
   with its own troubleshooting section.
 - [Support](https://docs.runic-artifex.eu/support/) explains how to report a
   problem.

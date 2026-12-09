@@ -1,13 +1,13 @@
 # Right-to-left layouts
 
-A Runic window shows a web page, and the WebView mirrors the layout and
+A Runic Artifex window shows a web page, and the WebView mirrors the layout and
 orders mixed-direction text once the page says which language and direction
-it uses. Runic does not set them for you: the page chooses its `lang` and
+it uses. Runic Artifex does not set them for you: the page chooses its `lang` and
 `dir`. Native pieces around the page, such as the window frame, menus, dialogs
 and notifications, follow each platform's own rules, which this guide lists
 with what the application can and cannot change.
 
-**Checked with**: Runic CI runs the GTK 4 smoke with an Arabic process locale
+**Checked with**: Runic Artifex CI runs the GTK 4 smoke with an Arabic process locale
 (`--rtl`, Linux x64 and arm64): the page reads `ar-EG` and lays out right to
 left, GTK 4's direction is right to left, and the override below works. The
 Windows and macOS rows have not been run.
@@ -15,7 +15,7 @@ Windows and macOS rows have not been run.
 ## Set the page's language and direction
 
 Set both on the root element whenever the language changes. With
-[Runic Translations](../translations/README.md), the generated runtime's
+[Runic Artifex Translations](../translations/README.md), the generated runtime's
 `localeDirection` gives the direction of any locale tag:
 
 ```ts docs-test=skip:translations-repository
@@ -71,21 +71,21 @@ installed browsers ignore it. The page still sets its own `lang`.
 
 ## Native pieces
 
-| Piece                           | Linux                                                                 | Windows                                                | macOS                                                              |
-| ------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------ |
-| Window frame and GTK header bar | GTK's direction, from the process locale, or `LayoutDirection`        | Mirrored with `LayoutDirection`                        | AppKit's direction for the application                             |
-| Menu bar and context menus      | GTK's direction, or `LayoutDirection`; a global menu is the desktop's | Mirrored with `LayoutDirection`                        | AppKit's direction; standard menu titles from `StandardMenuTitles` |
-| Status icon menu                | Drawn by the panel, in the session's language                         | Mirrored with `DesktopStatusIconState.LayoutDirection` | AppKit's direction for the application                             |
-| Message boxes                   | GTK 3: the window's direction; GTK 4: the application's language      | The window's direction                                 | The application's language                                         |
-| File dialogs                    | The desktop portal, in the session's language; the title is Runic's   | Windows display language                               | AppKit's direction for the application                             |
-| Notifications                   | Drawn by the notification server                                      | Windows display language                               | Drawn by the system                                                |
+| Piece                           | Linux                                                                       | Windows                                                | macOS                                                              |
+| ------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------ |
+| Window frame and GTK header bar | GTK's direction, from the process locale, or `LayoutDirection`              | Mirrored with `LayoutDirection`                        | AppKit's direction for the application                             |
+| Menu bar and context menus      | GTK's direction, or `LayoutDirection`; a global menu is the desktop's       | Mirrored with `LayoutDirection`                        | AppKit's direction; standard menu titles from `StandardMenuTitles` |
+| Status icon menu                | Drawn by the panel, in the session's language                               | Mirrored with `DesktopStatusIconState.LayoutDirection` | AppKit's direction for the application                             |
+| Message boxes                   | GTK 3: the window's direction; GTK 4: the application's language            | The window's direction                                 | The application's language                                         |
+| File dialogs                    | The desktop portal, in the session's language; the title is Runic Artifex's | Windows display language                               | AppKit's direction for the application                             |
+| Notifications                   | Drawn by the notification server                                            | Windows display language                               | Drawn by the system                                                |
 
-On Linux the portal draws the file dialog's controls, but Runic passes the
+On Linux the portal draws the file dialog's controls, but Runic Artifex passes the
 title, which is English by default (`Open file`, `Open files`,
 `Open directory`, `Save file`), and a save dialog without a suggested name
 proposes `Untitled`. Since SDK `0.17.0` the application replaces these texts
 with `DesktopPlatformTexts.Current`; see
-[Runic's own text](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Platform/README.md#runic-artifexs-own-text).
+[Runic Artifex's own text](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Platform/README.md#runic-artifexs-own-text).
 
 Since SDK `0.11.0`, `DesktopWindowOptions.LayoutDirection` (`Default`,
 `LeftToRight` or `RightToLeft`, from `RunicArtifex.Platform`) sets the direction of a
@@ -93,7 +93,7 @@ window's native parts; `Default` keeps the platform's. `RightToLeft` mirrors
 the Windows frame, its caption buttons, system menu, menu bar and context menus
 ([#389](https://github.com/Runic-Artifex/sdk/issues/389)); the WebView2
 page is not mirrored and sets its own `dir`. On Linux it sets the direction of
-the GTK window, its header bar with GTK 4, and Runic's menu bar and context
+the GTK window, its header bar with GTK 4, and Runic Artifex's menu bar and context
 menus. macOS and installed browsers ignore it, and `Validate` reports each
 option a presentation ignores. Choose it with the application's language, as
 in the

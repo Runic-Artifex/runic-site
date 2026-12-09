@@ -30,7 +30,7 @@ for every call, so there is nothing to configure:
    page's context menu) and the **Performance** panel. Enable **Show custom
    tracks** in the capture settings.
 2. Record, click in the page, and stop.
-3. The **Runic** track group has a **Bridge calls** track, with one entry per
+3. The **Runic Artifex** track group has a **Bridge calls** track, with one entry per
    call and its route, request id, outcome and C# handler, and a **C#
    handlers** track below it with the handler itself, such as
    `EditorViewModel.Save`.
@@ -71,7 +71,7 @@ you want, once, and leave it running.
 
 ### 2. Export the .NET spans
 
-Runic records spans with the `ActivitySource` named `RunicArtifex.Application.Views`
+Runic Artifex records spans with the `ActivitySource` named `RunicArtifex.Application.Views`
 but ships no exporter. Add the OpenTelemetry SDK and its OTLP exporter to the
 application:
 
@@ -159,7 +159,7 @@ pages still get the C# handler timing.
   values are bounded (256 characters for `traceparent`, 512 for `tracestate`),
   one that does not parse is ignored, and handler timing stays
   Development-only. Treat trace IDs from the page as untrusted, as you would
-  those of an incoming HTTP request. The ViewModel's spans follow, because Runic runs model turns in the `ExecutionContext` of the
+  those of an incoming HTTP request. The ViewModel's spans follow, because Runic Artifex runs model turns in the `ExecutionContext` of the
   request that queued them.
 - The page's span is a client span from the call's start (the click) to the
   moment the page reached the reply's revision. The .NET span is a server span
