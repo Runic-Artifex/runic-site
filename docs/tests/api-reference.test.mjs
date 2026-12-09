@@ -102,6 +102,7 @@ test('API inputs and rendered pages stay within their size budgets', () => {
   const inputs =
     files(apiRoot).reduce((total, file) => total + statSync(file).size, 0) +
     statSync(join(docsRoot, 'sources/api-inputs.json')).size;
+  // 4.75 MiB since 0.25.0, whose RunicArtifex names need about 4.51 MiB;
   // 4.5 MiB since 0.23.0 added RunicArtifex.Spelling (preview), which with the
   // interaction lifetime needs about 4.29 MiB (0.22.0 needed about 4.24 MiB);
   // 4.25 MiB since 0.19.0 added the side panel, the close drain, window
@@ -113,7 +114,7 @@ test('API inputs and rendered pages stay within their size budgets', () => {
   // query collections, blobs, region collections, navigation paths and the
   // platform test fakes, about 400 public types that need about 3.53 MiB;
   // 2.75 MiB since 0.14.0 and 2.5 MiB since 0.12.0.
-  assert.ok(inputs <= 4.5 * 1024 * 1024, `inputs are ${inputs} bytes`);
+  assert.ok(inputs <= 4.75 * 1024 * 1024, `inputs are ${inputs} bytes`);
   // Each page, and the whole reference as served compressed, including the
   // __data.json payloads that client-side navigation loads. 288 KiB per page
   // since 0.24.0, whose @runic-artifex/views package page with the codegen
@@ -136,7 +137,8 @@ test('API inputs and rendered pages stay within their size budgets', () => {
       assert.ok(bytes.length <= 288 * 1024, `${file} is ${bytes.length} bytes`);
     compressed += gzipSync(bytes).length;
   }
-  // 10.75 MiB since 0.24.0, whose Views codegen entry, command handles,
+  // 11 MiB since 0.25.0, whose RunicArtifex names and the rename's redirect
+  // pages need about 10.73 MiB; 10.75 MiB since 0.24.0, whose Views codegen entry, command handles,
   // interaction controllers, field members and hosted region loading need
   // about 10.40 MiB; 10 MiB since 0.20.0, whose Bridge analyzers, development source map,
   // handler timing, trace context and Angular component mode need about
@@ -148,7 +150,7 @@ test('API inputs and rendered pages stay within their size budgets', () => {
   // since 0.16.0, 6 MiB since 0.15.0, 5.75 MiB since 0.14.0, 5.5 MiB since
   // 0.13.0 and 5.25 MiB since the platform services of 0.11.0.
   assert.ok(
-    compressed <= 10.75 * 1024 * 1024,
+    compressed <= 11 * 1024 * 1024,
     `the reference is ${compressed} bytes gzipped`,
   );
 });
