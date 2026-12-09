@@ -455,7 +455,7 @@ these if they apply:
   binds only ABI 5, so a `RunicArtifex.Desktop.NativeServer` of another version fails
   at the first window with `native-server-unavailable`. Use the same version of
   both. An application that links the server itself depends on the
-  `runic-artifex-server` crate at the `v0.18.0` tag.
+  `runic-server` crate at the `v0.18.0` tag.
 - **`describeBridgeError` shows Runic's sentence** for a `BridgeError`'s reason
   or kind and never its `message`: `rejected` with `invalid-input` reads "The
   input is not valid.", and an empty `integer` field reads "Enter a whole

@@ -10,7 +10,7 @@ Both target .NET 10. The Primitives flavor keeps
 the `DynamicData` namespaces; the System.Reactive flavor uses the
 `DynamicData.Reactive.*` namespaces, such as `DynamicData.Reactive.Binding`.
 Earlier previews, published only as GitHub release assets, used the IDs
-`RunicArtifex.DynamicData` and `RunicArtifex.DynamicData.Reactive`. Select one flavor and
+`Runic.DynamicData` and `Runic.DynamicData.Reactive`. Select one flavor and
 remove the equivalent upstream package. Current Runic uses ReactiveUI 26.0.1 and
 Primitives 9.0.0; the fork also tests Primitives 8.4.0 used by ReactiveUI 25.
 
