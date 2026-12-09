@@ -20,8 +20,9 @@
   <div class="page-head">
     <h1>Products with clear boundaries.</h1>
     <p class="lede">
-      Every Runic product solves a focused job and can be used on its own. Add
-      integrations when your application needs products to work together.
+      Every Runic Artifex product solves a focused job and can be used on its
+      own. Add integrations when your application needs products to work
+      together.
     </p>
   </div>
 
@@ -42,15 +43,15 @@
     {/each}
   </ul>
   <p class="product-list__more">
-    Runic Flow is retired; its <a
+    Runic Artifex Flow is retired; its <a
       href={resolve('/products/[slug]', { slug: 'flow' })}>archive page</a
     >
-    explains how to move to Runic Application. The
+    explains how to move to Runic Artifex Application. The
     <a
       href={resolve('/products/[slug]', {
         slug: 'translations-editor',
       })}>Translations Editor</a
-    > is a source-only application built on Runic Translations.
+    > is a source-only application built on Runic Artifex Translations.
   </p>
 </div>
 

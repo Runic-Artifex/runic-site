@@ -1,6 +1,6 @@
 # ViewModel state and threads
 
-A desktop UI framework runs ViewModel code on its UI thread. Runic has no UI
+A desktop UI framework runs ViewModel code on its UI thread. Runic Artifex has no UI
 thread in .NET: the frontend runs in a WebView or a browser. Instead, each
 Window's ViewModels belong to its **model context**, an `IRaxModelContext`
 that runs their changes one at a time, in short units of work called
@@ -143,12 +143,12 @@ registered before them.
 ## Coming from Avalonia or MAUI
 
 Most ReactiveUI code works as it does on a UI thread. The difference is that
-Runic has one model context per Window instead of one UI thread, so
+Runic Artifex has one model context per Window instead of one UI thread, so
 `RxSchedulers.MainThreadScheduler` means "the context of the running turn".
 Work scheduled outside a turn has no Window to go to and runs on ReactiveUI's
-task pool, which Runic logs as a warning (Views event 1043).
+task pool, which Runic Artifex logs as a warning (Views event 1043).
 
-| Intent                                   | Avalonia                                        | MAUI                                                                   | Runic                                                                                                                                                       |
+| Intent                                   | Avalonia                                        | MAUI                                                                   | Runic Artifex                                                                                                                                               |
 | ---------------------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Create a command                         | `ReactiveCommand.CreateFromTask(SaveAsync)`     | Same                                                                   | Same, without a scheduler argument                                                                                                                          |
 | Set state after `await` in a command     | Directly                                        | Directly                                                               | Directly                                                                                                                                                    |
@@ -180,7 +180,7 @@ public ClockViewModel(IClock clock) =>
 
 ## Translations in ViewModels
 
-[Runic Translations](https://github.com/Runic-Artifex/translations)
+[Runic Artifex Translations](https://github.com/Runic-Artifex/translations)
 generates a typed text class, such as `AppText`, from your catalog. Each of
 its members reads the active locale when it is read, so a ViewModel property
 that returns translated text is always current. The ViewModel only needs to
@@ -227,7 +227,7 @@ public sealed class WelcomeViewModel : ReactiveObject, IDisposable
 With CommunityToolkit.Mvvm, call `OnPropertyChanged(nameof(Greeting))` in the
 posted action instead. A command that switches the locale awaits
 `SetLocaleAsync` like any other work and needs nothing more: the event, not
-the command, refreshes the text. `CreateManager()` needs Runic
+the command, refreshes the text. `CreateManager()` needs Runic Artifex
 Translations 0.6.0-preview.7 or later; with 0.6.0-preview.5, create the
 manager with `await AppTextCatalog.CreateManagerAsync()` before building the
 service provider and register the instance.

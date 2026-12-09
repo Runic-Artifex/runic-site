@@ -46,7 +46,7 @@
         text: 'WebView2 on Windows, WKWebView on macOS, or GTK 3 with WebKitGTK 4.1 on Linux',
         href: 'https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Desktop/README.md',
       },
-      // Runic Desktop with --linux-gtk 4.
+      // Runic Artifex Desktop with --linux-gtk 4.
       'desktop-gtk4': {
         text: 'WebView2 on Windows, WKWebView on macOS, or GTK 4.12 with WebKitGTK 6.0 on Linux',
         href: 'https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Desktop/README.md',
@@ -173,17 +173,17 @@
   <title>Create an app · Runic Artifex</title>
   <meta
     name="description"
-    content="Choose a frontend, package manager, Window host and ViewModel library, then copy one command that creates your Runic application."
+    content="Choose a frontend, package manager, Window host and ViewModel library, then copy one command that creates your Runic Artifex application."
   />
   <meta property="og:title" content="Create an app · Runic Artifex" />
   <meta
     property="og:description"
-    content="Choose your stack and copy one command that creates your Runic application."
+    content="Choose your stack and copy one command that creates your Runic Artifex application."
   />
   <meta name="twitter:title" content="Create an app · Runic Artifex" />
   <meta
     name="twitter:description"
-    content="Choose your stack and copy one command that creates your Runic application."
+    content="Choose your stack and copy one command that creates your Runic Artifex application."
   />
 </svelte:head>
 
@@ -197,7 +197,7 @@
       > asks for in your terminal.
     </p>
     <p class="create-intro">
-      The defaults, Runic Desktop and ReactiveUI, suit most apps.
+      The defaults, Runic Artifex Desktop and ReactiveUI, suit most apps.
       <a href={resolve('/guides/[...path]', { path: 'application/choosing' })}
         >Choosing a host and MVVM library</a
       > explains when to pick another.
@@ -305,7 +305,7 @@
       <section class="creator-pane" aria-labelledby="creator-command-title">
         <div class="creator-pane__head">
           <h2 id="creator-command-title">Your command</h2>
-          <p class="creator-help">For Runic SDK {version}.</p>
+          <p class="creator-help">For Runic Artifex SDK {version}.</p>
         </div>
         <div class="mode-tabs" role="radiogroup" aria-label="Command style">
           <label

@@ -4,7 +4,7 @@
   import Notice from '#lib/components/Notice.svelte';
 
   const description =
-    'What Runic 1.0 promises: SemVer rules, breaking changes, how the three SDKs version, supported platforms, package tiers, deprecation and fixes.';
+    'What Runic Artifex 1.0 promises: SemVer rules, breaking changes, how the three SDKs version, supported platforms, package tiers, deprecation and fixes.';
   const guides = [
     {
       name: 'Runic Artifex SDK',
@@ -49,8 +49,8 @@
   <div class="page-head">
     <h1>Versioning and support policy</h1>
     <p class="lede">
-      What Runic promises from 1.0 for Runic SDK, Runic Command Line and Runic
-      Translations.
+      What Runic Artifex promises from 1.0 for Runic Artifex SDK, Runic Artifex
+      Command Line and Runic Artifex Translations.
     </p>
   </div>
   <div class="doc-sections doc-sections--wide">
@@ -68,7 +68,7 @@
         release. Views protocol 4, introduced in 0.13.0, is the protocol that 1.0
         keeps, and later releases add only features negotiated in its
         <code>hello</code>. The release candidates <code>1.0.0-rc.N</code> start
-        when Runic is ready and take only fixes, stabilization and
+        when Runic Artifex is ready and take only fixes, stabilization and
         documentation.
         <code>RunicArtifex.Application.Views.CsWebUi</code> keeps a prerelease
         version of its own while the CS-WebUI release it depends on is a
@@ -157,17 +157,17 @@
     <DocSection title="How the three SDKs version" id="sdks">
       <p>
         1.0.0 ships as one release train in dependency order: Command Line, then
-        Translations, then Runic SDK. After 1.0 each SDK releases minors and
-        patches independently, references the others by NuGet minimum version,
-        and names in its release notes the versions it was tested with.
+        Translations, then Runic Artifex SDK. After 1.0 each SDK releases minors
+        and patches independently, references the others by NuGet minimum
+        version, and names in its release notes the versions it was tested with.
       </p>
     </DocSection>
     <DocSection title="Supported platforms" id="platforms">
       <p>
-        A host and RID pair is supported only when Runic CI builds and runs that
-        host's native layer on it. Packaged but unverified RIDs are best effort.
-        The <a href={resolve('/support')}>supported platforms</a> page shows the
-        current status and minimum operating systems. CI covers
+        A host and RID pair is supported only when Runic Artifex CI builds and
+        runs that host's native layer on it. Packaged but unverified RIDs are
+        best effort. The <a href={resolve('/support')}>supported platforms</a>
+        page shows the current status and minimum operating systems. CI covers
         <code>linux-arm64</code>
         and
         <code>win-arm64</code> on hosted Arm runners and the musl RIDs in an Alpine
@@ -185,7 +185,7 @@
           <thead>
             <tr>
               <th scope="col">RID</th>
-              <th scope="col">Runic Desktop</th>
+              <th scope="col">Runic Artifex Desktop</th>
               <th scope="col">CS-WebUI (preview)</th>
               <th scope="col">WPF</th>
             </tr>
@@ -203,16 +203,16 @@
         </table>
       </div>
       <p>
-        Intel Macs (<code>osx-x64</code>) are not a Runic target since 0.12.0:
-        CI runs only the latest macOS on Apple silicon, and
+        Intel Macs (<code>osx-x64</code>) are not a Runic Artifex target since
+        0.12.0: CI runs only the latest macOS on Apple silicon, and
         <code>dotnet rax package macos</code> builds no universal bundle.
         <code>RunicArtifex.Platform.Administration.Windows</code> supports
         Windows x64 only, by policy; no arm64 or x86 support is planned. On
         Windows on Arm, publish it for <code>win-x64</code>. Managed packages
         and Command Line apps run wherever .NET 10 does; Command Line NativeAOT
-        apps are supported on the RIDs its CI publishes. On musl, Runic Desktop
-        needs an Alpine release that .NET 10 supports, with GTK 3 and WebKitGTK
-        4.1.
+        apps are supported on the RIDs its CI publishes. On musl, Runic Artifex
+        Desktop needs an Alpine release that .NET 10 supports, with GTK 3 and
+        WebKitGTK 4.1.
       </p>
     </DocSection>
     <DocSection title=".NET versions" id="dotnet">

@@ -49,11 +49,11 @@ export const packageGoals: readonly PackageGoal[] = [
       },
       {
         name: 'RunicArtifex.Application.Views.Desktop',
-        note: 'Host adapter for Runic Desktop native windows, with:',
+        note: 'Host adapter for Runic Artifex Desktop native windows, with:',
       },
       {
         name: 'RunicArtifex.Desktop.NativeServer',
-        note: 'Serves Runic Desktop pages without ASP.NET Core; RunicArtifex.Desktop.Kestrel instead for an app that uses ASP.NET Core.',
+        note: 'Serves Runic Artifex Desktop pages without ASP.NET Core; RunicArtifex.Desktop.Kestrel instead for an app that uses ASP.NET Core.',
       },
       {
         name: 'RunicArtifex.Application.Views.ReactiveUI',
@@ -74,7 +74,7 @@ export const packageGoals: readonly PackageGoal[] = [
     ],
     guide: {
       href: guideHref('application/existing-app.md'),
-      label: 'Add Runic to an existing app',
+      label: 'Add Runic Artifex to an existing app',
     },
   },
   {
@@ -94,7 +94,7 @@ export const packageGoals: readonly PackageGoal[] = [
     ],
     guide: {
       href: guideHref('application/migrations/wpf-incremental.md'),
-      label: 'Adopt Runic incrementally in WPF',
+      label: 'Adopt Runic Artifex incrementally in WPF',
     },
   },
   {
@@ -137,7 +137,7 @@ export const packageGoals: readonly PackageGoal[] = [
     id: 'desktop',
     title: 'Open native windows and use platform services',
     summary:
-      'Runic Desktop hosts embedded WebViews in native windows; the platform packages add file dialogs, notifications, appearance and inhibition.',
+      'Runic Artifex Desktop hosts embedded WebViews in native windows; the platform packages add file dialogs, notifications, appearance and inhibition.',
     packages: [
       {
         name: 'RunicArtifex.Desktop',
@@ -161,7 +161,7 @@ export const packageGoals: readonly PackageGoal[] = [
     id: 'assets',
     title: 'Embed and serve a frontend',
     summary:
-      'Pack a frontend build into the executable and serve it from ASP.NET Core or a Runic Desktop window.',
+      'Pack a frontend build into the executable and serve it from ASP.NET Core or a Runic Artifex Desktop window.',
     packages: [
       {
         name: 'RunicArtifex.Assets',
@@ -173,7 +173,7 @@ export const packageGoals: readonly PackageGoal[] = [
       },
       {
         name: 'RunicArtifex.Assets.Desktop',
-        note: 'Serve in a Runic Desktop window.',
+        note: 'Serve in a Runic Artifex Desktop window.',
       },
     ],
     guide: {

@@ -96,7 +96,7 @@ export const guideNavigation: readonly GuideNavigationGroup[] = [
   {
     title: 'Translations',
     files: ['translations/README.md', 'migrations/translations-svelte.md'],
-    // Runic Translations owns its detailed consumer guides
+    // Runic Artifex Translations owns its detailed consumer guides
     // (plans/documentation-ownership.md); the start page links them at a release.
     external: [
       {

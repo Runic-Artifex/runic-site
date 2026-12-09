@@ -11,7 +11,7 @@ not build or deploy the all-product portal.
 
 Move the portal application, assets, tests and portal guides from SDK revision
 `0e3370eb` into this repository. Keep package READMEs and specifications with
-their products. Runic Translations maintains its canonical consumer guides in
+their products. Runic Artifex Translations maintains its canonical consumer guides in
 `translations/docs/guides/translations`; link those guides directly.
 The portal's product pages provide per-product entry points and navigation.
 

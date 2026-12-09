@@ -2,7 +2,7 @@
 
 # Runic Artifex Website
 
-The static marketing site for the Runic SDK products, served at
+The static marketing site for the Runic Artifex SDK products, served at
 `https://runic-artifex.eu`.
 Built with SvelteKit, Svelte 5, and `@sveltejs/adapter-static`.
 
@@ -31,7 +31,7 @@ see [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities as described in
 
 ## Maintain content
 
-The homepage explains what Runic does, shows it working, and links into the
+The homepage explains what Runic Artifex does, shows it working, and links into the
 documentation. Update product names, descriptions and links in
 `src/lib/products.ts`. The first screen shows the application template's
 counter page: `src/lib/seam.ts` holds excerpts of its C# ViewModel and of each
@@ -59,7 +59,7 @@ Do not edit those files by hand; change the brand source and run
 - `runic-artifex.eu` serves the static `build/` output from this repository.
 - `www.runic-artifex.eu` redirects permanently to the apex origin.
 - `docs.runic-artifex.eu` serves the independent `docs/build/` output from this repository.
-- `/schemas/translations/*` on the apex is included in root `build/` by deterministically mirroring the portal's pinned Translations schemas (currently Runic Translations 0.17.0) plus retained legacy schemas such as `editor-state-v1`, which a newer pin no longer ships but whose URL stays published. Preserve these public schema URLs when changing deployments.
+- `/schemas/translations/*` on the apex is included in root `build/` by deterministically mirroring the portal's pinned Translations schemas (currently Runic Artifex Translations 0.17.0) plus retained legacy schemas such as `editor-state-v1`, which a newer pin no longer ships but whose URL stays published. Preserve these public schema URLs when changing deployments.
 - `/ci/` remains a lightweight link to SDK Actions for existing bookmarks.
 
 ## License

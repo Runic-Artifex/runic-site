@@ -11,11 +11,11 @@ the `DynamicData` namespaces; the System.Reactive flavor uses the
 `DynamicData.Reactive.*` namespaces, such as `DynamicData.Reactive.Binding`.
 Earlier previews, published only as GitHub release assets, used the IDs
 `Runic.DynamicData` and `Runic.DynamicData.Reactive`. Select one flavor and
-remove the equivalent upstream package. Current Runic uses ReactiveUI 26.0.1 and
+remove the equivalent upstream package. Current Runic Artifex uses ReactiveUI 26.0.1 and
 Primitives 9.0.0; the fork also tests Primitives 8.4.0 used by ReactiveUI 25.
 
 DynamicData's cache, filtering, grouping, transforms and disposal stay in .NET.
-Runic exports the resulting collection through a generated, reflection-free
+Runic Artifex exports the resulting collection through a generated, reflection-free
 bridge. The [runnable example](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/examples/dynamicdata/README.md)
 has a 100,000-row source cache, keyed browser rendering and an independent
 viewport for each presentation.

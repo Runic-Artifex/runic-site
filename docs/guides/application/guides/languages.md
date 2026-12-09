@@ -1,15 +1,15 @@
 # The application's language
 
-Since SDK `0.17.0`, one language drives every Window of a Runic application: the
+Since SDK `0.17.0`, one language drives every Window of a Runic Artifex application: the
 page, the text references that ViewModels produce, the native menus and
-dialogs, the package metadata and, with an optional package, Runic's own
+dialogs, the package metadata and, with an optional package, Runic Artifex's own
 messages. This guide shows the application locale, the translated template,
-Runic's own text in English and German, and how to test the language.
+Runic Artifex's own text in English and German, and how to test the language.
 
 The text itself comes from
-[Runic Translations](https://github.com/Runic-Artifex/translations/blob/v0.17.0/docs/guides/translations/rax-views.md)
-0.16.0 (SDK `0.23` used 0.15.1, SDK `0.22` 0.14.0, SDK `0.21` 0.13.0, SDK `0.20` 0.12.0, SDK `0.19` 0.11.0, SDK `0.18` 0.10.0, SDK `0.17` 0.9.1). The core Runic packages don't depend on it: without a catalog, nothing
-changes, and Runic's own text stays English.
+[Runic Artifex Translations](https://github.com/Runic-Artifex/translations/blob/v0.17.0/docs/guides/translations/rax-views.md)
+0.16.0 (SDK `0.23` used 0.15.1, SDK `0.22` 0.14.0, SDK `0.21` 0.13.0, SDK `0.20` 0.12.0, SDK `0.19` 0.11.0, SDK `0.18` 0.10.0, SDK `0.17` 0.9.1). The core Runic Artifex packages don't depend on it: without a catalog, nothing
+changes, and Runic Artifex's own text stays English.
 
 ## Start from the template
 
@@ -65,7 +65,7 @@ project file.
 
 ### Edit a translation on the page
 
-Since SDK `0.20.0`, select a text with Runic Inspect (**Alt+Shift+X**, then
+Since SDK `0.20.0`, select a text with Runic Artifex Inspect (**Alt+Shift+X**, then
 click it) and press **Edit** next to one of its messages. The panel shows the
 message's MF2 source in every locale, its inputs, variants and markup. Save
 (Ctrl+Enter) writes only that entry of the `.ramf2` or `.mf2` file, keeping its
@@ -73,12 +73,12 @@ comments and formatting, and the page shows the new text in place. A text that
 does not compile shows its `RAXTR` diagnostics and writes nothing; a file that
 changed since it was read offers **Reapply my text** or **Use the file's
 text**. Editing needs the Translations Vite plugin 0.12 or later in project
-mode; with an earlier plugin, Runic Inspect lists messages without **Edit**.
+mode; with an earlier plugin, Runic Artifex Inspect lists messages without **Edit**.
 
 The page's editing and source data are loopback-only by default. To use them
 from another machine, such as a laptop on your Tailscale network, name it with
 `runic({ allow })` in `vite.config.ts` or the `RAX_DEV_ALLOW` variable
-(addresses, CIDR networks or host names); Runic Translations' editing API
+(addresses, CIDR networks or host names); Translations' editing API
 reads the same variable (Translations 0.13 no longer reads
 `RAX_TRANSLATIONS_EDIT_ALLOW`). Opening a file in the editor always stays
 loopback-only, because it launches the editor on the development machine.
@@ -87,15 +87,15 @@ under `server.allowedHosts: true`, and on Linux a write or an open from
 loopback is accepted only from the user who runs the dev server; macOS and
 Windows cannot tell local users apart. See
 [edit a translation on the page](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/vite-plugin-rax/README.md#edit-a-translation-on-the-page),
-[Runic Inspect from another machine](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/vite-plugin-rax/README.md#runic-artifex-inspect-from-another-machine)
-and [debugging](debugging.md#runic-inspect).
+[Runic Artifex Inspect from another machine](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/vite-plugin-rax/README.md#runic-artifex-inspect-from-another-machine)
+and [debugging](debugging.md#runic-artifex-inspect).
 
 ## One locale for the application
 
 `IRaxApplicationLocale`, which `AddRaxWindowService()` registers, sets one
 language for every Window. Windows that set none of their own switch with it,
 and Windows opened later start in it. `Follow` binds anything with a
-`SetLocaleAsync(locale, cancellationToken)`, such as a Runic Translations
+`SetLocaleAsync(locale, cancellationToken)`, such as a Translations
 `TranslationContext`, so the C# catalog switches first. The
 [multi-window example](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/examples/multi-window/README.md)
 registers its catalog that way:
@@ -117,7 +117,7 @@ services.AddSingleton(provider =>
 
 At start it picks `RAX_LOCALE`, else the user's saved choice, else the best
 match for the operating system's languages. `DesktopLanguages.Preferred`
-(RunicArtifex.Platform) lists those, and `LocaleNegotiation` from Runic Translations
+(RunicArtifex.Platform) lists those, and `LocaleNegotiation` from Translations
 matches each to the catalog's languages, so `de-CH` starts in `de`:
 
 ```csharp docs-test=source:examples/multi-window/ProjectServices.cs
@@ -197,11 +197,11 @@ export function startTranslations(initialLocale = navigator.language): () => voi
 in the Views README has the table for each framework, references of several
 catalogs and server rendering.
 
-## Runic's own text
+## Runic Artifex's own text
 
-Runic shows some text of its own: the messages of the built-in validation
+Runic Artifex shows some text of its own: the messages of the built-in validation
 attributes, the errors of number, date and time fields, Linux dialog titles, the
-suggested "Untitled" file name, shortcut key names, the error pages of a Runic
+suggested "Untitled" file name, shortcut key names, the error pages of a Runic Artifex
 Desktop browser window, the Windows loading title and the standard macOS menus.
 Each has a hook for your text: `RaxValidationOptions.TextFor`,
 `configureFieldErrorText`, `DesktopPlatformTexts.Current` and
@@ -209,7 +209,7 @@ Each has a hook for your text: `RaxValidationOptions.TextFor`,
 
 **`RunicArtifex.Application.Views.Translations`** (NuGet) and
 **`@runic-artifex/views-translations`** (npm), new in SDK `0.17.0`, fill all
-of them in English and German. They are a Runic Translations library catalog,
+of them in English and German. They are a Translations library catalog,
 `rax-views`, so they switch with your own catalog:
 
 ```sh docs-test=commands

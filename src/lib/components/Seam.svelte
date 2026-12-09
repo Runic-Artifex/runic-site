@@ -164,7 +164,7 @@
   <div
     class="window"
     role="group"
-    aria-label="The counter page in a Runic window"
+    aria-label="The counter page in a Runic Artifex window"
   >
     <div class="window__bar" aria-hidden="true">
       <span class="window__controls"><i></i><i></i><i></i></span>
@@ -523,7 +523,7 @@
     color: var(--rune-ink-soft);
   }
 
-  /* The page inside is the template's own, not Runic's: system UI type. */
+  /* The page inside is the template's own, not Runic Artifex's: system UI type. */
   .window__body {
     display: grid;
     justify-items: center;

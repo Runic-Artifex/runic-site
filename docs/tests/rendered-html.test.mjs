@@ -246,7 +246,7 @@ test('home page leads with the guided creator', async () => {
   assert.match(markup, /href="[^"]*\/create"/);
 });
 
-test('redirects the legacy Runic Application product slug', async () => {
+test('redirects the legacy Runic Artifex Application product slug', async () => {
   const html = await render('/products/runic-toolkit');
   assert.match(
     html,
@@ -332,13 +332,16 @@ test('uses one page h1 followed by h2 product-card headings', async () => {
     );
 });
 
-test('uses the canonical Runic Translations identifiers', async () => {
+test('uses the canonical Runic Artifex Translations identifiers', async () => {
   const html = await render('/products/translations');
   assert.match(html, /<h1>Runic Artifex Translations<\/h1>/);
   assert.match(html, /rax\.translations\/1/);
   assert.match(html, /RunicArtifex\.Translations\.\*/);
   assert.match(html, /translations/);
-  assert.match(stripMarkup(html), /released independently from the Runic SDK/);
+  assert.match(
+    stripMarkup(html),
+    /released independently from the Runic Artifex SDK/,
+  );
   assert.ok(
     html.includes('translations/blob/v0.17.0/eng/release/notes/0.17.0.md'),
   );

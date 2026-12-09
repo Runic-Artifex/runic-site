@@ -1,11 +1,11 @@
 # Application guides
 
-- [Runic Application Views](../README.md)
+- [Runic Artifex Application Views](../README.md)
 - [Window and View architecture](../architecture/README.md)
 - [Getting started with templates](../getting-started/README.md)
 - [Choosing a host and MVVM library](../choosing.md)
 - [Windows and Views, step by step](../tutorial/README.md)
-- [Add Runic to an existing app](../existing-app.md)
+- [Add Runic Artifex to an existing app](../existing-app.md)
 - [Build a desktop app from published packages](../package-consumer.md)
 - [Pages and navigation](pages-and-navigation.md)
 - [ViewModel state and threads](model-context.md)
@@ -21,7 +21,7 @@
 - [Ask the user from a ViewModel](../samples/prompts.md)
 - [Update every Window from a shared service](../samples/cross-window.md)
 - [Incremental WPF migration](../migrations/wpf-incremental.md)
-- [Host Runic Views in a WPF app](../migrations/wpf-hybrid.md)
+- [Host Runic Artifex Views in a WPF app](../migrations/wpf-hybrid.md)
 - [Embed and serve assets](../../assets/README.md)
 - [Package and build reference](../reference/README.md)
 - [Glossary](../glossary.md)

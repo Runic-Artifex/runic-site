@@ -38,8 +38,8 @@ part of the bridge contract. Since SDK `0.9.0`, a DTO property with an
 unconditional `[JsonIgnore]` or `[JsonExtensionData]` is not, as it is not part
 of the JSON.
 
-Use Runic's `[RaxIgnore]` to exclude a member from the bridge. For a domain
-assembly that should have no Runic dependency, express computed behavior as a
+Use Runic Artifex's `[RaxIgnore]` to exclude a member from the bridge. For a domain
+assembly that should have no Runic Artifex dependency, express computed behavior as a
 method or keep it outside the transported DTO. Keep the constructor and public
 contract properties aligned. The bridge honors explicit `[JsonPropertyName]`
 names, with `[RaxAlias]` taking precedence, but does not inherit a JSON
@@ -58,7 +58,7 @@ opt-in is now the default; delete it.
 ## Reuse domain contracts in a CLI
 
 Keep shared domain DTOs independent of the GUI and let both hosts call the same
-workflow. Runic Command Line has its own release train: use its published
+workflow. Runic Artifex Command Line has its own release train: use its published
 `0.11.0` packages independently of Application `0.15.0`, whose own tools are
 built with Command Line `0.11.0`.
 

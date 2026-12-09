@@ -241,7 +241,7 @@ directly:
 <a href={report.url} download={report.name ?? undefined}>Download</a>
 ```
 
-- The URL is unguessable and works only for its Window (on Runic Desktop and
+- The URL is unguessable and works only for its Window (on Runic Artifex Desktop and
   WPF only for its browser). It stops working when the property stops holding
   the blob, when the View is released, when the Window closes, or at once with
   `Release()`. The host answers byte ranges.

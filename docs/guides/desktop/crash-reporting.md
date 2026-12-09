@@ -1,15 +1,15 @@
 # Crash reporting and diagnostics
 
-Runic does not collect or upload crash reports. This guide shows what Runic
+Runic Artifex does not collect or upload crash reports. This guide shows what Runic Artifex
 does with an exception, how an application logs the ones that end it, how to
 capture a crash dump, which symbol files to keep for each release, and what
 to attach to a bug report.
 
 **Checked with**: the Linux steps (JIT and NativeAOT, `linux-x64`) were run
 for this guide. The Windows and macOS steps use the vendors' documented tools
-and have not been run for Runic.
+and have not been run for Runic Artifex.
 
-## What Runic does with an exception
+## What Runic Artifex does with an exception
 
 | Where it is thrown                                                                                               | What happens                                                                                                                                                                                                                                          |
 | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -17,9 +17,9 @@ and have not been run for Runic.
 | A close guard, a `DesktopWindow.StateChanged` or `FilesDropped` handler                                          | Logged (1052, 3011, 3012). The application keeps running.                                                                                                                                                                                             |
 | Since SDK `0.11.0`: a `DesktopWindow.Closed` handler, a menu command target, a `MenuBarPlacementChanged` handler | Logged (3013, 3014, 3017). The application keeps running.                                                                                                                                                                                             |
 | A status icon's `Activated` handler                                                                              | Rethrown on the thread pool: the process ends as for any thread-pool exception.                                                                                                                                                                       |
-| The application body passed to `RaxDesktopHost.Run`                                                              | Runic closes the windows and disposes the host, then `Run` throws it. Returned from `Main`, it ends the process.                                                                                                                                      |
+| The application body passed to `RaxDesktopHost.Run`                                                              | Runic Artifex closes the windows and disposes the host, then `Run` throws it. Returned from `Main`, it ends the process.                                                                                                                              |
 
-An exception that ends the process is not logged by Runic. The .NET runtime
+An exception that ends the process is not logged by Runic Artifex. The .NET runtime
 prints it with its stack to standard error and ends the process: on Linux
 with `SIGABRT` (exit code 134 in a shell), on Windows through Windows Error
 Reporting, which records it in the Application event log. A Windows GUI
@@ -27,7 +27,7 @@ application (`WinExe`) or one started from a launcher, Finder or Explorer has
 no visible standard error, so log it yourself.
 
 On Linux, WebKitGTK renders the page in a separate web process. When that
-process crashes, the window reloads its page and Runic reports
+process crashes, the window reloads its page and Runic Artifex reports
 `web-process-terminated` (event 3010); the application keeps running. See
 [Web process crashes on Linux](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Desktop/README.md#web-process-crashes-on-linux);
 the crash of `WebKitWebProcess` itself is in the system journal
@@ -175,7 +175,7 @@ For a report to the application's developer:
 - `diagnostics.log`, when the application keeps one;
 - a dump, only if the developer asks and the user agrees.
 
-For a report about Runic itself, run doctor in the application's project and
+For a report about Runic Artifex itself, run doctor in the application's project and
 attach its output:
 
 ```sh docs-test=skip:illustrative-command

@@ -5,8 +5,8 @@ implementation plan. Current host capabilities and platform limits are documente
 in [choosing a host and MVVM library](../application/choosing.md),
 [host selection](host-selection.md) and the package READMEs.
 
-Runic Application Views declares Window and View contracts independently from a
-presentation host. The template starts from Runic Desktop and ReactiveUI: Runic
+Runic Artifex Application Views declares Window and View contracts independently from a
+presentation host. The template starts from Runic Artifex Desktop and ReactiveUI: Runic Artifex
 Desktop is the default, first-class host, with native windows, the embedded
 WebView and platform services. CS-WebUI opens a browser window and is supported
 on a best-effort basis; it is the smaller runtime, as the measurement below

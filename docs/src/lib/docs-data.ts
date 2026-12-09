@@ -70,18 +70,21 @@ export const products: Product[] = [
     shortName: 'Flow',
     mark: 'flow',
     kicker: 'Historical project',
-    summary: 'Historical Runic Flow information and migration guidance.',
+    summary:
+      'Historical Runic Artifex Flow information and migration guidance.',
     description:
-      'Runic Flow is retired. New applications should use Runic Application for explicit Window and View contracts with generated TypeScript clients.',
+      'Runic Artifex Flow is retired. New applications should use Runic Artifex Application for explicit Window and View contracts with generated TypeScript clients.',
     releaseProduct: null,
     version: null,
     versionState: 'unassigned',
     availability: 'archived',
     source:
       'https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md',
-    bestFor: ['Understanding an older Runic integration before migrating'],
+    bestFor: [
+      'Understanding an older Runic Artifex integration before migrating',
+    ],
     boundaries: [
-      'No current SDK package or forwarding package is published under the Runic Flow name',
+      'No current SDK package or forwarding package is published under the Runic Artifex Flow name',
     ],
   },
   {
@@ -97,11 +100,11 @@ export const products: Product[] = [
       },
       {
         href: '/guides/application/existing-app/',
-        label: 'Add Runic to an existing app',
+        label: 'Add Runic Artifex to an existing app',
       },
       {
         href: '/guides/application/migrations/wpf-incremental/',
-        label: 'Adopt Runic incrementally in WPF',
+        label: 'Adopt Runic Artifex incrementally in WPF',
       },
       {
         href: '/guides/application/architecture/',
@@ -115,7 +118,7 @@ export const products: Product[] = [
     summary:
       'Compose typed .NET Windows and Views with generated TypeScript clients for browser frontends.',
     description:
-      'Runic Application uses explicit partial Window and View types to connect scoped .NET ViewModels to ordinary TypeScript clients and framework components. The browser framework owns rendering; .NET constructs each logical View and owns its model and operation lifetime.',
+      'Runic Artifex Application uses explicit partial Window and View types to connect scoped .NET ViewModels to ordinary TypeScript clients and framework components. The browser framework owns rendering; .NET constructs each logical View and owns its model and operation lifetime.',
     ...releaseMetadata('application'),
     // Optional navigation/presentation integrations and frontend/template packages.
     includedReleaseProducts: [
@@ -160,9 +163,9 @@ export const products: Product[] = [
     mark: 'desktop',
     kicker: 'Native presentation',
     summary:
-      'Present web-powered Runic applications in native windows through explicit browser and embedded-WebView policies.',
+      'Present web-powered Runic Artifex applications in native windows through explicit browser and embedded-WebView policies.',
     description:
-      'Runic Desktop hosts browser and embedded-WebView presentations. Linux applications explicitly choose GTK3/WebKitGTK 4.1 or the optional GTK4/WebKitGTK 6 adapter. Windows NativeAOT embeds the WebView2 loader; the Edge WebView2 Runtime remains a prerequisite. Platform adapters add file dialogs, notifications, appearance settings, application handoff and inhibition.',
+      'Runic Artifex Desktop hosts browser and embedded-WebView presentations. Linux applications explicitly choose GTK3/WebKitGTK 4.1 or the optional GTK4/WebKitGTK 6 adapter. Windows NativeAOT embeds the WebView2 loader; the Edge WebView2 Runtime remains a prerequisite. Platform adapters add file dialogs, notifications, appearance settings, application handoff and inhibition.',
     ...releaseMetadata('desktop'),
     // RunicArtifex.Spelling (preview) checks spelling beside the Desktop platform checkers.
     includedReleaseProducts: ['spelling'],
@@ -209,7 +212,7 @@ export const products: Product[] = [
     boundaries: [
       'Tracks the WebUI 2.5 beta ABI and unmodified upstream native source',
       'Is maintained and released independently of the SDK release set',
-      'Is not the implementation underneath Runic Desktop',
+      'Is not the implementation underneath Runic Artifex Desktop',
     ],
   },
   {
@@ -231,7 +234,7 @@ export const products: Product[] = [
     summary:
       'Package static assets once and serve the same validated manifest from embedded, development, browser, or server hosts.',
     description:
-      'Runic Assets lets one validated asset manifest travel through embedded, development, browser, and server hosts. Safe paths, immutable manifests, portable standard-ZIP archives, development sources, and host adapters stay separate from the transport-neutral core.',
+      'Runic Artifex Assets lets one validated asset manifest travel through embedded, development, browser, and server hosts. Safe paths, immutable manifests, portable standard-ZIP archives, development sources, and host adapters stay separate from the transport-neutral core.',
     ...releaseMetadata('assets'),
     source:
       'https://github.com/Runic-Artifex/sdk/tree/main/packages/dotnet/RunicArtifex.Assets',
@@ -291,7 +294,8 @@ export const products: Product[] = [
       },
       {
         href: 'https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/rax-views.md',
-        label: 'Translate a Runic Views app (Runic SDK 0.17 or later)',
+        label:
+          'Translate a Runic Artifex Views app (Runic Artifex SDK 0.17 or later)',
       },
       {
         href: 'https://github.com/Runic-Artifex/translations/tree/main/docs/guides/translations',
@@ -305,7 +309,7 @@ export const products: Product[] = [
     summary:
       'Turn a conventional MessageFormat 2 project into typed C# and tree-shakable TypeScript APIs.',
     description:
-      'Runic Translations discovers one translations/rax.json project with locale-scoped MessageFormat 2 files. Its deterministic compiler generates identifier-safe message calls, locale metadata, request-local SSR support, typed C# and tree-shakable ESM while keeping its runtime ABI portable and NativeAOT-ready.',
+      'Runic Artifex Translations discovers one translations/rax.json project with locale-scoped MessageFormat 2 files. Its deterministic compiler generates identifier-safe message calls, locale metadata, request-local SSR support, typed C# and tree-shakable ESM while keeping its runtime ABI portable and NativeAOT-ready.',
     releaseProduct: null,
     version: '0.17.0',
     versionState: 'published',
@@ -324,7 +328,7 @@ export const products: Product[] = [
       'Independent of every UI framework',
       'The canonical protocol identifier is rax.translations/1',
       'The canonical .NET package family is RunicArtifex.Translations.*',
-      'The desktop authoring experience and its releases belong to Runic Translations Editor',
+      'The desktop authoring experience and its releases belong to Runic Artifex Translations Editor',
     ],
     related: {
       href: 'products/translations-editor/',
@@ -344,9 +348,9 @@ export const products: Product[] = [
     mark: 'translations',
     kicker: 'Translation authoring',
     summary:
-      'Create, translate, review, and validate Runic Translations workspaces in a focused desktop editor.',
+      'Create, translate, review, and validate Runic Artifex Translations workspaces in a focused desktop editor.',
     description:
-      'Runic Translations Editor opens the same rax.json and MessageFormat 2 files as the compiler. It gives translators a focused workspace for natural text, variables, variants, workflow status, and validation without defining a second authoring format.',
+      'Runic Artifex Translations Editor opens the same rax.json and MessageFormat 2 files as the compiler. It gives translators a focused workspace for natural text, variables, variants, workflow status, and validation without defining a second authoring format.',
     releaseProduct: null,
     version: null,
     versionState: 'unassigned',
@@ -360,14 +364,14 @@ export const products: Product[] = [
       'Validating a workspace before application builds consume it',
     ],
     boundaries: [
-      'Consumes Runic Translations packages as an ordinary downstream application',
+      'Consumes Runic Artifex Translations packages as an ordinary downstream application',
       'Owns desktop UX; standalone Editor distributions are outside the SDK preview',
       'Does not own the compiler, schemas, runtime ABI, generators, or package releases',
     ],
     kind: 'application',
     related: {
       href: 'products/translations/',
-      label: 'Explore Runic Translations',
+      label: 'Explore Runic Artifex Translations',
     },
   },
   {
@@ -393,7 +397,7 @@ export const products: Product[] = [
     summary:
       'Build reflection-free NativeAOT command applications with parser-neutral contracts and predictable human and machine output.',
     description:
-      'Runic Command Line generates NativeAOT-ready commands from ordinary typed C# methods. Help, validation, completion, environment fallbacks and shared options work in standalone tools and hosted Runic applications. Add RunicArtifex.CommandLine.Spectre for styled help, progress and prompts; machine output remains structured and predictable.',
+      'Runic Artifex Command Line generates NativeAOT-ready commands from ordinary typed C# methods. Help, validation, completion, environment fallbacks and shared options work in standalone tools and hosted Runic Artifex applications. Add RunicArtifex.CommandLine.Spectre for styled help, progress and prompts; machine output remains structured and predictable.',
     releaseProduct: null,
     version: '0.16.0',
     versionState: 'published',

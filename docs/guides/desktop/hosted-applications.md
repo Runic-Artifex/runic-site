@@ -1,20 +1,20 @@
 # Hosted applications
 
-A Runic Desktop application, the **host**, can show the Windows of another Runic
+A Runic Artifex Desktop application, the **host**, can show the Windows of another Runic Artifex
 Desktop application, the **guest**, in native windows of its own. Use it for a
 launcher, a suite shell or an IDE-like application that runs its tools as
 separate processes. Each guest keeps its own process, ViewModels, translations
-and Runic version, so a guest that crashes takes only its own windows with it.
+and Runic Artifex version, so a guest that crashes takes only its own windows with it.
 The host owns the frames, the placement and the activation. It shows the
 guest's menu bar and dialogs, and it decides what the guest may do.
 
 **Experimental since SDK `0.17.0`.** The host and guest APIs, the test host and
-the [Runic host protocol](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/specs/desktop/host-protocol.md)
+the [Runic Artifex host protocol](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/specs/desktop/host-protocol.md)
 report [`RAXDESK103`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/experimental.md#raxdesk103).
 They can change in a minor release, also after 1.0. Suppress the ID in the
 host, the guest and their tests.
 
-**Checked with**: Runic CI runs the
+**Checked with**: Runic Artifex CI runs the
 [hosted windows example](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/examples/hosted-windows/README.md)
 on Linux x64. A shell hosts a counter in a WebKitGTK window, and the counter's
 tests run under the test host. The protocol's conformance scenarios and the
@@ -23,7 +23,7 @@ native smoke run on Windows, macOS and Linux.
 ## Opt in a guest
 
 An application can be hosted only through a code path of its own, reached by a
-parameter it defines. Runic has no flag or environment variable for it, so an
+parameter it defines. Runic Artifex has no flag or environment variable for it, so an
 application without such a path cannot be hosted, and the processes it starts
 never inherit the mode:
 
@@ -100,7 +100,7 @@ rate of menus, dialogs, launches and announcements.
 A guest words its own dialog titles and menu texts, and nothing marks them as
 the guest's. A host that does not ship the guest itself can mark them, or narrow
 what the guest may open. The example's shell puts the guest's name in front of
-each dialog title and opens only the Runic documentation:
+each dialog title and opens only the Runic Artifex documentation:
 
 ```csharp docs-test=source:examples/hosted-windows/Shell/CounterPolicy.cs
 public sealed class CounterPolicy : IRaxHostedWindowPolicy
@@ -150,7 +150,7 @@ message boxes and check that a link reaches the host's launcher.
 
 ## Platform notes
 
-- Hosts and guests run on Runic Desktop only. A CS-WebUI, hosted or serve-only
+- Hosts and guests run on Runic Artifex Desktop only. A CS-WebUI, hosted or serve-only
   application cannot host.
 - Hosted windows have no installed-browser fallback, because a browser tab would
   send the user's own `127.0.0.1` cookies to the guest. On Linux the host selects
@@ -188,7 +188,7 @@ capabilities. Any process of the
 same user that knows a guest's parameter can host it, so `RaxGuestOptions.AcceptHost`
 is a product filter, not a security boundary. The
 [security guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/security.md#hosted-application-windows)
-lists what Runic enforces and what a host should keep in its policy.
+lists what Runic Artifex enforces and what a host should keep in its policy.
 
 The [RunicArtifex.Application.Views.Desktop README](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views.Desktop/README.md#hosted-applications)
 describes every option, event and limit.

@@ -1,8 +1,8 @@
 # Embed and serve assets
 
-Runic Assets turns a frontend build, such as Vite's `dist` folder, into one
+Runic Artifex Assets turns a frontend build, such as Vite's `dist` folder, into one
 validated archive inside your .NET application, and serves it from ASP.NET Core
-or a Runic Desktop window. Every file keeps its media type, length, SHA-256
+or a Runic Artifex Desktop window. Every file keeps its media type, length, SHA-256
 digest, entity tag and cache policy, so both hosts answer the same request the
 same way.
 
@@ -12,13 +12,13 @@ page application. Projects created with `dotnet new rax-app` do not need it:
 they copy the built frontend to a `www` folder next to the executable. Since
 SDK `0.11.0` such a Views project embeds its frontend with one build property
 instead, `<RaxApplicationFrontendDelivery>Embedded</RaxApplicationFrontendDelivery>`:
-the Views build packs what it would copy to `www/` with Runic Assets, and Runic
+the Views build packs what it would copy to `www/` with Runic Artifex Assets, and Runic Artifex
 Desktop and WPF hosts, and since SDK `0.15.0` CS-WebUI, serve it without
 application code. Do not also set `RaxAssetsDist` in such a project;
 `RaxDesktopHostOptions.Assets` and, since SDK `0.15.0`,
 `RaxCsWebUiHostOptions.Assets` serve an archive from elsewhere.
 
-> This guide follows Runic SDK 0.11.0. The few differences in
+> This guide follows Runic Artifex SDK 0.11.0. The few differences in
 > 0.6.0-preview.1 are marked where they occur.
 
 Replace `<VERSION>` below with the current release from the
@@ -140,7 +140,7 @@ shows both.
 In 0.6.0-preview.1 `MapRaxAssetSource` serves exact manifest paths only, so
 the entry point is at `/index.html` and there is no `AssetRoutingOptions`.
 
-## 4. Serve it in a Runic Desktop window
+## 4. Serve it in a Runic Artifex Desktop window
 
 Pass the adapter's content handler as the surface content:
 
@@ -180,7 +180,7 @@ Its paths are relative to the folder, and its entry point is the folder's
 `index.html` or the `entryPoint` argument. Creating the view throws
 `DirectoryNotFoundException` for a folder without assets and
 `FileNotFoundException` for one without its entry point. Pass it to the
-`Assets` option of any Runic Views host, or to `ToDesktopContentHandler`.
+`Assets` option of any Runic Artifex Views host, or to `ToDesktopContentHandler`.
 
 ## 5. Pack in a separate step
 

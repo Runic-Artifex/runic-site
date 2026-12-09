@@ -23,7 +23,7 @@ entries. Host and guest both need 0.18: a guest of 0.17 cannot be shown in a
 region. From SDK `0.19.0` a host can also give a region's window an
 [appearance of its own](#design-and-appearance), which needs a guest of 0.19.
 
-**Checked with**: Runic CI runs the
+**Checked with**: Runic Artifex CI runs the
 [hosted region example](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/examples/hosted-region/README.md)
 and the
 [hosted components example](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/examples/hosted-components/README.md)
@@ -129,7 +129,7 @@ What the guest should know:
 - **Its page is its built content.** A guest whose Window shows a development
   server's address (`dotnet rax dev`) cannot be attached (event 2026). Develop
   the guest on its own, or in window mode, and attach its build.
-- **No `frame-ancestors` of its own.** Runic sends the frame's
+- **No `frame-ancestors` of its own.** Runic Artifex sends the frame's
   `frame-ancestors`, which names only the host page's origin. A guest page whose
   policy says `frame-ancestors 'none'` blocks its own region.
 - **Storage.** A region's `localStorage` and IndexedDB live in the host's web
@@ -286,7 +286,7 @@ await region.SetAppearanceAsync(AppearanceOf(design), cancellationToken);
 
 The guest's page receives the merged appearance as its own, before its first
 content: `appearance()` and `onAppearance` from `@runic-artifex/views` report
-the colour scheme, contrast and reduced motion that the host set. Runic sets
+the colour scheme, contrast and reduced motion that the host set. Runic Artifex sets
 nothing on the guest page's root, so the page maps the appearance there itself
 and styles from that. The same page in a window of its own then follows the
 desktop with the same code:
@@ -344,7 +344,7 @@ administrator rights too. The host sets `RaxGuestStartInfo.AllowElevatedGuest`
 and the guest `RaxGuestOptions.AllowElevatedHost`. In a region, the elevated
 guest admits connections to every listener, its frame's included, only from
 processes that run elevated, such as the installer's WebView2; any other is
-refused (event 2029). On macOS, where Runic cannot look up a connection's
+refused (event 2029). On macOS, where Runic Artifex cannot look up a connection's
 process, an elevated guest refuses regions and components: `Embed` leaves the
 window detached (event 2026, `refused`), so show fallback content that says so.
 
@@ -373,7 +373,7 @@ The host logs these events (`RunicArtifex.Application.Views.Desktop`):
   `http://127.0.0.1:*` in `script-src` or `ws://127.0.0.1:*` in `connect-src`.
 - **`native-server-unavailable`, "implements ABI 4, but RunicArtifex.Desktop needs
   ABI 5"**: `RunicArtifex.Desktop.NativeServer` is older than `RunicArtifex.Desktop`. Use the
-  same version of every Runic package.
+  same version of every Runic Artifex package.
 
 On Windows, `RAX_DESKTOP_REGION_TRACE=1` makes WebView2 write each region
 frame's creation, navigation and process failure to standard error as

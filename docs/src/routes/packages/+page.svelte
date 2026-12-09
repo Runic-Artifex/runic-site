@@ -12,7 +12,7 @@
   const rowFor = (name: string) =>
     activeSdkCatalogRows.find((row) => row.name === name)!;
   const description =
-    'Install published Runic SDK packages from NuGet and npm.';
+    'Install published Runic Artifex SDK packages from NuGet and npm.';
 </script>
 
 <svelte:head>
@@ -27,7 +27,7 @@
   <div class="page-head">
     <h1>Install the components you need.</h1>
     <p class="lede">
-      These SDK packages are available in Runic SDK {currentRelease.version}.
+      These SDK packages are available in Runic Artifex SDK {currentRelease.version}.
       Keep SDK dependencies on the same preview version. Command Line and
       Translations are released independently.
     </p>
@@ -37,8 +37,9 @@
       <p>
         Each goal lists the smallest set of packages that reaches it. Run .NET
         package commands from your project directory and npm commands from your
-        frontend directory. Runic Translations and Runic Command Line have their
-        own <a href={resolve('/products/[slug]', { slug: 'translations' })}
+        frontend directory. Runic Artifex Translations and Runic Artifex Command
+        Line have their own <a
+          href={resolve('/products/[slug]', { slug: 'translations' })}
           >Translations</a
         >
         and

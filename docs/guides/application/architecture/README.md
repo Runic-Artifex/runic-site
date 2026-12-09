@@ -1,6 +1,6 @@
 # Window and View architecture
 
-A Runic Window is an explicit .NET composition boundary. Its generic ViewModel
+A Runic Artifex Window is an explicit .NET composition boundary. Its generic ViewModel
 is scoped to that logical window. Views are explicit partial types that select
 content contracts and carry a typed `DataContext`; they are created within the
 window's dependency-injection scope.

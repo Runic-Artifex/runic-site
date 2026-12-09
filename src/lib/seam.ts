@@ -1,4 +1,4 @@
-// Excerpts of the Runic application template's counter page. Each line may
+// Excerpts of the Runic Artifex application template's counter page. Each line may
 // belong to one member of the generated contract; «member|text» marks the
 // name that crosses between C# and TypeScript.
 

@@ -3,7 +3,7 @@
 
   let { data }: PageProps = $props();
   const description =
-    'Types and members of the published Runic .NET and npm packages, generated from the released packages.';
+    'Types and members of the published Runic Artifex .NET and npm packages, generated from the released packages.';
   let groups = $derived([
     {
       title: '.NET packages',
@@ -29,7 +29,7 @@
   <div class="page-head">
     <h1>API reference</h1>
     <p class="lede">
-      Public types and members of every library package in Runic SDK {data.release},
+      Public types and members of every library package in Runic Artifex SDK {data.release},
       read from the packages published on NuGet and npm.
     </p>
     <p class="api-index-note">

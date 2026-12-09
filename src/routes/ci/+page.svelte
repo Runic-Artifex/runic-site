@@ -6,8 +6,8 @@
 <section class="status page">
   <h1>Build status</h1>
   <p>
-    Checks and workflow results for the Runic SDK are on GitHub, next to the
-    code they verify.
+    Checks and workflow results for the Runic Artifex SDK are on GitHub, next to
+    the code they verify.
   </p>
   <a
     rel="external"
