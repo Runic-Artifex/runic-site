@@ -67,7 +67,7 @@ const packages = ['nuget', 'npm'].flatMap((ecosystem) =>
           ? 'npm-package'
           : entry.name === 'RunicArtifex.Create'
             ? 'dotnet-tool-exec'
-            : entry.name.startsWith('dotnet-')
+            : entry.name === 'RunicArtifex.Tool'
               ? 'dotnet-tool'
               : entry.name.endsWith('.Templates')
                 ? 'dotnet-template'
