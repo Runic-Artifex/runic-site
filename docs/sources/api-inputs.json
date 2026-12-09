@@ -1,5 +1,5 @@
 {
-  "release": "0.24.0",
+  "release": "0.25.0",
   "extractors": {
     "dotnet": "tools/ApiExtractor (System.Reflection.Metadata)",
     "npm": "TypeScript 6.0.3 compiler API"
@@ -7,356 +7,356 @@
   "packages": [
     {
       "ecosystem": "nuget",
-      "package": "Runic.Platform.Administration.Windows",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.platform.administration.windows/0.24.0/runic.platform.administration.windows.0.24.0.nupkg",
-      "sha512": "wEKv37K3Qp6lOAz71lHRgLYok8rvIBi1cmridWrlgYpZTpE803jii8vJKaXhgq553kSYBQ+d+ISLZNRhCRRbiw==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Platform.Administration.Windows.json"
+      "package": "RunicArtifex.Platform.Administration.Windows",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.platform.administration.windows/0.25.0/runicartifex.platform.administration.windows.0.25.0.nupkg",
+      "sha512": "KA0s5qES8KXwfwXOki7lmp1I9b5V9+u4cYqx8EGfijo4Viig81wEHUg6uQUmCcOvlFZzzH9AxvGaxvdfv2qDvA==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Platform.Administration.Windows.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Assets",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.assets/0.24.0/runic.assets.0.24.0.nupkg",
-      "sha512": "ErWeARVqeIxA/bOQ9lBbdl8NzfPv01nifJ8Sx2BTaht12l3Uz0O1e/PPDqvuZMVP9lYWMk5LHNj8pBtnuvhbiA==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Assets.json"
+      "package": "RunicArtifex.Assets",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.assets/0.25.0/runicartifex.assets.0.25.0.nupkg",
+      "sha512": "JAwdUYNVgJ80Iszo/6w3z+vx7YoDdVNN+glAOi4m6MaSUBbirFhr6Zze5sUjSDhG87D8lyU3R1ZWvUjSf4t5Pg==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Assets.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Assets.AspNetCore",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.assets.aspnetcore/0.24.0/runic.assets.aspnetcore.0.24.0.nupkg",
-      "sha512": "Ooodc3E1tV33Aio+kNZ5i03QpeNmRW6YOiI/uMt/shN/S1Lzg7OxV9Z/TnXIw1qRlP4rum3JhMWTrc8mLRnAEg==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Assets.AspNetCore.json"
+      "package": "RunicArtifex.Assets.AspNetCore",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.assets.aspnetcore/0.25.0/runicartifex.assets.aspnetcore.0.25.0.nupkg",
+      "sha512": "PMV2RIqkj/qufPIwoL7Axn/X5T3ySKcU0P2+0eYw4V+7znFyu4jc7ekTqwE1U6IP9T2uEdRxHdIJmP3wVsYtSA==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Assets.AspNetCore.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Assets.Desktop",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.assets.desktop/0.24.0/runic.assets.desktop.0.24.0.nupkg",
-      "sha512": "l4zpix19+3FiYA9IxGrH+fwHHAcbTzBaASQ6YLNu4k0hwQwvk9pw5TCM4C9CbtAEfwR+Wce1CmKpNjzIWpe2ug==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Assets.Desktop.json"
+      "package": "RunicArtifex.Assets.Desktop",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.assets.desktop/0.25.0/runicartifex.assets.desktop.0.25.0.nupkg",
+      "sha512": "rxRmBztb03ZUMqp4Sfqtp4rE4l3yhEjkrSA4YqhD13xdqD5sgM2gH1nG383mtV0A4Ma82kW9rVhEny3zuttl8Q==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Assets.Desktop.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Desktop",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.desktop/0.24.0/runic.desktop.0.24.0.nupkg",
-      "sha512": "HrCo0/2Qt3zRT6MawFt/BH46rl9MJHGwmevzBhSHd7wX3iDI9t+sG0pbY2d0K+G47l8/+Yi7dOrkBE1ABOJYRw==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Desktop.json"
+      "package": "RunicArtifex.Desktop",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.desktop/0.25.0/runicartifex.desktop.0.25.0.nupkg",
+      "sha512": "s2arzo/7NVofLSKGMI6iU6pg5lkKL7KUCYTM9wOKrHfZAfklpwxc8dvDwN8vC/iPRPZ1WF1FXNYNABBF7mFQCg==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Desktop.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Navigation",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.navigation/0.24.0/runic.navigation.0.24.0.nupkg",
-      "sha512": "g/G9ACYGJK6l+cL4RQBRBm16hNhLRRSd02VT7GNJ49LmLB6b6BjHJ/W2pEh+eA4/fJH6t/tBTZ8pi7uo1Y8S9A==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Navigation.json"
+      "package": "RunicArtifex.Navigation",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.navigation/0.25.0/runicartifex.navigation.0.25.0.nupkg",
+      "sha512": "QEpioQdOu/IKaeYmygOTQBgR1+jCb972O2bmr1iCJ9AhyS1MyE9yCbreNaWUOc7v/1YUe1TumzjqH4L5igi3+A==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Navigation.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Navigation.ReactiveUI",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.navigation.reactiveui/0.24.0/runic.navigation.reactiveui.0.24.0.nupkg",
-      "sha512": "EMo+UcFxvNxri+IReMRWcA+UR4M37obeLoAPkeLcrzMfjlMuuBovr+JufGORkkS+RRt+ipPOB7g0YiJ38+wo4w==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Navigation.ReactiveUI.json"
+      "package": "RunicArtifex.Navigation.ReactiveUI",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.navigation.reactiveui/0.25.0/runicartifex.navigation.reactiveui.0.25.0.nupkg",
+      "sha512": "N0IchQzxj2Hp4Elo4HSqOaGOGb2UYetyelnS6cACeWVKzIewME3IQFk4OKD8bBjPxEYM4+z4LwN/EXLlUXDpmw==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Navigation.ReactiveUI.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Navigation.ReactiveUI.Reactive",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.navigation.reactiveui.reactive/0.24.0/runic.navigation.reactiveui.reactive.0.24.0.nupkg",
-      "sha512": "/QXqHZdyz4K/4j4WVYeFsSba6ib1wCSxLIAO2e4MMTcAAF1BqPOrIXKObx5jnjb0PufLayEg0deNdfRfT3fSyQ==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Navigation.ReactiveUI.Reactive.json"
+      "package": "RunicArtifex.Navigation.ReactiveUI.Reactive",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.navigation.reactiveui.reactive/0.25.0/runicartifex.navigation.reactiveui.reactive.0.25.0.nupkg",
+      "sha512": "FrIyVLeJQ5WRmHlEEfUDOJ1dvqksNMlOAW8wU5ee1WPBOBLkuupJa0+rpjajK0SDsTE4GhmwXjhNsdM2y/V7lg==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Navigation.ReactiveUI.Reactive.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Navigation.Wpf",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.navigation.wpf/0.24.0/runic.navigation.wpf.0.24.0.nupkg",
-      "sha512": "5ox1hD1NyQ1LfD9idGX0zPGzFVdwkl1Q49vC1KPvzDdqgDNaA66kqC+96oEiYbgpAUgqIekVo4G+v3tuCwTmHg==",
-      "framework": "net10.0-windows7.0",
-      "file": "dotnet/Runic.Navigation.Wpf.json"
+      "package": "RunicArtifex.Navigation.Wpf",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.navigation.wpf/0.25.0/runicartifex.navigation.wpf.0.25.0.nupkg",
+      "sha512": "x/LeUYx9u0SiNfKZr0SDSlUrKBrIVqTbSVuXM91s/xWEMQio0xoDCjQH2qYo0JFJ7rseW/O81ExzGkshmiSrDQ==",
+      "framework": "net11.0-windows7.0",
+      "file": "dotnet/RunicArtifex.Navigation.Wpf.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Application.Views",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.application.views/0.24.0/runic.application.views.0.24.0.nupkg",
-      "sha512": "0byXsVGCe9xOzOXO4AqfTKbdeRgZyuDIugRBnv4k7xgsOn96mhG24Ky+AEj32pIto50AmtqUT2rgj7jnq47/oA==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Application.Views.json"
+      "package": "RunicArtifex.Application.Views",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.application.views/0.25.0/runicartifex.application.views.0.25.0.nupkg",
+      "sha512": "n6s64dgTXL5h/iQaoXcr2EQ+7GLxZuWJAWBGVwRDy5BPcyhTfHQ1shMJFdbV7wTY4Thj3XNL68ki6YrOEfr6ow==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Application.Views.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Application.Testing",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.application.testing/0.24.0/runic.application.testing.0.24.0.nupkg",
-      "sha512": "tSy30/i6DVMb7MyHIjKo/hhqw8lZJy6Kw/psC0pZJilwYKjjyVwHmct+6HU+2CZatWyJdMSBJj2RTFQZ1Bby5Q==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Application.Testing.json"
+      "package": "RunicArtifex.Application.Testing",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.application.testing/0.25.0/runicartifex.application.testing.0.25.0.nupkg",
+      "sha512": "ghl4sGKWaXTXNZN+NxlhhRPK1r+bGbw5GSKOnBWU/RSy/qJBeTUA7/2yY8IAZXTJoYngvfa6hEJg7OMyOqQA+g==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Application.Testing.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Application.Views.ReactiveUI",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.application.views.reactiveui/0.24.0/runic.application.views.reactiveui.0.24.0.nupkg",
-      "sha512": "eM5r6NrBL0LYXo2robW1xdrNXfsXRwA+3dYNOOIlTNfogwKL3JFXzlrJVisM2PvGoS6Gc189Au3xkD4iz2yFZg==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Application.Views.ReactiveUI.json"
+      "package": "RunicArtifex.Application.Views.ReactiveUI",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.application.views.reactiveui/0.25.0/runicartifex.application.views.reactiveui.0.25.0.nupkg",
+      "sha512": "D0zshTq3e8Qch76jZZsfNWA7nwVO1mH9AB2X+94QS+s0m3D5XBUDNJj5vbWyc3uMoFBZpspFGoWlwUzvWEZFuA==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Application.Views.ReactiveUI.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Application.Views.ReactiveUI.Reactive",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.application.views.reactiveui.reactive/0.24.0/runic.application.views.reactiveui.reactive.0.24.0.nupkg",
-      "sha512": "PA+zhnwWFOt1ck5VTcx5He2mEkJMMta5JAodZ6TDQU+fQCIIqOVY6zDHZ/geRcPrcQMwhuQ5W4eoy8/BXr1Y7Q==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Application.Views.ReactiveUI.Reactive.json"
+      "package": "RunicArtifex.Application.Views.ReactiveUI.Reactive",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.application.views.reactiveui.reactive/0.25.0/runicartifex.application.views.reactiveui.reactive.0.25.0.nupkg",
+      "sha512": "4HARdCIpdzFX7vqP614jA+6lB2dyQpiqGmOXeaLrGWwuVycH7uan0BDMxLk34Mm3F4sovx0KJUT/Vb2RVThsXw==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Application.Views.ReactiveUI.Reactive.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Application.Views.CsWebUi",
-      "version": "0.24.0-preview.1",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.application.views.cswebui/0.24.0-preview.1/runic.application.views.cswebui.0.24.0-preview.1.nupkg",
-      "sha512": "R64P7BXbDO+JZeo8Ca+pCfl3CF2OYAOWSqN0LxZaeT8UuDENTVKVTTDju18ijNGMeSmw+ymmT2e0QsOLQ/FLeQ==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Application.Views.CsWebUi.json"
+      "package": "RunicArtifex.Application.Views.CsWebUi",
+      "version": "0.25.0-preview.1",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.application.views.cswebui/0.25.0-preview.1/runicartifex.application.views.cswebui.0.25.0-preview.1.nupkg",
+      "sha512": "dUP8onSI+b61JOWQ7L/VBTKdmCxkWh5sUrGHuvIJRWLOFq8SUFiZ4TGjQKSYfivTVTi+HjFQJQYg27dUbQulQg==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Application.Views.CsWebUi.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Application.Views.Desktop",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.application.views.desktop/0.24.0/runic.application.views.desktop.0.24.0.nupkg",
-      "sha512": "kuo199T0quuY654wDBeK0cu3SJie6pStn5ZK3dfAj6rE83SYMM+x3Rqr0K8Q9nPBRnbfdiMc81vYb6RaJCspHw==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Application.Views.Desktop.json"
+      "package": "RunicArtifex.Application.Views.Desktop",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.application.views.desktop/0.25.0/runicartifex.application.views.desktop.0.25.0.nupkg",
+      "sha512": "xnmqEa+amYNhAGB21fiLQxpsjxFJkIaJW4tJOec83MNVOEJvIb0DGyPLncBT8WWwn4pcHWIYNLrkqshuQxUj7g==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Application.Views.Desktop.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Application.Views.Wpf",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.application.views.wpf/0.24.0/runic.application.views.wpf.0.24.0.nupkg",
-      "sha512": "vGNex/jcg33sWyux1YVnCrJJfUiXvyMbc32NJvx7PY5sIPRLuMAkW52xlVlibGwjBSI8F1iQO/hN5AHtm/IdOQ==",
-      "framework": "net10.0-windows7.0",
-      "file": "dotnet/Runic.Application.Views.Wpf.json"
+      "package": "RunicArtifex.Application.Views.Wpf",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.application.views.wpf/0.25.0/runicartifex.application.views.wpf.0.25.0.nupkg",
+      "sha512": "4hnLZA13Ie6zZ327ZePxtBQWdslwKeHYWRYtLCDAls74g/sxSMGiz1ACQiTC3gGnLkmoOqtr/TZGzj1QPw4khA==",
+      "framework": "net11.0-windows7.0",
+      "file": "dotnet/RunicArtifex.Application.Views.Wpf.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Application.Views.Translations",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.application.views.translations/0.24.0/runic.application.views.translations.0.24.0.nupkg",
-      "sha512": "3pgl4uEtr4O4gNr8htv4ux5bYBw+KMIwGeVfyEh4fTH/NK8ZIr9uDuFPI/m2QLjicPPjdRCE8YoLM6Wzo+ZKCw==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Application.Views.Translations.json"
+      "package": "RunicArtifex.Application.Views.Translations",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.application.views.translations/0.25.0/runicartifex.application.views.translations.0.25.0.nupkg",
+      "sha512": "ihr/1Yh7kibKHWkf6oFYsf+bIJ846KO5FDCuouv5k5ISiEwlVcnfGKJkbpMB290ruV14rQLj7MycLk6ksHfL8w==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Application.Views.Translations.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Spelling",
-      "version": "0.24.0-preview.1",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.spelling/0.24.0-preview.1/runic.spelling.0.24.0-preview.1.nupkg",
-      "sha512": "83Ol+C8OcCaVk0I/rF8ibVs8Z7uaIuAAH+fgGM7oHzM/t7D/PljGZ7c4Vufq8avAuEA+/JxxTp2W/dhGOICvTw==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Spelling.json"
+      "package": "RunicArtifex.Spelling",
+      "version": "0.25.0-preview.1",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.spelling/0.25.0-preview.1/runicartifex.spelling.0.25.0-preview.1.nupkg",
+      "sha512": "COSFK2E0JcjlcHv4/ALTetxOvUEw8jqVdUlGNxS9A2L6j9uLHSs7JQtt7pWr91ynw6H9I31DDgMhCpW7wRbsWg==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Spelling.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Platform",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.platform/0.24.0/runic.platform.0.24.0.nupkg",
-      "sha512": "9NbpWZbe9R7NmTXPQcDea0/6FrC+jUVFZzbZT+5g3UQKmVLuI6Qmir2dNVNWJ5rT49Wj3px0ZXQChqIvUBjOxg==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Platform.json"
+      "package": "RunicArtifex.Platform",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.platform/0.25.0/runicartifex.platform.0.25.0.nupkg",
+      "sha512": "eQ+8afzIcU7kgqsvtlJSnWJacrUPV0vT3eEqyBwcuRDUHSRuEbe4Ht6cGmk7Rk93zSIEjkFTjfaC2LcGfhzUqQ==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Platform.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Platform.Runtime",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.platform.runtime/0.24.0/runic.platform.runtime.0.24.0.nupkg",
-      "sha512": "OvWFzGaDoL1x3qFHKw82XT4X3ZPXSMcX3Gw4VGv9MkQMmceE2T08um8podZpL9S05XvcrzW+Wq15Di2JvmA3+A==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Platform.Runtime.json"
+      "package": "RunicArtifex.Platform.Runtime",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.platform.runtime/0.25.0/runicartifex.platform.runtime.0.25.0.nupkg",
+      "sha512": "bSDxWmF2TfZfycdYl/RpkOFC5AvwFULDbzvPsyPCIQUHoJfrKuHUdISsCIK8xa/uoHuTSS6nFM+WghASlA7k6g==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Platform.Runtime.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Platform.Windows",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.platform.windows/0.24.0/runic.platform.windows.0.24.0.nupkg",
-      "sha512": "nS3RLq806UUqLeZMBGudZbaszu/JziZmUnaOtbNUmAU51YZtL4JTQWhZRZPwrZ5l14AIPLMZRNGKHj+FSxZbtg==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Platform.Windows.json"
+      "package": "RunicArtifex.Platform.Windows",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.platform.windows/0.25.0/runicartifex.platform.windows.0.25.0.nupkg",
+      "sha512": "FCdtwi+RWyMZ15nPG/2pW4wA0ySdrSOh0sPQEwQzdZchCQspJyu8hyBoSdPsZsNnTmjJausezbg9iTtlu/SZ9Q==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Platform.Windows.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Platform.Linux",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.platform.linux/0.24.0/runic.platform.linux.0.24.0.nupkg",
-      "sha512": "GeqmGwV50XX/+v+3UdRRqjL5A2QaMCJeT35FBF9HipfA0xcs6TtpLPIB7PogrXChoROGNGJGhGBsL4wko9pqMQ==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Platform.Linux.json"
+      "package": "RunicArtifex.Platform.Linux",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.platform.linux/0.25.0/runicartifex.platform.linux.0.25.0.nupkg",
+      "sha512": "TD0HAItoktgDHjv5vDTRB9peK0FTr41rNw338WzXCzcX8PQ/jdQ5UzN3G3FwT5Ub/57jU++vEEwOLJV8xYa7eA==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Platform.Linux.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Platform.MacOS",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.platform.macos/0.24.0/runic.platform.macos.0.24.0.nupkg",
-      "sha512": "Ahwzd0bNbqwltp53mG41u0hXWpEZcuviPYlP1M0VyaPrfYRxqdIWM1DtqPiustocC7I94y68ihkTz+nUuORT0Q==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Platform.MacOS.json"
+      "package": "RunicArtifex.Platform.MacOS",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.platform.macos/0.25.0/runicartifex.platform.macos.0.25.0.nupkg",
+      "sha512": "Pw2Pv/UT8ib1QSdx7Pqk4L2qWg/LiswaIgNGupbrlvcZCGGxdFLeWg42LvfZvjc7vJTLGEBq9yIDwc3vWly02A==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Platform.MacOS.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Desktop.Gtk4",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.desktop.gtk4/0.24.0/runic.desktop.gtk4.0.24.0.nupkg",
-      "sha512": "WFviXkOQFyh87mep4f564UwbQU3CbNF4yDbbwH+GMGVVxicetc4BigdpSI3ICf+howDxbFxgt0ghmBICjwTxxA==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Desktop.Gtk4.json"
+      "package": "RunicArtifex.Desktop.Gtk4",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.desktop.gtk4/0.25.0/runicartifex.desktop.gtk4.0.25.0.nupkg",
+      "sha512": "RhRaf9K7dwMTCueWK3f9Szg7GsGEhrlDMMxzio6jnyhemuL3Ox8A8F5Rt3+v1Z1d/2rAAUUzSc7QsV+dRmYcEQ==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Desktop.Gtk4.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Desktop.Kestrel",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.desktop.kestrel/0.24.0/runic.desktop.kestrel.0.24.0.nupkg",
-      "sha512": "KtjxmehYocWzClghHql9Vuav71BrgO8ca+WtNx9Nt3wN8SFJvheJ+/osNEANK+3Nz3Hf1NKJPz1O+B5nIBErgA==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Desktop.Kestrel.json"
+      "package": "RunicArtifex.Desktop.Kestrel",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.desktop.kestrel/0.25.0/runicartifex.desktop.kestrel.0.25.0.nupkg",
+      "sha512": "uEn49bH5Vv9i+GJAlHly9E2CRZF503CDL9ZqiEWGFGRitsuoNofRGMPAxa4g7Fw/DpgDnQDImID3o/JMpsITHw==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Desktop.Kestrel.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Platform.Linux.Portal",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.platform.linux.portal/0.24.0/runic.platform.linux.portal.0.24.0.nupkg",
-      "sha512": "glnGx95Q2+TSicLabEoc1u0FX/dQ0NXwRJXgs0b5EIUI7MGdbpZBwATA0cxf4IpjgF5V3+nIIDIfYUGbWqBVMA==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Platform.Linux.Portal.json"
+      "package": "RunicArtifex.Platform.Linux.Portal",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.platform.linux.portal/0.25.0/runicartifex.platform.linux.portal.0.25.0.nupkg",
+      "sha512": "Q6KApaaYqbUJ/qBIkWacaCJig+LRdnUHGPbKcRgMf+T7yjKmCREoXXPmmCKaOP97gPl24+emAizy6gG3WO1+6A==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Platform.Linux.Portal.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Platform.Linux.Gtk4",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.platform.linux.gtk4/0.24.0/runic.platform.linux.gtk4.0.24.0.nupkg",
-      "sha512": "f3Q+n9IoVFLfrnpyyiei3HAz8Cuqy2F6zHfuRO8pBCFpVUt7RqlPNicdaH/HslOPkG0TTzhb3ICDHB9RiF7AMA==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Platform.Linux.Gtk4.json"
+      "package": "RunicArtifex.Platform.Linux.Gtk4",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.platform.linux.gtk4/0.25.0/runicartifex.platform.linux.gtk4.0.25.0.nupkg",
+      "sha512": "XSHPBvgmSm12URWvjTvTAEBwgITZB/Nzf1SjEhVaaCkg/5wvqBAmvdf5lUmb+1GOnRtHEZqiF5PxRHm5KJR2cA==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Platform.Linux.Gtk4.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Platform.Linux.Polkit",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.platform.linux.polkit/0.24.0/runic.platform.linux.polkit.0.24.0.nupkg",
-      "sha512": "MAjhj7hewsR5upnahcuWQenyCvQtGMMvQNskjvcyq7CEepBhhd8KH28iSUNHOqeQB1Fc03s+0aHQSwKaG8Hamw==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Platform.Linux.Polkit.json"
+      "package": "RunicArtifex.Platform.Linux.Polkit",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.platform.linux.polkit/0.25.0/runicartifex.platform.linux.polkit.0.25.0.nupkg",
+      "sha512": "71ZThQf079sSj15uxlXH/nJS5dT0RCXmSyCSRpQoHkKCCXxRoKl1GSRsOlMAR3y+3ywpmjacJZzOHebcDaEtQQ==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Platform.Linux.Polkit.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Platform.Linux.DBus",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.platform.linux.dbus/0.24.0/runic.platform.linux.dbus.0.24.0.nupkg",
-      "sha512": "ouFyV/A0ti5OQ+kNzVsnnW5ZhEK0BN2ZW7nY35zCk9eyoxhSrpEKXJCfwljQGcyMoVVFd384rCdbQvsTU3/tdg==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Platform.Linux.DBus.json"
+      "package": "RunicArtifex.Platform.Linux.DBus",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.platform.linux.dbus/0.25.0/runicartifex.platform.linux.dbus.0.25.0.nupkg",
+      "sha512": "6kIU6TOj3ymQ46dcLEc9b3zOKgv/I0+rKUrIMnanoNSGz5FycN8GY7rPmM+fabTjo7TmHQjsPhOj7CjqFx8ugA==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Platform.Linux.DBus.json"
     },
     {
       "ecosystem": "nuget",
-      "package": "Runic.Platform.Windows.Elevation",
-      "version": "0.24.0",
-      "url": "https://api.nuget.org/v3-flatcontainer/runic.platform.windows.elevation/0.24.0/runic.platform.windows.elevation.0.24.0.nupkg",
-      "sha512": "kBwWh0M+tgIT5FjeQGQiAD9PAgLtOUOA+ZjUZ0j7NAoi8B7ccu1LV6LmBM+0Mu7ZMYy4VaOT3ZjNJ09jq1WB6A==",
-      "framework": "net10.0",
-      "file": "dotnet/Runic.Platform.Windows.Elevation.json"
+      "package": "RunicArtifex.Platform.Windows.Elevation",
+      "version": "0.25.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/runicartifex.platform.windows.elevation/0.25.0/runicartifex.platform.windows.elevation.0.25.0.nupkg",
+      "sha512": "NKp6ec+8unOs6LE8T8n7BXYokD7PVKKFBc+y9urEWKhE8Ug925ZFpGCEX/LT96gaHWP6YoCpPs+UGl5al7hwCw==",
+      "framework": "net11.0",
+      "file": "dotnet/RunicArtifex.Platform.Windows.Elevation.json"
     },
     {
       "ecosystem": "npm",
       "package": "@runic-artifex/angular",
-      "version": "0.24.0",
-      "url": "https://registry.npmjs.org/@runic-artifex/angular/-/angular-0.24.0.tgz",
-      "integrity": "sha512-X+sNAep1RF3ncTkIJ7uqYya/SjssSYbjnMKz6RtRaknWncdHM1Ipb1NTBQRQjZS1yvBeaD4RGqKRxfyOSj+7Wg==",
+      "version": "0.25.0",
+      "url": "https://registry.npmjs.org/@runic-artifex/angular/-/angular-0.25.0.tgz",
+      "integrity": "sha512-/CY860WQIKWuZdRosWqre3eDaEsl032+l0gjBgQ7aMcEf7XKQiJ++MPf4CWt1qyW/IFs05mYXOn4vEwRIRWWCw==",
       "file": "npm/@runic-artifex__angular.json"
     },
     {
       "ecosystem": "npm",
-      "package": "@runic-artifex/vite-plugin-runic",
-      "version": "0.24.0",
-      "url": "https://registry.npmjs.org/@runic-artifex/vite-plugin-runic/-/vite-plugin-runic-0.24.0.tgz",
-      "integrity": "sha512-e/bjZsTstHxVjln4onJH/tqNx1GOLulewtfw52yigYWWbAXktFI7lEQDKddp6GqbGn7Bh5LrTxu4kCOG3ryhxw==",
-      "file": "npm/@runic-artifex__vite-plugin-runic.json"
+      "package": "@runic-artifex/vite-plugin-rax",
+      "version": "0.25.0",
+      "url": "https://registry.npmjs.org/@runic-artifex/vite-plugin-rax/-/vite-plugin-rax-0.25.0.tgz",
+      "integrity": "sha512-9RStFJM+LaC6rOjUwUidpXuGekogVv1Nw0BTE1egN/R314NIOPdybVrml1if2Jq0tRuWX1SD/8dnlZC9Tclsrg==",
+      "file": "npm/@runic-artifex__vite-plugin-rax.json"
     },
     {
       "ecosystem": "npm",
       "package": "@runic-artifex/svelte",
-      "version": "0.24.0",
-      "url": "https://registry.npmjs.org/@runic-artifex/svelte/-/svelte-0.24.0.tgz",
-      "integrity": "sha512-CBPww7fwHWHOGCIiZPNLRqGvZRsXumsTfKNx14LL33s/15JnLYLf9bmRd26mVbxc71SuMnWZrlQPQVSAEC+vTw==",
+      "version": "0.25.0",
+      "url": "https://registry.npmjs.org/@runic-artifex/svelte/-/svelte-0.25.0.tgz",
+      "integrity": "sha512-sDhGDpBviFM/NsUF/Wf2t0WEheN9+FpZwDwX/jGP4LVfe97bWDiP5dC77NSO3z4KDa/Q4hmMnx2LinkV58gysg==",
       "file": "npm/@runic-artifex__svelte.json"
     },
     {
       "ecosystem": "npm",
       "package": "@runic-artifex/sveltekit",
-      "version": "0.24.0",
-      "url": "https://registry.npmjs.org/@runic-artifex/sveltekit/-/sveltekit-0.24.0.tgz",
-      "integrity": "sha512-GQ4ISGlEQ5Md3eUAg74OUqx5nAM+QZIh2VGMJlt02D3yo+QWw8cQ7xbAIeoYZ0P5E0Cr88kZfie2uHnMV8P5Zw==",
+      "version": "0.25.0",
+      "url": "https://registry.npmjs.org/@runic-artifex/sveltekit/-/sveltekit-0.25.0.tgz",
+      "integrity": "sha512-LSdEYqheI0czoi9G57PuyRdNa5aOlsoVBFOP2zFsdgDtgfTUein5cryLjNfSkv17ZAaFXX6pl4kRrrlI+xz7Gg==",
       "file": "npm/@runic-artifex__sveltekit.json"
     },
     {
       "ecosystem": "npm",
       "package": "@runic-artifex/views",
-      "version": "0.24.0",
-      "url": "https://registry.npmjs.org/@runic-artifex/views/-/views-0.24.0.tgz",
-      "integrity": "sha512-qH4np9PI/D/XKc5yDwror5kDtBISHAZvIPOcvQ8fH0piZO0uHKlPksXaLZXsriGWe6M24ooPFXgl/e7WMF/j8A==",
+      "version": "0.25.0",
+      "url": "https://registry.npmjs.org/@runic-artifex/views/-/views-0.25.0.tgz",
+      "integrity": "sha512-W1PlytQNg7GOoyYMVlpqp4KjaSrTiYtkY5OuZ35iA+VvFa54jkBAxrKsAAY7XBHYkIG4bUPvdFe5j0Hmc3z4YQ==",
       "file": "npm/@runic-artifex__views.json"
     },
     {
       "ecosystem": "npm",
       "package": "@runic-artifex/views-effect",
-      "version": "0.24.0",
-      "url": "https://registry.npmjs.org/@runic-artifex/views-effect/-/views-effect-0.24.0.tgz",
-      "integrity": "sha512-+RLADMFm/xFDdP/lPR5LKgjEoIugfleHPNGunjx9iqBl4NMaF0VMsXMbyMkzUxQ683J5QnAF/SArCUvvqaUNvA==",
+      "version": "0.25.0",
+      "url": "https://registry.npmjs.org/@runic-artifex/views-effect/-/views-effect-0.25.0.tgz",
+      "integrity": "sha512-ekqgRuOY7ZNlDeE/Dk+Z4KH+aEP7JfUvILo2uA7RS3LbizuG8JrOLNRkPvIhFqom6e8wQMLun283j3VewnJ6sw==",
       "file": "npm/@runic-artifex__views-effect.json"
     },
     {
       "ecosystem": "npm",
       "package": "@runic-artifex/views-translations",
-      "version": "0.24.0",
-      "url": "https://registry.npmjs.org/@runic-artifex/views-translations/-/views-translations-0.24.0.tgz",
-      "integrity": "sha512-7RHPycEOqJIlmNAI2H0bDKgdx/l/Xm36I6RN8fk3ccm0RU3bHfC6hBaNPUouy0/M4Y3yt4mS4qbo3RJEBer6/A==",
+      "version": "0.25.0",
+      "url": "https://registry.npmjs.org/@runic-artifex/views-translations/-/views-translations-0.25.0.tgz",
+      "integrity": "sha512-SIGAwhxTRWLndjgVbuocZcugg84uxMMSKK9+gjCW7zSBAd6OwoHnTAAxRdjfAb6La0Oh5oj+rruLh24AGk9DMA==",
       "file": "npm/@runic-artifex__views-translations.json"
     },
     {
       "ecosystem": "npm",
       "package": "@runic-artifex/react",
-      "version": "0.24.0",
-      "url": "https://registry.npmjs.org/@runic-artifex/react/-/react-0.24.0.tgz",
-      "integrity": "sha512-Np6RatzWQSAKXmUlXQ5/qO3WkQVASN8Yx7yw/Hh6wfDjQlt27DsM+2CU/9iqityKnHk/Y2/f23vILf5J7DpYyw==",
+      "version": "0.25.0",
+      "url": "https://registry.npmjs.org/@runic-artifex/react/-/react-0.25.0.tgz",
+      "integrity": "sha512-yIGXuAIYG9H57fqO0uAdjoaOiLjnmJlG1vtkJ4VjQQySDJpEFgevu+j6lbfpnQ8JqwnTlaVIAEAq8f909wov4g==",
       "file": "npm/@runic-artifex__react.json"
     },
     {
       "ecosystem": "npm",
       "package": "@runic-artifex/vue",
-      "version": "0.24.0",
-      "url": "https://registry.npmjs.org/@runic-artifex/vue/-/vue-0.24.0.tgz",
-      "integrity": "sha512-ZmZoRav+EvTzfkY+6o/Td7FEZm0ZeKC71E8xBsJ27BwDxtRe5ceBVcujvPALAdiB+q1KJBkZ6n3non1ANwwW3A==",
+      "version": "0.25.0",
+      "url": "https://registry.npmjs.org/@runic-artifex/vue/-/vue-0.25.0.tgz",
+      "integrity": "sha512-EojlGREVoSNs6SXiGSBCiacIMTfKxFJU74ehI1Tj0NWECptiL75c1sZWS7AIrYrYDBGouhsgaFrB/lN1O4WJyg==",
       "file": "npm/@runic-artifex__vue.json"
     }
   ],
   "withoutLibrary": [
-    "Runic.Desktop.NativeServer",
-    "Runic.Desktop.NativeServer.Static.linux-arm64",
-    "Runic.Desktop.NativeServer.Static.linux-musl-arm64",
-    "Runic.Desktop.NativeServer.Static.linux-musl-x64",
-    "Runic.Desktop.NativeServer.Static.linux-x64",
-    "Runic.Desktop.NativeServer.Static.osx-arm64",
-    "Runic.Desktop.NativeServer.Static.win-arm64",
-    "Runic.Desktop.NativeServer.Static.win-x64"
+    "RunicArtifex.Desktop.NativeServer",
+    "RunicArtifex.Desktop.NativeServer.Static.linux-arm64",
+    "RunicArtifex.Desktop.NativeServer.Static.linux-musl-arm64",
+    "RunicArtifex.Desktop.NativeServer.Static.linux-musl-x64",
+    "RunicArtifex.Desktop.NativeServer.Static.linux-x64",
+    "RunicArtifex.Desktop.NativeServer.Static.osx-arm64",
+    "RunicArtifex.Desktop.NativeServer.Static.win-arm64",
+    "RunicArtifex.Desktop.NativeServer.Static.win-x64"
   ],
-  "contentDigest": "sha256:b2468c9574e0c1203ff4c594cd99141dbc2b6ec693a458933da5311ab79463d7"
+  "contentDigest": "sha256:6e8c14554a87c12998427d4e96b65dd3c0be63361985e5527cd141bac6bd1bbf"
 }
