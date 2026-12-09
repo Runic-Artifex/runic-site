@@ -342,7 +342,7 @@ test('uses the canonical Runic Translations identifiers', async () => {
   assert.match(html, /RunicArtifex\.Translations\.\*/);
   assert.match(html, /translations/);
   assert.match(stripMarkup(html), /released independently from the Runic SDK/);
-  assert.ok(html.includes('translations/releases/tag/v0.16.0'));
+  assert.ok(html.includes('translations/blob/v0.17.0/eng/release/notes/0.17.0.md'));
   assert.doesNotMatch(html, /releases\/tag\/v0\.9\.0/);
   assert.doesNotMatch(html, /independent preview is not yet published/);
 });
