@@ -1,39 +1,39 @@
-# Package a Runic application with Nix
+# Package a Runic Artifex application with Nix
 
-The SDK's flake exports a builder for Runic applications, a development shell,
+The SDK's flake exports a builder for Runic Artifex applications, a development shell,
 and NixOS and Home Manager modules that install them. The builder wraps nixpkgs'
 `buildDotnetModule`: it restores NuGet packages and the frontend's packages from
 lock files, builds in the Nix sandbox without network access, and installs the
 desktop entry, icons and Polkit policy.
 
-`dotnet new runic-app --nix` creates a project with a working `flake.nix`; see
-[the template's guide](../tools/Runic.Application.Templates/content/runic-app/README.md#build-it-with-nix).
+`dotnet new rax-app --nix` creates a project with a working `flake.nix`; see
+[the template's guide](../tools/RunicArtifex.Application.Templates/content/rax-app/README.md#build-it-with-nix).
 Without a .NET 10 SDK, create it with the flake's `create` app; see
 [Create a project](#create-a-project).
 For working on the SDK itself, see the
-[NixOS development guide](https://github.com/Runic-Artifex/runic-site/blob/main/docs/guides/desktop/nixos-development.md).
+[NixOS development guide](https://github.com/Runic-Artifex/site/blob/main/docs/guides/desktop/nixos-development.md).
 
 The builder is verified on `x86_64-linux`, under JIT and NativeAOT.
 
 ## Create a project
 
-The flake's `create` app runs [Runic.Create](../tools/Runic.Create/README.md)
+The flake's `create` app runs [RunicArtifex.Create](../tools/RunicArtifex.Create/README.md)
 with the .NET 10 SDK, Node, pnpm and Bun from nixpkgs, so a NixOS machine
 without a .NET SDK can create a project. Its arguments follow `--`, as they
-do for `dnx Runic.Create`; add `--nix` for the project's `flake.nix`:
+do for `dnx RunicArtifex.Create`; add `--nix` for the project's `flake.nix`:
 
 ```sh
-nix run github:Runic-Artifex/runic-sdk/v0.23.0#create -- MyApp --frontend react --nix
+nix run github:Runic-Artifex/sdk/v0.24.0#create -- MyApp --frontend react --nix
 cd MyApp
 git init && git add -A
 nix develop              # the .NET SDK, Node and the package manager, from the new flake
 ```
 
-The app runs Runic.Create of the tag's version (`v0.11.0` runs
-`Runic.Create@0.11.0`), which installs the template of the same version, whose
+The app runs RunicArtifex.Create of the tag's version (`v0.25.0` runs
+`RunicArtifex.Create@0.25.0`), which installs the template of the same version, whose
 flake uses the SDK flake of that tag. Without `--` arguments, or without
-`--yes`, it asks its questions as `dnx Runic.Create` does. It downloads
-Runic.Create and the template from nuget.org (`dotnet dnx`), so it needs the
+`--yes`, it asks its questions as `dnx RunicArtifex.Create` does. It downloads
+RunicArtifex.Create and the template from nuget.org (`dotnet dnx`), so it needs the
 network, and installs the template into `~/.templateengine`, as
 `dotnet new install` does.
 
@@ -43,18 +43,18 @@ network, and installs the template into `~/.templateengine`, as
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    runic-sdk = {
-      url = "github:Runic-Artifex/runic-sdk/v0.23.0";
+    runic-artifex-sdk = {
+      url = "github:Runic-Artifex/sdk/v0.24.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = { self, nixpkgs, runic-sdk }:
+  outputs = { self, nixpkgs, runic-artifex-sdk }:
     let
       pkgs = nixpkgs.legacyPackages.x86_64-linux;
     in
     {
-      packages.x86_64-linux.default = runic-sdk.lib.buildRunicApplication pkgs {
+      packages.x86_64-linux.default = runic-artifex-sdk.lib.buildRunicArtifexApplication pkgs {
         pname = "my-app";
         version = "1.0.0";
         src = ./.;
@@ -86,17 +86,33 @@ network, and installs the template into `~/.templateengine`, as
 A `github:` input is GitHub's tarball of the tag. The SDK's `.gitattributes`
 gives its PowerShell scripts CRLF line endings, and GitHub's tarball has
 them, so it differs from the committed files that a Git input
-(`git+https://github.com/Runic-Artifex/runic-sdk?ref=refs/tags/v0.13.0&shallow=1`)
+(`git+https://github.com/Runic-Artifex/sdk?ref=refs/tags/v0.13.0&shallow=1`)
 fetches: the two kinds of input lock different `narHash` values. The same
 `github:` URL locks the same `narHash` in Nix 2.34.9, 2.35.2 and a 2.36
 prerelease (checked for `v0.8.0-preview.6` and `v0.13.0`), so either kind of
 input works; keep the one the lock file was written with.
 
-Every function of `runic-sdk.lib` takes the consumer's nixpkgs first.
-`overlays.default` adds `pkgs.buildRunicApplication` for package files that
+Every function of `runic-artifex-sdk.lib` takes the consumer's nixpkgs first.
+`overlays.default` adds `pkgs.buildRunicArtifexApplication` for package files that
 `callPackage` loads.
 
-## buildRunicApplication
+### Names of 0.24
+
+0.25 gives the flake's attributes and options the long form (D079.32). For one minor, 0.24's names still evaluate to
+the new ones and print a warning (`lib.warn`; the option path warns through the configuration's `warnings`):
+
+| 0.24 | 0.25 |
+| --- | --- |
+| `lib.buildRunicApplication`, `pkgs.buildRunicApplication` (overlay) <!-- rax-rename: keep --> | `lib.buildRunicArtifexApplication`, `pkgs.buildRunicArtifexApplication` |
+| its argument `runicServer` <!-- rax-rename: keep --> | `runicArtifexServer` |
+| `nixosModules.runic-applications`, `homeManagerModules.runic-applications` <!-- rax-rename: keep --> | `nixosModules.runic-artifex-applications`, `homeManagerModules.runic-artifex-applications` |
+| the options `programs.runic.applications.<name>` <!-- rax-rename: keep --> | `programs.runic-artifex.applications.<name>` |
+| `packages.<system>.runic-server` <!-- rax-rename: keep --> | `packages.<system>.runic-artifex-server` |
+
+The `rax-app` template's flake names its input `runic-artifex-sdk`; an input's name is the consumer's own, so a
+flake that calls it something else keeps working. `rax migrate` reports Nix files for a rename by hand.
+
+## buildRunicArtifexApplication
 
 Arguments that `buildDotnetModule` also takes (`dotnetFlags`, `runtimeDeps`,
 `makeWrapperArgs`, `preConfigure`, `postInstall`, `meta` and so on) pass through.
@@ -109,22 +125,22 @@ Arguments that `buildDotnetModule` also takes (`dotnetFlags`, `runtimeDeps`,
 | `nugetDeps` | `null` | More NuGet packages: a `deps.json`, a package derivation or a list of them, as `buildDotnetModule` takes. |
 | `nugetLockedMode` | `true` with lock files | Restore with `RestoreLockedMode`, so a lock file that no longer matches the project fails the build. |
 | `dotnetTools` | `null` | Local .NET tools the build runs, restored offline from their manifest: `manifest` (relative to `src`, or a path; default `.config/dotnet-tools.json` beside the project) and `hashes`. See [Local .NET tools](#local-net-tools). |
-| `frontend` | `null` | The frontend that the Runic MSBuild targets build: `directory` (relative to `src`; default `Frontend` beside the project), `packageManager` (`npm`, `pnpm` or `bun`, required), `hash`, `pnpmFetcherVersion` (default 4), or `nodeModules`. See below. |
+| `frontend` | `null` | The frontend that the Runic Artifex MSBuild targets build: `directory` (relative to `src`; default `Frontend` beside the project), `packageManager` (`npm`, `pnpm` or `bun`, required), `hash`, `pnpmFetcherVersion` (default 4), or `nodeModules`. See below. |
 | `host` | `"desktop"` | `desktop` (GTK 3, WebKitGTK 4.1), `desktop-gtk4` (GTK 4, WebKitGTK 6.0), `cswebui`, or `null`: which libraries the host loads at run time. |
 | `withMedia` | `false` | GStreamer plugins for audio and video in WebKitGTK. |
 | `withSpeechSynthesis` | `true` | WebKitGTK with speech synthesis. `false` uses one built without it; see [Without speech synthesis](#without-speech-synthesis). |
 | `spellingDictionaries` | `[ ]` | Hunspell dictionaries for WebKitGTK's spell checker, such as `[ hunspellDicts.de_CH hunspellDicts.en_US ]`, on the wrapper's `XDG_DATA_DIRS`; see [Spell checking](#spell-checking). Only with `desktop` and `desktop-gtk4`. |
 | `nativeAot` | `false` | Publish `projectFile` with NativeAOT; see [NativeAOT](#nativeaot). Self-contained either way when set. |
 | `selfContainedBuild` | `nativeAot` | A self-contained JIT build. |
-| `nativeServer` | from the lock files | The native Desktop server (`Runic.Desktop.NativeServer`) with its library built from source (`nix/runic-server.nix`, the crates `native/Cargo.lock` pins) instead of the package's prebuilt one: NativeAOT links its static library (or, with the project's `RunicDesktopNativeServerLinkage`, puts the shared one beside the executable or leaves the server to the application's own Rust library; see [below](#the-native-desktop-server-and-an-applications-own-rust-library)), JIT copies its shared library. `true` when a lock file lists `Runic.Desktop.NativeServer`; a project that references the SDK's projects sets it together with `-p:RunicDesktopServer=Native` in `dotnetFlags`. |
-| `runicServer` | `nix/runic-server.nix` | The native server library `nativeServer` uses, such as a patched build. |
+| `nativeServer` | from the lock files | The native Desktop server (`RunicArtifex.Desktop.NativeServer`) with its library built from source (`nix/runic-artifex-server.nix`, the crates `native/Cargo.lock` pins) instead of the package's prebuilt one: NativeAOT links its static library (or, with the project's `RaxDesktopNativeServerLinkage`, puts the shared one beside the executable or leaves the server to the application's own Rust library; see [below](#the-native-desktop-server-and-an-applications-own-rust-library)), JIT copies its shared library. `true` when a lock file lists `RunicArtifex.Desktop.NativeServer`; a project that references the SDK's projects sets it together with `-p:RaxDesktopServer=Native` in `dotnetFlags`. |
+| `runicArtifexServer` | `nix/runic-artifex-server.nix` | The native server library `nativeServer` uses, such as a patched build. |
 | `testRunner` | `"VSTest"` | How `doCheck` runs `testProjectFile`: `"VSTest"` with nixpkgs' `dotnet test`, or `"Microsoft.Testing.Platform"`; see [Tests](#tests). |
 | `completions` | `null` | Shell completions the program prints, installed for bash, zsh and fish: `program` (default `meta.mainProgram`), `command` (default `[ "completion" ]`) and `shells`. See [Shell completions](#shell-completions). |
 | `desktopItems` | `[ ]` | `makeDesktopItem` results, installed in `$out/share/applications`. The project's file types and URL schemes are added to the entry named after `ApplicationId`; see [File types and URL schemes](#file-types-and-url-schemes). |
 | `icons` | `{ }` | `{ scalable = ./app.svg; "256x256" = ./app.png; }`, installed as `$out/share/icons/hicolor/<size>/apps/<iconName>.<svg or png>`. |
 | `iconName` | `pname` | The icon's name, which the desktop entry's `icon` refers to. |
 | `dotnet-sdk` | .NET 10 SDK | The SDK. |
-| `dotnet-runtime` | from `dotnet-sdk` | The runtime of a framework-dependent build: the SDK's ASP.NET Core runtime, which `Runic.Desktop.Kestrel` serves the page with, or its .NET runtime alone with `nativeServer`. |
+| `dotnet-runtime` | from `dotnet-sdk` | The runtime of a framework-dependent build: the SDK's ASP.NET Core runtime, which `RunicArtifex.Desktop.Kestrel` serves the page with, or its .NET runtime alone with `nativeServer`. |
 | `nodejs` | Node 24 | Node for the frontend's install and build. |
 
 The package has `passthru.frontendNodeModules`, the frontend's installed
@@ -212,8 +228,8 @@ Packages from another feed, or a project without lock files, use nixpkgs'
 ### Local .NET tools
 
 A build step that runs a local tool from `dotnet-tools.json`, such as the
-[Translations Vite plugin](https://github.com/Runic-Artifex/runic-translations-sdk),
-which runs `dotnet tool run runic-translations`, needs the tool restored, and
+[Translations Vite plugin](https://github.com/Runic-Artifex/translations),
+which runs `dotnet tool run rax-translations`, needs the tool restored, and
 `dotnet tool restore` downloads it. `dotnetTools` restores the tools of a
 manifest offline instead. Each tool package is a fixed-output download from
 nuget.org by the hash of its `.nupkg`;
@@ -222,7 +238,7 @@ nuget.org by the hash of its `.nupkg`;
 ```nix
 dotnetTools = {
   manifest = "MyApp/.config/dotnet-tools.json";
-  hashes.dotnet-runic-translations = "sha256-/sG0ngRIx6fh0LLQzBNvpCk6N1kYB1NYhhKpI6NjDPY=";
+  hashes."RunicArtifex.Translations.Tool" = "sha256-3hnqyktFvimKZrZBa8tFQaAg1Mn/rIVCmyiYCkqivLs=";
 };
 ```
 
@@ -237,7 +253,7 @@ derivation, set `manifest` to a path, which is read and restored from as it is:
 ```nix
 dotnetTools = {
   manifest = ./MyApp/.config/dotnet-tools.json;
-  hashes.dotnet-runic-translations = "sha256-/sG0ngRIx6fh0LLQzBNvpCk6N1kYB1NYhhKpI6NjDPY=";
+  hashes."RunicArtifex.Translations.Tool" = "sha256-3hnqyktFvimKZrZBa8tFQaAg1Mn/rIVCmyiYCkqivLs=";
 };
 ```
 
@@ -256,8 +272,8 @@ The frontend's packages are installed into a separate derivation, from the
 frontend's `package.json` and lock file only, so changing the frontend's
 sources does not download them again. The build links the frontend's
 `node_modules` to it and passes
-`-p:RunicApplicationFrontendNodeModulesDirectory=<it>/node_modules`, so the
-Runic targets build the frontend without installing.
+`-p:RaxApplicationFrontendNodeModulesDirectory=<it>/node_modules`, so the
+Runic Artifex targets build the frontend without installing.
 
 | Package manager | How the packages are fetched | `hash` |
 | --- | --- | --- |
@@ -324,8 +340,8 @@ frontend.hash = {
   x86_64-linux = "sha256-rOMt1nJourAtS+2P0D+OWVjpgiuRrN+dRGRem85YmsQ=";
 };
 dotnetTools.hashes = {
-  dotnet-runic = "sha256-SRL48V4APy3qpzjP44yqJgjunh6A7w9+Y4qK6JiHHNc=";
-  dotnet-runic-translations = "sha256-rqTx4tM5QGkbR7psgzoU0agznrFVc0fe+IM5R1gmge0=";
+  "RunicArtifex.Tool" = "sha256-SRL48V4APy3qpzjP44yqJgjunh6A7w9+Y4qK6JiHHNc=";
+  "RunicArtifex.Translations.Tool" = "sha256-rqTx4tM5QGkbR7psgzoU0agznrFVc0fe+IM5R1gmge0=";
 };
 ```
 
@@ -339,7 +355,7 @@ missing tool hash, which fails the evaluation.
 
 ### Shell completions
 
-A command-line application prints its own completion scripts: Runic.CommandLine
+A command-line application prints its own completion scripts: RunicArtifex.CommandLine
 has the `completion bash|zsh|fish` command, and `--completions <shell>` when the
 catalog declares `CommandCatalogBuilder.CompletionOption`. `completions` runs the
 installed program after the build, through its wrapper, once per shell, and
@@ -361,9 +377,9 @@ completions.
 ### File types and URL schemes
 
 The build reads `ApplicationId`, `ApplicationTitle`,
-`RunicApplicationFileTypes` and `RunicApplicationUrlSchemes` from each project
+`RaxApplicationFileTypes` and `RaxApplicationUrlSchemes` from each project
 in `projectFile` (`dotnet msbuild -getProperty`, with `dotnetFlags`) and
-installs them as `dotnet runic package` does in a deb or rpm, so no argument
+installs them as `dotnet rax package` does in a deb or rpm, so no argument
 repeats them:
 
 - the file types' shared-mime-info definitions in
@@ -378,15 +394,15 @@ repeats them:
 
 ```xml
 <ApplicationId>org.example.Notes</ApplicationId>
-<RunicApplicationFileTypes>.notes=application/x-example-notes</RunicApplicationFileTypes>
-<RunicApplicationUrlSchemes>org.example.notes</RunicApplicationUrlSchemes>
+<RaxApplicationFileTypes>.notes=application/x-example-notes</RaxApplicationFileTypes>
+<RaxApplicationUrlSchemes>org.example.notes</RaxApplicationUrlSchemes>
 ```
 
 A definition by extension cannot say that a type is a ZIP file
 (`sub-class-of`) or how to recognise its content (`magic`). Install your own
 definition in `postInstall` instead, at the same path; the build keeps it as
 it is, or as the link to it, and only adds its types to the desktop entry. It
-must define every MIME type of `RunicApplicationFileTypes`, or the build fails
+must define every MIME type of `RaxApplicationFileTypes`, or the build fails
 naming the one it lacks:
 
 ```nix
@@ -396,7 +412,7 @@ postInstall = ''
 '';
 ```
 
-A file type or scheme that the package command rejects (`RAPPPKG1001`) fails
+A file type or scheme that the package command rejects (`RAXPKG1001`) fails
 the build with the same message. NixOS and Home Manager build the MIME
 database of the profile that the package is installed in
 (`environment.systemPackages`, `home.packages`), so a file manager offers the
@@ -411,7 +427,7 @@ dependencies, never bundled. The program in `bin` is a binary wrapper (from
 `XDG_DATA_DIRS` to their GSettings schemas, `GIO_EXTRA_MODULES` to
 glib-networking, and, for JIT builds, `DOTNET_ROOT`. Run the application
 through the wrapper: the program behind it in `lib/<pname>` finds no GTK or
-WebKitGTK, and Runic Desktop then reports `webkitgtk-runtime-missing` and opens
+WebKitGTK, and Runic Artifex Desktop then reports `webkitgtk-runtime-missing` and opens
 a browser instead. A wrapper that needs `--run` (`useDotnetFromEnv`) is a shell
 script instead, which is not fit to be a privileged action's program.
 
@@ -419,7 +435,7 @@ A `cswebui` application gets none of them: CS-WebUI initialises GTK whenever it
 can load it, even when it serves without a display, and opens an installed
 browser instead.
 
-The wrapper also sets `RUNIC_APPLICATION_EXECUTABLE` to itself. Login startup
+The wrapper also sets `RAX_APPLICATION_EXECUTABLE` to itself. Login startup
 (`IDesktopLoginStartup`) then writes the wrapper into the autostart entry rather
 than the program behind it. The application reads the variable when it starts
 and removes it from its environment, and trusts it only for a wrapper in the
@@ -429,25 +445,25 @@ installed.
 
 ### Spell checking
 
-Runic Desktop turns WebKitGTK's spell checker on in every window, with the
+Desktop turns WebKitGTK's spell checker on in every window, with the
 languages of `DesktopHostOptions.SpellCheckingLanguages` or the user's
-([Spell checking](../packages/dotnet/Runic.Desktop/README.md#spell-checking)).
+([Spell checking](../packages/dotnet/RunicArtifex.Desktop/README.md#spell-checking)).
 It checks with hunspell dictionaries that enchant finds in `share/hunspell` of
 the directories on `XDG_DATA_DIRS`. NixOS installs none by default, and then no
 word is marked. `spellingDictionaries` adds the share directories of the given
 packages to the wrapper's `XDG_DATA_DIRS`, ahead of the user's:
 
 ```nix
-runic-sdk.lib.buildRunicApplication pkgs {
+runic-artifex-sdk.lib.buildRunicArtifexApplication pkgs {
   # ...
   host = "desktop-gtk4";
   spellingDictionaries = with pkgs.hunspellDicts; [ de_CH en_US ];
 };
 ```
 
-An application that checks spelling itself with Runic.Spelling finds the same
+An application that checks spelling itself with RunicArtifex.Spelling finds the same
 dictionaries: it reads `hunspell/` and `myspell/` of every `XDG_DATA_DIRS`
-entry ([Runic.Spelling](../packages/dotnet/Runic.Spelling/README.md#where-dictionaries-come-from)).
+entry ([RunicArtifex.Spelling](../packages/dotnet/RunicArtifex.Spelling/README.md#where-dictionaries-come-from)).
 
 Ship the dictionaries of the languages the application sets; a user's own,
 such as those of `environment.systemPackages` on NixOS, are found too, through
@@ -476,15 +492,15 @@ WebKitGTK, which the cache has.
 
 ### Privileged actions
 
-`Runic.Platform.Linux.Polkit` writes the policy of the application's
-`RunicPrivilegedAction` items to `share/polkit-1/actions` in the publish
+`RunicArtifex.Platform.Linux.Polkit` writes the policy of the application's
+`RaxPrivilegedAction` items to `share/polkit-1/actions` in the publish
 directory; the builder installs it in `$out/share/polkit-1/actions`. The build
-exports `RunicApplicationInstallPrefix` as `$out`, so the policy can name the
+exports `RaxApplicationInstallPrefix` as `$out`, so the policy can name the
 installed program (other builds default it to `/usr`):
 
 ```xml
-<RunicPrivilegedAction Include="org.example.app.activate"
-                       Program="$(RunicApplicationInstallPrefix)/bin/MyApp"
+<RaxPrivilegedAction Include="org.example.app.activate"
+                       Program="$(RaxApplicationInstallPrefix)/bin/MyApp"
                        Verb="activate" ... />
 ```
 
@@ -518,7 +534,7 @@ doCheck = true;
 testRunner = "Microsoft.Testing.Platform";
 ```
 
-`dotnet new runic-app --nix --tests` creates such a test project, and its
+`dotnet new rax-app --nix --tests` creates such a test project, and its
 `nix flake check` runs the tests.
 
 ### NativeAOT
@@ -538,9 +554,9 @@ with their usual lock file and run under the JIT. A project that sets
 An application that links a Rust static library of its own cannot also link
 the native server's static library: each brings Rust's standard library, and
 the link fails on duplicate symbols. The project's
-`RunicDesktopNativeServerLinkage` chooses another way
-([Runic.Desktop.NativeServer](../packages/dotnet/Runic.Desktop.NativeServer/README.md#nativeaot-and-an-applications-own-rust-library)),
-and `buildRunicApplication` follows it with the library it builds from source
+`RaxDesktopNativeServerLinkage` chooses another way
+([RunicArtifex.Desktop.NativeServer](../packages/dotnet/RunicArtifex.Desktop.NativeServer/README.md#nativeaot-and-an-applications-own-rust-library)),
+and `buildRunicArtifexApplication` follows it with the library it builds from source
 (`nativeServer`):
 
 - `Shared`: the source-built `librax_server.so` is installed beside the
@@ -566,8 +582,8 @@ and `buildRunicApplication` follows it with the library it builds from source
 
 ```nix
 {
-  imports = [ runic-sdk.nixosModules.runic-applications ];
-  programs.runic.applications.my-app = {
+  imports = [ runic-artifex-sdk.nixosModules.runic-artifex-applications ];
+  programs.runic-artifex.applications.my-app = {
     package = my-app.packages.x86_64-linux.default;
     userService = {
       enable = true;
@@ -590,7 +606,7 @@ and `buildRunicApplication` follows it with the library it builds from source
 The NixOS module adds the package to `environment.systemPackages`, which links
 its policy into the actions directory that polkitd reads, and enables Polkit and
 the setuid pkexec wrapper. The Home Manager module
-(`runic-sdk.homeManagerModules.runic-applications`) has the same options and
+(`runic-artifex-sdk.homeManagerModules.runic-artifex-applications`) has the same options and
 adds the package to `home.packages`. polkitd reads only the system's policies,
 so an application with privileged actions also needs the package in the system
 profile.
@@ -602,7 +618,7 @@ instance when the application claims a single instance
 ## Development shell
 
 ```nix
-devShells.x86_64-linux.default = runic-sdk.lib.mkDevShell pkgs {
+devShells.x86_64-linux.default = runic-artifex-sdk.lib.mkDevShell pkgs {
   hosts = [ "desktop" ];
   packageManagers = [ "bun" ];
 };
@@ -616,11 +632,11 @@ GIO modules. `cswebui` and `browserTests = true` add Chromium as
 `CSWEBUI_BROWSER_PATH`, so CS-WebUI windows open in that Chromium and fall back
 to no other browser. (WebUI itself reads no browser variable, and never read
 `WEBUI_BROWSER_PATH`.) A shell for both
-Runic Desktop and CS-WebUI has the Desktop libraries, so run headless CS-WebUI
+Desktop and CS-WebUI has the Desktop libraries, so run headless CS-WebUI
 in a shell without them. `dotnet-sdk` (default the .NET 10 SDK) and `nodejs`
 (default Node 24) select the toolchain: pass the ones an existing shell or the
 package uses, such as `nodejs = pkgs.nodejs_22;`, so that the shell and the
-build agree; `buildRunicApplication` takes the same two arguments. Other
+build agree; `buildRunicArtifexApplication` takes the same two arguments. Other
 `mkShell` arguments pass through.
 
 ## Tests in the SDK
@@ -640,15 +656,15 @@ build agree; `buildRunicApplication` takes the same two arguments. Other
   `builder-dotnet-tools-fixed-output-hashes` builds the fixture's
   `fixedOutputHashes`; running it needs the Nix daemon and nuget.org.
 - The `builder-completions` flake check installs the bash, zsh and fish
-  completions of a Runic.CommandLine program with `completions`.
+  completions of a RunicArtifex.CommandLine program with `completions`.
 - The `builder-spelling-dictionaries` flake check evaluates the wrapper's
   `XDG_DATA_DIRS` with `spellingDictionaries` for both GTK hosts, and that
   `cswebui` rejects them.
 - The `builder-file-types` flake check builds a project with
-  `RunicApplicationFileTypes` and `RunicApplicationUrlSchemes` and compares the
+  `RaxApplicationFileTypes` and `RaxApplicationUrlSchemes` and compares the
   installed MIME definitions and `MimeType=` with
   `tests/fixtures/nix/file-types/expected`, which the package command's tests
-  (`Runic.Application.Tool.Tests`) compare its own output with.
+  (`RunicArtifex.Application.Tool.Tests`) compare its own output with.
   `builder-desktop-integration` runs the same step on a package that installs
   its own definition, with `magic` and `sub-class-of`, and checks that it is
   kept and that one without a declared type fails. The `create`
@@ -663,7 +679,7 @@ build agree; `buildRunicApplication` takes the same two arguments. Other
 - `tests/templates/Test-NixTemplate.sh candidates artifacts/packages npm pnpm bun aot`
   creates `--nix` projects from the template packed from this checkout
   (`bun eng/run.mjs pack`) and builds their flakes with this checkout's builder
-  against the packed NuGet and npm packages. Their locked Runic NuGet packages
+  against the packed NuGet and npm packages. Their locked Runic Artifex NuGet packages
   are added to the store as the fixed-output paths the builder would download,
   and a loopback registry serves the npm archives to the sandbox's fixed-output
   downloads. Pull requests and main run this mode, so a change to API that the
@@ -671,15 +687,15 @@ build agree; `buildRunicApplication` takes the same two arguments. Other
   `tests/templates/Test-NixTemplate.sh published <version> npm pnpm bun aot`
   creates the projects from the published template instead, with the packages
   from the registries and the builder of the `v<version>` tag, as a user's
-  `dotnet new runic-app --nix` does. The Nix workflow runs it after Publish
+  `dotnet new rax-app --nix` does. The Nix workflow runs it after Publish
   preview succeeds, weekly, and on a manual run with `packages: published`.
   In both modes the npm project has the test project (`--tests`), whose tests
   both of its packages run. For npm it also checks that a lock without
   `linux-x64` and a stale lock fail. With
-  `RUNIC_NIX_TEMPLATE_WINDOW=1` each application opens its window under Xvfb
+  `RAX_NIX_TEMPLATE_WINDOW=1` each application opens its window under Xvfb
   and must load GTK and WebKitGTK from the store.
 - The `builder-locks` flake check requires that a Bun frontend whose lock
-  changed without its hash fails, that `buildRunicApplication` names the
+  changed without its hash fails, that `buildRunicArtifexApplication` names the
   install of a changed lock file differently, that another system's Bun install
   builds,
   that an npm frontend without a hash installs from a `lib.fileset.toSource`
