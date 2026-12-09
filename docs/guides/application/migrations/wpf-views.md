@@ -62,8 +62,8 @@ What differs:
 
 React, Vue and Svelte: `useField(view, field, { commit: "change" })` with
 `inputProps`, `v-model` or `attach`. Details:
-[Angular fields](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/angular/README.md#fields),
-[the field controller's options](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/views/README.md#fields)
+[Angular fields](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/angular/README.md#fields),
+[the field controller's options](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/views/README.md#fields)
 and [When fields write](../guides/forms-and-validation.md#when-fields-write).
 
 ## Radio buttons with a converter
@@ -108,8 +108,8 @@ What differs:
 React: spread `size.radioProps(option)` on each radio. Vue: `v-model` on each
 radio. Svelte: `{@attach size.attach}` on each radio. Without a framework,
 `bindField` takes the radios of a group together. Details:
-[`[raxField]` and Reactive Forms](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/angular/README.md#runicfield-and-reactive-forms)
-and [the field controller](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/views/README.md#fields).
+[`[raxField]` and Reactive Forms](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/angular/README.md#raxfield-and-reactive-forms)
+and [the field controller](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/views/README.md#fields).
 
 ## `INotifyDataErrorInfo` and `Validation.Errors`
 
@@ -143,7 +143,7 @@ What differs:
   through its `ValidationContext`.
 
 React, Vue and Svelte: `useField(...).errors`. Details:
-[Structured validation](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#structured-validation)
+[Structured validation](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/README.md#structured-validation)
 and [Validation from .NET](../guides/forms-and-validation.md#validation-from-net).
 
 ## `IDataErrorInfo`
@@ -152,7 +152,7 @@ The Bridge does not read `IDataErrorInfo`, so its errors never reach the page.
 Implement `INotifyDataErrorInfo` instead, for example with CommunityToolkit's
 `ObservableValidator`, or use ReactiveUI.Validation. Both are read as in the
 section above. Details:
-[Structured validation](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#structured-validation).
+[Structured validation](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/README.md#structured-validation).
 
 ## Buttons bound to commands
 
@@ -197,8 +197,8 @@ What differs:
   command then never completes.
 
 React, Vue and Svelte: `useCommands(view)`. Details:
-[Angular commands](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/angular/README.md#commands)
-and [Command handles](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/views/README.md#command-handles).
+[Angular commands](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/angular/README.md#commands)
+and [Command handles](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/views/README.md#command-handles).
 
 ## Dialogs that answer an interaction
 
@@ -247,8 +247,8 @@ What differs:
   `client.interactions.<name>.handle(...)`.
 
 React, Vue and Svelte: `useInteraction(view, name)`. Details:
-[A dialog in the template](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/angular/README.md#a-dialog-in-the-template)
-and [Interactions as state](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/views/README.md#interactions-as-state).
+[A dialog in the template](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/angular/README.md#a-dialog-in-the-template)
+and [Interactions as state](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/views/README.md#interactions-as-state).
 
 ## ViewModels that keep WPF-only members
 
@@ -285,7 +285,7 @@ What differs:
   application and the frontend together.
 
 The page is unchanged; only the generated client has fewer members. Details:
-[Which members are published](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#which-members-are-published).
+[Which members are published](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/README.md#which-members-are-published).
 
 ## A fake ViewModel for view tests
 
@@ -320,7 +320,7 @@ What differs:
   client as the .NET Window does.
 
 The mock is the same for every framework. Details:
-[Testing](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/views/README.md#testing)
+[Testing](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/views/README.md#testing)
 and [Typed mocks](../guides/frontend-testing.md#typed-mocks).
 
 ## `ContentRendered` and a `Closing` handler
@@ -356,11 +356,11 @@ What differs:
   accepted work has ended.
 
 The page side is the same for every framework. Details:
-[Waiting until the page shows a state](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#waiting-until-the-page-shows-a-state),
-[Presented states and window close](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/views/README.md#presented-states-and-window-close),
-[Guarding a user close](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#guarding-a-user-close)
+[Waiting until the page shows a state](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/README.md#waiting-until-the-page-shows-a-state),
+[Presented states and window close](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/views/README.md#presented-states-and-window-close),
+[Guarding a user close](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/README.md#guarding-a-user-close)
 and
-[Closing after the Window's work has drained](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#closing-after-the-windows-work-has-drained).
+[Closing after the Window's work has drained](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/README.md#closing-after-the-windows-work-has-drained).
 
 ## A double-clicked Next
 
@@ -395,9 +395,9 @@ What differs:
 - Setters, checked writes and operation starts are not scoped.
 
 The page side is the same for every framework. Details:
-[Commands scoped to their page](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#commands-scoped-to-their-page)
+[Commands scoped to their page](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/README.md#commands-scoped-to-their-page)
 and
-[Scoped commands](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/views/README.md#scoped-commands).
+[Scoped commands](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/views/README.md#scoped-commands).
 
 ## A `ContentControl` with a `DataTemplate` per ViewModel
 
@@ -444,10 +444,10 @@ What differs:
   `[RaxSharedClient]` interface and `registryEntries`.
 
 React, Vue and Svelte: `ViewOutlet` and their `ViewRegistry`. Details:
-[Content slots](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#content-slots),
-[Angular outlet](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/angular/README.md#outlet)
+[Content slots](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/README.md#content-slots),
+[Angular outlet](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/angular/README.md#outlet)
 and
-[Shared clients](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#shared-clients).
+[Shared clients](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/README.md#shared-clients).
 
 ## Bindings through nested ViewModels
 
@@ -489,9 +489,9 @@ What differs:
   component goes away.
 
 React, Vue and Svelte: `useView` per presented View. Details:
-[Connecting a View](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/angular/README.md#connecting-a-view)
+[Connecting a View](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/angular/README.md#connecting-a-view)
 and
-[Windows, Views, and composition](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#windows-views-and-composition).
+[Windows, Views, and composition](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/README.md#windows-views-and-composition).
 
 ## A view that ran in the application's process
 
@@ -515,9 +515,9 @@ What differs:
 - Runic Desktop and CS-WebUI report a dropped connection within about 250 ms.
 
 React, Vue and Svelte: `useBridgeConnection`. Details:
-[Angular connection state](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/angular/README.md#connection-state)
+[Angular connection state](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/angular/README.md#connection-state)
 and
-[Connection state](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/views/README.md#connection-state).
+[Connection state](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/views/README.md#connection-state).
 
 ## A ViewModel library that several applications share
 
@@ -588,11 +588,11 @@ What differs:
   Runic Views (`RaxViewHost`) yet.
 
 Details:
-[Share ViewModels and their clients through a library](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#share-viewmodels-and-their-clients-through-a-library),
-[Library packages](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#library-packages),
-[A solution with a library](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/tools/Runic.Application.Templates/README.md#a-solution-with-a-library)
+[Share ViewModels and their clients through a library](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/README.md#share-viewmodels-and-their-clients-through-a-library),
+[Library packages](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/README.md#library-packages),
+[A solution with a library](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/tools/RunicArtifex.Application.Templates/README.md#a-solution-with-a-library)
 in the template's README, and the
-[shared-library-clients example](https://github.com/Runic-Artifex/runic-sdk/tree/v0.24.0/examples/shared-library-clients).
+[shared-library-clients example](https://github.com/Runic-Artifex/sdk/tree/v0.25.0/examples/shared-library-clients).
 
 ## Next steps
 

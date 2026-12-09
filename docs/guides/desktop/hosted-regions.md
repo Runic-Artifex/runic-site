@@ -16,7 +16,7 @@ other processes. A region shows the guest in one of two ways:
   only for applications of the same vendor.
 
 **Experimental since SDK `0.18.0`**, as hosted applications are: suppress
-[`RAXDESK103`](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/experimental.md#RUNICDESK103).
+[`RAXDESK103`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/experimental.md#raxdesk103).
 The page element is in `@runic-artifex/views/experimental`, and React, Vue,
 Svelte and Angular wrap it as `RaxHostedRegion` in their `./experimental`
 entries. Host and guest both need 0.18: a guest of 0.17 cannot be shown in a
@@ -24,9 +24,9 @@ region. From SDK `0.19.0` a host can also give a region's window an
 [appearance of its own](#design-and-appearance), which needs a guest of 0.19.
 
 **Checked with**: Runic CI runs the
-[hosted region example](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/examples/hosted-region/README.md)
+[hosted region example](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/examples/hosted-region/README.md)
 and the
-[hosted components example](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/examples/hosted-components/README.md)
+[hosted components example](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/examples/hosted-components/README.md)
 on Linux (GTK 3 and WebKitGTK 4.1) and, as the elevated pair, on Windows x64
 (WebView2). Automation checks that the guest's controls inside a region appear
 in the accessibility tree. **Assistive-technology behaviour of hosted regions
@@ -92,7 +92,7 @@ host out. The host's page declares the region, with content for each state:
   that). By default the host keeps waiting, as before. `RaxHostedRegion` in
   the `./experimental` entries of the React, Vue, Svelte and Angular packages
   takes stalled and failed content too. See
-  [loading and failure](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/hosted-regions.md#the-host)
+  [loading and failure](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/hosted-regions.md#the-host)
   in the SDK's guide.
 - **Size.** By default (`sizing="fill"`) the page's layout sets the region's
   size and the guest's page scrolls inside it, so give the region a height,
@@ -140,7 +140,7 @@ What the guest should know:
   `RaxTestHostOptions.EmbedWindow` chooses the windows, and
   `AttachRegionAsync(embedder)` returns the one-time frame address to load in a
   test page. The hosted region example's
-  [check tests](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/examples/hosted-region/Check/Tests/HostedCheckTests.cs)
+  [check tests](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/examples/hosted-region/Check/Tests/HostedCheckTests.cs)
   attach a region and play the host's departures without a browser.
 
 ### The page's Content-Security-Policy
@@ -215,9 +215,9 @@ Angular application and renders the standalone component in its shadow root,
 whose constructable stylesheets take the component's styles instead of
 `<style>` elements in `document.head`, so the host page's policy needs no
 `'unsafe-inline'` styles. Removing the element destroys its application. See
-[Angular components](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/web/angular/README.md#components-experimental);
+[Angular components](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/angular/README.md#components-experimental);
 the
-[hosted components example](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/examples/hosted-components/README.md)'s
+[hosted components example](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/examples/hosted-components/README.md)'s
 widget has an Angular frontend (`-p:WidgetFrontend=Angular`).
 
 The host's policy decides `EmbedComponent` where the guest allows it:
@@ -258,7 +258,7 @@ of its own (`region-appearance/1`, part of `RAXDESK103`). The case is an
 installer whose wizard step shows a check tool, where both offer the same
 design menu: Light, Dark, High contrast and System. The installer's menu
 decides for both, because to the user they are one window. The
-[hosted region example](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/examples/hosted-region/README.md#design) has
+[hosted region example](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/examples/hosted-region/README.md#design) has
 such a menu.
 
 The host maps each design to a `RaxHostedAppearance`. Each member that is set
@@ -400,13 +400,13 @@ and 0.24.0.
 ## More
 
 The SDK's
-[hosted regions guide](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/hosted-regions.md)
+[hosted regions guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/hosted-regions.md)
 covers both modes in full, and the
-[0.18.0 release notes](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/eng/release/notes/0.18.0.md#region-mode-866-experimental)
+[0.18.0 release notes](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/release/notes/0.18.0.md#region-mode-866-experimental)
 list what each part added, and the
-[0.19.0 release notes](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/eng/release/notes/0.19.0.md#an-appearance-override-per-hosted-region-917-experimental)
+[0.19.0 release notes](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/release/notes/0.19.0.md#an-appearance-override-per-hosted-region-917-experimental)
 the appearance override. The security guide describes
-[hosted windows in a region](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/security.md#hosted-windows-in-a-region),
-[components in a host page](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/security.md#components-in-a-host-page)
+[hosted windows in a region](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/security.md#hosted-windows-in-a-region),
+[components in a host page](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/security.md#components-in-a-host-page)
 and
-[elevated hosts and guests](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/security.md#elevated-hosts-and-guests).
+[elevated hosts and guests](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/security.md#elevated-hosts-and-guests).

@@ -8,7 +8,7 @@ artifact and publishes from it, without Node.js, a frontend install or a Vite
 build, and the publish stops when the bundle was built from other ViewModels.
 
 The
-[split CI example](https://github.com/Runic-Artifex/runic-sdk/tree/v0.24.0/examples/split-ci)
+[split CI example](https://github.com/Runic-Artifex/sdk/tree/v0.25.0/examples/split-ci)
 in rax-sdk is a complete repository with this setup: a Runic Desktop
 application, its headless tests, one workflow for GitHub Actions and Gitea
 Actions, and one for Forgejo Actions. rax-sdk runs it against its packed
@@ -132,7 +132,7 @@ IR, its host (`RAX_APPLICATION_HOST`), its `NODE_ENV`, its lock file's hash,
 the `@runic-artifex/views` version it resolved, the hash of its page's files,
 the .NET SDK and Node.js versions, and the commit. A WPF application's model
 project and the application write their entries side by side. The format is in
-[specs/application/web-bundle.md](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/specs/application/web-bundle.md).
+[specs/application/web-bundle.md](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/specs/application/web-bundle.md).
 
 Bundle the application project, not a solution that includes the test project:
 the tests build the application with `RaxApplicationFrontendBuildEnabled=false`,
@@ -349,7 +349,7 @@ the frontend on every run.
 | `not currently supported on GHES`               | The stock artifact actions on Forgejo: use `.forgejo/workflows/ci.yml`                                                                                                          |
 
 The SDK's
-[diagnostics reference](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/diagnostics.md)
+[diagnostics reference](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/diagnostics.md)
 describes each code.
 
 ## Before 0.24
@@ -371,16 +371,16 @@ you are on 0.24.
 
 ## Further reading
 
-- [The split CI example](https://github.com/Runic-Artifex/runic-sdk/tree/v0.24.0/examples/split-ci)
+- [The split CI example](https://github.com/Runic-Artifex/sdk/tree/v0.25.0/examples/split-ci)
   and its
-  [README](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/examples/split-ci/README.md).
-- [Building the frontend in another job](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/packages/dotnet/Runic.Application.Views/README.md#building-the-frontend-in-another-job)
+  [README](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/examples/split-ci/README.md).
+- [Building the frontend in another job](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/README.md#building-the-frontend-in-another-job)
   in the `RunicArtifex.Application.Views` README: the build properties.
-- [Write a web bundle](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/tools/dotnet-runic/README.md#write-a-web-bundle)
+- [Write a web bundle](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/tools/RunicArtifex.Tool/README.md#write-a-web-bundle)
   and
-  [Package the application](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/tools/dotnet-runic/README.md#package-the-application)
+  [Package the application](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/tools/RunicArtifex.Tool/README.md#package-the-application)
   in the `RunicArtifex.Tool` README.
-- [Building a Windows application on Linux or macOS](https://github.com/Runic-Artifex/runic-sdk/blob/v0.24.0/docs/packaging.md#building-a-windows-application-on-linux-or-macos)
+- [Building a Windows application on Linux or macOS](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/docs/packaging.md#building-a-windows-application-on-linux-or-macos)
   in the SDK's packaging guide.
 - [Ship a Desktop application](../../desktop/shipping.md) for every package
   format.
