@@ -75,13 +75,13 @@ Visual Studio lists its profiles next to the Start button:
 
 **DevKit for Visual Studio** (Visual Studio 2026 on Windows x64, without
 the Marketplace Preview label since editors 0.23.0; see its
-[README](https://github.com/Runic-Artifex/runic-editors/blob/v0.24.0/visualstudio/README.md))
+[README](https://github.com/Runic-Artifex/editors/blob/v0.25.0/visualstudio/README.md))
 adds the `dotnet rax dev` loop to Visual Studio. Install it from the Visual
 Studio Marketplace: in **Extensions → Manage Extensions**, search for **Runic
 Artifex DevKit**, or open
 [runic-artifex.runic-devkit-vs](https://marketplace.visualstudio.com/items?itemName=runic-artifex.runic-devkit-vs),
 and restart Visual Studio. `runic-devkit-vs.vsix` is also on the
-[editors 0.24.0 release](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.24.0).
+[editors 0.25.0 release](https://github.com/Runic-Artifex/editors/releases/tag/v0.25.0).
 Its commands
 are in **Tools → Runic Artifex** and in the Runic Artifex tool window (**View →
 Other Windows → Runic Artifex**):
@@ -163,7 +163,7 @@ DevTools endpoint, and so the JavaScript debugger, and its keyboard and mouse
 input wait until you continue the .NET code. Visual Studio does not hang.
 Break All does not show this, since the page does not have the focus when you
 press it. See the DevKit README's
-[Known limits](https://github.com/Runic-Artifex/runic-editors/blob/v0.24.0/visualstudio/README.md#known-limits).
+[Known limits](https://github.com/Runic-Artifex/editors/blob/v0.25.0/visualstudio/README.md#known-limits).
 
 **The `(WebView2 script debugging)` profile is gone** (0.22). Under F5, Visual
 Studio's JavaScript adapter (`jsWebView2Debugging`) started the Window without
@@ -215,7 +215,7 @@ project copies the `problemMatcher` from a new one. VS Code builds from other ve
 Microsoft's .NET debugger; use netcoredbg there.
 
 **DevKit for VS Code** (`runic-artifex.runic-devkit`, from
-[editors](https://github.com/Runic-Artifex/runic-editors/blob/v0.24.0/vscode/README.md))
+[editors](https://github.com/Runic-Artifex/editors/blob/v0.25.0/vscode/README.md))
 adds a Dev Session view that follows `dotnet rax dev`, F5 of the Window
 without a `launch.json`, doctor results, and a ViewModels tree that opens the
 C# members. Install it from the VS Code Marketplace
@@ -228,7 +228,7 @@ code --install-extension runic-artifex.runic-devkit
 ```
 
 `runic-devkit.vsix` is also on the
-[editors 0.24.0 release](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.24.0);
+[editors 0.25.0 release](https://github.com/Runic-Artifex/editors/releases/tag/v0.25.0);
 VSCodium, Cursor and other editors that use Open VSX install it from there,
 since DevKit is not on Open VSX. With `RunicArtifex.Tool` 0.22, its `dev` task passes
 `--debug-endpoint` to a `dev` with its Window, and **Stop dotnet rax dev**
@@ -242,7 +242,7 @@ DevKit installs next to it and to the older Runic MF2 Translations
 extension, offers to uninstall both on activation, and then needs a window
 reload: while both are installed, both register the same commands and start a
 language server for the same files. See
-[Moving from Runic or Runic MF2 Translations](https://github.com/Runic-Artifex/runic-editors/blob/v0.24.0/vscode/README.md#moving-from-runic-or-runic-mf2-translations).
+[Moving from Runic or Runic MF2 Translations](https://github.com/Runic-Artifex/editors/blob/v0.25.0/vscode/README.md#moving-from-runic-or-runic-mf2-translations).
 
 ### Launch profiles and arguments for Debug builds
 
