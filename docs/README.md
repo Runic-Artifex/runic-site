@@ -140,11 +140,13 @@ its install command and registry link use it. Review that snapshot and any affec
 before deployment. Refresh the pinned SDK input inventory for its matching
 release revision as needed. Development version bumps never publish package
 availability. `published-release.json` preserves the immutable unified
-0.6.0-preview.1 history. Command Line and Translations have separate release
-lifecycles: after one of their releases, update `version` and `releaseNotes`
-of the product in `src/lib/docs-data.ts`; `/releases/` reads both from there.
-After a Translations Editor release, update its version and release link in
-`src/routes/releases/+page.svelte`.
+0.6.0-preview.1 history. Command Line, Translations and Translations Editor
+have separate release lifecycles: after one of their releases, update
+`version` and `releaseNotes` of the product in `src/lib/docs-data.ts`, and
+for the Editor its `downloads` (SDK version, packages and install guide at the
+new `editor-v<version>` tag) and guide links; `/releases/` and the product
+pages read them from there. The Translations guide's Editor section names the
+current Editor release too.
 
 ## Rename guide and redirects
 

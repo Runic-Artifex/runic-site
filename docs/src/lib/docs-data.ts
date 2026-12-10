@@ -32,6 +32,21 @@ export type Product = {
   transitioning?: boolean;
   releaseNotes?: string;
   kind?: 'package-family' | 'application';
+  /** A desktop application's release downloads, shown in its release status. */
+  downloads?: {
+    /** The release tag pattern, such as `editor-v<version>`. */
+    tag: string;
+    /** Before 1.0 every release is a prerelease. */
+    prerelease: boolean;
+    /** The SDK release the current version is built on. */
+    sdkVersion: string;
+    /** The systems and package formats each release has. */
+    packages: string;
+    /** Whether the packages are code-signed. */
+    signed: boolean;
+    /** The install guide at the current release's tag. */
+    installGuide: string;
+  };
   related?: {
     href: 'products/translations/' | 'products/translations-editor/';
     label: string;
@@ -332,15 +347,19 @@ export const products: Product[] = [
     ],
     related: {
       href: 'products/translations-editor/',
-      label: 'Explore the source-only Editor',
+      label: 'Explore the Translations Editor',
     },
   },
   {
     slug: 'translations-editor',
     guides: [
       {
-        href: 'https://github.com/Runic-Artifex/translations/blob/main/apps/translations-editor/README.md',
-        label: 'Editor development and usage',
+        href: 'https://github.com/Runic-Artifex/translations/blob/editor-v0.2.0/apps/translations-editor/docs/editor-distribution.md#download-and-install',
+        label: 'Download and install',
+      },
+      {
+        href: 'https://github.com/Runic-Artifex/translations/blob/editor-v0.2.0/apps/translations-editor/README.md',
+        label: 'Editor usage and building from source',
       },
     ],
     name: 'Runic Artifex Translations Editor',
@@ -352,10 +371,21 @@ export const products: Product[] = [
     description:
       'Runic Artifex Translations Editor opens the same rax.json and MessageFormat 2 files as the compiler. It gives translators a focused workspace for natural text, variables, variants, workflow status, and validation without defining a second authoring format.',
     releaseProduct: null,
-    version: null,
-    versionState: 'unassigned',
+    version: '0.2.0',
+    versionState: 'published',
     availability: 'independent',
-    transitioning: true,
+    releaseNotes:
+      'https://github.com/Runic-Artifex/translations/releases/tag/editor-v0.2.0',
+    downloads: {
+      tag: 'editor-v<version>',
+      prerelease: true,
+      sdkVersion: '0.25.0',
+      packages:
+        'Linux x64 (deb, rpm, AppImage and tar.gz), macOS on Apple silicon (dmg) and Windows x64 (zip)',
+      signed: false,
+      installGuide:
+        'https://github.com/Runic-Artifex/translations/blob/editor-v0.2.0/apps/translations-editor/docs/editor-distribution.md#download-and-install',
+    },
     source:
       'https://github.com/Runic-Artifex/translations/tree/main/apps/translations-editor',
     bestFor: [
@@ -365,7 +395,7 @@ export const products: Product[] = [
     ],
     boundaries: [
       'Consumes Runic Artifex Translations packages as an ordinary downstream application',
-      'Owns desktop UX; standalone Editor distributions are outside the SDK preview',
+      'Owns desktop UX and its own releases; the SDK packages do not include the Editor',
       'Does not own the compiler, schemas, runtime ABI, generators, or package releases',
     ],
     kind: 'application',
@@ -418,9 +448,10 @@ export const products: Product[] = [
   },
 ];
 
+// Released products, the Translations Editor application included; the retired
+// Flow keeps its archive page outside the lists.
 export const activeProducts = products.filter(
-  (product) =>
-    product.availability !== 'archived' && product.kind !== 'application',
+  (product) => product.availability !== 'archived',
 );
 
 export function getProduct(slug: string) {

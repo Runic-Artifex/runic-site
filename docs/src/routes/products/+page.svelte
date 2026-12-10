@@ -46,12 +46,7 @@
     Runic Artifex Flow is retired; its <a
       href={resolve('/products/[slug]', { slug: 'flow' })}>archive page</a
     >
-    explains how to move to Runic Artifex Application. The
-    <a
-      href={resolve('/products/[slug]', {
-        slug: 'translations-editor',
-      })}>Translations Editor</a
-    > is a source-only application built on Runic Artifex Translations.
+    explains how to move to Runic Artifex Application.
   </p>
 </div>
 

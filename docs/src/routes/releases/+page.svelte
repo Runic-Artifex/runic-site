@@ -8,9 +8,11 @@
     releaseSummary,
   } from '#lib/release-docs.js';
 
-  // Command Line and Translations release on their own: their versions and
-  // release notes come from their product entries in docs-data.ts.
-  function independentRelease(slug: 'command-line' | 'translations') {
+  // Command Line, Translations and Translations Editor release on their own:
+  // their versions and release notes come from their entries in docs-data.ts.
+  function independentRelease(
+    slug: 'command-line' | 'translations' | 'translations-editor',
+  ) {
     const product = getProduct(slug);
     if (!product?.version || !product.releaseNotes)
       throw new Error(`${slug} has no published independent release`);
@@ -18,6 +20,7 @@
   }
   const commandLine = independentRelease('command-line');
   const translations = independentRelease('translations');
+  const editor = independentRelease('translations-editor');
 </script>
 
 <svelte:head>
@@ -144,12 +147,14 @@
           >Translations</a
         >
         pages link their installation guides.
-        <a
-          href="https://github.com/Runic-Artifex/translations/releases/tag/editor-v0.2.0"
-          rel="external">Translations Editor 0.2.0</a
+        <a href={editor.releaseNotes} rel="external"
+          >Translations Editor {editor.version}</a
         >
         is released from the Translations repository as desktop packages for Linux,
-        macOS and Windows.
+        macOS and Windows; its
+        <a href={resolve('/products/[slug]', { slug: 'translations-editor' })}
+          >product page</a
+        > links the install guide.
       </p>
       <p>
         Both products last shipped with the SDK in the <a

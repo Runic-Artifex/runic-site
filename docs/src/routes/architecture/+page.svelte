@@ -72,8 +72,8 @@
         Runic Artifex Translations owns schemas, compiler behavior, runtime
         contracts, generators, and authoring APIs. Runic Artifex Translations
         Editor uses its packages and APIs as a downstream desktop application
-        and owns translator UX. It is released with the Translations project,
-        outside the SDK package catalog.
+        and owns translator UX. It has releases of its own in the Translations
+        repository, outside the SDK package catalog.
       </p>
     </DocSection>
     <DocSection title="Pin the exact versions">
