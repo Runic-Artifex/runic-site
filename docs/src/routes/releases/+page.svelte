@@ -45,7 +45,7 @@
         >, which keeps its store IDs and still works with 0.24 projects.
       </p>
     </DocSection>
-    <DocSection title={`Runic SDK ${currentRelease.version}`}>
+    <DocSection title={`Runic Artifex SDK ${currentRelease.version}`}>
       <p>
         SDK libraries, tools and templates are published together from the sdk
         repository. Copy exact installation commands from the <a

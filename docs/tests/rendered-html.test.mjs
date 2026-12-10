@@ -418,6 +418,29 @@ test('published release is consistent across onboarding, catalog and release not
     assert.ok((await render(route)).includes(activeSdkRelease.url), route);
 });
 
+test('names the SDK release Runic Artifex SDK (D079.35)', async () => {
+  const sdk = `Runic Artifex SDK ${activeSdkRelease.version}`;
+  const releases = stripMarkup(await render('/releases'));
+  assert.equal(releases.split(sdk).length - 1, 2, 'summary and section title');
+  assert.ok(stripMarkup(await render('/products/desktop')).includes(sdk));
+  assert.ok(
+    stripMarkup(await render('/products/application')).includes(
+      `Runic Artifex Application in SDK ${activeSdkRelease.version}`,
+    ),
+  );
+  // The former form, without "Artifex", in a status title or summary.
+  for (const route of [
+    '/releases',
+    '/products/desktop',
+    '/products/application',
+  ])
+    assert.doesNotMatch(
+      stripMarkup(await render(route)),
+      /Runic (SDK|Application in SDK) \d/,
+      route,
+    );
+});
+
 test('product documentation areas link to their owning guides', async () => {
   const github = 'https://github.com/Runic-Artifex/';
   for (const [slug, guide] of [
