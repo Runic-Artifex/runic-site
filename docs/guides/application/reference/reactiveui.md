@@ -370,9 +370,10 @@ turn; `ExecutionContext.SuppressFlow()` remains respected.
 
 ## Avalonia comparison
 
-[ReactiveUI.Avalonia 12.1.6](https://github.com/reactiveui/ReactiveUI.Avalonia/tree/v12.1.6/src/ReactiveUI.Avalonia)
-also targets ReactiveUI 26. It supplies Avalonia controls, property binding,
-visual-tree activation, routed hosts, and dispatcher integration. Runic Artifex's
+[ReactiveUI.Avalonia 12.1.9](https://github.com/reactiveui/ReactiveUI.Avalonia/tree/v12.1.9/src/ReactiveUI.Avalonia)
+also targets ReactiveUI 28: it depends on ReactiveUI 28.0.0 or later. It
+supplies Avalonia controls, property binding, visual-tree activation, routed
+hosts, and dispatcher integration. Runic Artifex's
 equivalents are logical .NET presentations, acknowledged browser mounts,
 explicit content maps, generated frontend contracts, and a host-neutral model
 context. It intentionally does not add Avalonia as a dependency or copy its

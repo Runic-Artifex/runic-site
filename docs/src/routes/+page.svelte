@@ -163,7 +163,7 @@
       </ul>
       <p class="home-more">
         <a href={resolve('/products')}>Compare all products</a>, including the
-        retired Runic Artifex Flow and the source-only Translations Editor.
+        retired Runic Artifex Flow.
       </p>
     </div>
   </section>

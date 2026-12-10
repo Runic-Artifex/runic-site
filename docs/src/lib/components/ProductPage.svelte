@@ -153,7 +153,27 @@
               >
               for the current Window and View application model.
             {:else if isIndependent}
-              {#if hasPublishedVersion}
+              {#if hasPublishedVersion && product.downloads}
+                {@const downloads = product.downloads}
+                {product.name} is released on its own timeline, separately from the
+                Runic Artifex SDK, in GitHub releases tagged
+                <code>{downloads.tag}</code>. The current release,
+                <code>{product.version}</code>, is {downloads.prerelease
+                  ? 'a prerelease built'
+                  : 'built'} on Runic Artifex SDK {downloads.sdkVersion}. Each
+                release has desktop packages for {downloads.packages}.
+                {#if downloads.signed}
+                  <a href={downloads.installGuide} rel="external"
+                    >Download and install</a
+                  > describes each package.
+                {:else}
+                  The packages are unsigned, so macOS and Windows warn before
+                  the first start; <a
+                    href={downloads.installGuide}
+                    rel="external">Download and install</a
+                  > has the checksum, Gatekeeper and SmartScreen steps.
+                {/if}
+              {:else if hasPublishedVersion}
                 {product.name} is released independently from the Runic Artifex SDK.
                 The current preview is <code>{product.version}</code>; its
                 getting started guide shows how to install it.
@@ -170,9 +190,6 @@
               The published SDK catalog includes the current Window and View
               packages. Keep the runtime, host adapter, templates, and frontend
               packages on the same SDK version.
-            {:else if isApplication}
-              Standalone Translations Editor distributions are outside this SDK
-              preview. Build and run the application from this repository.
             {:else}
               Install these packages from NuGet and npm. Keep Runic Artifex
               packages on the same preview version.

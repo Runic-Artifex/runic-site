@@ -356,6 +356,66 @@ test('keeps CS-WebUI as an already independent product', async () => {
   assert.doesNotMatch(html, /independent preview is not yet published/);
 });
 
+test('releases names the independently released products', async () => {
+  const html = await render('/releases');
+  const text = stripMarkup(html);
+  assert.match(
+    text,
+    /Command Line 0\.16\.0 on NuGet and Translations 0\.17\.0 on NuGet and npm/,
+  );
+  assert.ok(
+    html.includes('command-line/blob/v0.16.0/eng/release/notes/0.16.0.md'),
+  );
+  assert.ok(
+    html.includes('translations/blob/v0.17.0/eng/release/notes/0.17.0.md'),
+  );
+  assert.ok(html.includes('translations/releases/tag/editor-v0.2.0'));
+  assert.match(text, /Translations Editor 0\.2\.0 is released/);
+  assert.doesNotMatch(text, /not (yet )?published|previews are not/);
+});
+
+test('presents the Translations Editor as a released desktop application', async () => {
+  const installGuide =
+    'https://github.com/Runic-Artifex/translations/blob/editor-v0.2.0/apps/translations-editor/docs/editor-distribution.md#download-and-install';
+  const html = await render('/products/translations-editor');
+  const text = stripMarkup(html);
+  assert.match(text, /Translations Editor 0\.2\.0/);
+  assert.match(text, /tagged editor-v(?:<|&lt;)version(?:>|&gt;)/);
+  assert.match(
+    text,
+    /The current release, 0\.2\.0 , is a prerelease built on Runic Artifex SDK 0\.25\.0\./,
+  );
+  assert.match(
+    text,
+    /Linux x64 \(deb, rpm, AppImage and tar\.gz\), macOS on Apple silicon \(dmg\) and Windows x64 \(zip\)/,
+  );
+  assert.match(text, /The packages are unsigned/);
+  assert.ok(html.includes(`href="${installGuide}"`));
+  // The primary action opens the install guide.
+  assert.match(
+    html,
+    /button--primary" href="[^"]*editor-distribution\.md#download-and-install">(?:<!---->)?Downloads/,
+  );
+  assert.ok(html.includes('translations/releases/tag/editor-v0.2.0'));
+  // The Editor is listed with the released products, not beside the retired Flow.
+  for (const path of ['/', '/products']) {
+    const page = await render(path);
+    assert.match(page, /href="[^"]*products\/translations-editor"/, path);
+    assert.doesNotMatch(stripMarkup(page), /source-only/, path);
+  }
+  for (const path of [
+    '/products/translations-editor',
+    '/products/translations',
+    '/architecture',
+    '/guides/translations',
+  ])
+    assert.doesNotMatch(
+      stripMarkup(await render(path)),
+      /source-only|source only|outside (this|the) SDK preview|not yet published|preview pending/i,
+      path,
+    );
+});
+
 test('links SDK release notes and renders active SDK install commands', async () => {
   for (const path of primaryRoutes.filter(
     (route) =>
@@ -452,6 +512,10 @@ test('product documentation areas link to their owning guides', async () => {
       `${github}translations/blob/main/docs/guides/translations/quickstart-dotnet.md`,
     ],
     ['command-line', `${github}command-line/blob/v0.16.0/README.md`],
+    [
+      'translations-editor',
+      `${github}translations/blob/editor-v0.2.0/apps/translations-editor/docs/editor-distribution.md#download-and-install`,
+    ],
   ]) {
     const html = await render(`/products/${slug}`);
     assert.match(html, /id="guides"/);

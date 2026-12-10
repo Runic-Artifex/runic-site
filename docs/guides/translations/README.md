@@ -325,11 +325,16 @@ The Translations Editor is a desktop app for translators. It opens a
 `translations/` project, shows locale coverage, edits and previews messages
 with the same compiler, and exports and imports XLIFF. Since `0.9.1` it also
 opens every catalog of a workspace and shows library catalogs as read-only
-layers next to your overrides. It is available from
-source only: this release has no Editor download. See the
-[Editor README](https://github.com/Runic-Artifex/translations/blob/v0.17.0/apps/translations-editor/README.md)
-to build and launch it. Since `0.14.0` it publishes for Windows and macOS from
-any build machine, and a published Editor no longer carries its smoke test.
+layers next to your overrides. The Editor has releases of its own, tagged
+`editor-v<version>` in the Translations repository:
+[Translations Editor 0.2.0](https://github.com/Runic-Artifex/translations/releases/tag/editor-v0.2.0),
+built on SDK 0.25.0, opens projects of Translations 0.17.0 and later and has
+unsigned desktop packages for Linux, macOS and Windows. Its
+[install guide](https://github.com/Runic-Artifex/translations/blob/editor-v0.2.0/apps/translations-editor/docs/editor-distribution.md#download-and-install)
+has the checksum, Gatekeeper and SmartScreen steps, and the
+[Editor README](https://github.com/Runic-Artifex/translations/blob/editor-v0.2.0/apps/translations-editor/README.md)
+explains how to build it from source. Since `0.14.0` it publishes for Windows
+and macOS from any build machine, and a published Editor no longer carries its smoke test.
 Since `0.15.0` a stale translation's workflow panel shows the source it was
 approved for ("Source when marked") next to the current one, with the changes
 marked.
