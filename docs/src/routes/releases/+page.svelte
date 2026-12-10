@@ -1,11 +1,23 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
   import DocSection from '#lib/components/DocSection.svelte';
+  import { getProduct } from '#lib/docs-data.js';
   import {
     currentRelease,
     historicalRelease,
     releaseSummary,
   } from '#lib/release-docs.js';
+
+  // Command Line and Translations release on their own: their versions and
+  // release notes come from their product entries in docs-data.ts.
+  function independentRelease(slug: 'command-line' | 'translations') {
+    const product = getProduct(slug);
+    if (!product?.version || !product.releaseNotes)
+      throw new Error(`${slug} has no published independent release`);
+    return { version: product.version, releaseNotes: product.releaseNotes };
+  }
+  const commandLine = independentRelease('command-line');
+  const translations = independentRelease('translations');
 </script>
 
 <svelte:head>
@@ -114,13 +126,37 @@
     </DocSection>
     <DocSection title="Separate availability">
       <p>
-        Command Line and Translations, including Translations Editor, are moving
-        to their own repositories and release lifecycles. Their first
-        independent previews are not published yet. The <a
+        Command Line and Translations are released from their own repositories,
+        with versions of their own. The current previews are <a
+          href={commandLine.releaseNotes}
+          rel="external">Command Line {commandLine.version}</a
+        >
+        on NuGet and
+        <a href={translations.releaseNotes} rel="external"
+          >Translations {translations.version}</a
+        >
+        on NuGet and npm; the
+        <a href={resolve('/products/[slug]', { slug: 'command-line' })}
+          >Command Line</a
+        >
+        and
+        <a href={resolve('/products/[slug]', { slug: 'translations' })}
+          >Translations</a
+        >
+        pages link their installation guides.
+        <a
+          href="https://github.com/Runic-Artifex/translations/releases/tag/editor-v0.2.0"
+          rel="external">Translations Editor 0.2.0</a
+        >
+        is released from the Translations repository as desktop packages for Linux,
+        macOS and Windows.
+      </p>
+      <p>
+        Both products last shipped with the SDK in the <a
           href={historicalRelease.url}
           rel="external">{historicalRelease.version} unified catalog</a
-        >
-        remains release history.
+        >, which remains release history; their own releases began with
+        0.6.0-preview.2.
         <a href="https://github.com/Runic-Artifex/cs-webui/releases"
           >CS-WebUI releases</a
         > are maintained separately.

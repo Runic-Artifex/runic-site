@@ -142,7 +142,9 @@ release revision as needed. Development version bumps never publish package
 availability. `published-release.json` preserves the immutable unified
 0.6.0-preview.1 history. Command Line and Translations have separate release
 lifecycles: after one of their releases, update `version` and `releaseNotes`
-of the product in `src/lib/docs-data.ts`.
+of the product in `src/lib/docs-data.ts`; `/releases/` reads both from there.
+After a Translations Editor release, update its version and release link in
+`src/routes/releases/+page.svelte`.
 
 ## Rename guide and redirects
 

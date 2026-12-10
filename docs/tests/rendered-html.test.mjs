@@ -356,6 +356,24 @@ test('keeps CS-WebUI as an already independent product', async () => {
   assert.doesNotMatch(html, /independent preview is not yet published/);
 });
 
+test('releases names the independently released products', async () => {
+  const html = await render('/releases');
+  const text = stripMarkup(html);
+  assert.match(
+    text,
+    /Command Line 0\.16\.0 on NuGet and Translations 0\.17\.0 on NuGet and npm/,
+  );
+  assert.ok(
+    html.includes('command-line/blob/v0.16.0/eng/release/notes/0.16.0.md'),
+  );
+  assert.ok(
+    html.includes('translations/blob/v0.17.0/eng/release/notes/0.17.0.md'),
+  );
+  assert.ok(html.includes('translations/releases/tag/editor-v0.2.0'));
+  assert.match(text, /Translations Editor 0\.2\.0 is released/);
+  assert.doesNotMatch(text, /not (yet )?published|previews are not/);
+});
+
 test('links SDK release notes and renders active SDK install commands', async () => {
   for (const path of primaryRoutes.filter(
     (route) =>
