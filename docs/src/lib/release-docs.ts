@@ -18,4 +18,4 @@ export const { activeVersionForProduct, catalogRows } =
   createReleaseDocs(currentRelease);
 export const historicalCatalogRows =
   createReleaseDocs(historicalRelease).catalogRows;
-export const releaseSummary = `Runic SDK ${currentRelease.version} is available from NuGet and npm. Install the SDK components you need and keep SDK packages on the same preview version.`;
+export const releaseSummary = `Runic Artifex SDK ${currentRelease.version} is available from NuGet and npm. Install the SDK components you need and keep SDK packages on the same preview version.`;

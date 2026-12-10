@@ -37,7 +37,7 @@ application that uses ASP.NET Core itself. Without either the build fails with
 `RAXDESK004`; see
 [the presentation server](../desktop/host-selection.md#presentation-server).
 
-Add the ReactiveUI adapter, which brings ReactiveUI 26, and the dependency
+Add the ReactiveUI adapter, which brings ReactiveUI 28, and the dependency
 injection container at the version the template uses:
 
 ```sh docs-test=commands

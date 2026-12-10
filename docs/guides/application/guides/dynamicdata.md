@@ -4,15 +4,17 @@ Use the [Runic Artifex fork of DynamicData](https://github.com/Runic-Artifex/Dyn
 from nuget.org: [`RunicArtifex.DynamicData`](https://www.nuget.org/packages/RunicArtifex.DynamicData)
 for the Primitives flavor, or
 [`RunicArtifex.DynamicData.Reactive`](https://www.nuget.org/packages/RunicArtifex.DynamicData.Reactive)
-for the System.Reactive flavor, both `10.0.0`, the fork's first stable release
-(SDK `0.13.0` used `10.0.0-rax.118`; drop `--prerelease` when you move to it).
-Both target .NET 10. The Primitives flavor keeps
+for the System.Reactive flavor, both `11.0.0` since SDK `0.25` (SDK `0.14` to
+`0.24` used `10.0.0`, the fork's first stable release; SDK `0.13.0` used
+`10.0.0-rax.118`, so drop `--prerelease` when you move from it).
+Both target .NET 10 and .NET 11. The Primitives flavor keeps
 the `DynamicData` namespaces; the System.Reactive flavor uses the
 `DynamicData.Reactive.*` namespaces, such as `DynamicData.Reactive.Binding`.
 Earlier previews, published only as GitHub release assets, used the IDs
 `Runic.DynamicData` and `Runic.DynamicData.Reactive`. Select one flavor and
-remove the equivalent upstream package. Current Runic Artifex uses ReactiveUI 26.0.1 and
-Primitives 9.0.0; the fork also tests Primitives 8.4.0 used by ReactiveUI 25.
+remove the equivalent upstream package. SDK `0.25` uses ReactiveUI 28.1.0 and
+Primitives 10.4.1, the lowest Primitives that `11.0.0` takes and the one the
+fork tests.
 
 DynamicData's cache, filtering, grouping, transforms and disposal stay in .NET.
 Runic Artifex exports the resulting collection through a generated, reflection-free

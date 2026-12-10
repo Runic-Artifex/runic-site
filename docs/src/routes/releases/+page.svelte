@@ -37,10 +37,15 @@
         package and name to Runic Artifex. <a href={resolve('/rename')}
           >Move a project to the new names</a
         >
-        with <code>rax migrate</code> and the tables of former names.
+        with <code>rax migrate</code> and the tables of former names. The editor
+        extensions follow in
+        <a
+          href="https://github.com/Runic-Artifex/editors/releases/tag/v0.25.0"
+          rel="external">Runic Artifex DevKit 0.25.0</a
+        >, which keeps its store IDs and still works with 0.24 projects.
       </p>
     </DocSection>
-    <DocSection title={`Runic SDK ${currentRelease.version}`}>
+    <DocSection title={`Runic Artifex SDK ${currentRelease.version}`}>
       <p>
         SDK libraries, tools and templates are published together from the sdk
         repository. Copy exact installation commands from the <a

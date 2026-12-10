@@ -95,9 +95,12 @@ dnx RunicArtifex.Tool@0.25.0 migrate</code
           outside the project and Nix expressions.
         </li>
         <li>
-          Update the editor extensions, Runic Artifex DevKit, to the release
-          that follows 0.25: it runs the <code>rax</code> tool and reads the new settings
-          and command IDs.
+          Update the editor extensions, Runic Artifex DevKit, to <a
+            href="https://github.com/Runic-Artifex/editors/releases/tag/v0.25.0"
+            rel="external">0.25.0</a
+          >: it runs the <code>rax</code> tool and reads the new settings and command
+          IDs. DevKit 0.24's IDs keep working through 1.0.x, and DevKit 0.25 still
+          works with a 0.24 project.
         </li>
       </ul>
       <p>

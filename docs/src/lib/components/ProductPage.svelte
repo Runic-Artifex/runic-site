@@ -47,10 +47,10 @@
             ? 'Independent preview pending'
             : 'Independently released product'
         : product.slug === 'application'
-          ? `Runic Application in SDK ${currentRelease.version}`
+          ? `Runic Artifex Application in SDK ${currentRelease.version}`
           : isApplication
             ? 'Source application'
-            : `Runic SDK ${currentRelease.version}`,
+            : `Runic Artifex SDK ${currentRelease.version}`,
   );
 </script>
 

@@ -26,8 +26,8 @@ SDK `0.25`'s `RunicArtifex.Application.Views.Translations` needs Translations
 overlay packs are loaded
 ([advisory GHSA-24g5-pcc5-4fg7](https://github.com/Runic-Artifex/translations/security/advisories/GHSA-24g5-pcc5-4fg7)). The VS Code and Visual Studio extensions, Runic Artifex DevKit
 (Runic DevKit from 0.22 to 0.24), release from
-[editors](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.24.0)
-(0.24.0; its next release follows SDK `0.25`), no longer with Translations. Of the 0.9 line, use `0.9.1`, not the deprecated `0.9.0`.
+[editors](https://github.com/Runic-Artifex/editors/releases/tag/v0.25.0)
+(0.25.0, for Translations `0.17.0` and a 0.24 project's `0.16.0`), no longer with Translations. Of the 0.9 line, use `0.9.1`, not the deprecated `0.9.0`.
 
 ## How it works
 
@@ -278,9 +278,9 @@ one `rax.commandline/1` response; `--rax-output` is a hidden alias until
 2.0. The tool also reads `@file` response files. Errors carry `RAXTR` IDs, which
 are the same in the build, the tool,
 the editor extensions for
-[VS Code](https://github.com/Runic-Artifex/runic-editors/blob/v0.24.0/vscode/README.md)
+[VS Code](https://github.com/Runic-Artifex/editors/blob/v0.25.0/vscode/README.md)
 and
-[Visual Studio](https://github.com/Runic-Artifex/runic-editors/blob/v0.24.0/visualstudio/README.md)
+[Visual Studio](https://github.com/Runic-Artifex/editors/blob/v0.25.0/visualstudio/README.md)
 (both DevKit since editors 0.22), and the Editor; the
 [diagnostics reference](https://github.com/Runic-Artifex/translations/blob/v0.17.0/docs/guides/translations/diagnostics.md)
 explains each one.
@@ -405,14 +405,17 @@ and in Visual Studio 2026
 [runic-artifex.runic-devkit-vs](https://marketplace.visualstudio.com/items?itemName=runic-artifex.runic-devkit-vs)
 (Extensions → Manage Extensions, search for "Runic Artifex DevKit"). Both VSIX files
 are also on the
-[editors 0.24.0 release](https://github.com/Runic-Artifex/runic-editors/releases/tag/v0.24.0).
-The [VS Code](https://github.com/Runic-Artifex/runic-editors/blob/v0.24.0/vscode/README.md)
+[editors 0.25.0 release](https://github.com/Runic-Artifex/editors/releases/tag/v0.25.0).
+The [VS Code](https://github.com/Runic-Artifex/editors/blob/v0.25.0/vscode/README.md)
 and
-[Visual Studio](https://github.com/Runic-Artifex/runic-editors/blob/v0.24.0/visualstudio/README.md)
+[Visual Studio](https://github.com/Runic-Artifex/editors/blob/v0.25.0/visualstudio/README.md)
 READMEs describe them. Uninstall the former **Runic** (`runic-artifex.runic`) or **Runic
 MF2 Translations** extension: while both are installed, both start a language
 server for the same files. Keep the project's `RunicArtifex.Translations.Tool` tool
-at its Translations version.
+at its Translations version. DevKit 0.25.0 is tested with Translations `0.17.0`
+and still works with a 0.24 project's `0.16.0` under the tool's former ID,
+whose language server knows only the former names of its protocol. See the
+[0.25.0 release notes](https://github.com/Runic-Artifex/editors/blob/v0.25.0/eng/release/notes/0.25.0.md#the-language-server-of-a-024-project).
 
 ## Choose your platform
 

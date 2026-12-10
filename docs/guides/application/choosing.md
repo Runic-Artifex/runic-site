@@ -144,7 +144,7 @@ and needs no change. Generate a project with the other `--host` in the
 ### ReactiveUI (default)
 
 ReactiveUI is Runic Artifex's primary MVVM path and the template default. Runic Artifex targets
-ReactiveUI 26 with its `ReactiveUI.Primitives` flavour, chosen for NativeAOT,
+ReactiveUI 28 with its `ReactiveUI.Primitives` flavour, chosen for NativeAOT,
 through `RunicArtifex.Application.Views.ReactiveUI`. Commands are ordinary
 `ReactiveCommand`s; the template's Counter page is one read-only property, two
 settable properties and one command:
