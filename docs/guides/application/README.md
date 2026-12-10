@@ -1086,7 +1086,13 @@ former name with its replacement. Check these too:
   extension, the templates' pages, diagnostics and `rax` output), so a UI test
   or script that matches them needs the new wording.
 - **Runic Artifex DevKit**, the editor extensions, runs the `rax` tool and
-  reads the new settings from its release after 0.25.
+  reads the new names since 0.25.0: update DevKit to
+  [0.25.0](https://github.com/Runic-Artifex/editors/releases/tag/v0.25.0)
+  (VS Code Marketplace 0.25.1000, Visual Studio Marketplace 0.25.0.1000). It
+  still works with 0.24 projects, and DevKit 0.24's command, setting, debug and
+  task IDs keep working through 1.0.x; in Visual Studio, bind custom shortcuts
+  of DevKit's commands again
+  ([DevKit 0.24's IDs that still work](https://github.com/Runic-Artifex/editors/blob/v0.25.0/eng/release/notes/0.25.0.md#devkit-024s-ids-that-still-work)).
 
 The
 [0.25.0 release notes](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/eng/release/notes/0.25.0.md#upgrading-from-024)

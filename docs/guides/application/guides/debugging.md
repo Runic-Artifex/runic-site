@@ -244,6 +244,16 @@ reload: while both are installed, both register the same commands and start a
 language server for the same files. See
 [Moving from Runic or Runic MF2 Translations](https://github.com/Runic-Artifex/editors/blob/v0.25.0/vscode/README.md#moving-from-runic-or-runic-mf2-translations).
 
+DevKit 0.25 has the Runic Artifex names: its commands and settings are
+`rax.*`, its debug and task type is `rax`, and Visual Studio's commands are
+`RunicArtifex.<command>`. It works with 0.24 projects, and through 1.0.x it
+keeps DevKit 0.24's `runic.*` commands and settings (a former setting applies
+while its new one is not set), the `runic` debug type of a `launch.json` and
+task type of a `tasks.json`, and the former problem matchers. Visual Studio
+allows one name per command, so keyboard shortcuts bound to the former
+`Runic.<command>` names need binding again. See
+[DevKit 0.24's IDs that still work](https://github.com/Runic-Artifex/editors/blob/v0.25.0/eng/release/notes/0.25.0.md#devkit-024s-ids-that-still-work).
+
 ### Launch profiles and arguments for Debug builds
 
 Since 0.24, `dotnet rax dev` starts the Window with the first `Project`
