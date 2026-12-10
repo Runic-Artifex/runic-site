@@ -432,13 +432,17 @@ property reports at the object's path. Since SDK `0.14.0`:
   `validation` when the write left it invalid.
 
 A type that implements another interface named `IValidatableViewModel` gets
-warning `RAXBRIDGE031`. Since SDK `0.14.0`, Runic Artifex is built and tested
-against the first stable releases of the ReactiveUI.Validation fork:
-`RunicArtifex.ReactiveUI.Validation` 9.0.0 for ReactiveUI.Primitives and
-`RunicArtifex.ReactiveUI.Validation.Reactive` 9.0.0 for System.Reactive
-(namespaces `ReactiveUI.Validation.Reactive.*`). The application references
-the one that matches its ReactiveUI flavour; the generated Bridge needs no
-further package. The
+warning `RAXBRIDGE031`. Since SDK `0.25.0`, Runic Artifex is built and tested
+against the ReactiveUI.Validation fork's 10.0.0, built on ReactiveUI 28.1.0:
+`RunicArtifex.ReactiveUI.Validation` 10.0.0 for ReactiveUI.Primitives and
+`RunicArtifex.ReactiveUI.Validation.Reactive` 10.0.0 for System.Reactive
+(namespaces `ReactiveUI.Validation.Reactive.*`); SDK `0.14.0` to `0.24` used
+9.0.0, the fork's first stable releases. A validation call on a member that
+ReactiveUI.SourceGenerators or ReactiveUI.Binding generates, such as a
+`[Reactive]` field's property, needs exactly SourceGenerators 7.2.0 and Binding
+12.2.0 with 10.0.0; other versions fail the build with `RUVG009`. The
+application references the one that matches its ReactiveUI flavour; the
+generated Bridge needs no further package. The
 [Views package guide](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/README.md#structured-validation)
 and the
 [validation wire format](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/specs/application/README.md#validation)

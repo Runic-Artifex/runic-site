@@ -1,16 +1,21 @@
-# ReactiveUI 26 support
+# ReactiveUI 28 support
 
-Runic Artifex supports **ReactiveUI 26.0.1**, Binding **9.1.0**, Primitives **9.0.0**,
-and SourceGenerators **4.2.0**. The default integration uses
+Runic Artifex supports **ReactiveUI 28.1.0** (`[28.1.0, 29)`), Binding **12.2.0**,
+Primitives and Disposables **10.4.1**, SourceGenerators **7.2.0** and Splat
+**22.1.1**. The default integration uses
 `ReactiveUI.Primitives`; applications using the System.Reactive distribution select
 `RunicArtifex.Application.Views.ReactiveUI.Reactive`. Select one flavor for an application,
 then rebuild the application and its generated clients together when moving
-between ReactiveUI majors. ReactiveUI 26 keeps the ReactiveUI 25 public API; the
+between ReactiveUI majors. SDK `0.25` moved from ReactiveUI 26 to 28 without
+changing the adapters' API or the generated contracts; move the application's
+own ReactiveUI references to the same majors. The
 [adapter migration notes](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views.ReactiveUI/README.md#reactiveui-28)
-cover the Primitives 9 `SubscribeSafe` change and the namespace changes from
-ReactiveUI 24. The generated bridge uses the adapter the project references, so
-an interface-typed command works with either flavor and there is no flavor
-property to set. Since SDK `0.10.0`, setting the removed
+cover what changed from ReactiveUI 26 (implicit usings, the reflection-based
+APIs in `.Unsafe` packages, property paths as delegates, Binding 12 with
+SourceGenerators 7), the Primitives 9 `SubscribeSafe` change and the namespace
+changes from ReactiveUI 24. The generated bridge uses the adapter the project
+references, so an interface-typed command works with either flavor and there
+is no flavor property to set. Since SDK `0.10.0`, setting the removed
 `RunicApplicationFrontendReactiveUiFlavor` fails with `RAXBRIDGE017`, and a
 mix of flavors that arrives through packages or projects fails with
 `RAXBRIDGE023`.
@@ -58,7 +63,8 @@ member too, and a nested DTO that derives from `ReactiveValidationObject` keeps
 `HasErrors` and `ValidationContext` out of its contract. An empty or blank
 message crosses as `Invalid value.`. The application references the
 ReactiveUI.Validation flavour it uses; Runic Artifex is tested against the stable
-`RunicArtifex.ReactiveUI.Validation` and `.Reactive` `9.0.0`. See
+`RunicArtifex.ReactiveUI.Validation` and `.Reactive` `10.0.0`, which are built
+on ReactiveUI 28.1.0. See
 [forms and validation](../guides/forms-and-validation.md).
 
 ## Data contracts
@@ -388,7 +394,12 @@ availability; scheduler FIFO/cancellation/ambient-context flow; scoped DI and
 custom-registration preservation; plus .NET fallback and typed browser
 interaction paths.
 
-Upstream: [ReactiveUI 26.0.0](https://github.com/reactiveui/ReactiveUI/releases/tag/26.0.0),
+Upstream: [ReactiveUI 27.0.0](https://github.com/reactiveui/ReactiveUI/releases/tag/27.0.0),
+[28.0.0](https://github.com/reactiveui/ReactiveUI/releases/tag/28.0.0),
+[Primitives 10.4.1](https://github.com/reactiveui/Primitives/releases/tag/v10.4.1),
+[SourceGenerators 7.2.0](https://github.com/reactiveui/ReactiveUI.SourceGenerators/releases/tag/v7.2.0);
+before SDK `0.25`,
+[ReactiveUI 26.0.0](https://github.com/reactiveui/ReactiveUI/releases/tag/26.0.0),
 [26.0.1](https://github.com/reactiveui/ReactiveUI/releases/tag/26.0.1),
 [Binding 9.0.0](https://github.com/reactiveui/ReactiveUI.Binding.SourceGenerators/releases/tag/v9.0.0),
 [Binding 9.1.0](https://github.com/reactiveui/ReactiveUI.Binding.SourceGenerators/releases/tag/v9.1.0),

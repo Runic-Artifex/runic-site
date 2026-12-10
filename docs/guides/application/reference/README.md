@@ -21,7 +21,7 @@ lists them. Independent navigation packages use `RunicArtifex.Navigation`.
 | [`RunicArtifex.Navigation.ReactiveUI.Reactive`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Navigation.ReactiveUI.Reactive/README.md)               | `packages/dotnet/RunicArtifex.Navigation.ReactiveUI.Reactive`        | `RunicArtifex.Navigation.ReactiveUI.Reactive`        |
 
 - [Incremental WPF migration](../migrations/wpf-incremental.md)
-- [ReactiveUI 26 capabilities and Avalonia comparison](reactiveui.md)
+- [ReactiveUI 28 capabilities and Avalonia comparison](reactiveui.md)
 - [Views build targets](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/dotnet/RunicArtifex.Application.Views/build/RunicArtifex.Application.Views.targets), shipped in the `RunicArtifex.Application.Views` package
 - [`dotnet rax`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/tools/RunicArtifex.Tool/README.md) development and doctor commands
 - [`@runic-artifex/views`](https://github.com/Runic-Artifex/sdk/blob/v0.25.0/packages/web/views/README.md): the shared browser runtime and mock Bridge for generated clients

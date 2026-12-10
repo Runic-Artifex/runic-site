@@ -66,7 +66,7 @@ public string Label
 public ReactiveCommand<RxVoid, RxVoid> IncrementCommand { get; }
 ```
 
-ReactiveUI 26 Primitives uses `RxVoid` where System.Reactive uses `Unit`. The
+ReactiveUI 28 Primitives uses `RxVoid` where System.Reactive uses `Unit`. The
 workspace selects the page: its commands assign `Main`, for example
 `ReactiveCommand.Create(() => { Main = counter; })`. `Main` is ViewModel
 content: the frontend receives a reference to the presented ViewModel, not its
