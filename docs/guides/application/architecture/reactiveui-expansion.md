@@ -1,7 +1,7 @@
 # Reactive application contracts
 
 This document records the implemented architecture behind Runic Artifex's ReactiveUI
-26 bridge. It is an internal contract design, not a second public wire
+28 bridge. It is an internal contract design, not a second public wire
 specification. Application authors normally work with generated C# attachments
 and TypeScript clients; the permanent routes described here are transport
 details.
